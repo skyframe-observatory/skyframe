@@ -1316,7 +1316,7 @@ function App() {
                     </button>
                   ))}
                 </details>
-                <details className="mission-menu">
+                <details open className="mission-menu">
                   <summary>Sun &amp; Moon</summary>
                   {(["sun", "moon"] as const).map((body) => (
                     <button
