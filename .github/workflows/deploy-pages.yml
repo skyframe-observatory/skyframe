@@ -90,8 +90,9 @@ jobs:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main'
     needs: build
+    # A normal push skips trajectory refresh. Gate publishing on the build result.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
