@@ -8,9 +8,12 @@ import { sceneColors } from '../scene/sceneColors'
 import SceneMarker from '../scene/SceneMarker'
 import { EARTH_RADIUS_KM, geocentricScenePosition, skyDirection } from '../scene/skyGeometry'
 import tracks from './telescope-ephemerides.json'
+import issOrbit from './iss-orbit.json'
 
 export type AdditionalTelescope = Exclude<TelescopeId, 'roman'>
-export const additionalTelescopes = ['hubble', 'webb'] as const
+export const additionalTelescopes = ['hubble', 'webb', 'iss'] as const
+
+const ephemerides = { hubble: tracks.hubble, webb: tracks.webb, iss: issOrbit }
 const eclipticNorth = skyDirection(270, 66.56)
 
 function solarRotation(antiSun: Vector3) {
@@ -21,7 +24,7 @@ function solarRotation(antiSun: Vector3) {
 }
 
 export function telescopePosition(id: AdditionalTelescope, epoch: number) {
-  const samples = tracks[id]
+  const samples = ephemerides[id]
   if (epoch < samples[0][0] || epoch > samples.at(-1)![0]) return null
   const index = samples.findIndex(row => row[0] >= epoch)
   if (index === 0) return samples[0].slice(1, 4)
@@ -36,7 +39,7 @@ export function telescopePosition(id: AdditionalTelescope, epoch: number) {
 }
 
 export function telescopeCoverage(id: AdditionalTelescope) {
-  const rows = tracks[id]
+  const rows = ephemerides[id]
   const format = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', dateStyle: 'medium' })
   return format.formatRange(new Date(rows[0][0]), new Date(rows.at(-1)![0])) + ' UTC'
 }
@@ -54,24 +57,30 @@ export default function TelescopeOrbit({ id, position, date, sun, showPath, mode
   marker: RefObject<HTMLDivElement | null>
 }) {
   const epoch = date.getTime()
-  const start = tracks.hubble[0][0]
-  const sample = Math.floor((epoch - start) / 120_000)
-  const orbitStart = Math.max(0, Math.min(tracks.hubble.length - 50, sample - 24))
+  const samples = ephemerides[id]
+  const step = id === 'iss' ? 240_000 : 120_000
+  const pathPoints = id === 'iss' ? 25 : 50
+  const sample = Math.floor((epoch - samples[0][0]) / step)
   const hasPosition = position !== null
-  const firstPathSample = id === 'hubble' ? orbitStart : 0
+  const firstPathSample = id === 'webb' ? 0 : Math.max(0, Math.min(samples.length - pathPoints, sample - Math.floor(pathPoints / 2)))
   const line = useMemo(() => {
     if (!showPath || !hasPosition) return null
-    const points = id === 'webb' ? webbPath() :
-      tracks.hubble.slice(firstPathSample, firstPathSample + 50).map(row => geocentricScenePosition(row.slice(1, 4)))
+    const points = id === 'webb' ? webbPath() : id === 'hubble'
+      ? samples.slice(firstPathSample, firstPathSample + pathPoints).map(row => geocentricScenePosition(row.slice(1, 4)))
+      : Array.from({ length: (pathPoints - 1) * 4 + 1 }, (_, i) => {
+        const start = samples[firstPathSample][0]
+        const end = samples[firstPathSample + pathPoints - 1][0]
+        return geocentricScenePosition(telescopePosition(id, start + (end - start) * i / ((pathPoints - 1) * 4))!)
+      })
     const geometry = new BufferGeometry().setFromPoints(points)
     const material = new LineDashedMaterial({
-      color: sceneColors[id], dashSize: id === 'hubble' ? 0.065 : 2,
-      gapSize: id === 'hubble' ? 0.03 : 0.8, transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false,
+      color: sceneColors[id], dashSize: id !== 'webb' ? 0.065 : 2,
+      gapSize: id !== 'webb' ? 0.03 : 0.8, transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false,
     })
     const path = new Line(geometry, material)
     path.computeLineDistances()
     return path
-  }, [id, firstPathSample, showPath, hasPosition])
+  }, [id, firstPathSample, showPath, hasPosition, pathPoints, samples])
   useEffect(() => () => { line?.geometry.dispose(); line?.material.dispose() }, [line])
   const world = useMemo(() => position ? geocentricScenePosition(position) : null, [position])
 

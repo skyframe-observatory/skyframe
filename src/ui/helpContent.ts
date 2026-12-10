@@ -49,7 +49,7 @@ export const units: HelpEntry[] = [
   { term: 'km · Kilometer', description: 'A metric distance of 1,000 meters. One kilometer is about 0.621 miles.' },
   { term: 'mi · Mile', description: 'The statute mile used for US distances. One mile is exactly 1.609344 kilometers.' },
   { term: 'm · Meter and µm · Micrometer', description: 'A meter is a metric length. A micrometer is one millionth of a meter and is used for wavelengths in camera filter specifications.' },
-  { term: '° · Degree', description: 'An angle equal to 1/360 of a full turn. SkyFrame uses degrees for sky directions and surface coordinates.' },
+  { term: '° · Degree', description: 'An angle equal to 1/360 of a full turn. SkyFrame Observatory uses degrees for sky directions and surface coordinates.' },
   { term: 's, min, h · Seconds, minutes, hours', description: 'Time units used for the clock and light travel. A minute contains 60 seconds and an hour contains 60 minutes.' },
   { term: 'One-way light time', description: 'How long light takes to cross the displayed distance in one direction. Light covers 1 AU in about 8 minutes 19 seconds.' },
   { term: 'ly · Light-year', description: 'The distance light travels in one year, about 9.46 trillion kilometers. Astronomers use it for distances to stars and galaxies.' },
@@ -58,7 +58,7 @@ export const units: HelpEntry[] = [
 
 export const glossary: HelpEntry[] = [
   { term: 'N, S, E, W · North, south, east, west', description: 'N and S are latitude directions from the equator. E and W are longitude directions from the prime meridian. For example, 20° S / 45° E means 20 degrees south latitude and 45 degrees east longitude.' },
-  { term: 'RA · Right ascension', description: 'The eastward angle around the celestial equator from a reference direction. SkyFrame displays it in degrees from 0° to 360°. Sky catalogs also commonly use hours, where 1 hour of RA equals 15°.' },
+  { term: 'RA · Right ascension', description: 'The eastward angle around the celestial equator from a reference direction. SkyFrame Observatory displays it in degrees from 0° to 360°. Sky catalogs also commonly use hours, where 1 hour of RA equals 15°.' },
   { term: 'Dec · Declination', description: 'The angle north or south of the celestial equator, from −90° to +90°. Positive means north and negative means south.' },
   { term: 'J2000 · Julian epoch 2000.0', description: 'A standard astronomical reference epoch used to define coordinate axes. The J2000 label describes the coordinate frame used for a value. The clock gives the date of the view.' },
   { term: 'ICRS / ICRF', description: 'International Celestial Reference System and International Celestial Reference Frame. The system defines sky coordinate directions and the frame realizes them using stable celestial sources.', source: { label: 'U.S. Naval Observatory', url: 'https://aa.usno.navy.mil/faq/ICRS_doc' } },

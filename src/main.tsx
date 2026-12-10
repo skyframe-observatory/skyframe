@@ -4,6 +4,7 @@ import {
   StrictMode,
   useCallback,
   useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState,
@@ -24,6 +25,7 @@ import {
   trajectorySource,
 } from "./telescopes/observation";
 import type { Observation, TelescopeId } from "./telescopes/observation";
+import { issPhotos } from "./telescopes/issPhotos";
 import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./telescopes/TelescopeOrbit";
 import { sceneColors } from "./scene/sceneColors";
 import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMission";
@@ -37,6 +39,8 @@ import { solarSystemAt } from "./scene/bodies/solarSystem";
 import ViewReadout from "./ui/ViewReadout";
 import SceneClock from "./ui/SceneClock";
 import MissionImage from "./missions/MissionImage";
+import { replayHash, resolveReplayLink } from "./missions/replayLinks";
+import ShareReplay from "./ui/ShareReplay";
 import useBooleanPreference from "./hooks/useBooleanPreference";
 import type { SearchTarget } from "./ui/SceneSearch";
 import PlaybackIcon from "./ui/PlaybackIcon";
@@ -128,6 +132,8 @@ const keys: Partial<Record<string, ViewAction>> = {
 
 function App() {
   const [stage, setStage] = useState<Stage>("earth");
+  const [replayLinkMessage, setReplayLinkMessage] = useState<string>();
+  const previousShareHash = useRef<string | null>(null);
   const [missionsOpen, setMissionsOpen] = useBooleanPreference("missions-open");
   const [showViewHelp, setShowViewHelp] = useState(true);
   const [showViewLabel, setShowViewLabel] = useState(true);
@@ -138,6 +144,8 @@ function App() {
   const [selectedLunarMission, setSelectedLunarMission] = useState<LunarMission | null>(null);
   const lunarSiteAnchors = useRef<(HTMLButtonElement | null)[]>([]);
   const [earthPhoto, setEarthPhoto] = useState<EarthPhoto | null>(null);
+  const [issImageOpen, setIssImageOpen] = useState(false);
+  const [showIssCaptureLocation, setShowIssCaptureLocation] = useState(false);
   const [moonPhoto, setMoonPhoto] = useState<MoonPhoto | null>(null);
   const [lunarHistory, setLunarHistory] = useState<LunarHistory | null>(null);
   const [lunarPlaying, setLunarPlaying] = useState(false);
@@ -177,7 +185,8 @@ function App() {
   const romanMarker = useRef<HTMLDivElement>(null);
   const hubbleMarker = useRef<HTMLDivElement>(null);
   const webbMarker = useRef<HTMLDivElement>(null);
-  const telescopeMarkers = useMemo(() => ({ hubble: hubbleMarker, webb: webbMarker }), []);
+  const issMarker = useRef<HTMLDivElement>(null);
+  const telescopeMarkers = useMemo(() => ({ hubble: hubbleMarker, webb: webbMarker, iss: issMarker }), []);
   const earthMarker = useRef<HTMLDivElement>(null);
   const moonMarker = useRef<HTMLDivElement>(null);
   const sunMarker = useRef<HTMLDivElement>(null);
@@ -204,6 +213,11 @@ function App() {
   const replay = surfaceReplay || stage === "slew" || stage === "replay";
   const activeVisit =
     visitIndex === null ? null : observation.visits[visitIndex];
+  const shareHash = replay
+    ? earthReplay && earthPhoto ? replayHash(earthPhoto.file)
+      : lunarReplay && moonPhoto ? replayHash(moonPhoto.file)
+        : !surfaceReplay ? replayHash(observation.id, activeVisit?.id) : null
+    : null;
   const pointing = useMemo(
     () => activeVisit ?? skyCoordinates(imageCenter(observation.wcs)),
     [activeVisit, observation],
@@ -242,13 +256,16 @@ function App() {
   const otherTelescopes = useMemo(() => ({
     hubble: telescopePosition("hubble", time.getTime()),
     webb: telescopePosition("webb", time.getTime()),
+    iss: telescopePosition("iss", time.getTime()),
   }), [time]);
   const telescopePositions = { roman: currentPosition, ...otherTelescopes };
-  const extraTelescope = preset === "inspect-hubble" ? "hubble" : preset === "inspect-webb" ? "webb" : null;
+  const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
-  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 6, hubble: 6, webb: 6 });
+  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 6, hubble: 6, webb: 6, iss: 6 });
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
+  const stationGallery = selectedTelescope === "iss";
+  const gallerySize = stationGallery ? issPhotos.length : telescopePhotos.length;
   const featuredPosition = telescopePositions[selectedTelescope];
   const scale = useMemo(
     () => replay || lunarHistory ? null : overviewScale(preset, bodies, currentPosition),
@@ -326,6 +343,9 @@ function App() {
     searchFlight.current?.abort();
     setLunarPlaying(false);
     setLunarHistory(null);
+    setIssImageOpen(false);
+    setShowIssCaptureLocation(false);
+    setReplayLinkMessage(undefined);
     focusNext.current = true;
     if (next === "earth") setPreset("earth");
     setInspected(null);
@@ -346,16 +366,16 @@ function App() {
     }
   }, [stage, bodyMission, missionsOpen]);
 
-  const startReplay = (item: Observation) => {
+  const startReplay = (item: Observation, linkedVisit: number | null = null, immediate = false) => {
     setEarthPhoto(null);
     setSelectedTelescope(item.telescope);
     setObservation(item);
     setPreset("earth");
-    setVisitIndex(null);
+    setVisitIndex(linkedVisit);
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    changeStage(reduced || !viewAvailable ? "replay" : "slew");
+    changeStage(immediate || reduced || !viewAvailable ? "replay" : "slew");
   };
 
   useEffect(() => {
@@ -461,23 +481,53 @@ function App() {
     }
   };
 
-  const startEarthPhoto = (photo: EarthPhoto) => {
+  const startEarthPhoto = (photo: EarthPhoto, immediate = false) => {
     setEarthPhoto(photo);
     setPreset("earth");
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    changeStage(reduced || !viewAvailable ? "epic" : "epic-flight");
+    changeStage(immediate || reduced || !viewAvailable ? "epic" : "epic-flight");
   };
 
-  const startMoonPhoto = (photo: MoonPhoto) => {
+  const startMoonPhoto = (photo: MoonPhoto, immediate = false) => {
     setMoonPhoto(photo);
     setPreset("earth");
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    changeStage(reduced || !viewAvailable ? "lunar" : "lunar-flight");
+    changeStage(immediate || reduced || !viewAvailable ? "lunar" : "lunar-flight");
   };
+
+  const openLinkedReplay = useEffectEvent((hashChanged: boolean) => {
+    const { replay: linked, message } = resolveReplayLink(window.location.hash);
+    if (linked) {
+      setMissionsOpen(true);
+      if (linked.kind === "observation") startReplay(linked.observation, linked.visitIndex, true);
+      else if (linked.kind === "moon") startMoonPhoto(linked.photo, true);
+      else startEarthPhoto(linked.photo, true);
+    } else if (hashChanged || message) {
+      changeStage("earth");
+    }
+    setReplayLinkMessage(message);
+  });
+
+  useEffect(() => {
+    openLinkedReplay(false);
+    const handleHashChange = () => openLinkedReplay(true);
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  useEffect(() => {
+    const previous = previousShareHash.current;
+    previousShareHash.current = shareHash;
+    if (!shareHash && (!previous || !new URLSearchParams(window.location.hash.slice(1)).has("replay"))) return;
+    if (shareHash === window.location.hash) return;
+    const url = new URL(window.location.href);
+    url.hash = shareHash ?? "";
+    window.history.replaceState(window.history.state, "", url);
+  }, [shareHash]);
 
   const openSearchResult = (target: SearchTarget) => {
     setMissionsOpen(true);
@@ -557,14 +607,22 @@ function App() {
 
   return (
     <div className="app">
+      {issImageOpen && earthPhoto?.iss && <MissionImage
+        src={import.meta.env.BASE_URL + earthPhoto.file}
+        alt={earthPhoto.alt}
+        title={earthPhoto.title}
+        caption="NASA/JSC Crew Earth Observations"
+        onClose={() => setIssImageOpen(false)}
+      />}
       <header className={replay || lunarHistory ? "topbar topbar-replay" : "topbar"}>
         <span className="brand">
-          <span aria-hidden="true" className="brand-mark" />
-          SkyFrame
+          <span aria-hidden="true" className="brand-mark"><span className="brand-star" /></span>
+          SkyFrame Observatory
         </span>
         <ViewReadout view={viewFocus} system={bodies} />
         <SceneClock
           onSearch={openSearchResult}
+          onNow={() => selectMission("earth")}
           date={sceneDate}
           replay={replay || lunarHistory !== null}
           reference={
@@ -616,6 +674,12 @@ function App() {
             </label>
           </div>
         )}
+        {earthReplay && earthPhoto?.iss && (
+          <button type="button" className="quiet replay-frame" disabled={!viewAvailable || slewing}
+            onClick={() => setShowIssCaptureLocation(show => !show)}>
+            {showIssCaptureLocation ? "Return to frame" : "Show capture location"}
+          </button>
+        )}
         {replay && !surfaceReplay && (
           <button type="button" className="quiet replay-frame" disabled={!viewAvailable || slewing}
             onClick={() => {
@@ -626,6 +690,7 @@ function App() {
             Return to frame
           </button>
         )}
+        {shareHash && !slewing && <ShareReplay hash={shareHash} />}
         {(replay || lunarHistory) && (
           <button
             className="quiet replay-return"
@@ -661,7 +726,7 @@ function App() {
               : lunarReplay
                 ? "Moon from LRO"
                 : earthReplay
-                  ? "Earth from DSCOVR"
+                  ? earthPhoto?.iss ? "Earth from the ISS" : "Earth from DSCOVR"
                   : replay
                     ? observation.name + " sky view"
                     : trackRoman
@@ -688,6 +753,8 @@ function App() {
               telescopeMarkers={telescopeMarkers}
               trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
               telescopeNow={time}
+              issCapture={earthReplay ? earthPhoto?.iss : undefined}
+              showIssCaptureLocation={showIssCaptureLocation}
               earthPhotoPosition={
                 earthReplay ? (earthPhoto?.position ?? null) : null
               }
@@ -715,6 +782,10 @@ function App() {
               command={command}
               onArrive={arrive}
               onFrame={() => {
+                if (earthPhoto?.iss && earthReplay) {
+                  setIssImageOpen(true);
+                  return;
+                }
                 if (technical.current) {
                   technical.current.open = true;
                   technical.current.querySelector("summary")?.focus();
@@ -741,7 +812,7 @@ function App() {
               )}
               {additionalTelescopes.filter(id => inspected !== `inspect-${id}`).map(id => (
                 <ObjectPopover key={id} anchor={telescopeMarkers[id]} name={telescopes[id].name}
-                  kind="Telescope" color={sceneColors[id]} locator
+                  kind={id === "iss" ? "Space station" : "Telescope"} color={sceneColors[id]} locator
                   onView={() => selectTelescopeMission(id)} onMission={() => selectTelescopeMission(id)} />
               ))}
               {inspected !== "earth" && (
@@ -825,8 +896,8 @@ function App() {
                       : "Lunar Reconnaissance Orbiter viewpoint"
                     : earthReplay
                       ? slewing
-                        ? "Flying to DSCOVR"
-                        : "DSCOVR viewpoint"
+                        ? earthPhoto?.iss ? "Flying to the ISS" : "Flying to DSCOVR"
+                        : earthPhoto?.iss ? "ISS viewpoint" : "DSCOVR viewpoint"
                       : stage === "slew"
                         ? "Flying to " + observationTelescope.name
                         : replay
@@ -877,7 +948,8 @@ function App() {
               Skip camera move
             </button>
           )}
-          {lunarHistory && (
+          {replayLinkMessage && <p className="frame-note" role="status">{replayLinkMessage}</p>}
+          {!replayLinkMessage && lunarHistory && (
             <p className="frame-note">{historyViewLabel(lunarHistory)}</p>
           )}
           {stage === "lunar" && (
@@ -885,10 +957,13 @@ function App() {
           )}
           {stage === "epic" && (
             <p className="frame-note">
-              3D view from the recorded spacecraft position
+              {earthPhoto?.iss
+                ? showIssCaptureLocation ? "ISS position and viewing direction at capture time"
+                  : earthPhoto.iss.center ? "Approximate photo location" : "Point below the ISS at capture time"
+                : "3D view from the recorded spacecraft position"}
             </p>
           )}
-          {stage === "replay" && (
+          {!replayLinkMessage && stage === "replay" && (
             <p className="frame-note">
               {activeVisit
                 ? "Marker shows the visit pointing center"
@@ -1113,7 +1188,10 @@ function App() {
               {replay && (
                 <button
                   className="quiet"
-                  onClick={() => setCommand({ action: "reset" })}
+                  onClick={() => {
+                    setShowIssCaptureLocation(false);
+                    setCommand({ action: "reset" });
+                  }}
                   disabled={!viewAvailable || slewing}
                 >
                   Reset image view
@@ -1160,11 +1238,11 @@ function App() {
               <>
                 <button
                   className="quiet back"
-                  onClick={() => openBodyMission("earth")}
+                  onClick={() => earthPhoto.iss ? selectTelescopeMission("iss") : openBodyMission("earth")}
                 >
-                  Back to Earth mission
+                  {earthPhoto.iss ? "Back to ISS gallery" : "Back to Earth mission"}
                 </button>
-                <p className="eyebrow">Earth photo replay</p>
+                <p className="eyebrow">{earthPhoto.iss ? "ISS photo replay" : "Earth photo replay"}</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {earthPhoto.title}
                 </h1>
@@ -1196,7 +1274,7 @@ function App() {
                   Missions
                 </h1>
                 <details open className="mission-menu">
-                  <summary>Telescopes</summary>
+                  <summary>Telescopes &amp; ISS</summary>
                   {telescopeIds.map(id => (
                     <button key={id} className="mission" style={{ color: sceneColors[id] }} onClick={() => selectTelescopeMission(id)}>
                       <span className="mission-dot" aria-hidden="true" />
@@ -1267,14 +1345,14 @@ function App() {
                       " from Earth’s center · predicted"
                     : "Current position outside the published sample window."}
                   <br />
-                  <small>JPL trajectory samples · {selectedTelescope === "roman" ? currentCoverage : telescopeCoverage(selectedTelescope)}</small>
+                  <small>{stationGallery ? "NASA/JSC" : "JPL"} trajectory samples · {selectedTelescope === "roman" ? currentCoverage : telescopeCoverage(selectedTelescope)}</small>
                 </p>
                 <button
                   className="quiet"
                   disabled={!viewAvailable || !featuredPosition}
                   onClick={() => choosePreset(`inspect-${selectedTelescope}`, true)}
                 >
-                  Inspect telescope
+                  {stationGallery ? "Inspect ISS" : "Inspect telescope"}
                 </button>
                 <small className="model-credit">
                   <a href={featuredTelescope.modelSource}>
@@ -1282,9 +1360,15 @@ function App() {
                   </a>
                 </small>
                 {selectedTelescope === "webb" && <p className="muted">The orbit path rotates with the Earth-Sun line to show Webb's motion around L2.</p>}
-                <p className="muted">Selected observations</p>
+                <p className="muted">{stationGallery ? "Astronaut photographs" : "Selected observations"}</p>
                 <div className="featured-list">
-                  {telescopePhotos.slice(0, telescopePhotoLimit).map((item) => (
+                  {stationGallery && issPhotos.slice(0, telescopePhotoLimit).map(photo => (
+                    <button key={photo.file} className="featured" onClick={() => startEarthPhoto(photo)}>
+                      <img src={import.meta.env.BASE_URL + photo.thumb} alt="" loading="lazy" />
+                      <span><strong>{photo.title}</strong><small>{photo.date.slice(0, 10)} UTC</small></span>
+                    </button>
+                  ))}
+                  {!stationGallery && telescopePhotos.slice(0, telescopePhotoLimit).map((item) => (
                     <button
                       key={item.id}
                       className="featured"
@@ -1298,11 +1382,11 @@ function App() {
                     </button>
                   ))}
                 </div>
-                {telescopePhotoLimit < telescopePhotos.length && (
+                {telescopePhotoLimit < gallerySize && (
                   <button className="quiet" onClick={() => setTelescopePhotoLimits(limits => ({
                     ...limits, [selectedTelescope]: limits[selectedTelescope] + 6,
                   }))}>
-                    Load more ({telescopePhotos.length - telescopePhotoLimit} remaining)
+                    Load more ({gallerySize - telescopePhotoLimit} remaining)
                   </button>
                 )}
               </>

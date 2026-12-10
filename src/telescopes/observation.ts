@@ -2,7 +2,7 @@ import data from './roman-data.json'
 import extraObservations from './telescope-observations.json'
 import type { ImageWcs } from '../scene/skyGeometry'
 
-export const telescopeIds = ['roman', 'hubble', 'webb'] as const
+export const telescopeIds = ['roman', 'hubble', 'webb', 'iss'] as const
 export type TelescopeId = typeof telescopeIds[number]
 export const telescopes = {
   roman: { name: 'Roman', fullName: 'Nancy Grace Roman Space Telescope', lengthKm: 0.0127,
@@ -11,6 +11,8 @@ export const telescopes = {
     modelSource: 'https://science.nasa.gov/3d-resources/hubble-space-telescope-a/' },
   webb: { name: 'Webb', fullName: 'James Webb Space Telescope', lengthKm: 0.0212,
     modelSource: 'https://science.nasa.gov/3d-resources/james-webb-space-telescope-b/' },
+  iss: { name: 'ISS', fullName: 'International Space Station', lengthKm: 0.109,
+    modelSource: 'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/' },
 } as const
 
 export type Visit = { id: string; start: string; filters: string; ra: number; dec: number; position: number[] }

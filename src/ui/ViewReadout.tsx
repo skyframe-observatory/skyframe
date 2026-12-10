@@ -124,6 +124,14 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
     case 'earth-photo': {
       const position = geocentricScenePosition(view.photo.position)
       const point = skyCoordinates(position.clone().applyQuaternion(system.earthRotation.clone().invert()))
+      if (view.photo.iss) {
+        const { altitude, center, nadir } = view.photo.iss
+        return { title: view.photo.title, metrics: [
+          { label: 'Point below ISS', value: geographic(nadir[0], nadir[1]) },
+          { label: 'ISS altitude', value: distanceUnits(altitude, true) },
+          ...(center ? [{ label: 'Approximate photo center', value: geographic(center[0], center[1]) }] : []),
+        ] }
+      }
       return { title: 'Earth from DSCOVR', metrics: [
         { label: 'Point below spacecraft', value: geographic(point.dec, point.ra) },
         rangeFrom(position, 'DSCOVR range'),

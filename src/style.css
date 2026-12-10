@@ -31,6 +31,7 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
   position: relative;
   width: 1rem;
   height: 1rem;
+  flex: 0 0 1rem;
   color: #dddcff;
 }
 .brand-mark::before, .brand-mark::after, .view-label::before, .view-label::after {
@@ -39,6 +40,12 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
   width: var(--frame-corner, 0.45rem);
   height: var(--frame-corner, 0.45rem);
   pointer-events: none;
+}
+.brand-star {
+  position: absolute;
+  inset: 25%;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
 }
 .brand-mark::before, .view-label::before { inset: 0 auto auto 0; border-top: 1px solid; border-left: 1px solid; }
 .brand-mark::after, .view-label::after { inset: auto 0 0 auto; border-bottom: 1px solid; border-right: 1px solid; }

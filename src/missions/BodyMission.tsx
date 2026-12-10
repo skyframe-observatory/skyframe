@@ -14,7 +14,7 @@ import type { LunarHistory } from "./lunar/LunarHistory";
 import { sceneColors } from "../scene/sceneColors";
 
 export type BodyId = "earth" | "moon" | "sun" | PlanetId;
-export type EarthPhoto = (typeof photos.earth)[number];
+export type EarthPhoto = (typeof photos.earth)[number] & { iss?: import("../telescopes/issPhotos").IssCapture };
 export type MoonPhoto = (typeof photos.moon)[number];
 type Photo = EarthPhoto | (typeof photos.sun)[number] | MoonPhoto;
 
@@ -108,15 +108,19 @@ export function photoTime(date: string) {
 }
 
 export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
+  const credit = photo.iss ? "NASA/JSC Crew Earth Observations" : "NASA EPIC / NOAA DSCOVR";
   return (
     <>
       <figure>
-        <MissionImage src={asset(photo.file)} alt={photo.alt} title={photo.title} caption="NASA EPIC / NOAA DSCOVR" />
-        <figcaption>NASA EPIC / NOAA DSCOVR</figcaption>
+        <MissionImage src={asset(photo.file)} alt={photo.alt} title={photo.title} caption={credit} />
+        <figcaption>{credit}</figcaption>
       </figure>
       <p>
-        The camera is at DSCOVR’s published location for this image, looking
-        toward Earth.
+        {photo.iss
+          ? photo.iss.center
+            ? "The replay starts at the archived ISS position and aims toward the approximate photo location."
+            : "The replay starts at the archived ISS position and points toward the ground directly below it."
+          : "The camera is at DSCOVR's published location for this image, looking toward Earth."}
       </p>
       <details>
         <summary>Capture details</summary>
@@ -129,6 +133,11 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
             <dt>Range from Earth</dt>
             <dd>{formatDistance(photo.position)}</dd>
           </div>
+          {photo.iss && <>
+            <div><dt>ISS altitude</dt><dd>{photo.iss.altitude} km</dd></div>
+            <div><dt>Point below ISS (lat, lon)</dt><dd>{photo.iss.nadir.join(", ")}°</dd></div>
+            <div><dt>Photo center (lat, lon)</dt><dd>{photo.iss.center ? photo.iss.center.join(", ") + "° (approximate)" : "Unavailable"}</dd></div>
+          </>}
           <div>
             <dt>Position frame</dt>
             <dd>Earth-centered J2000</dd>
@@ -137,7 +146,7 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
       </details>
       <div className="sources">
         <a href={photo.source}>Official image</a>
-        <a href="https://epic.gsfc.nasa.gov/about/api">EPIC metadata</a>
+        {!photo.iss && <a href="https://epic.gsfc.nasa.gov/about/api">EPIC metadata</a>}
       </div>
     </>
   );
@@ -299,7 +308,7 @@ export default function BodyMission({
               </a>
             </>
           )}
-          <span>Textures resized and compressed for SkyFrame.</span>
+          <span>Textures resized and compressed for SkyFrame Observatory.</span>
         </p>
         {body === "neptune" && (
           <p className="muted">
@@ -406,7 +415,7 @@ export default function BodyMission({
               <>
                 <a href="https://www.solarsystemscope.com/textures/">
                   Illustrative solar texture by Solar System Scope, compressed for
-                  SkyFrame
+                  SkyFrame Observatory
                 </a>
                 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
               </>

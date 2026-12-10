@@ -3,6 +3,7 @@ import { bodyName } from '../missions/BodyMission'
 import type { BodyId, EarthPhoto, MoonPhoto } from '../missions/BodyMission'
 import { apolloMissions, artemisMissions } from '../missions/lunar/lunarMissions'
 import type { LunarMission } from '../missions/lunar/lunarMissions'
+import { issPhotos } from '../telescopes/issPhotos'
 import { observations, telescopeIds, telescopes } from '../telescopes/observation'
 import type { Observation, TelescopeId } from '../telescopes/observation'
 import { planetIds } from '../scene/bodies/planets'
@@ -28,8 +29,8 @@ const galleryBodies = ['earth', ...planetIds] as const
 const results: Result[] = [
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
   ...telescopeIds.map(telescope => ({
-    id: telescope, title: telescopes[telescope].fullName, context: 'Telescope mission',
-    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : 'RST',
+    id: telescope, title: telescopes[telescope].fullName, context: telescope === 'iss' ? 'Space station mission' : 'Telescope mission',
+    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'iss' ? 'ISS' : 'RST',
     target: { kind: 'telescope' as const, telescope },
   })),
   ...[...apolloMissions, ...artemisMissions].flatMap((mission): Result[] => {
@@ -45,6 +46,7 @@ const results: Result[] = [
     target: { kind: 'observation' as const, observation },
   })),
   ...photos.moon.map(photo => ({ id: photo.file, title: photo.title, context: 'Moon photo replay', keywords: photo.alt, target: { kind: 'moon-photo' as const, photo } })),
+  ...issPhotos.map(photo => ({ id: photo.file, title: photo.title, context: 'ISS photo replay', keywords: photo.alt + ' ' + photo.file + ' International Space Station', target: { kind: 'earth-photo' as const, photo } })),
   ...photos.earth.map(photo => ({ id: photo.file, title: photo.title, context: 'Earth photo replay', keywords: 'DSCOVR EPIC ' + photo.alt, target: { kind: 'earth-photo' as const, photo } })),
   ...photos.sun.map(photo => ({ id: photo.file, title: photo.title, context: 'Sun photo', keywords: photo.alt + ' ' + photo.wavelength + ' SDO', target: { kind: 'sun-photo' as const, photoId: photo.file } })),
   ...moonGallery.map(photo => ({

@@ -6,8 +6,8 @@ import type { SearchTarget } from './SceneSearch'
 
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
-export default function SceneClock({ date, replay, reference, onSearch }: {
-  date: Date; replay: boolean; reference: boolean; onSearch: (target: SearchTarget) => void
+export default function SceneClock({ date, replay, reference, onSearch, onNow }: {
+  date: Date; replay: boolean; reference: boolean; onNow: () => void; onSearch: (target: SearchTarget) => void
 }) {
   const [local, setLocal] = useBooleanPreference('local-time')
   const timeZone = local ? localZone : 'UTC'
@@ -44,7 +44,8 @@ export default function SceneClock({ date, replay, reference, onSearch }: {
   return (
     <div className="clock">
       {!replay && <><SceneSearch onSelect={onSearch} /><HelpDialog /></>}
-      <span className={replay ? 'mode replay' : 'mode'}>{reference ? 'Replay reference' : replay ? 'Replay' : 'Now'}</span>
+      {replay ? <span className="mode replay">{reference ? 'Replay reference' : 'Replay'}</span>
+        : <button type="button" className="mode quiet" onClick={onNow} title="Go to Earth">Now</button>}
       <time dateTime={date.toISOString()}>
         {replay && <span>{dateFormatter.format(date)}</span>}
         <span>{timestamp}</span>

@@ -23,7 +23,7 @@ export default function HelpDialog() {
         onClick={() => dialog.current?.showModal()}>Help</button>
       <dialog ref={dialog} id="skyframe-help" className="help-dialog" aria-labelledby="skyframe-help-title">
         <header className="help-header">
-          <h2 id="skyframe-help-title">SkyFrame Help</h2>
+          <h2 id="skyframe-help-title">SkyFrame Observatory Help</h2>
           <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
         </header>
         <nav className="help-pages" aria-label="Help sections">
