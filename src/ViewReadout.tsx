@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import useBooleanPreference from './useBooleanPreference'
 import type { Vector3 } from 'three'
 import type { EarthPhoto, MoonPhoto } from './BodyMission'
+import { telescopes } from './observation'
+import type { TelescopeId } from './observation'
 import { KM_PER_AU } from 'astronomy-engine'
 import { isPlanetId, planets } from './planets'
 import type { PlanetId } from './planets'
@@ -14,8 +16,8 @@ import type { LunarHistory } from './LunarHistory'
 type Equatorial = { ra: number; dec: number }
 type CurrentView =
   | { kind: 'body'; id: PlanetId | 'earth' | 'sun' | 'moon'; label?: string }
-  | { kind: 'roman'; position: number[] | null; label: string }
-  | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[] }
+  | { kind: 'telescope'; position: number[] | null; label: string; telescope: TelescopeId }
+  | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId }
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'system' }
@@ -112,7 +114,7 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
     case 'sky':
       return { title: view.label, metrics: [
         { label: view.visit ? 'Visit pointing (J2000)' : 'Image center (J2000)', value: equatorial(view.pointing) },
-        rangeFrom(geocentricScenePosition(view.position), 'Roman range'),
+        rangeFrom(geocentricScenePosition(view.position), telescopes[view.telescope].name + ' range'),
       ] }
     case 'moon-photo':
       return { title: 'Moon from LRO', metrics: [
@@ -127,7 +129,7 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         rangeFrom(position, 'DSCOVR range'),
       ] }
     }
-    case 'roman':
+    case 'telescope':
       return { title: view.label, metrics: view.position ? [
         rangeFrom(geocentricScenePosition(view.position), 'Range', ' (predicted)'),
         { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(geocentricScenePosition(view.position))) },
@@ -163,9 +165,10 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
 }
 
 export default function ViewReadout({ view, system }: { view: CurrentView; system: SolarSystemState }) {
-  const [fromSun, setFromSun] = useState(false)
-  const [lunarFromEarth, setLunarFromEarth] = useState(false)
+  const [fromSun, setFromSun] = useBooleanPreference('range-from-sun')
+  const [lunarFromEarth, setLunarFromEarth] = useBooleanPreference('lunar-range-from-earth')
   const lunar = view.kind === 'lunar-history'
+  const compactReplay = lunar || view.kind === 'sky'
   const { title, metrics } = makeReadout(view, system, fromSun, lunarFromEarth)
   const nextOrigin = lunar ? (lunarFromEarth ? 'Moon' : 'Earth') : (fromSun ? 'Earth' : 'Sun')
   const switchLabel = 'Switch to range from ' + nextOrigin
@@ -174,12 +177,12 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
     else setFromSun(value => !value)
   }
   return (
-    <div className={lunar ? 'view-readout view-readout--lunar' : 'view-readout'} role="group" aria-label="Current view information">
-      {!lunar && <strong>{title}</strong>}
+    <div className={'view-readout' + (compactReplay ? ' view-readout--replay' : '')} role="group" aria-label="Current view information">
+      {!compactReplay && <strong>{title}</strong>}
       <dl>{metrics.map(({ label, value, detail, switchable }) => (
-        <div key={switchable ? 'range' : label} className={lunar ? (switchable ? 'lunar-range' : 'lunar-phase') : undefined}>
-          {lunar && !switchable && <strong>{title}</strong>}
-          <dt>{switchable ? (
+        <div key={switchable ? 'range' : label} className={compactReplay && switchable ? 'replay-range' : undefined}>
+          {compactReplay && !switchable && <strong title={title}>{title}</strong>}
+          <dt className={lunar && !switchable ? 'replay-phase-label' : undefined}>{switchable ? (
             <button type="button" className="range-origin" title={switchLabel}
               aria-label={label + '. ' + switchLabel} onClick={toggleOrigin}>
               {label}<span aria-hidden="true">{" \u2194"}</span>

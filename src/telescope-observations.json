@@ -1,0 +1,248 @@
+[
+  {
+    "id": "heic1501a",
+    "telescope": "hubble",
+    "name": "Pillars of Creation",
+    "window": "September 2014",
+    "instrument": "WFC3 / UVIS",
+    "filters": "F502N, F657N, F673N",
+    "credit": "NASA, ESA/Hubble, and the Hubble Heritage Team",
+    "source": "https://esahubble.org/images/heic1501a/",
+    "description": "Dense pillars of gas and dust in the Eagle Nebula, captured in visible light.",
+    "program": "13926",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        274.7196666666666,
+        -13.839436111111112
+      ],
+      "cd": [
+        -0.06184597934381888,
+        -0.045121346326282286,
+        -0.043305020944503975,
+        0.06443996081740068
+      ]
+    },
+    "reference": {
+      "start": "2014-09-02T04:41:03.542Z",
+      "position": [
+        -6037.88985693732,
+        -2053.144588305014,
+        -2706.877320129971
+      ],
+      "id": "hst_13926_05_wfc3_uvis_f502n_ick905"
+    }
+  },
+  {
+    "id": "heic0506a",
+    "telescope": "hubble",
+    "name": "Whirlpool Galaxy",
+    "window": "January 18-22, 2005",
+    "instrument": "ACS / WFC",
+    "filters": "F435W, F555W, F658N, F814W",
+    "credit": "NASA, ESA, S. Beckwith (STScI), and the Hubble Heritage Team (STScI/AURA)",
+    "source": "https://esahubble.org/images/heic0506a/",
+    "description": "Messier 51 and companion NGC 5195, with winding arms of dust and young stars.",
+    "program": "10452",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        202.46808333333334,
+        47.213175
+      ],
+      "cd": [
+        0.005282725089905203,
+        0.11060582389755447,
+        0.15924573440672,
+        -0.0036691730749969192
+      ]
+    },
+    "reference": {
+      "start": "2005-01-18T17:05:46.072Z",
+      "position": [
+        -5172.437961268076,
+        4411.432976664405,
+        -1436.293212495077
+      ],
+      "id": "hst_10452_21_acs_wfc_f435w_j97c21"
+    }
+  },
+  {
+    "id": "heic2506a",
+    "telescope": "hubble",
+    "name": "Sombrero Galaxy",
+    "window": "May-June 2003",
+    "instrument": "ACS / WFC",
+    "filters": "F435W, F555W, F625W",
+    "credit": "ESA/Hubble & NASA, K. Noll",
+    "source": "https://esahubble.org/images/heic2506a/",
+    "description": "Hubble's reprocessed portrait of Messier 104, with a dark dust lane seen nearly edge-on.",
+    "program": "9714",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        189.9971666666667,
+        -11.621327777777779
+      ],
+      "cd": [
+        -0.15844236462067118,
+        0.007879663580459708,
+        0.01330477708983816,
+        0.09383641091266168
+      ]
+    },
+    "reference": {
+      "start": "2003-05-16T12:57:49.297Z",
+      "position": [
+        -4136.629507179772,
+        4722.324546535736,
+        -2992.204004067814
+      ],
+      "id": "j8lw01010"
+    }
+  },
+  {
+    "id": "weic2205a",
+    "telescope": "webb",
+    "name": "Cosmic Cliffs",
+    "window": "June 3, 2022",
+    "instrument": "NIRCam",
+    "filters": "F090W, F187N, F200W, F335M, F444W, F470N",
+    "credit": "NASA, ESA, CSA, and STScI",
+    "source": "https://esawebb.org/images/weic2205a/",
+    "description": "An infrared view into the star-forming region NGC 3324 in the Carina Nebula.",
+    "program": "2731",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        159.212625,
+        -58.620016666666665
+      ],
+      "cd": [
+        0.027331553102779602,
+        0.06853069455656155,
+        0.11838596287140608,
+        -0.01582155748885184
+      ]
+    },
+    "reference": {
+      "start": "2022-06-03T09:00:51.941Z",
+      "position": [
+        178597.4141585085,
+        -1403685.191305276,
+        -869019.3304249075
+      ],
+      "id": "jw02731-o001_t017_nircam_clear-f187n"
+    }
+  },
+  {
+    "id": "weic2212a",
+    "telescope": "webb",
+    "name": "Tarantula Nebula",
+    "window": "June 2, 2022",
+    "instrument": "NIRCam",
+    "filters": "F090W, F200W, F335M, F444W",
+    "credit": "NASA, ESA, CSA, STScI, and the Webb ERO Production Team",
+    "source": "https://www.astropix.org/image/stsci/2022-041a",
+    "description": "Webb resolves young stars and dusty gas in 30 Doradus in the Large Magellanic Cloud.",
+    "program": "2729",
+    "wcs": {
+      "dimension": [
+        14557,
+        8418
+      ],
+      "pixel": [
+        7328.95377248582,
+        4259.87345949509
+      ],
+      "sky": [
+        84.69695784079,
+        -69.09492271267
+      ],
+      "cd": [
+        -8.101948018314473e-06,
+        -1.938728338610176e-06,
+        -1.938728338610176e-06,
+        8.101948018314473e-06
+      ]
+    },
+    "reference": {
+      "start": "2022-06-02T21:48:05.068Z",
+      "position": [
+        172377.3056796272,
+        -1404861.410039485,
+        -863314.2881214381
+      ],
+      "id": "jw02729-o001_t001_nircam_f444w-f470n"
+    }
+  },
+  {
+    "id": "weic2211a",
+    "telescope": "webb",
+    "name": "Cartwheel Galaxy",
+    "window": "June 2022",
+    "instrument": "NIRCam and MIRI",
+    "filters": "F090W, F150W, F200W, F277W, F356W, F444W / F770W, F1000W, F1280W, F1800W",
+    "credit": "NASA, ESA, CSA, STScI, and the Webb ERO Production Team",
+    "source": "https://esawebb.org/images/weic2211a/",
+    "description": "Two rings and smaller companions reveal the aftermath of a galactic collision.",
+    "program": "2727",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        9.423208333333335,
+        -33.71306111111112
+      ],
+      "cd": [
+        -0.034434956121498154,
+        -0.01690097626029207,
+        -0.01830939094864974,
+        0.03178611334292138
+      ]
+    },
+    "reference": {
+      "start": "2022-06-12T03:08:57.182Z",
+      "position": [
+        281289.4166053772,
+        -1379485.261515807,
+        -964943.4801001577
+      ],
+      "id": "jw02727-o002_t062_nircam_clear-f090w"
+    }
+  }
+]

@@ -436,22 +436,6 @@ dd { margin: 0; text-align: right; }
 .orbit-dropdown-panel input { margin: 0; accent-color: currentColor; }
 .orbit-dropdown-panel .orbit-legend { justify-content: flex-start; border-top: 1px solid var(--border); padding-top: 0.55rem; }
 
-.closeup-viewer {
-  width: min(68rem, calc(100% - 2rem));
-  max-height: calc(100% - 2rem);
-  padding: 1rem clamp(0.9rem, 3vw, 1.65rem);
-  color: inherit;
-  background: #0e1525;
-  border: 1px solid #8195be80;
-}
-.closeup-viewer::backdrop { background: #050914c9; }
-.closeup-viewer header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.closeup-viewer h2 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.65rem); }
-.closeup-viewer figure { margin-block: 0.85rem 0.5rem; }
-.closeup-viewer img { width: 100%; height: auto; max-height: 67svh; aspect-ratio: auto; }
-.closeup-viewer figcaption { color: inherit; font-size: 0.88rem; line-height: 1.5; }
-.closeup-viewer .sources { color: var(--muted); }
-
 .help-dialog {
   width: min(44rem, calc(100% - 2rem));
   max-height: min(48rem, calc(100% - 2rem));
@@ -500,35 +484,35 @@ dd { margin: 0; text-align: right; }
 .topbar-replay { gap: 0.5rem; }
 .topbar-replay .clock { margin-inline-start: auto; flex: 0 0 auto; gap: 0.4rem; }
 .topbar-replay .view-readout { flex: 0 0 25rem; }
-.topbar-replay .view-readout--lunar {
+.topbar-replay .view-readout--replay {
   display: grid;
   flex-basis: 29rem;
   align-content: center;
 }
-.view-readout--lunar dl {
+.view-readout--replay dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
   align-items: center;
   margin: 0;
 }
-.view-readout--lunar dl div { gap: 0.2rem; min-width: 0; }
-.view-readout--lunar :is(dt, dd, dd small) {
+.view-readout--replay dl div { gap: 0.2rem; min-width: 0; }
+.view-readout--replay :is(strong, dt, dd, dd small) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.view-readout--lunar dd { font-variant-numeric: tabular-nums; }
-.view-readout--lunar .lunar-phase dt { display: none; }
-.view-readout--lunar .lunar-range {
+.view-readout--replay dd { font-variant-numeric: tabular-nums; }
+.view-readout--replay .replay-phase-label { display: none; }
+.view-readout--replay .replay-range {
   grid-column: 2;
   border: 1px solid var(--border);
   border-radius: 0;
   block-size: 3.15rem;
   padding: 0.2rem 0.45rem;
 }
-.view-readout--lunar .lunar-range small { margin-top: 0.1rem; }
-.view-readout--lunar .lunar-range dt { line-height: 1.2; }
-.view-readout--lunar .lunar-range dd { line-height: 1.15; }
+.view-readout--replay .replay-range small { margin-top: 0.1rem; }
+.view-readout--replay .replay-range dt { line-height: 1.2; }
+.view-readout--replay .replay-range dd { line-height: 1.15; }
 .topbar-replay .clock time {
   inline-size: 13ch;
   white-space: nowrap;
@@ -540,13 +524,13 @@ dd { margin: 0; text-align: right; }
   text-overflow: ellipsis;
 }
 .topbar-replay .clock :is(.mode, .help-toggle, .clock-zone),
-.topbar-replay .replay-return, .lunar-transport :is(button, select) {
+.topbar-replay :is(.replay-return, .replay-frame), .lunar-transport :is(button, select) {
   block-size: 2rem;
   padding-block: 0;
   white-space: nowrap;
 }
+.topbar-replay :is(.replay-return, .replay-frame) { flex: 0 0 auto; }
 .topbar-replay .replay-return {
-  flex: 0 0 auto;
   border-color: #57876f;
   box-shadow: 0 0 8px #5de9a529;
 }
@@ -685,7 +669,7 @@ dd { margin: 0; text-align: right; }
   gap: 0.75rem;
 }
 .replay-photo-viewer h2 { margin: 0; font-size: 1rem; }
-.replay-photo-viewer img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.replay-photo-viewer img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: contain; }
 .replay-photo-viewer footer { color: var(--muted); text-align: center; font-size: 0.8rem; }
 
 .clock .scene-search-toggle {
@@ -713,3 +697,9 @@ dd { margin: 0; text-align: right; }
 .scene-search-results { display: grid; align-content: start; gap: 0.35rem; min-height: 0; overflow: auto; }
 .scene-search-result { display: grid; gap: 0.18rem; text-align: start; }
 .scene-search-result small { color: var(--muted); }
+
+.replay-events { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.replay-events .quiet { padding: 0.3rem 0.45rem; font-size: 0.75rem; }
+.replay-event-source { font-size: 0.76rem; justify-self: start; }
+
+.gallery-more { margin-block: 0.55rem; }

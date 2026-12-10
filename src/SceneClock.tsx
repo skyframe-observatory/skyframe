@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import useBooleanPreference from './useBooleanPreference'
 import HelpDialog from './HelpDialog'
 import SceneSearch from './SceneSearch'
 import type { SearchTarget } from './SceneSearch'
@@ -8,7 +9,7 @@ const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 export default function SceneClock({ date, replay, reference, onSearch }: {
   date: Date; replay: boolean; reference: boolean; onSearch: (target: SearchTarget) => void
 }) {
-  const [local, setLocal] = useState(false)
+  const [local, setLocal] = useBooleanPreference('local-time')
   const timeZone = local ? localZone : 'UTC'
   const formatter = useMemo(() => new Intl.DateTimeFormat('en-US', {
     timeZone,

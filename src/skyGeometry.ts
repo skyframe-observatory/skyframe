@@ -1,6 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute, MathUtils, Sphere, Vector3 } from 'three'
 
-type ImageWcs = { dimension: number[]; pixel: number[]; sky: number[]; cd: number[] }
+export type ImageWcs = { dimension: number[]; pixel: number[]; sky: number[]; cd: number[] }
 
 export const EARTH_RADIUS_KM = 6378.137
 

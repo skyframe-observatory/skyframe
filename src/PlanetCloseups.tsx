@@ -1,35 +1,15 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useState } from 'react'
+import MissionImage from './MissionImage'
 import closeups from './planet-closeups.json'
 import type { PlanetId } from './planets'
 
-type Closeup = typeof closeups.earth[number]
-const directory = import.meta.env.BASE_URL + 'planet-gallery/'
+export type Closeup = typeof closeups.earth[number]
+export const closeupDirectory = import.meta.env.BASE_URL + 'planet-gallery/'
 
-function CloseupViewer({ photo, onClose }: { photo: Closeup; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const title = useId()
-
-  useEffect(() => {
-    const viewer = dialog.current
-    if (viewer && !viewer.open) viewer.showModal()
-  }, [])
-
+export function CloseupViewer({ photo, onClose }: { photo: Closeup; onClose: () => void }) {
   return (
-    <dialog ref={dialog} className="closeup-viewer" aria-labelledby={title} onClose={onClose}
-      onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }}>
-      <header>
-        <h2 id={title}>{photo.title}</h2>
-        <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
-      </header>
-      <figure>
-        <img src={directory + photo.id + '.webp'} alt={photo.alt} />
-        <figcaption>{photo.caption}</figcaption>
-      </figure>
-      <p className="sources">
-        <span>{photo.credit}</span>
-        <a href={photo.source}>Official NASA image</a>
-      </p>
-    </dialog>
+    <MissionImage src={closeupDirectory + photo.id + '.webp'} alt={photo.alt} title={photo.title} onClose={onClose}
+      caption={<>{photo.caption} <span>{photo.credit}</span> <a href={photo.source}>Official NASA image</a></>} />
   )
 }
 
@@ -38,16 +18,22 @@ export default function PlanetCloseups({ body, initialPhotoId }: { body: PlanetI
     closeups[body].find(photo => photo.id === initialPhotoId) ?? null,
   )
 
+  const [visible, setVisible] = useState(6)
+  const photos = closeups[body]
+
   return <>
     <h2 className="mission-subheading">Planet close-ups</h2>
     <div className="featured-list">
-      {closeups[body].map(photo => (
+      {photos.slice(0, visible).map(photo => (
         <button key={photo.id} type="button" className="featured" aria-haspopup="dialog" onClick={() => setSelected(photo)}>
-          <img src={directory + photo.id + '-thumb.webp'} alt="" loading="lazy" />
+          <img src={closeupDirectory + photo.id + '-thumb.webp'} alt="" loading="lazy" />
           <span><strong>{photo.title}</strong><small>{photo.mission}</small></span>
         </button>
       ))}
     </div>
+    {visible < photos.length && (
+      <button type="button" className="quiet gallery-more" onClick={() => setVisible(count => count + 6)}>Load More</button>
+    )}
     {selected && <CloseupViewer photo={selected} onClose={() => setSelected(null)} />}
   </>
 }

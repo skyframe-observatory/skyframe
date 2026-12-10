@@ -2,8 +2,11 @@ import { useFrame, useLoader } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Box3, Group, Mesh, Vector3 } from 'three'
 import type { Material } from 'three'
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { telescopes } from './observation'
+import type { TelescopeId } from './observation'
 import { EARTH_RADIUS_KM } from './skyGeometry'
 
 export const romanLength = 0.0127 / EARTH_RADIUS_KM
@@ -11,9 +14,12 @@ export const romanCloseDistance = romanLength * 2.8
 export const romanMinDistance = romanLength * 0.95
 const modelVisibilityDistance = 0.045
 
-export default function RomanModel({ position, onReady }: { position: Vector3; onReady: (ready: boolean) => void }) {
-  const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'roman.glb', loader => {
+export default function RomanModel({ position, onReady, id = 'roman' }: { position: Vector3; onReady: (ready: boolean) => void; id?: TelescopeId }) {
+  const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + (id === 'roman' ? 'roman.glb' : 'telescopes/' + id + '.glb'), loader => {
     loader.setMeshoptDecoder(MeshoptDecoder)
+    if (id !== 'roman' && !loader.dracoLoader) loader.setDRACOLoader(
+      new DRACOLoader().setDecoderPath(import.meta.env.BASE_URL + 'telescopes/draco/'),
+    )
   })
   const group = useRef<Group>(null)
   useEffect(() => {
@@ -25,7 +31,7 @@ export default function RomanModel({ position, onReady }: { position: Vector3; o
     const bounds = new Box3().setFromObject(copy)
     const size = bounds.getSize(new Vector3())
     const center = bounds.getCenter(new Vector3())
-    const scale = romanLength / Math.max(size.x, size.y, size.z)
+    const scale = (telescopes[id].lengthKm / EARTH_RADIUS_KM) / Math.max(size.x, size.y, size.z)
     copy.traverse(object => {
       if (!(object instanceof Mesh)) return
       const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
@@ -39,7 +45,7 @@ export default function RomanModel({ position, onReady }: { position: Vector3; o
       }
     })
     return { object: copy, position: center.multiplyScalar(-scale), scale }
-  }, [scene])
+  }, [scene, id])
 
   useFrame(({ camera }) => {
     if (group.current) group.current.visible = camera.position.distanceTo(position) < modelVisibilityDistance
@@ -47,7 +53,7 @@ export default function RomanModel({ position, onReady }: { position: Vector3; o
 
   return (
     <group ref={group} position={position} visible={false}>
-      <group rotation={[0, 0, Math.PI / 2]}>
+      <group rotation={[0, 0, id === 'roman' ? Math.PI / 2 : 0]}>
         <primitive object={model.object} position={model.position} scale={model.scale} />
       </group>
     </group>

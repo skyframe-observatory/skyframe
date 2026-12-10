@@ -12,7 +12,7 @@ export type LunarMission = {
   orbits?: Orbit[]
   departure?: Departure
   landing?: Landing
-  track?: { source: string; credit: string }
+  track?: { source: string; credit: string; events?: { source: string; entries: { label: string; date: string }[] } }
   polar?: boolean
   returnBurn?: string
   timelineSource?: string
@@ -110,8 +110,21 @@ const artemisIITrack = 'https://naif.jpl.nasa.gov/pub/naif/pds/pds4/artemis2/art
 const laterArtwork = { file: 'artemis-future', alt: 'NASA illustration of future lunar infrastructure', caption: 'NASA Moon Base concept for the program. Future mission details are subject to change.', source: moonBase }
 
 export const artemisMissions: LunarMission[] = [
-  { id: 'artemis-1', name: 'Artemis I', period: 'November–December 2022', status: 'Uncrewed lunar orbit', description: 'Orion flew around the Moon and entered a distant retrograde orbit during the first integrated test of Orion and the Space Launch System.', source: artemis, track: { source: artemisITrack, credit: 'NASA Johnson Space Center as-flown ephemeris, from post-injection separation through entry approach.' }, image: { file: 'artemis-1', alt: 'Artemis I Orion mission photography', caption: 'Artemis I in-flight photography. NASA.', source: 'https://www.nasa.gov/gallery/artemis-i-in-flight/' } },
-  { id: 'artemis-2', name: 'Artemis II', period: 'April 2026', status: 'Crewed lunar flyby', description: 'Reid Wiseman, Victor Glover, Christina Koch, and Jeremy Hansen flew around the Moon in Orion and returned to Earth.', source: artemis, track: { source: artemisIITrack, credit: 'NASA/JPL NAIF best-estimated postflight trajectory, from the first archived sample to near splashdown. Small archive gaps remain separate.' }, image: { file: 'artemis-2', alt: 'A crescent Earth sets behind the cratered lunar horizon', caption: 'Earthset photographed by the Artemis II crew on April 6, 2026. NASA.', source: nasaImage('art002e021219') } },
+  { id: 'artemis-1', name: 'Artemis I', period: 'November–December 2022', status: 'Uncrewed lunar orbit', description: 'Orion flew around the Moon and entered a distant retrograde orbit during the first integrated test of Orion and the Space Launch System.', source: artemis, track: { source: artemisITrack, credit: 'NASA Johnson Space Center as-flown ephemeris, from post-injection separation through entry approach.', events: {
+    source: 'https://blogs.esa.int/orion/2022/11/15/artemis-i-short-mission-overview/',
+    entries: [
+      { label: 'Enter lunar orbit', date: '2022-11-25T21:52:28Z' },
+      { label: 'Leave lunar orbit', date: '2022-12-01T21:53:56Z' },
+      { label: 'Return flyby burn', date: '2022-12-05T16:43:19Z' },
+    ],
+  } }, image: { file: 'artemis-1', alt: 'Artemis I Orion mission photography', caption: 'Artemis I in-flight photography. NASA.', source: 'https://www.nasa.gov/gallery/artemis-i-in-flight/' } },
+  { id: 'artemis-2', name: 'Artemis II', period: 'April 2026', status: 'Crewed lunar flyby', description: 'Reid Wiseman, Victor Glover, Christina Koch, and Jeremy Hansen flew around the Moon in Orion and returned to Earth.', source: artemis, track: { source: artemisIITrack, credit: 'NASA/JPL NAIF best-estimated postflight trajectory, from the first archived sample to near splashdown. Small archive gaps remain separate.', events: {
+    source: 'https://assets.science.nasa.gov/content/dam/science/missions/artemis/artemis-ii-prelimsci-report-/Artemis%20II_Preliminary%20Science%20Report.pdf#page=12',
+    entries: [
+      { label: 'Earthset', date: '2026-04-06T22:43:00Z' },
+      { label: 'Earthrise', date: '2026-04-06T23:22:00Z' },
+    ],
+  } }, image: { file: 'artemis-2', alt: 'A crescent Earth sets behind the cratered lunar horizon', caption: 'Earthset photographed by the Artemis II crew on April 6, 2026. NASA.', source: nasaImage('art002e021219') } },
   { id: 'artemis-3', name: 'Artemis III', period: 'NASA target: 2027', status: 'Planned Earth-orbit demonstration', description: 'NASA plans a crewed low Earth orbit mission to test rendezvous and docking with lunar lander test vehicles.', source: 'https://www.nasa.gov/mission/artemis-III/', image: { file: 'artemis-3', alt: 'Artemis III hardware rollout at NASA Michoud', caption: 'NASA imagery from the Artemis III mission page.', source: 'https://www.nasa.gov/mission/artemis-III/' } },
   { id: 'artemis-4', name: 'Artemis IV', period: 'NASA target: 2028', status: 'Planned lunar landing', description: 'NASA plans the first crewed Artemis landing near the Moon’s south pole. An exact landing point is not included in the public mission profile.', source: 'https://www.nasa.gov/mission/artemis-iv/', polar: true, image: { file: 'artemis-4', alt: 'Illustration of an Artemis crew near a concept lunar lander', caption: 'Lunar lander concept featured by NASA. Illustration.', source: 'https://www.nasa.gov/mission/artemis-iv/' } },
   { id: 'artemis-5', name: 'Artemis V', period: 'NASA target: late 2028', status: 'Planned lunar landing', description: 'NASA plans a second crewed Artemis landing as part of its longer-term lunar exploration effort.', source: 'https://www.nasa.gov/event/artemis-v/', image: { file: 'artemis-5', alt: 'Lunar lander concept on the Moon', caption: 'Lunar lander concept featured by NASA. Illustration.', source: 'https://www.nasa.gov/event/artemis-v/' } },

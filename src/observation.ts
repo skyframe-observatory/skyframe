@@ -1,9 +1,30 @@
 import data from './roman-data.json'
+import extraObservations from './telescope-observations.json'
+import type { ImageWcs } from './skyGeometry'
+
+export const telescopeIds = ['roman', 'hubble', 'webb'] as const
+export type TelescopeId = typeof telescopeIds[number]
+export const telescopes = {
+  roman: { name: 'Roman', fullName: 'Nancy Grace Roman Space Telescope', lengthKm: 0.0127,
+    modelSource: 'https://science.nasa.gov/mission/roman-space-telescope/roman-observatory/' },
+  hubble: { name: 'Hubble', fullName: 'Hubble Space Telescope', lengthKm: 0.0132,
+    modelSource: 'https://science.nasa.gov/3d-resources/hubble-space-telescope-a/' },
+  webb: { name: 'Webb', fullName: 'James Webb Space Telescope', lengthKm: 0.0212,
+    modelSource: 'https://science.nasa.gov/3d-resources/james-webb-space-telescope-a/' },
+} as const
+
+export type Visit = { id: string; start: string; filters: string; ra: number; dec: number; position: number[] }
+export type Observation = {
+  id: string; telescope: TelescopeId; name: string; window: string; program: string; description: string;
+  image: string; thumb?: string; source: string; wcs: ImageWcs; visits: readonly Visit[];
+  filters: string; instrument: string; color?: string; credit: string;
+  reference?: { start: string; position: number[]; id: string };
+}
 
 const archive = 'https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets'
 const asset = (file: string) => import.meta.env.BASE_URL + file
 
-export const observations = [
+const romanObservations = [
   {
     id: 'fornax', name: 'Fornax A', window: 'November 10–11, 2026 UTC', program: '1060 · CAR-169.2',
     description: 'Roman captured Fornax A and the nearby spiral galaxy NGC 1317 in the same field. Faint shells around Fornax A trace its merger history.',
@@ -24,10 +45,19 @@ export const observations = [
     wcs: data.wcs.lmc, visits: data.visits.lmc, filters: 'F062, F087, F106, F146, F158, F184, F213',
     color: 'F062 blue · F087 + F106 cyan · F146 + F158 green · F184 orange · F213 red',
   },
-] as const
+].map(observation => ({
+  ...observation, telescope: 'roman' as const, instrument: 'Wide Field Instrument',
+  credit: 'NASA, STScI, Caltech/IPAC',
+}))
 
-export type Observation = typeof observations[number]
-export type Visit = Observation['visits'][number]
+export const observations: Observation[] = [
+  ...romanObservations,
+  ...extraObservations.map(observation => ({
+    ...observation, telescope: observation.telescope === 'hubble' ? 'hubble' as const : 'webb' as const,
+    image: asset('telescopes/' + observation.id + '.webp'),
+    thumb: asset('telescopes/' + observation.id + '-thumb.webp'), visits: [],
+  })),
+]
 export const archiveSource = archive
 export const trajectorySource = 'https://ssd.jpl.nasa.gov/horizons/'
 export const romanOrbitSamples = data.current
@@ -44,7 +74,7 @@ export function currentRomanPosition(time: number) {
   return a.slice(1).map((value, axis) => value + (b[axis + 1] - value) * weight)
 }
 
-export function formatVisit(visit: Visit) {
+export function formatVisit(visit: { start: string }) {
   return visit.start.slice(0, 19).replace('T', ' ') + ' UTC'
 }
 

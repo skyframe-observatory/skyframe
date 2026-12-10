@@ -1,9 +1,10 @@
+import MissionImage from './MissionImage'
 import PlaybackIcon from './PlaybackIcon'
 import { useEffect, useRef, useState } from 'react'
 import { apolloMissions, artemisMissions, departureSource, earthOrbitSource, landingPhotos, landingSource } from './lunarMissions'
 import type { LunarMission } from './lunarMissions'
-import { historyEpoch, loadFlightTrack } from './LunarHistory'
-import type { FlightTrack, LunarHistory } from './LunarHistory'
+import { historyEpoch, loadFlightTrack, playbackDuration, playbackElapsed, seekPlayback } from './LunarHistory'
+import type { FlightTrack, LunarHistory, PlayableHistory } from './LunarHistory'
 
 type SetView = (view: LunarHistory, refit?: boolean, play?: boolean) => void
 type Playback = { playing: boolean; onTogglePlayback: () => void }
@@ -32,9 +33,20 @@ function FlightControls({ mission, history, onView, playing, onTogglePlayback }:
   if (!track) return <p role="status">{error ? 'The local flight data could not load. Open the NASA trajectory source for the archive.' : 'Loading archived flight positions…'}</p>
 
   const active = history?.kind === 'track' && history.mission.id === mission.id
-  const index = active ? history.index : track.nearestMoon
-  const sample = track.samples[index]
-  const showSample = (next: number, refit = true, focusMoon = false) => onView({ kind: 'track', mission, track, index: next, focusMoon }, refit)
+  const view: PlayableHistory = active ? history : { kind: 'track', mission, track, index: track.nearestMoon }
+  const sample = track.samples[view.index]
+  const duration = playbackDuration(view)
+  const beginning = track.samples[0].epoch
+  const events = [
+    { label: 'Archive start', epoch: beginning },
+    { label: 'Closest lunar approach', epoch: track.samples[track.nearestMoon].epoch },
+    ...(mission.track?.events?.entries.map(event => ({ label: event.label, epoch: Date.parse(event.date) })) ?? []),
+    { label: 'Archive end', epoch: beginning + duration },
+  ].filter(event => event.epoch >= beginning && event.epoch <= beginning + duration)
+    .sort((left, right) => left.epoch - right.epoch)
+  const jump = (epoch: number) => onView(seekPlayback(view, epoch - beginning), !active)
+  const fitPath = () => onView({ ...view, follow: false, focusMoon: false })
+  const zoomClosest = () => onView({ kind: 'track', mission, track, index: track.nearestMoon, focusMoon: true })
 
   return (
     <>
@@ -45,15 +57,23 @@ function FlightControls({ mission, history, onView, playing, onTogglePlayback }:
           onClick={active ? onTogglePlayback : () => onView({ kind: 'track', mission, track, index: 0, follow: true }, true, true)}>
           <PlaybackIcon kind={active && playing ? 'pause' : 'play'} />
         </button>
-        <button type="button" className="quiet" onClick={() => showSample(index)}>{active ? 'Fit flight path' : 'View recorded flight path'}</button>
-        <button type="button" className="quiet" onClick={() => showSample(track.nearestMoon, true, true)}>Zoom to closest approach</button>
+        <button type="button" className="quiet" onClick={fitPath}>{active ? 'Fit flight path' : 'View recorded flight path'}</button>
+        <button type="button" className="quiet" onClick={zoomClosest}>Zoom to closest approach</button>
       </div>
       <fieldset className="visit-picker">
         <legend>Recorded flight positions</legend>
         <label htmlFor="lunar-flight-time">Flight time</label>
-        <input type="range" id="lunar-flight-time" min={0} max={track.samples.length - 1} step={1} value={index}
-          aria-valuetext={dateLabel(active ? historyEpoch(history) : sample.epoch)} onChange={event => showSample(Number(event.currentTarget.value), !active)} />
-        <p>{dateLabel(active ? historyEpoch(history) : sample.epoch)} · {kilometers(sample.moonRange)} from the Moon’s center</p>
+        <input type="range" id="lunar-flight-time" min={0} max={1000} step={1} value={Math.round(playbackElapsed(view) / duration * 1000)}
+          aria-valuetext={dateLabel(historyEpoch(view))}
+          onChange={event => jump(beginning + Number(event.currentTarget.value) * duration / 1000)} />
+        <div className="replay-events" role="group" aria-label="Flight timeline events">
+          {events.map(event => (
+            <button type="button" key={event.label} className="quiet" title={dateLabel(event.epoch)}
+              onClick={() => jump(event.epoch)}>{event.label}</button>
+          ))}
+        </div>
+        {mission.track?.events && <a className="replay-event-source" href={mission.track.events.source}>Mission event times</a>}
+        <p>{dateLabel(historyEpoch(view))} · {kilometers(sample.moonRange)} from the Moon’s center</p>
       </fieldset>
       <p className="muted">The path is shown in a moving Earth–Moon frame, scaled to the separation at the selected time. The Orion model is enlarged for visibility. Playback begins at the first archived position, after launch.</p>
     </>
@@ -75,7 +95,7 @@ function MissionDetails({ mission, history, onView, onBack, playing, onTogglePla
       <p>{mission.description}</p>
       {mission.track && <FlightControls mission={mission} history={history} onView={onView} playing={playing} onTogglePlayback={onTogglePlayback} />}
       {departure && <>
-        <h3>Earth to Moon</h3>
+        <h3>Mission events</h3>
         <div className="lunar-actions">
           <button type="button" className="quiet" onClick={() => onView({ kind: 'departure', mission, departure, epoch: Date.parse(departure.date) })}>Earth departure</button>
           {mission.reference && <button type="button" className="quiet" onClick={() => onView({
@@ -115,14 +135,17 @@ function MissionDetails({ mission, history, onView, onBack, playing, onTogglePla
         <p className="muted">{coordinate(landing.lat, 'N', 'S')} · {coordinate(landing.lon, 'E', 'W')}<br />{dateLabel(Date.parse(landing.date))}</p>
         <button type="button" className="quiet lunar-highlight" onClick={() => onView({ kind: 'site', mission, site: landing, epoch: Date.parse(landing.date) })}>Zoom to landing site</button>
         <figure>
-          <img src={import.meta.env.BASE_URL + 'lunar-missions/' + mission.id + '-site.webp'}
-            alt={'Lunar Reconnaissance Orbiter close-up of ' + landing.name} loading="lazy" />
+          <MissionImage src={import.meta.env.BASE_URL + 'lunar-missions/' + mission.id + '-site.webp'}
+            alt={'Lunar Reconnaissance Orbiter close-up of ' + landing.name} title={landing.name}
+            caption={<a href={landingPhotos}>NASA Lunar Reconnaissance Orbiter imagery</a>} />
           <figcaption>Lunar Reconnaissance Orbiter imagery. <a href={landingPhotos}>NASA landing site imagery</a></figcaption>
         </figure>
       </>}
       {mission.polar && <button type="button" className="quiet" onClick={() => onView({ kind: 'polar', mission, epoch: Date.now() })}>Explore south pole region</button>}
       {mission.image && <figure>
-        <img src={import.meta.env.BASE_URL + 'lunar-missions/' + mission.image.file + '.webp'} alt={mission.image.alt} loading="lazy" />
+        <MissionImage src={import.meta.env.BASE_URL + 'lunar-missions/' + mission.image.file + '.webp'}
+          alt={mission.image.alt} title={mission.name}
+          caption={<>{mission.image.caption} <a href={mission.image.source}>NASA image source</a></>} />
         <figcaption>{mission.image.caption} <a href={mission.image.source}>NASA image source</a></figcaption>
       </figure>}
       <div className="sources lunar-mission-sources">
@@ -144,6 +167,7 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
   onSelect: (mission: LunarMission | null) => void
 } & Playback) {
   const openedFrom = useRef<HTMLButtonElement | null>(null)
+  const [visible, setVisible] = useState({ Apollo: 8, Artemis: 8 })
 
   useEffect(() => {
     if (selected === null) openedFrom.current?.focus()
@@ -153,10 +177,10 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
     <>
       <section className="lunar-catalog" hidden={selected !== null}>
         <h2 className="mission-subheading">Lunar missions</h2>
-        {[{ label: 'Apollo', list: apolloMissions }, { label: 'Artemis', list: artemisMissions }].map(program => (
+        {([{ label: 'Apollo', list: apolloMissions }, { label: 'Artemis', list: artemisMissions }] as const).map(program => (
           <details key={program.label} className="mission-menu">
             <summary>{program.label}</summary>
-            {program.list.map(mission => (
+            {program.list.slice(0, visible[program.label]).map(mission => (
               <button key={mission.id} type="button" className="mission" onClick={event => {
                 openedFrom.current = event.currentTarget
                 onSelect(mission)
@@ -165,6 +189,10 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
                 <span><strong>{mission.name}</strong><small>{mission.period} - {mission.status}</small></span>
               </button>
             ))}
+            {visible[program.label] < program.list.length && (
+              <button type="button" className="quiet gallery-more" aria-label={'Load more ' + program.label + ' missions'}
+                onClick={() => setVisible(counts => ({ ...counts, [program.label]: counts[program.label] + 8 }))}>Load More</button>
+            )}
           </details>
         ))}
       </section>

@@ -19,9 +19,12 @@ import {
   formatDistance,
   formatVisit,
   observations,
+  telescopeIds,
+  telescopes,
   trajectorySource,
 } from "./observation";
-import type { Observation } from "./observation";
+import type { Observation, TelescopeId } from "./observation";
+import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./TelescopeOrbit";
 import { sceneColors } from "./sceneColors";
 import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./BodyMission";
 import type { BodyId, EarthPhoto, MoonPhoto } from "./BodyMission";
@@ -33,6 +36,8 @@ import { imageCenter, skyCoordinates } from "./skyGeometry";
 import { solarSystemAt } from "./solarSystem";
 import ViewReadout from "./ViewReadout";
 import SceneClock from "./SceneClock";
+import MissionImage from "./MissionImage";
+import useBooleanPreference from "./useBooleanPreference";
 import type { SearchTarget } from "./SceneSearch";
 import PlaybackIcon from "./PlaybackIcon";
 import { overviewScale, OverviewScaleLabel } from "./OverviewScale";
@@ -44,7 +49,7 @@ import "./style.css";
 
 type Stage =
   | "earth"
-  | "roman"
+  | "telescope"
   | "slew"
   | "replay"
   | "epic-flight"
@@ -56,7 +61,7 @@ type CameraPreset =
   | "moon"
   | "solar"
   | "wide"
-  | "inspect-roman"
+  | `inspect-${TelescopeId}`
   | "inspect-moon"
   | "inspect-sun"
   | "system"
@@ -72,7 +77,7 @@ const bodyPreset = (body: BodyId): CameraPreset =>
 
 const cameraShortcuts = [
   { id: "earth", label: "Earth", color: sceneColors.earth },
-  { id: "inspect-roman", label: "Roman", color: sceneColors.roman },
+  ...telescopeIds.map(id => ({ id: `inspect-${id}` as const, telescope: id, label: telescopes[id].name, color: sceneColors[id] })),
 ] as const;
 
 const sunMoonViews = [
@@ -101,7 +106,7 @@ class ViewBoundary extends Component<
   render() {
     return this.state.failed ? (
       <p className="canvas-fallback">
-        3D is unavailable. Roman observations are still available in the side
+        3D is unavailable. Telescope observations are still available in the side
         panel.
       </p>
     ) : (
@@ -123,7 +128,7 @@ const keys: Partial<Record<string, ViewAction>> = {
 
 function App() {
   const [stage, setStage] = useState<Stage>("earth");
-  const [missionsOpen, setMissionsOpen] = useState(false);
+  const [missionsOpen, setMissionsOpen] = useBooleanPreference("missions-open");
   const [showViewHelp, setShowViewHelp] = useState(true);
   const [showViewLabel, setShowViewLabel] = useState(true);
   const [bodyMission, setBodyMission] = useState<BodyId | null>(null);
@@ -165,10 +170,14 @@ function App() {
   const [command, setCommand] = useState<CameraCommand | null>(null);
   const [inspected, setInspected] = useState<CameraPreset | null>(null);
   const [viewAvailable, setViewAvailable] = useState(true);
+  const [selectedTelescope, setSelectedTelescope] = useState<TelescopeId>("roman");
   const [observation, setObservation] = useState<Observation>(observations[0]);
   const [showRomanPath, setShowRomanPath] = useState(true);
   const [showNaturalPaths, setShowNaturalPaths] = useState(false);
   const romanMarker = useRef<HTMLDivElement>(null);
+  const hubbleMarker = useRef<HTMLDivElement>(null);
+  const webbMarker = useRef<HTMLDivElement>(null);
+  const telescopeMarkers = useMemo(() => ({ hubble: hubbleMarker, webb: webbMarker }), []);
   const earthMarker = useRef<HTMLDivElement>(null);
   const moonMarker = useRef<HTMLDivElement>(null);
   const sunMarker = useRef<HTMLDivElement>(null);
@@ -199,7 +208,8 @@ function App() {
     () => activeVisit ?? skyCoordinates(imageCenter(observation.wcs)),
     [activeVisit, observation],
   );
-  const originVisit = activeVisit ?? observation.visits[0];
+  const originVisit = activeVisit ?? observation.visits[0] ?? observation.reference!;
+  const observationTelescope = telescopes[observation.telescope];
   const lastVisitIndex = observation.visits.length - 1;
 
   useEffect(() => {
@@ -229,6 +239,14 @@ function App() {
     () => (replay ? null : currentRomanPosition(time.getTime())),
     [replay, time],
   );
+  const otherTelescopes = useMemo(() => ({
+    hubble: telescopePosition("hubble", time.getTime()),
+    webb: telescopePosition("webb", time.getTime()),
+  }), [time]);
+  const telescopePositions = { roman: currentPosition, ...otherTelescopes };
+  const extraTelescope = preset === "inspect-hubble" ? "hubble" : preset === "inspect-webb" ? "webb" : null;
+  const featuredTelescope = telescopes[selectedTelescope];
+  const featuredPosition = telescopePositions[selectedTelescope];
   const scale = useMemo(
     () => replay || lunarHistory ? null : overviewScale(preset, bodies, currentPosition),
     [replay, lunarHistory, preset, bodies, currentPosition],
@@ -261,11 +279,16 @@ function App() {
         pointing,
         visit: activeVisit !== null,
         position: originVisit.position,
+        telescope: observation.telescope,
       } as const;
+    if (extraTelescope) return {
+      kind: "telescope", position: otherTelescopes[extraTelescope], telescope: extraTelescope, label: telescopes[extraTelescope].name,
+    } as const;
     if (preset === "system") return { kind: "system" } as const;
     if (preset === "wide" || preset === "inspect-roman") {
       return {
-        kind: "roman",
+        kind: "telescope",
+        telescope: "roman",
         position: currentPosition,
         label: preset === "wide" ? "Roman orbit" : "Roman",
       } as const;
@@ -322,6 +345,7 @@ function App() {
 
   const startReplay = (item: Observation) => {
     setEarthPhoto(null);
+    setSelectedTelescope(item.telescope);
     setObservation(item);
     setPreset("earth");
     setVisitIndex(null);
@@ -393,10 +417,14 @@ function App() {
     choosePreset(bodyPreset(body));
   };
 
-  const selectRomanMission = () => {
+  const selectTelescopeMission = (id: TelescopeId, wide = false) => {
     setMissionsOpen(true);
-    changeStage("roman");
-    choosePreset("inspect-roman");
+    setSelectedTelescope(id);
+    changeStage("telescope");
+    const next = wide || (id === "roman" && !telescopePositions[id]) ? "wide"
+      : telescopePositions[id] ? `inspect-${id}` as const : "earth";
+    setPreset(next);
+    setCommand({ action: next === "earth" ? "reset" : next });
   };
 
   const openCurrentViewMission = () => {
@@ -408,13 +436,16 @@ function App() {
       openBodyMission(viewFocus.kind === "body" ? viewFocus.id : null);
       return;
     }
-    if (missionsOpen && (replay || stage === "roman")) {
+    if (missionsOpen && (replay || stage === "telescope")) {
       heading.current?.focus();
       return;
     }
     focusNext.current = true;
     setMissionsOpen(true);
-    if (viewFocus.kind === "roman") setStage("roman");
+    if (viewFocus.kind === "telescope") {
+      setSelectedTelescope(viewFocus.telescope);
+      setStage("telescope");
+    }
   };
 
   const showLunarHistory = (view: LunarHistory, refit = true, play = false) => {
@@ -449,7 +480,7 @@ function App() {
     setMissionsOpen(true);
     switch (target.kind) {
       case "body": selectMission(target.body); break;
-      case "roman": selectRomanMission(); break;
+      case "telescope": selectTelescopeMission(target.telescope); break;
       case "observation": startReplay(target.observation); break;
       case "earth-photo": startEarthPhoto(target.photo); break;
       case "moon-photo": startMoonPhoto(target.photo); break;
@@ -562,6 +593,16 @@ function App() {
             <button type="button" className="quiet lunar-camera-toggle" onClick={() =>
               showLunarHistory({ ...playable, follow: !playable.follow, ...(playable.kind === 'track' ? { focusMoon: false } : {}) }, true, playing)
             }>{playable.follow ? 'Fit path' : 'Follow spacecraft'}</button>
+            <button type="button" className="quiet playback-square" aria-label="Find spacecraft"
+              title="Find spacecraft" onClick={() => {
+                setLunarHistory(current => isPlayable(current) ? { ...current, follow: true } : current);
+                setCommand({ action: "lunar-history" });
+              }}>
+              <svg className="playback-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <circle cx="10" cy="10" r="5" />
+                <path d="M10 2v4m0 8v4M2 10h4m8 0h4" />
+              </svg>
+            </button>
             <label className="lunar-progress">
               <input type="range" aria-label="Replay position" min={0} max={1000} step={1} value={Math.round(playbackTime / playbackEnd * 1000)}
                 aria-valuetext={Math.round(playbackTime / playbackEnd * 100) + '%'}
@@ -571,6 +612,16 @@ function App() {
                 }} />
             </label>
           </div>
+        )}
+        {replay && !surfaceReplay && (
+          <button type="button" className="quiet replay-frame" disabled={!viewAvailable || slewing}
+            onClick={() => {
+              setVisitsPlaying(false);
+              setVisitIndex(null);
+              setCommand({ action: "reset" });
+            }}>
+            Return to frame
+          </button>
         )}
         {(replay || lunarHistory) && (
           <button
@@ -612,6 +663,7 @@ function App() {
                     ? observation.name + " sky view"
                     : trackRoman
                       ? "Roman spacecraft view"
+                      : extraTelescope ? telescopes[extraTelescope].name + " spacecraft view"
                       : (preset === "system"
                           ? "Solar system"
                           : (bodyView ?? "Earth")) + " view"
@@ -628,7 +680,11 @@ function App() {
           >
             <SpaceView
               observation={replay && !surfaceReplay ? observation : null}
-              originVisit={replay && !surfaceReplay ? originVisit : null}
+              observationPosition={replay && !surfaceReplay ? originVisit.position : null}
+              otherTelescopes={otherTelescopes}
+              telescopeMarkers={telescopeMarkers}
+              trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
+              telescopeNow={time}
               earthPhotoPosition={
                 earthReplay ? (earthPhoto?.position ?? null) : null
               }
@@ -676,10 +732,15 @@ function App() {
                   kind={lunarHistory ? "Present-day telescope position" : "Telescope"}
                   color={sceneColors.roman}
                   locator
-                  onView={selectRomanMission}
-                  onMission={selectRomanMission}
+                  onView={() => selectTelescopeMission("roman")}
+                  onMission={() => selectTelescopeMission("roman")}
                 />
               )}
+              {additionalTelescopes.filter(id => inspected !== `inspect-${id}`).map(id => (
+                <ObjectPopover key={id} anchor={telescopeMarkers[id]} name={telescopes[id].name}
+                  kind="Telescope" color={sceneColors[id]} locator
+                  onView={() => selectTelescopeMission(id)} onMission={() => selectTelescopeMission(id)} />
+              ))}
               {inspected !== "earth" && (
                 <ObjectPopover
                   anchor={earthMarker}
@@ -764,11 +825,12 @@ function App() {
                         ? "Flying to DSCOVR"
                         : "DSCOVR viewpoint"
                       : stage === "slew"
-                        ? "Flying to Roman"
+                        ? "Flying to " + observationTelescope.name
                         : replay
-                          ? "Roman viewpoint · ICRS"
+                          ? observationTelescope.name + " viewpoint / ICRS"
                           : trackRoman
                             ? "Roman telescope"
+                            : extraTelescope ? telescopes[extraTelescope].name + " telescope"
                             : viewedPlanet
                               ? viewedPlanet.name +
                                 " (" +
@@ -882,6 +944,9 @@ function App() {
                       />{" "}
                       Telescope paths
                     </label>
+                    {showRomanPath && <div className="orbit-legend" aria-label="Telescope path colors">
+                      {telescopeIds.map(id => <span key={id} style={{ color: sceneColors[id] }}>{telescopes[id].name}</span>)}
+                    </div>}
                     <label style={{ color: sceneColors.earth }}>
                       <input
                         type="checkbox"
@@ -935,7 +1000,7 @@ function App() {
                         style={{ color: view.color }}
                         onClick={() => {
                           if (view.id === "earth" || active) selectMission("earth");
-                          else selectRomanMission();
+                          else if ("telescope" in view) selectTelescopeMission(view.telescope);
                         }}
                       >
                         {view.label}
@@ -1023,11 +1088,11 @@ function App() {
                         if (!view) return;
                         setSelectedLunarMission(null);
                         if (view.id === "wide") {
-                          selectRomanMission();
+                          selectTelescopeMission("roman", true);
                         } else {
                           openBodyMission(view.id === "moon" ? "moon" : view.id === "solar" ? "sun" : null);
                         }
-                        choosePreset(view.id);
+                        if (view.id !== "wide") choosePreset(view.id);
                       }}
                     >
                       <option value="" disabled hidden>
@@ -1129,17 +1194,12 @@ function App() {
                 </h1>
                 <details open className="mission-menu">
                   <summary>Telescopes</summary>
-                  <button
-                    className="mission"
-                    style={{ color: sceneColors.roman }}
-                    onClick={selectRomanMission}
-                  >
-                    <span className="mission-dot" aria-hidden="true" />
-                    <span>
-                      <strong>Roman</strong>
-                      <small>Nancy Grace Roman Space Telescope</small>
-                    </span>
-                  </button>
+                  {telescopeIds.map(id => (
+                    <button key={id} className="mission" style={{ color: sceneColors[id] }} onClick={() => selectTelescopeMission(id)}>
+                      <span className="mission-dot" aria-hidden="true" />
+                      <span><strong>{telescopes[id].name}</strong><small>{telescopes[id].fullName}</small></span>
+                    </button>
+                  ))}
                 </details>
                 <details open className="mission-menu">
                   <summary>Planets &amp; Pluto</summary>
@@ -1183,7 +1243,7 @@ function App() {
                   ))}
                 </details>
               </>
-            ) : stage === "roman" ? (
+            ) : stage === "telescope" ? (
               <>
                 <button
                   className="quiet back"
@@ -1194,39 +1254,40 @@ function App() {
                 <h1
                   ref={heading}
                   tabIndex={-1}
-                  style={{ color: sceneColors.roman }}
+                  style={{ color: sceneColors[selectedTelescope] }}
                 >
-                  Roman
+                  {featuredTelescope.name}
                 </h1>
                 <p className="muted">
-                  {currentPosition
-                    ? formatDistance(currentPosition) +
+                  {featuredPosition
+                    ? formatDistance(featuredPosition) +
                       " from Earth’s center · predicted"
                     : "Current position outside the published sample window."}
                   <br />
-                  <small>JPL trajectory samples · {currentCoverage}</small>
+                  <small>JPL trajectory samples · {selectedTelescope === "roman" ? currentCoverage : telescopeCoverage(selectedTelescope)}</small>
                 </p>
                 <button
                   className="quiet"
-                  disabled={!viewAvailable || !currentPosition}
-                  onClick={() => choosePreset("inspect-roman", true)}
+                  disabled={!viewAvailable || !featuredPosition}
+                  onClick={() => choosePreset(`inspect-${selectedTelescope}`, true)}
                 >
                   Inspect telescope
                 </button>
                 <small className="model-credit">
-                  <a href="https://science.nasa.gov/mission/roman-space-telescope/roman-observatory/">
-                    3D model · NASA Goddard / Conceptual Image Lab
+                  <a href={featuredTelescope.modelSource}>
+                    {selectedTelescope === "roman" ? "3D model / NASA Goddard Conceptual Image Lab" : "3D model / NASA"}
                   </a>
                 </small>
+                {selectedTelescope === "webb" && <p className="muted">The orbit path rotates with the Earth-Sun line to show Webb's motion around L2.</p>}
                 <p className="muted">Featured observations</p>
                 <div className="featured-list">
-                  {observations.map((item) => (
+                  {observations.filter(item => item.telescope === selectedTelescope).map((item) => (
                     <button
                       key={item.id}
                       className="featured"
                       onClick={() => startReplay(item)}
                     >
-                      <img src={item.image} alt="" loading="lazy" />
+                      <img src={item.thumb ?? item.image} alt="" loading="lazy" />
                       <span>
                         <strong>{item.name}</strong>
                         <small>Replay observation →</small>
@@ -1239,9 +1300,9 @@ function App() {
               <>
                 <button
                   className="quiet back"
-                  onClick={() => changeStage("roman")}
+                  onClick={() => selectTelescopeMission(observation.telescope)}
                 >
-                  ← Roman gallery
+                  Back to {observationTelescope.name} gallery
                 </button>
                 <p className="eyebrow">Observation replay</p>
                 <h1 ref={heading} tabIndex={-1}>
@@ -1249,14 +1310,10 @@ function App() {
                 </h1>
                 <p>{observation.description}</p>
                 <figure>
-                  <img
-                    src={observation.image}
-                    alt={"Roman release image of " + observation.name}
-                  />
-                  <figcaption>
-                    NASA, STScI, Caltech/IPAC · processing credits in the
-                    official release
-                  </figcaption>
+                  <MissionImage src={observation.image} title={observation.name}
+                    alt={observationTelescope.name + " release image of " + observation.name}
+                    caption={observation.credit} />
+                  <figcaption>{observation.credit}</figcaption>
                 </figure>
                 {observation.visits.length > 1 && (
                   <fieldset
@@ -1340,6 +1397,7 @@ function App() {
                 )}
                 <details ref={technical}>
                   <summary>Technical details</summary>
+                  {observation.reference && <p className="muted">This release image combines exposures. The camera starts at the JPL spacecraft position for the listed archive exposure.</p>}
                   <dl>
                     <div>
                       <dt>Observing window</dt>
@@ -1350,13 +1408,13 @@ function App() {
                       <dd>
                         {activeVisit
                           ? "Selected visit start"
-                          : "First listed visit start"}
+                          : observation.reference ? "Reference exposure start" : "First listed visit start"}
                         <br />
                         {formatVisit(originVisit)}
                       </dd>
                     </div>
                     <div>
-                      <dt>Roman from Earth’s center</dt>
+                      <dt>{observationTelescope.name} range from Earth</dt>
                       <dd>{formatDistance(originVisit.position)}</dd>
                     </div>
                     <div>
@@ -1373,23 +1431,23 @@ function App() {
                     </div>
                     <div>
                       <dt>Instrument</dt>
-                      <dd>Wide Field Instrument</dd>
+                      <dd>{observation.instrument}</dd>
                     </div>
                     <div>
                       <dt>Program</dt>
                       <dd>{observation.program}</dd>
                     </div>
-                    {activeVisit && (
+                    {(activeVisit || observation.reference) && (
                       <div>
-                        <dt>Visit ID</dt>
-                        <dd>{activeVisit.id}</dd>
+                        <dt>Archive ID</dt>
+                        <dd>{activeVisit?.id ?? observation.reference?.id}</dd>
                       </div>
                     )}
                     <div>
                       <dt>Filters</dt>
                       <dd>{observation.filters}</dd>
                     </div>
-                    {"color" in observation && (
+                    {observation.color && (
                       <div>
                         <dt>Release colors</dt>
                         <dd>{observation.color}</dd>
@@ -1399,7 +1457,7 @@ function App() {
                 </details>
                 <div className="sources">
                   <a href={observation.source}>Official image release ↗</a>
-                  <a href={archiveSource}>STScI archive ↗</a>
+                  <a href={observation.telescope === "roman" ? archiveSource : "https://archive.stsci.edu/"}>STScI archive ↗</a>
                   <a href={trajectorySource}>JPL Horizons ↗</a>
                 </div>
               </>

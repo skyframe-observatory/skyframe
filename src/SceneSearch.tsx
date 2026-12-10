@@ -1,23 +1,24 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { bodyName } from './BodyMission'
 import type { BodyId, EarthPhoto, MoonPhoto } from './BodyMission'
 import { apolloMissions, artemisMissions } from './lunarMissions'
 import type { LunarMission } from './lunarMissions'
-import { observations } from './observation'
-import type { Observation } from './observation'
+import { observations, telescopeIds, telescopes } from './observation'
+import type { Observation, TelescopeId } from './observation'
 import { planetIds } from './planets'
 import type { PlanetId } from './planets'
 import closeups from './planet-closeups.json'
 import photos from './solar-photos.json'
+import moonGallery from './moon-selected-photos.json'
 
 export type SearchTarget =
   | { kind: 'body'; body: BodyId }
-  | { kind: 'roman' }
+  | { kind: 'telescope'; telescope: TelescopeId }
   | { kind: 'observation'; observation: Observation }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'sun-photo'; photoId: string }
-  | { kind: 'closeup'; body: PlanetId | 'earth'; photoId: string }
+  | { kind: 'closeup'; body: PlanetId | 'earth' | 'moon'; photoId: string }
   | { kind: 'lunar-mission'; mission: LunarMission }
 
 type Result = { id: string; title: string; context: string; keywords?: string; target: SearchTarget }
@@ -26,7 +27,11 @@ const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds]
 const galleryBodies = ['earth', ...planetIds] as const
 const results: Result[] = [
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
-  { id: 'roman', title: 'Nancy Grace Roman Space Telescope', context: 'Telescope mission', keywords: 'Roman NASA', target: { kind: 'roman' } },
+  ...telescopeIds.map(telescope => ({
+    id: telescope, title: telescopes[telescope].fullName, context: 'Telescope mission',
+    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : 'RST',
+    target: { kind: 'telescope' as const, telescope },
+  })),
   ...[...apolloMissions, ...artemisMissions].flatMap((mission): Result[] => {
     const target = { kind: 'lunar-mission' as const, mission }
     return [
@@ -36,12 +41,16 @@ const results: Result[] = [
     ]
   }),
   ...observations.map(observation => ({
-    id: observation.id, title: observation.name, context: 'Roman observation', keywords: observation.description,
+    id: observation.id, title: observation.name, context: telescopes[observation.telescope].name + ' observation', keywords: observation.description,
     target: { kind: 'observation' as const, observation },
   })),
   ...photos.moon.map(photo => ({ id: photo.file, title: photo.title, context: 'Moon photo replay', keywords: photo.alt, target: { kind: 'moon-photo' as const, photo } })),
   ...photos.earth.map(photo => ({ id: photo.file, title: photo.title, context: 'Earth photo replay', keywords: 'DSCOVR EPIC ' + photo.alt, target: { kind: 'earth-photo' as const, photo } })),
   ...photos.sun.map(photo => ({ id: photo.file, title: photo.title, context: 'Sun photo', keywords: photo.alt + ' ' + photo.wavelength + ' SDO', target: { kind: 'sun-photo' as const, photoId: photo.file } })),
+  ...moonGallery.map(photo => ({
+    id: photo.id, title: photo.title, context: 'Moon / ' + photo.mission, keywords: photo.caption,
+    target: { kind: 'closeup' as const, body: 'moon' as const, photoId: photo.id },
+  })),
   ...galleryBodies.flatMap(body => closeups[body].map(photo => ({
     id: photo.id, title: photo.title, context: bodyName(body) + ' / ' + photo.mission, keywords: photo.caption + ' ' + photo.alt,
     target: { kind: 'closeup' as const, body, photoId: photo.id },
@@ -56,6 +65,26 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const input = useRef<HTMLInputElement>(null)
+  const resultList = useRef<HTMLDivElement>(null)
+
+  const open = () => {
+    dialog.current?.showModal()
+    input.current?.focus()
+  }
+
+  useEffect(() => {
+    const onShortcut = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
+      const target = event.target
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return
+      if (document.querySelector('dialog[open]')) return
+      event.preventDefault()
+      open()
+    }
+    window.addEventListener('keydown', onShortcut)
+    return () => window.removeEventListener('keydown', onShortcut)
+  }, [])
+
   const [query, setQuery] = useState('')
   const words = normalize(query).split(' ').filter(Boolean)
   const matches = words.length ? results.filter(item => {
@@ -73,14 +102,30 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
 
   return <>
     <button type="button" className="quiet scene-search-toggle" aria-label="Search missions and images"
-      title="Search missions and images" aria-haspopup="dialog" onClick={() => { dialog.current?.showModal(); input.current?.focus() }}>
+      title="Search missions and images (/)" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={open}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="10.5" cy="10.5" r="5.5" />
         <path d="m15 15 5 5" strokeLinecap="round" />
       </svg>
     </button>
     <dialog ref={dialog} className="scene-search-dialog" aria-labelledby={titleId}
-      onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }}>
+      onKeyDown={event => {
+        if (event.key === 'Escape') event.stopPropagation()
+        const buttons = Array.from(resultList.current?.querySelectorAll('button') ?? [])
+        if (!buttons.length) return
+        if (event.key === 'Enter' && event.target === input.current) {
+          event.preventDefault()
+          buttons[0].click()
+          return
+        }
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+        const index = buttons.findIndex(button => button === event.target)
+        if (index === -1 && event.target !== input.current) return
+        event.preventDefault()
+        if (event.key === 'ArrowUp' && index === 0) input.current?.focus()
+        else if (event.key === 'ArrowUp') buttons[index < 0 ? buttons.length - 1 : index - 1].focus()
+        else buttons[Math.min(buttons.length - 1, index + 1)].focus()
+      }}>
       <header className="help-header">
         <h2 id={titleId}>Search missions and images</h2>
         <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
@@ -89,7 +134,7 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
         Mission or image name
         <input ref={input} type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} />
       </label>
-      <div className="scene-search-results">
+      <div ref={resultList} className="scene-search-results">
         {ranked.length ? ranked.map(item => (
           <button type="button" className="quiet scene-search-result" key={item.id} onClick={() => {
             dialog.current?.close()

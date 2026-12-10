@@ -1,11 +1,13 @@
-import { useId, useRef, useState } from "react";
+import { useState } from "react";
 import type { RefObject } from "react";
 import photos from "./solar-photos.json";
+import moonGallery from "./moon-selected-photos.json";
 import { formatDistance } from "./observation";
 
 import { isPlanetId, planetFactsSource, planets } from "./planets";
 import type { PlanetId } from "./planets";
-import PlanetCloseups from "./PlanetCloseups";
+import PlanetCloseups, { CloseupViewer, closeupDirectory } from "./PlanetCloseups";
+import MissionImage from "./MissionImage";
 import LunarMissionCatalog from "./LunarMissionCatalog";
 import type { LunarMission } from "./lunarMissions";
 import type { LunarHistory } from "./LunarHistory";
@@ -109,7 +111,7 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
   return (
     <>
       <figure>
-        <img src={asset(photo.file)} alt={photo.alt} />
+        <MissionImage src={asset(photo.file)} alt={photo.alt} title={photo.title} caption="NASA EPIC / NOAA DSCOVR" />
         <figcaption>NASA EPIC / NOAA DSCOVR</figcaption>
       </figure>
       <p>
@@ -142,29 +144,12 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
 }
 
 export function LunarPhoto({ photo }: { photo: MoonPhoto }) {
-  const viewer = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
-  const image = asset(photo.file);
-
   return (
     <>
       <figure>
-        <button type="button" className="replay-photo-trigger" aria-haspopup="dialog"
-          aria-label={`View ${photo.title} full screen`} title="View full screen"
-          onClick={() => viewer.current?.showModal()}>
-          <img src={image} alt={photo.alt} />
-        </button>
+        <MissionImage src={asset(photo.file)} alt={photo.alt} title={photo.title} caption={photo.credit} />
         <figcaption>{photo.credit}</figcaption>
       </figure>
-      <dialog ref={viewer} className="replay-photo-viewer" aria-labelledby={titleId}
-        onKeyDown={event => { if (event.key === "Escape") event.stopPropagation(); }}>
-        <header>
-          <h2 id={titleId}>{photo.title}</h2>
-          <button type="button" className="quiet" onClick={() => viewer.current?.close()}>Close</button>
-        </header>
-        <img src={image} alt={photo.alt} />
-        <footer>{photo.credit}</footer>
-      </dialog>
       <p>
         The white outline shows the original LROC observation footprint. The
         published photo is a crop within that area.
@@ -230,6 +215,10 @@ export default function BodyMission({
   const [selected, setSelected] = useState<Photo | null>(() =>
     body === "sun" ? photos.sun.find(photo => photo.file === initialPhotoId) ?? null : null,
   );
+  const [selectedMoonImage, setSelectedMoonImage] = useState(() =>
+    body === "moon" ? moonGallery.find(photo => photo.id === initialPhotoId) ?? null : null,
+  );
+  const [visiblePhotos, setVisiblePhotos] = useState(6);
   if (isPlanetId(body)) {
     const planet = planets[body];
     const days = planet.period.toLocaleString("en-US") + " Earth days";
@@ -321,6 +310,8 @@ export default function BodyMission({
     );
   }
   const mission = missions[body];
+  const bodyPhotos = photos[body] as Photo[];
+  const gallery = body === "moon" ? moonGallery : [];
   return (
     <>
       <button className="quiet back" onClick={onBack}>
@@ -361,7 +352,7 @@ export default function BodyMission({
         <>
           <h2 className="mission-subheading">Selected photos</h2>
           <div className="featured-list">
-            {(photos[body] as Photo[]).map((photo) => (
+            {bodyPhotos.slice(0, visiblePhotos).map((photo) => (
               <button
                 key={photo.file}
                 className="featured"
@@ -384,10 +375,22 @@ export default function BodyMission({
                 </span>
               </button>
             ))}
+            {gallery.slice(0, Math.max(0, visiblePhotos - bodyPhotos.length)).map(photo => (
+              <button key={photo.id} type="button" className="featured" aria-haspopup="dialog"
+                onClick={() => setSelectedMoonImage(photo)}>
+                <img src={closeupDirectory + photo.id + "-thumb.webp"} alt="" loading="lazy" />
+                <span><strong>{photo.title}</strong><small>{photo.mission} / {photo.date}</small></span>
+              </button>
+            ))}
           </div>
+          {visiblePhotos < bodyPhotos.length + gallery.length && (
+            <button type="button" className="quiet gallery-more" onClick={() => setVisiblePhotos(count => count + 6)}>Load More</button>
+          )}
+          {selectedMoonImage && <CloseupViewer photo={selectedMoonImage} onClose={() => setSelectedMoonImage(null)} />}
           {selected && (
             <figure ref={initialPhotoId === selected.file ? element => element?.scrollIntoView({ block: "nearest" }) : undefined}>
-              <img src={asset(selected.file)} alt={selected.alt} />
+              <MissionImage src={asset(selected.file)} alt={selected.alt} title={selected.title}
+                caption={"credit" in selected ? selected.credit : mission.credit} />
               <figcaption>
                 {"credit" in selected ? selected.credit : mission.credit}
                 {"wavelength" in selected && " · " + selected.wavelength}
