@@ -472,3 +472,12 @@ dd { margin: 0; text-align: right; }
 .help-definitions dt { color: var(--accent); font-weight: 600; }
 .help-definitions dd { text-align: start; }
 .help-definitions small { display: block; margin-top: 0.25rem; }
+
+.lunar-catalog .mission { color: #d3dbe9; }
+.lunar-mission-detail { margin-block: 1rem; }
+.lunar-mission-detail h3 { margin: 1rem 0 0.45rem; font-size: 0.95rem; }
+.lunar-actions, .lunar-orbit-list { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.lunar-orbit-list { align-items: flex-start; flex-direction: column; }
+.lunar-orbit-list button { text-align: start; }
+.lunar-orbit-list small { display: block; margin-top: 0.25rem; }
+.lunar-mission-sources { margin-block: 0.75rem; }

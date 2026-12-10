@@ -8,6 +8,9 @@ import { EARTH_RADIUS_KM, geocentricScenePosition, skyCoordinates } from './skyG
 import { moonRadius, sunRadius } from './solarSystem'
 import type { SolarSystemState } from './solarSystem'
 
+import { historyViewLabel } from './LunarHistory'
+import type { LunarHistory } from './LunarHistory'
+
 type Equatorial = { ra: number; dec: number }
 type CurrentView =
   | { kind: 'body'; id: PlanetId | 'earth' | 'sun' | 'moon'; label?: string }
@@ -16,6 +19,7 @@ type CurrentView =
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'system' }
+  | { kind: 'lunar-history'; history: LunarHistory }
 
 type Metric = { label: string; value: string; detail?: string; switchable?: boolean }
 type Readout = { title: string; metrics: Metric[] }
@@ -76,6 +80,13 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
   }
 
   switch (view.kind) {
+    case 'lunar-history': {
+      const { history } = view
+      const phase = { label: 'View', value: historyViewLabel(history) }
+      return { title: history.mission.name, metrics: history.kind === 'track'
+        ? [phase, range('Orion range from Moon', history.track.samples[history.index].moonRange)]
+        : [phase] }
+    }
     case 'system':
       return { title: 'Solar system', metrics: [{ label: 'Planets', value: '8' }] }
     case 'sky':
