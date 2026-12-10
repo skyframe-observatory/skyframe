@@ -2,16 +2,16 @@ import { useState } from "react";
 import type { RefObject } from "react";
 import photos from "./solar-photos.json";
 import moonGallery from "./moon-selected-photos.json";
-import { formatDistance } from "./observation";
+import { formatDistance } from "../telescopes/observation";
 
-import { isPlanetId, planetFactsSource, planets } from "./planets";
-import type { PlanetId } from "./planets";
+import { isPlanetId, planetFactsSource, planets } from "../scene/bodies/planets";
+import type { PlanetId } from "../scene/bodies/planets";
 import PlanetCloseups, { CloseupViewer, closeupDirectory } from "./PlanetCloseups";
 import MissionImage from "./MissionImage";
-import LunarMissionCatalog from "./LunarMissionCatalog";
-import type { LunarMission } from "./lunarMissions";
-import type { LunarHistory } from "./LunarHistory";
-import { sceneColors } from "./sceneColors";
+import LunarMissionCatalog from "./lunar/LunarMissionCatalog";
+import type { LunarMission } from "./lunar/lunarMissions";
+import type { LunarHistory } from "./lunar/LunarHistory";
+import { sceneColors } from "../scene/sceneColors";
 
 export type BodyId = "earth" | "moon" | "sun" | PlanetId;
 export type EarthPhoto = (typeof photos.earth)[number];

@@ -1,5 +1,5 @@
 import { Body } from 'astronomy-engine'
-import { EARTH_RADIUS_KM } from './skyGeometry'
+import { EARTH_RADIUS_KM } from '../skyGeometry'
 
 // Equatorial gravity: https://ssd.jpl.nasa.gov/planets/phys_par.html
 export const planets = {

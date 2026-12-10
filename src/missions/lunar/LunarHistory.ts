@@ -1,8 +1,8 @@
 import { GeoMoonState, KM_PER_AU } from 'astronomy-engine'
 import { Matrix4, Quaternion, Vector3 } from 'three'
-import { EARTH_RADIUS_KM, frameBodies, geocentricScenePosition, skyDirection } from './skyGeometry'
-import { moonRadius } from './solarSystem'
-import type { SolarSystemState } from './solarSystem'
+import { EARTH_RADIUS_KM, frameBodies, geocentricScenePosition, skyDirection } from '../../scene/skyGeometry'
+import { moonRadius } from '../../scene/bodies/solarSystem'
+import type { SolarSystemState } from '../../scene/bodies/solarSystem'
 import type { Departure, Landing, LunarMission, Orbit } from './lunarMissions'
 
 type Row = [epoch: number, x: number, y: number, z: number]

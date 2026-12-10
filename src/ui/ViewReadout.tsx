@@ -1,17 +1,17 @@
-import useBooleanPreference from './useBooleanPreference'
+import useBooleanPreference from '../hooks/useBooleanPreference'
 import type { Vector3 } from 'three'
-import type { EarthPhoto, MoonPhoto } from './BodyMission'
-import { telescopes } from './observation'
-import type { TelescopeId } from './observation'
+import type { EarthPhoto, MoonPhoto } from '../missions/BodyMission'
+import { telescopes } from '../telescopes/observation'
+import type { TelescopeId } from '../telescopes/observation'
 import { KM_PER_AU } from 'astronomy-engine'
-import { isPlanetId, planets } from './planets'
-import type { PlanetId } from './planets'
-import { EARTH_RADIUS_KM, geocentricScenePosition, skyCoordinates } from './skyGeometry'
-import { moonRadius, sunRadius } from './solarSystem'
-import type { SolarSystemState } from './solarSystem'
+import { isPlanetId, planets } from '../scene/bodies/planets'
+import type { PlanetId } from '../scene/bodies/planets'
+import { EARTH_RADIUS_KM, geocentricScenePosition, skyCoordinates } from '../scene/skyGeometry'
+import { moonRadius, sunRadius } from '../scene/bodies/solarSystem'
+import type { SolarSystemState } from '../scene/bodies/solarSystem'
 
-import { departurePoint, historyViewLabel, isPlayable, spacecraftPosition } from './LunarHistory'
-import type { LunarHistory } from './LunarHistory'
+import { departurePoint, historyViewLabel, isPlayable, spacecraftPosition } from '../missions/lunar/LunarHistory'
+import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
 type Equatorial = { ra: number; dec: number }
 type CurrentView =

@@ -4,8 +4,8 @@ import type { RefObject } from 'react'
 import { DoubleSide, MeshBasicMaterial, RingGeometry, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import { planetIds, planetRadius, planets } from './planets'
 import type { PlanetId } from './planets'
-import SceneMarker from './SceneMarker'
-import { useCloseView } from './useCloseView'
+import SceneMarker from '../SceneMarker'
+import { useCloseView } from '../useCloseView'
 import type { SolarSystemState } from './solarSystem'
 
 function PlanetSurface({ id, light, detailed = false }: { id: PlanetId; light: Vector3; detailed?: boolean }) {

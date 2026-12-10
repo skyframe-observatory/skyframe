@@ -3,9 +3,9 @@ import { useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import { BufferGeometry, Line, LineDashedMaterial, Vector3 } from 'three'
 import { romanOrbitSamples } from './observation'
-import { sceneColors } from './sceneColors'
-import { frameBodies, geocentricScenePosition } from './skyGeometry'
-import SceneMarker from './SceneMarker'
+import { sceneColors } from '../scene/sceneColors'
+import { frameBodies, geocentricScenePosition } from '../scene/skyGeometry'
+import SceneMarker from '../scene/SceneMarker'
 import { romanLength } from './RomanModel'
 
 const path = romanOrbitSamples.map(([, x, y, z]) => geocentricScenePosition([x, y, z]))

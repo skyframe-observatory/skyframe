@@ -2,7 +2,7 @@ import { Body, GeoMoon, HelioVector, KM_PER_AU, MakeTime, RotateVector, Rotation
 import { Matrix4, MathUtils, Quaternion, Vector3 } from 'three'
 import { planetIds, planets } from './planets'
 import type { PlanetId } from './planets'
-import { EARTH_RADIUS_KM, geocentricScenePosition, skyDirection } from './skyGeometry'
+import { EARTH_RADIUS_KM, geocentricScenePosition, skyDirection } from '../skyGeometry'
 
 export const au = KM_PER_AU / EARTH_RADIUS_KM
 export const moonRadius = 1737.4 / EARTH_RADIUS_KM

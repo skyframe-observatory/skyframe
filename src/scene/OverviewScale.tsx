@@ -5,7 +5,7 @@ import { Line2 } from 'three/addons/lines/Line2.js'
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js'
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js'
 import { EARTH_RADIUS_KM, geocentricScenePosition } from './skyGeometry'
-import type { SolarSystemState } from './solarSystem'
+import type { SolarSystemState } from './bodies/solarSystem'
 import SceneMarker from './SceneMarker'
 
 const earth = new Vector3()

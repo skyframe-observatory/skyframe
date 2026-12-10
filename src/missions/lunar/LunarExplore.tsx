@@ -5,9 +5,9 @@ import { Vector3 } from 'three'
 import { apolloMissions } from './lunarMissions'
 import type { LunarMission } from './lunarMissions'
 import { siteDirection } from './LunarHistory'
-import { moonRadius } from './solarSystem'
-import type { SolarSystemState } from './solarSystem'
-import { EARTH_RADIUS_KM } from './skyGeometry'
+import { moonRadius } from '../../scene/bodies/solarSystem'
+import type { SolarSystemState } from '../../scene/bodies/solarSystem'
+import { EARTH_RADIUS_KM } from '../../scene/skyGeometry'
 
 export const lunarLandings = apolloMissions.flatMap(mission =>
   mission.landing ? [{ mission, site: mission.landing }] : [],

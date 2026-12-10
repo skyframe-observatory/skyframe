@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { telescopes } from './observation'
 import type { TelescopeId } from './observation'
-import { EARTH_RADIUS_KM } from './skyGeometry'
+import { EARTH_RADIUS_KM } from '../scene/skyGeometry'
 
 export const romanLength = 0.0127 / EARTH_RADIUS_KM
 export const romanCloseDistance = romanLength * 2.8

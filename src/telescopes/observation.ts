@@ -1,6 +1,6 @@
 import data from './roman-data.json'
 import extraObservations from './telescope-observations.json'
-import type { ImageWcs } from './skyGeometry'
+import type { ImageWcs } from '../scene/skyGeometry'
 
 export const telescopeIds = ['roman', 'hubble', 'webb'] as const
 export type TelescopeId = typeof telescopeIds[number]

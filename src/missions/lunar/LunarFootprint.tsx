@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from 'react'
 import { BufferGeometry, LineBasicMaterial, LineLoop, MathUtils, Vector3 } from 'three'
-import type { MoonPhoto } from './BodyMission'
-import { EARTH_RADIUS_KM, skyDirection } from './skyGeometry'
-import { moonRadius } from './solarSystem'
-import type { SolarSystemState } from './solarSystem'
+import type { MoonPhoto } from '../BodyMission'
+import { EARTH_RADIUS_KM, skyDirection } from '../../scene/skyGeometry'
+import { moonRadius } from '../../scene/bodies/solarSystem'
+import type { SolarSystemState } from '../../scene/bodies/solarSystem'
 
 export function lunarReplayGeometry(photo: MoonPhoto, moon: Pick<SolarSystemState, 'moon' | 'moonRotation'>) {
   const at = ([lat, lon]: number[], radius: number) =>

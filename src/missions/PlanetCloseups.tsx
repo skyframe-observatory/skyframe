@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import MissionImage from './MissionImage'
 import closeups from './planet-closeups.json'
-import type { PlanetId } from './planets'
+import type { PlanetId } from '../scene/bodies/planets'
 
 export type Closeup = typeof closeups.earth[number]
 export const closeupDirectory = import.meta.env.BASE_URL + 'planet-gallery/'

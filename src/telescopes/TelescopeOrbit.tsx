@@ -4,9 +4,9 @@ import type { RefObject } from 'react'
 import { BufferGeometry, Line, LineDashedMaterial, Matrix4, Quaternion, Vector3 } from 'three'
 import { telescopes } from './observation'
 import type { TelescopeId } from './observation'
-import { sceneColors } from './sceneColors'
-import SceneMarker from './SceneMarker'
-import { EARTH_RADIUS_KM, geocentricScenePosition, skyDirection } from './skyGeometry'
+import { sceneColors } from '../scene/sceneColors'
+import SceneMarker from '../scene/SceneMarker'
+import { EARTH_RADIUS_KM, geocentricScenePosition, skyDirection } from '../scene/skyGeometry'
 import tracks from './telescope-ephemerides.json'
 
 export type AdditionalTelescope = Exclude<TelescopeId, 'roman'>

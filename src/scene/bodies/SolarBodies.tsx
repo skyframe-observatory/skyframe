@@ -4,7 +4,7 @@ import { AdditiveBlending, CanvasTexture, RepeatWrapping, SRGBColorSpace, Textur
 import { moonRadius, sunRadius } from './solarSystem'
 import type { SolarSystemState } from './solarSystem'
 import EarthGlobe from './EarthGlobe'
-import { useCloseView } from './useCloseView'
+import { useCloseView } from '../useCloseView'
 
 function OverviewMoonSurface() {
   const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'moon.jpg')

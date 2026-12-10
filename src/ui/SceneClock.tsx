@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import useBooleanPreference from './useBooleanPreference'
+import useBooleanPreference from '../hooks/useBooleanPreference'
 import HelpDialog from './HelpDialog'
 import SceneSearch from './SceneSearch'
 import type { SearchTarget } from './SceneSearch'

@@ -3,9 +3,9 @@ import { useThree } from '@react-three/fiber'
 import { BufferGeometry, Line, LineBasicMaterial, Quaternion, Vector3 } from 'three'
 import { departurePoint, historyEpoch, orbitPoints, siteDirection, trackRotation, spacecraftPosition, seekPlayback, playbackElapsed, illustrativeMilestone, milestoneOrbit } from './LunarHistory'
 import type { LunarHistory, PlayableHistory } from './LunarHistory'
-import { EARTH_RADIUS_KM } from './skyGeometry'
-import { moonRadius } from './solarSystem'
-import type { SolarSystemState } from './solarSystem'
+import { EARTH_RADIUS_KM } from '../../scene/skyGeometry'
+import { moonRadius } from '../../scene/bodies/solarSystem'
+import type { SolarSystemState } from '../../scene/bodies/solarSystem'
 
 const color = '#8ef3d9'
 

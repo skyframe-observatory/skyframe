@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { BufferGeometry, Line, LineBasicMaterial } from 'three'
 import type { Vector3 } from 'three'
 import { sampleNaturalOrbits } from './solarSystem'
-import { sceneColors } from './sceneColors'
+import { sceneColors } from '../sceneColors'
 import { planetIds, planets } from './planets'
 
 function path(points: Vector3[], color: string) {

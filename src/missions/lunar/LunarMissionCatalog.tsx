@@ -1,5 +1,5 @@
-import MissionImage from './MissionImage'
-import PlaybackIcon from './PlaybackIcon'
+import MissionImage from '../MissionImage'
+import PlaybackIcon from '../../ui/PlaybackIcon'
 import { useEffect, useRef, useState } from 'react'
 import { apolloMissions, artemisMissions, departureSource, earthOrbitSource, landingPhotos, landingSource } from './lunarMissions'
 import type { LunarMission } from './lunarMissions'

@@ -10,8 +10,8 @@ import {
 } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import SpaceView from "./SpaceView";
-import type { CameraCommand, ViewAction } from "./SpaceView";
+import SpaceView from "./scene/SpaceView";
+import type { CameraCommand, ViewAction } from "./scene/SpaceView";
 import {
   archiveSource,
   currentCoverage,
@@ -22,29 +22,29 @@ import {
   telescopeIds,
   telescopes,
   trajectorySource,
-} from "./observation";
-import type { Observation, TelescopeId } from "./observation";
-import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./TelescopeOrbit";
-import { sceneColors } from "./sceneColors";
-import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./BodyMission";
-import type { BodyId, EarthPhoto, MoonPhoto } from "./BodyMission";
-import { isPlanetId, planetIds, planetOrder, planets } from "./planets";
-import type { PlanetId } from "./planets";
-import type { PlanetMarkers } from "./PlanetBodies";
-import ObjectPopover from "./ObjectPopover";
-import { imageCenter, skyCoordinates } from "./skyGeometry";
-import { solarSystemAt } from "./solarSystem";
-import ViewReadout from "./ViewReadout";
-import SceneClock from "./SceneClock";
-import MissionImage from "./MissionImage";
-import useBooleanPreference from "./useBooleanPreference";
-import type { SearchTarget } from "./SceneSearch";
-import PlaybackIcon from "./PlaybackIcon";
-import { overviewScale, OverviewScaleLabel } from "./OverviewScale";
-import { LunarSiteButtons } from "./LunarExplore";
-import type { LunarMission } from "./lunarMissions";
-import { historyEpoch, historyViewLabel, isPlayable, loadFlightTrack, playbackDuration, playbackElapsed, seekPlayback } from "./LunarHistory";
-import type { LunarHistory } from "./LunarHistory";
+} from "./telescopes/observation";
+import type { Observation, TelescopeId } from "./telescopes/observation";
+import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./telescopes/TelescopeOrbit";
+import { sceneColors } from "./scene/sceneColors";
+import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMission";
+import type { BodyId, EarthPhoto, MoonPhoto } from "./missions/BodyMission";
+import { isPlanetId, planetIds, planetOrder, planets } from "./scene/bodies/planets";
+import type { PlanetId } from "./scene/bodies/planets";
+import type { PlanetMarkers } from "./scene/bodies/PlanetBodies";
+import ObjectPopover from "./ui/ObjectPopover";
+import { imageCenter, skyCoordinates } from "./scene/skyGeometry";
+import { solarSystemAt } from "./scene/bodies/solarSystem";
+import ViewReadout from "./ui/ViewReadout";
+import SceneClock from "./ui/SceneClock";
+import MissionImage from "./missions/MissionImage";
+import useBooleanPreference from "./hooks/useBooleanPreference";
+import type { SearchTarget } from "./ui/SceneSearch";
+import PlaybackIcon from "./ui/PlaybackIcon";
+import { overviewScale, OverviewScaleLabel } from "./scene/OverviewScale";
+import { LunarSiteButtons } from "./missions/lunar/LunarExplore";
+import type { LunarMission } from "./missions/lunar/lunarMissions";
+import { historyEpoch, historyViewLabel, isPlayable, loadFlightTrack, playbackDuration, playbackElapsed, seekPlayback } from "./missions/lunar/LunarHistory";
+import type { LunarHistory } from "./missions/lunar/LunarHistory";
 import "./style.css";
 
 type Stage =
