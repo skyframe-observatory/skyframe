@@ -255,7 +255,6 @@ function App() {
     [replay, time],
   );
   const { samples: issOrbit, failed: issOrbitFailed } = useIssOrbit(!replay);
-  const [issDetailed, setIssDetailed] = useBooleanPreference("iss-detailed-model");
   const otherTelescopes = useMemo(() => ({
     hubble: telescopePosition("hubble", time.getTime()),
     webb: telescopePosition("webb", time.getTime()),
@@ -761,7 +760,6 @@ function App() {
               observationPosition={replay && !surfaceReplay ? originVisit.position : null}
               otherTelescopes={otherTelescopes}
               issOrbit={issOrbit}
-              issDetailed={issDetailed}
               telescopeMarkers={telescopeMarkers}
               trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
               telescopeNow={time}
@@ -1368,16 +1366,8 @@ function App() {
                 >
                   {stationGallery ? "Inspect ISS" : "Inspect telescope"}
                 </button>
-                {stationGallery && (
-                  <button type="button" className="quiet" aria-pressed={issDetailed}
-                    onClick={() => setIssDetailed(value => !value)}>
-                    Detailed model (60 MiB)
-                  </button>
-                )}
                 <small className="model-credit">
-                  <a href={stationGallery && !issDetailed
-                    ? "https://science.nasa.gov/3d-resources/international-space-station-iss-b/"
-                    : featuredTelescope.modelSource}>
+                  <a href={featuredTelescope.modelSource}>
                     {selectedTelescope === "roman" ? "3D model / NASA Goddard Conceptual Image Lab" : "3D model / NASA"}
                   </a>
                 </small>

@@ -42,7 +42,6 @@ type Props = {
   observationPosition: number[] | null
   otherTelescopes: Record<AdditionalTelescope, number[] | null>
   issOrbit: IssOrbit | null
-  issDetailed: boolean
   telescopeMarkers: Record<AdditionalTelescope, RefObject<HTMLDivElement | null>>
   trackedTelescope: AdditionalTelescope | null
   telescopeNow: Date
@@ -455,7 +454,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, issDetailed, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, overviewScale, overviewAnchor, siteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, overviewScale, overviewAnchor, siteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const [romanModelReady, setRomanModelReady] = useState(false)
   const [hubbleModelReady, setHubbleModelReady] = useState(false)
   const [webbModelReady, setWebbModelReady] = useState(false)
@@ -514,7 +513,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
           showPath={showRomanPath && !lunarHistory} issOrbit={issOrbit} modelReady={modelReady[id]} marker={telescopeMarkers[id]} />
       ))}
       {trackedTelescope && telescopeModel && <Suspense fallback={null}>
-        <RomanModel key={trackedTelescope} id={trackedTelescope} position={telescopeModel} issDetailed={issDetailed} onReady={setModelReady[trackedTelescope]} />
+        <RomanModel key={trackedTelescope} id={trackedTelescope} position={telescopeModel} onReady={setModelReady[trackedTelescope]} />
       </Suspense>}
       {trackRoman && roman && <Suspense fallback={null}><RomanModel position={roman} onReady={setRomanModelReady} /></Suspense>}
       {observation && origin && geometry && !slewing && (
