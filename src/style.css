@@ -27,6 +27,8 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
   gap: 1.1rem; border-bottom: 1px solid var(--border); background: #0c1220;
 }
 .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-size: 1.25rem; font-weight: 650; letter-spacing: 0.04em; }
+.brand-mark { padding: 0; border: 0; background: transparent; }
+.brand-mark:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 .brand-mark {
   position: relative;
   width: 1rem;

@@ -625,7 +625,18 @@ function App() {
       />}
       <header className={replay || lunarHistory ? "topbar topbar-replay" : "topbar"}>
         <span className="brand">
-          <span aria-hidden="true" className="brand-mark"><span className="brand-star" /></span>
+          <button type="button" className="brand-mark" aria-label="Animate the SkyFrame logo" onClick={event => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const mark = event.currentTarget;
+            const star = mark.firstElementChild;
+            if (!star) return;
+            for (const animation of [...mark.getAnimations(), ...star.getAnimations()]) animation.cancel();
+            const timing = { duration: 650, easing: "cubic-bezier(0.2, 0.7, 0.25, 1)" };
+            mark.animate([{ scale: "1" }, { scale: "1.4", offset: 0.4 }, { scale: "1" }], timing);
+            star.animate([{ rotate: "0deg" }, { rotate: "360deg" }], timing);
+          }}>
+            <span aria-hidden="true" className="brand-star" />
+          </button>
           SkyFrame Observatory
         </span>
         <ViewReadout view={viewFocus} system={bodies} />
