@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
-import { glossary, guide, units } from './helpContent'
+import { about, glossary, guide, units } from './helpContent'
 
 const pages = [
+  { id: 'about', label: 'About' },
   { id: 'guide', label: 'Site guide' },
   { id: 'units', label: 'Units' },
   { id: 'glossary', label: 'Abbreviations' },
@@ -10,7 +11,7 @@ const pages = [
 export default function HelpDialog() {
   const dialog = useRef<HTMLDialogElement>(null)
   const content = useRef<HTMLDivElement>(null)
-  const [page, setPage] = useState<typeof pages[number]['id']>('guide')
+  const [page, setPage] = useState<typeof pages[number]['id']>('about')
   const [search, setSearch] = useState('')
   const query = search.trim().toLocaleLowerCase()
   const entries = (page === 'units' ? units : glossary).filter(entry =>
@@ -37,8 +38,8 @@ export default function HelpDialog() {
           ))}
         </nav>
         <div ref={content} className="help-content">
-          {page === 'guide' ? (
-            guide.map(section => (
+          {page === 'about' || page === 'guide' ? (
+            (page === 'about' ? about : guide).map(section => (
               <section key={section.title}>
                 <h3>{section.title}</h3>
                 {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}

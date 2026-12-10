@@ -4,6 +4,27 @@ type HelpEntry = {
   source?: { label: string; url: string }
 }
 
+export const about = [
+  {
+    title: 'About SkyFrame Observatory',
+    paragraphs: [
+      'SkyFrame Observatory is an interactive 3D observatory. Explore the solar system as it looks now, then replay selected observations from Roman, Hubble, Webb, and the International Space Station. A replay moves the camera to the recorded or reconstructed spacecraft viewpoint and sets the clock to the capture time or reference observation.',
+    ],
+  },
+  {
+    title: 'Why there is a white frame',
+    paragraphs: [
+      'The frame puts a telescope image in context. It shows where the telescope was pointed, how the image was oriented, and how much of the sky it covers. Zoom out to see where the field sits among the surrounding stars. In a lunar photo replay, the outline can show the original observation footprint on the surface. The published image may be a crop within it.',
+    ],
+  },
+  {
+    title: 'Try an observation replay',
+    paragraphs: [
+      'Find a photo in Missions or Search and open its replay. Pan around the frame or zoom in for a closer look. Open Technical details for the available capture times, coordinates, and sources. Some published images combine multiple observations, so the replay can use a reference observation to place the image in the scene. Select Return to Now to resume exploring the present.',
+    ],
+  },
+]
+
 export const guide = [
   {
     title: 'Move around the 3D view',
