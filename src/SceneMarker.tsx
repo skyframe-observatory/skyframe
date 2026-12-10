@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber'
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import { MathUtils, Vector3 } from 'three'
 
@@ -16,6 +16,11 @@ export default function SceneMarker({ anchor, position, minDistance = 0, maxDist
   const segment = useMemo(() => new Vector3(), [])
   const neighbor = useMemo(() => new Vector3(), [])
   const closest = useMemo(() => new Vector3(), [])
+
+  useLayoutEffect(() => {
+    const label = anchor.current
+    return () => { if (label) label.hidden = true }
+  }, [anchor])
 
   useFrame(({ camera, size }) => {
     const label = anchor.current

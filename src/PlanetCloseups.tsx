@@ -33,8 +33,10 @@ function CloseupViewer({ photo, onClose }: { photo: Closeup; onClose: () => void
   )
 }
 
-export default function PlanetCloseups({ body }: { body: PlanetId | 'earth' }) {
-  const [selected, setSelected] = useState<Closeup | null>(null)
+export default function PlanetCloseups({ body, initialPhotoId }: { body: PlanetId | 'earth'; initialPhotoId?: string }) {
+  const [selected, setSelected] = useState<Closeup | null>(() =>
+    closeups[body].find(photo => photo.id === initialPhotoId) ?? null,
+  )
 
   return <>
     <h2 className="mission-subheading">Planet close-ups</h2>

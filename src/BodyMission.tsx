@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { RefObject } from "react";
 import photos from "./solar-photos.json";
 import { formatDistance } from "./observation";
@@ -7,6 +7,7 @@ import { isPlanetId, planetFactsSource, planets } from "./planets";
 import type { PlanetId } from "./planets";
 import PlanetCloseups from "./PlanetCloseups";
 import LunarMissionCatalog from "./LunarMissionCatalog";
+import type { LunarMission } from "./lunarMissions";
 import type { LunarHistory } from "./LunarHistory";
 import { sceneColors } from "./sceneColors";
 
@@ -19,13 +20,48 @@ const bodyNames = { earth: "Earth", moon: "Moon", sun: "Sun" } as const;
 export function bodyName(id: BodyId) {
   return isPlanetId(id) ? planets[id].name : bodyNames[id];
 }
+function FactValue({ label, value, alternate }: {
+  label: string;
+  value: string;
+  alternate: string;
+}) {
+  const [converted, setConverted] = useState(false);
+  const current = converted ? alternate : value;
+  const next = converted ? value : alternate;
+
+  return (
+    <button
+      type="button"
+      className="fact-conversion"
+      aria-label={`${label}: ${current}. Switch to ${next}`}
+      title={`Switch to ${next}`}
+      onClick={() => setConverted(!converted)}
+    >
+      {current}
+    </button>
+  );
+}
+
+function DistanceFact({ label, kilometers }: { label: string; kilometers: number }) {
+  const format = new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: Number.isInteger(kilometers) ? 0 : 1,
+  });
+  return (
+    <FactValue
+      label={label}
+      value={`${format.format(kilometers)} km`}
+      alternate={`${format.format(kilometers / 1.609344)} mi`}
+    />
+  );
+}
+
 const missions = {
   earth: {
     kind: "Planet",
     description:
       "Earth is the largest of the four rocky planets in our solar system.",
     facts: [
-      ["Equatorial diameter", "12,756 km"],
+      ["Equatorial diameter", 12756],
       ["Day", "About 24 hours"],
       ["Year", "About 365.25 days"],
     ],
@@ -38,7 +74,7 @@ const missions = {
     description:
       "The Moon spins at nearly the same rate it orbits Earth, so the same side generally faces us.",
     facts: [
-      ["Mean radius", "1,737.4 km"],
+      ["Mean radius", 1737.4],
       ["Orbit around Earth", "About 27.3 days"],
       ["Surface", "Rocky, with impact craters"],
     ],
@@ -51,7 +87,7 @@ const missions = {
     description:
       "The Sun is a rotating star. Its equator spins faster than its poles.",
     facts: [
-      ["Mean radius", "695,700 km"],
+      ["Mean radius", 695700],
       ["Rotation at equator", "About 25 Earth days"],
       ["Light travel time to Earth", "About 8 minutes"],
     ],
@@ -106,12 +142,29 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
 }
 
 export function LunarPhoto({ photo }: { photo: MoonPhoto }) {
+  const viewer = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const image = asset(photo.file);
+
   return (
     <>
       <figure>
-        <img src={asset(photo.file)} alt={photo.alt} />
+        <button type="button" className="replay-photo-trigger" aria-haspopup="dialog"
+          aria-label={`View ${photo.title} full screen`} title="View full screen"
+          onClick={() => viewer.current?.showModal()}>
+          <img src={image} alt={photo.alt} />
+        </button>
         <figcaption>{photo.credit}</figcaption>
       </figure>
+      <dialog ref={viewer} className="replay-photo-viewer" aria-labelledby={titleId}
+        onKeyDown={event => { if (event.key === "Escape") event.stopPropagation(); }}>
+        <header>
+          <h2 id={titleId}>{photo.title}</h2>
+          <button type="button" className="quiet" onClick={() => viewer.current?.close()}>Close</button>
+        </header>
+        <img src={image} alt={photo.alt} />
+        <footer>{photo.credit}</footer>
+      </dialog>
       <p>
         The white outline shows the original LROC observation footprint. The
         published photo is a crop within that area.
@@ -154,6 +207,11 @@ export default function BodyMission({
   onMoonPhoto,
   lunarHistory,
   onLunarHistory,
+  lunarPlaying,
+  onToggleLunarPlayback,
+  selectedLunarMission,
+  onSelectLunarMission,
+  initialPhotoId,
 }: {
   body: BodyId;
   heading: RefObject<HTMLHeadingElement | null>;
@@ -162,11 +220,22 @@ export default function BodyMission({
   onEarthPhoto: (photo: EarthPhoto) => void;
   onMoonPhoto: (photo: MoonPhoto) => void;
   lunarHistory: LunarHistory | null;
-  onLunarHistory: (view: LunarHistory, refit?: boolean) => void;
+  onLunarHistory: (view: LunarHistory, refit?: boolean, play?: boolean) => void;
+  lunarPlaying: boolean;
+  onToggleLunarPlayback: () => void;
+  selectedLunarMission: LunarMission | null;
+  initialPhotoId?: string;
+  onSelectLunarMission: (mission: LunarMission | null) => void;
 }) {
-  const [selected, setSelected] = useState<Photo | null>(null);
+  const [selected, setSelected] = useState<Photo | null>(() =>
+    body === "sun" ? photos.sun.find(photo => photo.file === initialPhotoId) ?? null : null,
+  );
   if (isPlanetId(body)) {
     const planet = planets[body];
+    const days = planet.period.toLocaleString("en-US") + " Earth days";
+    const years = (planet.period / 365.25).toLocaleString("en-US", {
+      maximumFractionDigits: planet.period < 365.25 ? 2 : 1,
+    }) + " Earth years";
     return (
       <>
         <button className="quiet back" onClick={onBack}>
@@ -185,14 +254,17 @@ export default function BodyMission({
           <dl>
             <div>
               <dt>Equatorial radius</dt>
-              <dd>{planet.km.toLocaleString("en-US")} km</dd>
+              <dd><DistanceFact key={body} label="Equatorial radius" kilometers={planet.km} /></dd>
             </div>
             <div>
               <dt>Orbital period</dt>
               <dd>
-                {planet.period < 1000
-                  ? planet.period.toLocaleString("en-US") + " Earth days"
-                  : (planet.period / 365.25).toFixed(1) + " Earth years"}
+                <FactValue
+                  key={body}
+                  label="Orbital period"
+                  value={planet.period < 1000 ? days : years}
+                  alternate={planet.period < 1000 ? years : days}
+                />
               </dd>
             </div>
           </dl>
@@ -206,7 +278,7 @@ export default function BodyMission({
             <a href={planetFactsSource(body)}>NASA facts and images</a>
           </p>
         </details>
-        <PlanetCloseups body={body} />
+        <PlanetCloseups body={body} initialPhotoId={initialPhotoId} />
         <p className="sources">
           {body === "pluto" || body === "uranus" ? (
             <>
@@ -266,9 +338,13 @@ export default function BodyMission({
         <summary>Facts</summary>
         <dl>
           {mission.facts.map(([label, value]) => (
-            <div key={label}>
+            <div key={`${body}-${label}`}>
               <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dd>
+                {typeof value === "number"
+                  ? <DistanceFact label={label} kilometers={value} />
+                  : value}
+              </dd>
             </div>
           ))}
         </dl>
@@ -277,76 +353,82 @@ export default function BodyMission({
         </p>
       </details>
       {body === "moon" && (
-        <LunarMissionCatalog history={lunarHistory} onView={onLunarHistory} />
+        <LunarMissionCatalog history={lunarHistory} onView={onLunarHistory}
+          selected={selectedLunarMission} onSelect={onSelectLunarMission}
+          playing={lunarPlaying} onTogglePlayback={onToggleLunarPlayback} />
       )}
-      <h2 className="mission-subheading">Selected photos</h2>
-      <div className="featured-list">
-        {(photos[body] as Photo[]).map((photo) => (
-          <button
-            key={photo.file}
-            className="featured"
-            aria-pressed={selected === photo || undefined}
-            onClick={() =>
-              "position" in photo
-                ? onEarthPhoto(photo)
-                : "footprints" in photo
-                  ? onMoonPhoto(photo)
-                  : setSelected(photo)
-            }
-          >
-            <img src={asset(photo.file)} alt="" loading="lazy" />
-            <span>
-              <strong>{photo.title}</strong>
-              <small>{photoTime(photo.date)}</small>
-              {("position" in photo || "footprints" in photo) && (
-                <small>Replay spacecraft viewpoint</small>
-              )}
-            </span>
-          </button>
-        ))}
-      </div>
-      {selected && (
-        <figure>
-          <img src={asset(selected.file)} alt={selected.alt} />
-          <figcaption>
-            {"credit" in selected ? selected.credit : mission.credit}
-            {"wavelength" in selected && " · " + selected.wavelength}
-            {" · "}
-            <a href={selected.source}>Official image</a>
-          </figcaption>
-        </figure>
+      {(body !== "moon" || !selectedLunarMission) && (
+        <>
+          <h2 className="mission-subheading">Selected photos</h2>
+          <div className="featured-list">
+            {(photos[body] as Photo[]).map((photo) => (
+              <button
+                key={photo.file}
+                className="featured"
+                aria-pressed={selected === photo || undefined}
+                onClick={() =>
+                  "position" in photo
+                    ? onEarthPhoto(photo)
+                    : "footprints" in photo
+                      ? onMoonPhoto(photo)
+                      : setSelected(photo)
+                }
+              >
+                <img src={asset(photo.file)} alt="" loading="lazy" />
+                <span>
+                  <strong>{photo.title}</strong>
+                  <small>{photoTime(photo.date)}</small>
+                  {("position" in photo || "footprints" in photo) && (
+                    <small>Replay spacecraft viewpoint</small>
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+          {selected && (
+            <figure ref={initialPhotoId === selected.file ? element => element?.scrollIntoView({ block: "nearest" }) : undefined}>
+              <img src={asset(selected.file)} alt={selected.alt} />
+              <figcaption>
+                {"credit" in selected ? selected.credit : mission.credit}
+                {"wavelength" in selected && " · " + selected.wavelength}
+                {" · "}
+                <a href={selected.source}>Official image</a>
+              </figcaption>
+            </figure>
+          )}
+          {body === "earth" && <PlanetCloseups body="earth" initialPhotoId={initialPhotoId} />}
+          <p className="sources">
+            <a href={mission.archive}>Browse the official image archive</a>
+            {body === "sun" && (
+              <>
+                <a href="https://www.solarsystemscope.com/textures/">
+                  Illustrative solar texture by Solar System Scope, compressed for
+                  SkyFrame
+                </a>
+                <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+              </>
+            )}
+            {body === "moon" && (
+              <a href="https://svs.gsfc.nasa.gov/4720/">
+                Moon color and elevation from NASA SVS
+              </a>
+            )}
+            {body === "earth" && (
+              <>
+                <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">
+                  NASA Earth surface
+                </a>
+                <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">
+                  NASA cloud composite
+                </a>
+                <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">
+                  NASA night lights
+                </a>
+              </>
+            )}
+          </p>
+        </>
       )}
-      {body === "earth" && <PlanetCloseups body="earth" />}
-      <p className="sources">
-        <a href={mission.archive}>Browse the official image archive</a>
-        {body === "sun" && (
-          <>
-            <a href="https://www.solarsystemscope.com/textures/">
-              Illustrative solar texture by Solar System Scope, compressed for
-              SkyFrame
-            </a>
-            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-          </>
-        )}
-        {body === "moon" && (
-          <a href="https://svs.gsfc.nasa.gov/4720/">
-            Moon color and elevation from NASA SVS
-          </a>
-        )}
-        {body === "earth" && (
-          <>
-            <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">
-              NASA Earth surface
-            </a>
-            <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">
-              NASA cloud composite
-            </a>
-            <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">
-              NASA night lights
-            </a>
-          </>
-        )}
-      </p>
     </>
   );
 }

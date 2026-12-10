@@ -12,6 +12,8 @@ import type { MoonPhoto } from './BodyMission'
 import type { Observation, Visit } from './observation'
 import { frameBodies, geocentricScenePosition, imagePlane, skyDirection } from './skyGeometry'
 import SceneMarker from './SceneMarker'
+import { OverviewScaleLine } from './OverviewScale'
+import type { overviewScale } from './OverviewScale'
 import RomanModel, { romanCloseDistance, romanMinDistance } from './RomanModel'
 import SolarBodies from './SolarBodies'
 import PlanetBodies from './PlanetBodies'
@@ -20,7 +22,8 @@ import { isPlanetId, planetExtent } from './planets'
 import type { PlanetId } from './planets'
 import NaturalOrbits from './NaturalOrbits'
 import LunarHistoryOverlay from './LunarHistoryOverlay'
-import { focusLunarHistory } from './LunarHistory'
+import { LunarSiteProjection } from './LunarExplore'
+import { isPlayable, spacecraftPosition, focusLunarHistory } from './LunarHistory'
 import type { LunarHistory } from './LunarHistory'
 import { au, moonRadius, sunRadius } from './solarSystem'
 import type { SolarSystemState } from './solarSystem'
@@ -44,6 +47,10 @@ type Props = {
   date: Date
   bodies: SolarSystemState
   lunarHistory: LunarHistory | null
+  moonMission: boolean
+  overviewScale: ReturnType<typeof overviewScale>
+  overviewAnchor: RefObject<HTMLDivElement | null>
+  siteAnchors: RefObject<(HTMLButtonElement | null)[]>
   slewing: boolean
   command: CameraCommand | null
   onArrive: () => void
@@ -163,7 +170,7 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, orbitRadius, lunarH
       trackedBody.current = null
       const frame = focusLunarHistory(historicalView.current, system.current, view.aspect)
       controls.minDistance = frame.minDistance
-      controls.maxDistance = maxEarthDistance
+      controls.maxDistance = maxSystemDistance
       controls.target.copy(frame.target)
       view.position.copy(frame.camera)
     } else if (!replay && (action === 'wide' || action === 'moon' || action === 'solar' || action === 'system' || planet || action.startsWith('inspect-'))) {
@@ -172,7 +179,7 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, orbitRadius, lunarH
       clearInertia()
       trackedBody.current = planet ?? (action === 'inspect-moon' ? 'moon' : action === 'inspect-sun' ? 'sun' :
         current && (action === 'wide' || action === 'inspect-roman') ? 'roman' : null)
-      controls.maxDistance = action === 'system' ? maxSystemDistance : maxEarthDistance
+      controls.maxDistance = action === 'system' || action === 'moon' || action === 'inspect-moon' ? maxSystemDistance : maxEarthDistance
       controls.minDistance = planet ? planetExtent(planet) * 1.08 : trackedBody.current === 'roman' ? romanMinDistance :
         trackedBody.current === 'moon' ? moonRadius * 1.08 : trackedBody.current === 'sun' ? sunRadius * 1.08 : 1.2
       if (action === 'system') {
@@ -244,7 +251,9 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, orbitRadius, lunarH
         view.updateProjectionMatrix()
       }
       const tracked = trackedBody.current
-      const target = tracked === 'roman' ? romanPosition.current : tracked === 'moon' || tracked === 'sun'
+      const history = historicalView.current
+      const following = !replay && isPlayable(history) && history.follow
+      const target = following ? spacecraftPosition(history, system.current) : tracked === 'roman' ? romanPosition.current : tracked === 'moon' || tracked === 'sun'
         ? system.current[tracked] : tracked ? system.current.planets[tracked].position : null
       if (target) {
         trackingOffset.copy(target).sub(controls.target)
@@ -258,7 +267,7 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, orbitRadius, lunarH
       }
       const distance = view.position.distanceTo(controls.target)
       controls.zoomSpeed = trackedBody.current === 'roman' ? (distance > 0.02 ? 5 : 1.75) : 1.6
-      const near = trackedBody.current === 'roman' ? Math.min(0.002, distance * 0.1) : 0.002
+      const near = following || trackedBody.current === 'roman' ? Math.min(0.002, distance * 0.1) : 0.002
       if (view.near !== near) {
         view.near = near
         view.updateProjectionMatrix()
@@ -360,7 +369,7 @@ function ObservationImage({ observation, origin, geometry, selectedVisit, onFram
   )
 }
 
-export default function SpaceView({ observation, originVisit, earthPhotoPosition, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, originVisit, earthPhotoPosition, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, overviewScale, overviewAnchor, siteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const [romanModelReady, setRomanModelReady] = useState(false)
   const roman = useMemo(() => currentRoman ? geocentricScenePosition(currentRoman) : null, [currentRoman])
   const geometry = useMemo(() => observation ? imagePlane(observation.wcs, 30) : null, [observation])
@@ -384,13 +393,16 @@ export default function SpaceView({ observation, originVisit, earthPhotoPosition
       <color attach="background" args={['#070b15']} />
       <Suspense fallback={null}><MilkyWay /></Suspense>
       <SolarBodies system={bodies} />
+      {overviewScale && <OverviewScaleLine scale={overviewScale} anchor={overviewAnchor} />}
       <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} />
+      {!lunarHistory && !cameraOrigin && <LunarSiteProjection system={bodies} anchors={siteAnchors} />}
       {lunarHistory && <LunarHistoryOverlay view={lunarHistory} system={bodies} />}
-      {!lunarHistory && showNaturalPaths && <NaturalOrbits date={date} sun={bodies.sun} />}
+      {showNaturalPaths && <NaturalOrbits date={date} sun={bodies.sun} />}
       <SceneMarker position={earthCenter} anchor={bodyMarkers.earth} minDistance={12} />
-      <SceneMarker position={bodies.moon} anchor={bodyMarkers.moon} maxDistance={950} fadeWorldSize={moonRadius * 2} />
+      <SceneMarker position={bodies.moon} anchor={bodyMarkers.moon} maxDistance={moonMission ? Infinity : 950} fadeWorldSize={moonRadius * 2} />
       <SceneMarker position={bodies.sun} anchor={bodyMarkers.sun} fadeWorldSize={sunRadius * 2} />
-      {!lunarHistory && !observation && !observer && <RomanOrbit position={currentRoman} showPath={showRomanPath} marker={romanMarker} modelReady={romanModelReady} />}
+      {!observation && !observer && <RomanOrbit position={currentRoman} showPath={showRomanPath && !lunarHistory}
+        marker={romanMarker} modelReady={romanModelReady} wideLocator={moonMission} />}
       {trackRoman && roman && <Suspense fallback={null}><RomanModel position={roman} onReady={setRomanModelReady} /></Suspense>}
       {observation && origin && geometry && !slewing && (
         <Suspense fallback={null}>

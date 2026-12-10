@@ -21,10 +21,11 @@ export function romanOverview(aspect: number, fov: number, position: Vector3 | n
   return { camera: side.setLength(1.16 * (extent + 1) / Math.sin(field)).add(position), target: position }
 }
 
-export default function RomanOrbit({ position, showPath, marker, modelReady }: {
+export default function RomanOrbit({ position, showPath, marker, modelReady, wideLocator }: {
   position: number[] | null
   showPath: boolean
   modelReady: boolean
+  wideLocator: boolean
   marker: RefObject<HTMLDivElement | null>
 }) {
   const line = useMemo(() => {
@@ -45,5 +46,5 @@ export default function RomanOrbit({ position, showPath, marker, modelReady }: {
     line.visible = showPath && (!worldPosition || camera.position.distanceTo(worldPosition) > 0.08)
   })
 
-  return <><primitive object={line} /><SceneMarker position={worldPosition} anchor={marker} maxDistance={1400} fadeWorldSize={modelReady ? romanLength : 0} /></>
+  return <><primitive object={line} /><SceneMarker position={worldPosition} anchor={marker} maxDistance={wideLocator ? Infinity : 1400} fadeWorldSize={modelReady ? romanLength : 0} /></>
 }

@@ -33,7 +33,12 @@ import { imageCenter, skyCoordinates } from "./skyGeometry";
 import { solarSystemAt } from "./solarSystem";
 import ViewReadout from "./ViewReadout";
 import SceneClock from "./SceneClock";
-import { historyEpoch, historyViewLabel } from "./LunarHistory";
+import type { SearchTarget } from "./SceneSearch";
+import PlaybackIcon from "./PlaybackIcon";
+import { overviewScale, OverviewScaleLabel } from "./OverviewScale";
+import { LunarSiteButtons } from "./LunarExplore";
+import type { LunarMission } from "./lunarMissions";
+import { historyEpoch, historyViewLabel, isPlayable, loadFlightTrack, playbackDuration, playbackElapsed, seekPlayback } from "./LunarHistory";
 import type { LunarHistory } from "./LunarHistory";
 import "./style.css";
 
@@ -71,8 +76,8 @@ const cameraShortcuts = [
 ] as const;
 
 const sunMoonViews = [
-  { id: "inspect-sun", label: "Sun", color: sceneColors.sun },
-  { id: "inspect-moon", label: "Moon", color: sceneColors.moon },
+  { id: "inspect-sun", body: "sun", label: "Sun", color: sceneColors.sun },
+  { id: "inspect-moon", body: "moon", label: "Moon", color: sceneColors.moon },
 ] as const;
 
 const overviewViews = [
@@ -122,9 +127,39 @@ function App() {
   const [showViewHelp, setShowViewHelp] = useState(true);
   const [showViewLabel, setShowViewLabel] = useState(true);
   const [bodyMission, setBodyMission] = useState<BodyId | null>(null);
+  const [searchedPhoto, setSearchedPhoto] = useState<{ id: string; selection: number } | null>(null);
+  const searchSelection = useRef(0);
+  const searchFlight = useRef<AbortController | null>(null);
+  const [selectedLunarMission, setSelectedLunarMission] = useState<LunarMission | null>(null);
+  const lunarSiteAnchors = useRef<(HTMLButtonElement | null)[]>([]);
   const [earthPhoto, setEarthPhoto] = useState<EarthPhoto | null>(null);
   const [moonPhoto, setMoonPhoto] = useState<MoonPhoto | null>(null);
   const [lunarHistory, setLunarHistory] = useState<LunarHistory | null>(null);
+  const [lunarPlaying, setLunarPlaying] = useState(false);
+  const [lunarSpeed, setLunarSpeed] = useState(1);
+  const playable = isPlayable(lunarHistory) ? lunarHistory : null;
+  const playbackEnd = playable ? playbackDuration(playable) : 0;
+  const playbackTime = playable ? playbackElapsed(playable) : 0;
+  const playing = lunarPlaying && playable !== null && playbackTime < playbackEnd;
+  const playbackKind = playable?.kind;
+
+  useEffect(() => {
+    if (!playing) return;
+    let previous = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const delta = Math.min(now - previous, 150);
+      previous = now;
+      setLunarHistory(current => {
+        if (!isPlayable(current)) return current;
+        const previewDuration = lunarSpeed === 1
+          ? (current.kind === 'track' ? 240_000 : 85_000)
+          : (current.kind === 'track' ? 180_000 : 65_000);
+        return seekPlayback(current, playbackElapsed(current) + delta * lunarSpeed * playbackDuration(current) / previewDuration);
+      });
+    }, 40);
+    return () => window.clearInterval(timer);
+  }, [playing, lunarSpeed, playbackKind]);
   const [time, setTime] = useState(() => new Date());
   const [preset, setPreset] = useState<CameraPreset>("earth");
   const [command, setCommand] = useState<CameraCommand | null>(null);
@@ -145,7 +180,9 @@ function App() {
     [],
   );
   const [visitIndex, setVisitIndex] = useState<number | null>(null);
+  const [visitsPlaying, setVisitsPlaying] = useState(false);
   const viewport = useRef<HTMLElement>(null);
+  const overviewAnchor = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const missionsToggle = useRef<HTMLButtonElement>(null);
   const technical = useRef<HTMLDetailsElement>(null);
@@ -163,6 +200,17 @@ function App() {
     [activeVisit, observation],
   );
   const originVisit = activeVisit ?? observation.visits[0];
+  const lastVisitIndex = observation.visits.length - 1;
+
+  useEffect(() => {
+    if (!visitsPlaying || stage !== "replay" || visitIndex === null) return;
+    const timer = window.setTimeout(() => {
+      const next = visitIndex + 1;
+      setVisitIndex(next);
+      if (next === lastVisitIndex) setVisitsPlaying(false);
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [stage, visitIndex, visitsPlaying, lastVisitIndex]);
   const replayStamp =
     earthReplay && earthPhoto
       ? earthPhoto.date
@@ -175,11 +223,15 @@ function App() {
     () => (missionEpoch === null ? null : new Date(missionEpoch)),
     [missionEpoch],
   );
-  const sceneDate = replay ? replayDate : (missionDate ?? time);
+  const sceneDate = missionDate ?? (replay ? replayDate : time);
   const bodies = useMemo(() => solarSystemAt(sceneDate), [sceneDate]);
   const currentPosition = useMemo(
     () => (replay ? null : currentRomanPosition(time.getTime())),
     [replay, time],
+  );
+  const scale = useMemo(
+    () => replay || lunarHistory ? null : overviewScale(preset, bodies, currentPosition),
+    [replay, lunarHistory, preset, bodies, currentPosition],
   );
   const viewedId = preset.startsWith("planet-") ? preset.slice(7) : "";
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
@@ -245,11 +297,14 @@ function App() {
   }, []);
 
   const changeStage = (next: Stage) => {
+    searchFlight.current?.abort();
+    setLunarPlaying(false);
     setLunarHistory(null);
     focusNext.current = true;
     if (next === "earth") setPreset("earth");
     setInspected(null);
     setCommand(next === "earth" ? { action: "reset" } : null);
+    setVisitsPlaying(false);
     setStage(next);
   };
   useEffect(() => {
@@ -284,10 +339,12 @@ function App() {
   }, [currentPosition, preset, replay]);
 
   const choosePreset = (requested: CameraPreset, closest = false) => {
+    searchFlight.current?.abort();
     if (replay) {
       if (requested === "earth") changeStage("earth");
       return;
     }
+    setLunarPlaying(false);
     setLunarHistory(null);
     const next =
       requested === "inspect-roman" && !currentPosition ? "wide" : requested;
@@ -302,7 +359,10 @@ function App() {
   };
 
   const openBodyMission = (body: BodyId | null) => {
+    searchFlight.current?.abort();
+    setSearchedPhoto(null);
     if (lunarHistory && body !== "moon") {
+      setLunarPlaying(false);
       setLunarHistory(null);
       setPreset("earth");
       setCommand({ action: "reset" });
@@ -311,6 +371,7 @@ function App() {
     focusNext.current = true;
     if (body === bodyMission && stage === "earth") heading.current?.focus();
     setBodyMission(body);
+    if (body !== "moon") setSelectedLunarMission(null);
     if (replay) {
       changeStage("earth");
       if (body) {
@@ -321,7 +382,13 @@ function App() {
     } else setStage("earth");
   };
 
+  const openLunarMission = (mission: LunarMission) => {
+    openBodyMission("moon");
+    setSelectedLunarMission(mission);
+  };
+
   const selectMission = (body: BodyId) => {
+    setSelectedLunarMission(null);
     openBodyMission(body);
     choosePreset(bodyPreset(body));
   };
@@ -350,9 +417,14 @@ function App() {
     if (viewFocus.kind === "roman") setStage("roman");
   };
 
-  const showLunarHistory = (view: LunarHistory, refit = true) => {
+  const showLunarHistory = (view: LunarHistory, refit = true, play = false) => {
+    searchFlight.current?.abort();
+    setLunarPlaying(play);
     setLunarHistory(view);
-    if (refit) setCommand({ action: "lunar-history" });
+    if (refit) {
+      setInspected(null);
+      setCommand({ action: "lunar-history" });
+    }
   };
 
   const startEarthPhoto = (photo: EarthPhoto) => {
@@ -373,6 +445,47 @@ function App() {
     changeStage(reduced || !viewAvailable ? "lunar" : "lunar-flight");
   };
 
+  const openSearchResult = (target: SearchTarget) => {
+    setMissionsOpen(true);
+    switch (target.kind) {
+      case "body": selectMission(target.body); break;
+      case "roman": selectRomanMission(); break;
+      case "observation": startReplay(target.observation); break;
+      case "earth-photo": startEarthPhoto(target.photo); break;
+      case "moon-photo": startMoonPhoto(target.photo); break;
+      case "sun-photo":
+      case "closeup":
+        selectMission(target.kind === "sun-photo" ? "sun" : target.body);
+        setSearchedPhoto({ id: target.photoId, selection: ++searchSelection.current });
+        break;
+      case "lunar-mission": {
+        const { mission } = target;
+        openLunarMission(mission);
+        if (mission.landing) {
+          const site = mission.landing;
+          showLunarHistory({ kind: "site", mission, site, epoch: Date.parse(site.date) });
+        } else if (mission.polar) {
+          showLunarHistory({ kind: "polar", mission, epoch: Date.now() });
+        } else if (mission.departure && mission.reference) {
+          showLunarHistory({ kind: "phase", mission, phase: mission.id === "apollo-13" ? "Lunar flyby" : "Arrival at Moon", epoch: Date.parse(mission.reference) });
+        } else if (mission.track) {
+          choosePreset("inspect-moon");
+          const request = new AbortController();
+          searchFlight.current = request;
+          loadFlightTrack(mission.id, request.signal).then(track => {
+            if (!request.signal.aborted) {
+              showLunarHistory({ kind: "track", mission, track, index: track.nearestMoon, focusMoon: true });
+            }
+          }).catch(() => { /* Keep the Moon view if the archive is unavailable. */ });
+        } else {
+          const earthMission = mission.id === "artemis-3" || mission.orbits?.some(orbit => orbit.center === "earth");
+          choosePreset(earthMission ? "earth" : "inspect-moon");
+        }
+        break;
+      }
+    }
+  };
+
   const onViewKey = (event: KeyboardEvent<HTMLElement>) => {
     if (event.target !== event.currentTarget) return;
     const action = keys[event.key];
@@ -383,19 +496,41 @@ function App() {
   };
 
   const updateVisit = (index: number | null) => {
+    setVisitsPlaying(false);
     setCommand(null);
     setVisitIndex(index);
   };
 
+  const toggleVisitPlayback = () => {
+    if (visitsPlaying) {
+      setVisitsPlaying(false);
+      return;
+    }
+    setCommand(null);
+    if (visitIndex === null || visitIndex === lastVisitIndex) setVisitIndex(0);
+    setVisitsPlaying(true);
+  };
+
+  const toggleLunarPlayback = () => {
+    if (!playable) return;
+    if (playing) {
+      setLunarPlaying(false);
+      return;
+    }
+    const view = playbackTime >= playbackEnd ? seekPlayback(playable, 0) : playable;
+    showLunarHistory({ ...view, follow: true }, !playable.follow, true);
+  };
+
   return (
     <div className="app">
-      <header className="topbar">
+      <header className={replay || lunarHistory ? "topbar topbar-replay" : "topbar"}>
         <span className="brand">
           <span aria-hidden="true" className="brand-mark" />
           SkyFrame
         </span>
         <ViewReadout view={viewFocus} system={bodies} />
         <SceneClock
+          onSearch={openSearchResult}
           date={sceneDate}
           replay={replay || lunarHistory !== null}
           reference={
@@ -404,9 +539,42 @@ function App() {
               : replay && !surfaceReplay && !activeVisit
           }
         />
+        {playable && (
+          <div className="lunar-transport" role="group" aria-label="Lunar replay controls">
+            <button type="button" className="quiet playback-square" aria-label="Back 10 replay steps"
+              title="Back 10 replay steps (1% of the timeline)" disabled={playbackTime <= 0}
+              onClick={() => setLunarHistory(seekPlayback(playable, playbackTime - playbackEnd / 100))}>
+              <PlaybackIcon kind="back" />
+            </button>
+            <button type="button" className="quiet playback-square" onClick={toggleLunarPlayback}
+              aria-label={playing ? "Pause replay" : "Play replay"} title={playing ? "Pause replay" : "Play replay"}>
+              <PlaybackIcon kind={playing ? "pause" : "play"} />
+            </button>
+            <button type="button" className="quiet playback-square" aria-label="Forward 10 replay steps"
+              title="Forward 10 replay steps (1% of the timeline)" disabled={playbackTime >= playbackEnd}
+              onClick={() => setLunarHistory(seekPlayback(playable, playbackTime + playbackEnd / 100))}>
+              <PlaybackIcon kind="forward" />
+            </button>
+            <select aria-label="Replay speed" value={lunarSpeed} onChange={event => setLunarSpeed(Number(event.currentTarget.value))}
+              title={playable.kind === 'track' ? '1\u00d7 plays the archived flight in about 4 minutes' : '1\u00d7 plays one illustrated orbit in about 1 minute 25 seconds'}>
+              {[1, 2, 4, 8, 16].map(speed => <option value={speed} key={speed}>{speed}{"\u00d7"}</option>)}
+            </select>
+            <button type="button" className="quiet lunar-camera-toggle" onClick={() =>
+              showLunarHistory({ ...playable, follow: !playable.follow, ...(playable.kind === 'track' ? { focusMoon: false } : {}) }, true, playing)
+            }>{playable.follow ? 'Fit path' : 'Follow spacecraft'}</button>
+            <label className="lunar-progress">
+              <input type="range" aria-label="Replay position" min={0} max={1000} step={1} value={Math.round(playbackTime / playbackEnd * 1000)}
+                aria-valuetext={Math.round(playbackTime / playbackEnd * 100) + '%'}
+                onChange={event => {
+                  setLunarPlaying(false);
+                  setLunarHistory(seekPlayback(playable, Number(event.currentTarget.value) * playbackEnd / 1000));
+                }} />
+            </label>
+          </div>
+        )}
         {(replay || lunarHistory) && (
           <button
-            className="quiet"
+            className="quiet replay-return"
             onClick={() => {
               if (!lunarHistory) setBodyMission(null);
               changeStage("earth");
@@ -480,6 +648,10 @@ function App() {
               date={sceneDate}
               bodies={bodies}
               lunarHistory={lunarHistory}
+              moonMission={bodyMission === "moon"}
+              overviewScale={scale}
+              overviewAnchor={overviewAnchor}
+              siteAnchors={lunarSiteAnchors}
               slewing={slewing}
               command={command}
               onArrive={arrive}
@@ -491,13 +663,17 @@ function App() {
               }}
             />
           </ViewBoundary>
+          {scale && <OverviewScaleLabel scale={scale} anchor={overviewAnchor} />}
+          {!replay && !lunarHistory && (
+            <LunarSiteButtons anchors={lunarSiteAnchors} onOpen={openLunarMission} />
+          )}
           {!replay && (
             <>
               {inspected !== "inspect-roman" && (
                 <ObjectPopover
                   anchor={romanMarker}
-                  name="Roman"
-                  kind="Telescope"
+                  name={lunarHistory ? "Roman (Now)" : "Roman"}
+                  kind={lunarHistory ? "Present-day telescope position" : "Telescope"}
                   color={sceneColors.roman}
                   locator
                   onView={selectRomanMission}
@@ -757,11 +933,10 @@ function App() {
                         aria-pressed={active}
                         disabled={!viewAvailable && !replay}
                         style={{ color: view.color }}
-                        onClick={() =>
-                          choosePreset(
-                            active && view.id !== "earth" ? "earth" : view.id,
-                          )
-                        }
+                        onClick={() => {
+                          if (view.id === "earth" || active) selectMission("earth");
+                          else selectRomanMission();
+                        }}
                       >
                         {view.label}
                       </button>
@@ -778,7 +953,7 @@ function App() {
                       onChange={(event) => {
                         const body = event.currentTarget.value;
                         if (body === "earth" || isPlanetId(body))
-                          choosePreset(bodyPreset(body));
+                          selectMission(body);
                       }}
                     >
                       <option value="" disabled hidden>
@@ -816,7 +991,7 @@ function App() {
                         const view = sunMoonViews.find(
                           (item) => item.id === event.currentTarget.value,
                         );
-                        if (view) choosePreset(view.id);
+                        if (view) selectMission(view.body);
                       }}
                     >
                       <option value="" disabled hidden>
@@ -845,7 +1020,14 @@ function App() {
                         const view = overviewViews.find(
                           (item) => item.id === event.currentTarget.value,
                         );
-                        if (view) choosePreset(view.id);
+                        if (!view) return;
+                        setSelectedLunarMission(null);
+                        if (view.id === "wide") {
+                          selectRomanMission();
+                        } else {
+                          openBodyMission(view.id === "moon" ? "moon" : view.id === "solar" ? "sun" : null);
+                        }
+                        choosePreset(view.id);
                       }}
                     >
                       <option value="" disabled hidden>
@@ -922,8 +1104,9 @@ function App() {
               </>
             ) : stage === "earth" && bodyMission ? (
               <BodyMission
-                key={bodyMission}
+                key={searchedPhoto ? bodyMission + "-" + searchedPhoto.selection : bodyMission}
                 body={bodyMission}
+                initialPhotoId={searchedPhoto?.id}
                 heading={heading}
                 onBack={() => openBodyMission(null)}
                 onInspect={() => choosePreset(bodyPreset(bodyMission), true)}
@@ -931,6 +1114,13 @@ function App() {
                 onMoonPhoto={startMoonPhoto}
                 lunarHistory={lunarHistory}
                 onLunarHistory={showLunarHistory}
+                lunarPlaying={playing}
+                onToggleLunarPlayback={toggleLunarPlayback}
+                selectedLunarMission={selectedLunarMission}
+                onSelectLunarMission={mission => {
+                  searchFlight.current?.abort();
+                  setSelectedLunarMission(mission);
+                }}
               />
             ) : stage === "earth" ? (
               <>
@@ -1078,15 +1268,23 @@ function App() {
                         ? "Explore archive visits"
                         : "Archive visits"}
                     </legend>
-                    <button
-                      className="quiet"
-                      onClick={() => updateVisit(null)}
-                      disabled={visitIndex === null}
-                    >
-                      {observation.id === "carina"
-                        ? "Full mosaic"
-                        : "Full image"}
-                    </button>
+                    <div className="visit-actions" role="group" aria-label="Visit playback">
+                      <button type="button" className="quiet playback-square" onClick={toggleVisitPlayback}
+                        aria-label={visitsPlaying ? "Pause visits" : "Play visits"} title={visitsPlaying ? "Pause visits" : "Play visits"}>
+                        <PlaybackIcon kind={visitsPlaying ? "pause" : "play"} />
+                      </button>
+                      <button type="button" className="quiet" disabled={visitIndex === null || visitIndex === 0}
+                        onClick={() => updateVisit((visitIndex ?? 0) - 1)}>
+                        Previous
+                      </button>
+                      <button type="button" className="quiet" disabled={visitIndex === lastVisitIndex}
+                        onClick={() => updateVisit((visitIndex ?? -1) + 1)}>
+                        Next
+                      </button>
+                      <button type="button" className="quiet" onClick={() => updateVisit(null)} disabled={visitIndex === null}>
+                        {observation.id === "carina" ? "Full mosaic" : "Full image"}
+                      </button>
+                    </div>
                     <label htmlFor="visit-slider">
                       Visit{" "}
                       {visitIndex === null
@@ -1130,7 +1328,7 @@ function App() {
                       ))}
                     </select>
                     {activeVisit && (
-                      <p role="status">
+                      <p aria-live={visitsPlaying ? "off" : "polite"}>
                         {formatVisit(activeVisit)} · {activeVisit.filters}
                       </p>
                     )}

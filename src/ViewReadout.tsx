@@ -8,7 +8,7 @@ import { EARTH_RADIUS_KM, geocentricScenePosition, skyCoordinates } from './skyG
 import { moonRadius, sunRadius } from './solarSystem'
 import type { SolarSystemState } from './solarSystem'
 
-import { historyViewLabel } from './LunarHistory'
+import { departurePoint, historyViewLabel, isPlayable, spacecraftPosition } from './LunarHistory'
 import type { LunarHistory } from './LunarHistory'
 
 type Equatorial = { ra: number; dec: number }
@@ -72,7 +72,19 @@ function diameter(radiusKm: number) {
   return { label: 'Equatorial diameter', value: distanceUnits(2 * radiusKm) }
 }
 
-function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boolean): Readout {
+const earthGravity = 9.80 // NASA/JPL planetary physical parameters, m/s\u00b2
+const moonGravity = 1.62 // https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+const sunGravity = 274.0 // https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
+
+function gravity(acceleration: number, label = 'Surface gravity'): Metric {
+  return {
+    label,
+    value: decimalNumber.format(acceleration) + ' m/s²',
+    detail: decimalNumber.format(acceleration / earthGravity) + '× Earth gravity',
+  }
+}
+
+function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boolean, lunarFromEarth: boolean): Readout {
   const origin = fromSun ? 'Sun' : 'Earth'
   const rangeFrom = (position: Vector3, prefix = 'Range', suffix = ''): Metric => {
     const distance = fromSun ? position.distanceTo(system.sun) : position.length()
@@ -83,9 +95,17 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
     case 'lunar-history': {
       const { history } = view
       const phase = { label: 'View', value: historyViewLabel(history) }
-      return { title: history.mission.name, metrics: history.kind === 'track'
-        ? [phase, range('Orion range from Moon', history.track.samples[history.index].moonRange)]
-        : [phase] }
+      const position = isPlayable(history) ? spacecraftPosition(history, system)
+        : history.kind === 'departure' ? departurePoint(history.departure, system) : null
+      if (!position) return { title: history.mission.name, metrics: [phase] }
+
+      const craft = history.kind === 'track' ? 'Orion' : 'Spacecraft'
+      const origin = lunarFromEarth ? 'Earth' : 'Moon'
+      const distance = lunarFromEarth ? position.length() : position.distanceTo(system.moon)
+      return { title: history.mission.name, metrics: [
+        phase,
+        { ...range(craft + ' range from ' + origin, distance * EARTH_RADIUS_KM), switchable: true },
+      ] }
     }
     case 'system':
       return { title: 'Solar system', metrics: [{ label: 'Planets', value: '8' }] }
@@ -119,6 +139,7 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         return { title: 'Earth', metrics: [
           { label: 'Sun directly overhead', value: geographic(point.dec, point.ra) },
           diameter(EARTH_RADIUS_KM),
+          gravity(earthGravity),
           range('Range to Sun', system.sun.length() * EARTH_RADIUS_KM),
         ] }
       }
@@ -128,10 +149,14 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       const size = id === 'moon'
         ? { label: 'Mean diameter', value: distanceUnits(moonRadius * EARTH_RADIUS_KM * 2) }
         : diameter(planet?.km ?? sunRadius * EARTH_RADIUS_KM)
+      const giant = planet?.kind === 'Gas giant' || planet?.kind === 'Ice giant'
+      const gravityMetric = gravity(planet?.gravity ?? (id === 'moon' ? moonGravity : sunGravity),
+        giant ? 'Gravity at 1 bar' : 'Surface gravity')
       return { title: label ?? name, metrics: [
         id === 'sun' ? range('Range from Earth', position.length() * EARTH_RADIUS_KM) : rangeFrom(position),
         { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(position)) },
         size,
+        gravityMetric,
       ] }
     }
   }
@@ -139,20 +164,30 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
 
 export default function ViewReadout({ view, system }: { view: CurrentView; system: SolarSystemState }) {
   const [fromSun, setFromSun] = useState(false)
-  const { title, metrics } = makeReadout(view, system, fromSun)
-  const switchLabel = 'Switch to range from ' + (fromSun ? 'Earth' : 'Sun')
+  const [lunarFromEarth, setLunarFromEarth] = useState(false)
+  const lunar = view.kind === 'lunar-history'
+  const { title, metrics } = makeReadout(view, system, fromSun, lunarFromEarth)
+  const nextOrigin = lunar ? (lunarFromEarth ? 'Moon' : 'Earth') : (fromSun ? 'Earth' : 'Sun')
+  const switchLabel = 'Switch to range from ' + nextOrigin
+  const toggleOrigin = () => {
+    if (lunar) setLunarFromEarth(value => !value)
+    else setFromSun(value => !value)
+  }
   return (
-    <div className="view-readout" role="group" aria-label="Current view information">
-      <strong>{title}</strong>
+    <div className={lunar ? 'view-readout view-readout--lunar' : 'view-readout'} role="group" aria-label="Current view information">
+      {!lunar && <strong>{title}</strong>}
       <dl>{metrics.map(({ label, value, detail, switchable }) => (
-        <div key={switchable ? 'range' : label}>
+        <div key={switchable ? 'range' : label} className={lunar ? (switchable ? 'lunar-range' : 'lunar-phase') : undefined}>
+          {lunar && !switchable && <strong>{title}</strong>}
           <dt>{switchable ? (
             <button type="button" className="range-origin" title={switchLabel}
-              aria-label={label + '. ' + switchLabel} onClick={() => setFromSun(value => !value)}>
-              {label}<span aria-hidden="true"> ↔</span>
+              aria-label={label + '. ' + switchLabel} onClick={toggleOrigin}>
+              {label}<span aria-hidden="true">{" \u2194"}</span>
             </button>
           ) : label}</dt>
-          <dd>{value}{detail && <small>{detail}</small>}</dd>
+          <dd title={lunar && switchable ? [value, detail].filter(Boolean).join(' / ') : undefined}>
+            {value}{detail && <small>{detail}</small>}
+          </dd>
         </div>
       ))}</dl>
     </div>

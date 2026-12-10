@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'react'
 import HelpDialog from './HelpDialog'
+import SceneSearch from './SceneSearch'
+import type { SearchTarget } from './SceneSearch'
 
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
-export default function SceneClock({ date, replay, reference }: { date: Date; replay: boolean; reference: boolean }) {
+export default function SceneClock({ date, replay, reference, onSearch }: {
+  date: Date; replay: boolean; reference: boolean; onSearch: (target: SearchTarget) => void
+}) {
   const [local, setLocal] = useState(false)
   const timeZone = local ? localZone : 'UTC'
   const formatter = useMemo(() => new Intl.DateTimeFormat('en-US', {
@@ -13,13 +17,19 @@ export default function SceneClock({ date, replay, reference }: { date: Date; re
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
-    ...(replay && { month: 'short', day: 'numeric', year: 'numeric' }),
-  }), [timeZone, replay])
+  }), [timeZone])
+
+  const dateFormatter = useMemo(() => new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+  }), [timeZone])
 
   const twelveHourFormatter = useMemo(() => new Intl.DateTimeFormat('en-US', {
     timeZone,
     hourCycle: 'h12',
-    hour: 'numeric',
+    hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
   }), [timeZone])
@@ -32,9 +42,10 @@ export default function SceneClock({ date, replay, reference }: { date: Date; re
 
   return (
     <div className="clock">
-      <HelpDialog />
+      {!replay && <><SceneSearch onSelect={onSearch} /><HelpDialog /></>}
       <span className={replay ? 'mode replay' : 'mode'}>{reference ? 'Replay reference' : replay ? 'Replay' : 'Now'}</span>
       <time dateTime={date.toISOString()}>
+        {replay && <span>{dateFormatter.format(date)}</span>}
         <span>{timestamp}</span>
         <small>{twelveHourFormatter.format(date)}</small>
       </time>
