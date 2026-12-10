@@ -1,0 +1,76 @@
+{
+  "earth": [
+    {
+      "title": "Earth from DSCOVR",
+      "file": "epic_1b_20261207223150.jpg",
+      "date": "2026-12-07T22:27:01Z",
+      "position": [
+        -395755.035419,
+        -1185620.948978,
+        -595471.665075
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207223150.jpg",
+      "alt": "A natural-color, full-disk Earth image from DSCOVR."
+    },
+    {
+      "title": "Earth from DSCOVR",
+      "file": "epic_1b_20261207151935.jpg",
+      "date": "2026-12-07T15:14:46Z",
+      "position": [
+        -406166.613089,
+        -1183666.045834,
+        -592784.229167
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207151935.jpg",
+      "alt": "A natural-color, full-disk Earth image from DSCOVR."
+    },
+    {
+      "title": "Earth from DSCOVR",
+      "file": "epic_1b_20261207080725.jpg",
+      "date": "2026-12-07T08:02:36Z",
+      "position": [
+        -416542.774999,
+        -1181644.1,
+        -590055.767022
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207080725.jpg",
+      "alt": "A natural-color, full-disk Earth image from DSCOVR."
+    }
+  ],
+  "sun": [
+    {
+      "title": "Solar corona",
+      "file": "sun-0171.jpg",
+      "date": "2026-12-09T23:57:34Z",
+      "source": "https://sdo.gsfc.nasa.gov/assets/img/browse/2026/12/09/20261209_235734_1024_0171.jpg",
+      "alt": "An extreme ultraviolet full-disk image of the Sun.",
+      "wavelength": "171 Å"
+    },
+    {
+      "title": "Solar prominences",
+      "file": "sun-0304.jpg",
+      "date": "2026-12-09T23:58:54Z",
+      "source": "https://sdo.gsfc.nasa.gov/assets/img/browse/2026/12/09/20261209_235854_1024_0304.jpg",
+      "alt": "An extreme ultraviolet full-disk image of the Sun.",
+      "wavelength": "304 Å"
+    }
+  ],
+  "moon": [
+    {
+      "title": "McGetchin Crater",
+      "file": "moon-1501.png",
+      "published": "2026-09-16",
+      "source": "https://www.lroc.im-ldi.com/images/1501",
+      "credit": "NASA/GSFC/Intuitive Machines",
+      "alt": "A Lunar Reconnaissance Orbiter Camera image of McGetchin Crater."
+    },
+    {
+      "title": "Falcon 9 impact site",
+      "file": "moon-1499.png",
+      "published": "2026-08-18",
+      "source": "https://www.lroc.im-ldi.com/images/1499",
+      "credit": "NASA/GSFC/Intuitive Machines",
+      "alt": "A Lunar Reconnaissance Orbiter Camera image of Falcon 9 impact site."
+    }
+  ]
+}

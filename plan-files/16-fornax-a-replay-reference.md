@@ -1,6 +1,16 @@
 # Fornax A replay reference
 
-Checked December 9, 2026. This is the first Roman prototype reference. The release is matched to the observing program. The pixel-to-sky registration and historical spacecraft position are pending.
+Checked December 9, 2026. This is the first Roman prototype reference. The release is matched to the observing program. The embedded release WCS and historical spacecraft position are now available, as described below.
+
+## Implementation update
+
+The official preview JPEG contains full AVM spatial metadata in ICRS with a TAN projection. The renderer uses its reference pixel and CD matrix to register the image, including rotation and handedness. The background stars are illustrative.
+
+STScI lists four Fornax A visits. At the first listed visit start, 2026-11-10 15:35:20.063 UTC, the interpolated Roman position was (1296369.467, 366972.166, 197246.272) km in Earth-centered ICRF. These values come from geometric state vectors for Horizons target -211 using the RST_merged solution. The full image uses the first listed visit as its default camera anchor and retains the full observing window on the clock.
+
+Carina uses the same embedded release registration and provides a slider for the 24 archive visit pointings from program 1059. The Large Magellanic Cloud uses its release metadata and first listed program 1006 visit. Visit pointings are available, while individual exposure previews and their exact footprints remain pending.
+
+Now uses bundled Horizons samples from December 9, 2026 through January 10, 2027 UTC. They are predictions following the December 6 tracking cutoff reported by Horizons. The browser interpolates within that window and reports when it has no coverage.
 
 ## Release and archive match
 
@@ -16,7 +26,7 @@ Sources: [NASA image asset](https://science.nasa.gov/asset/roman/fornax-a/), [ST
 
 - **Source candidate.** NASA/JPL Horizons target **−211**, with Earth geocenter **500@399**. Request geometric state vectors in the equatorial ICRF frame, with units and time scale recorded. Sample across the verified capture interval, then sample around the current time and record the returned solution coverage and prediction status.
 - **Current-date cross-check.** An independent Horizons-based tracker reports **1,180,838 km from Earth's center at 22:19 UTC on December 9, 2026**. This is a dated scalar cross-check. A 3D marker requires the matching vector and frame from the primary source.
-- **Historical status.** Direct Horizons results and the STScI visits CSV could not be retrieved in this session. The observing-window spacecraft vector and exact visit timestamps remain unverified. Use the sky-only replay until a dated exposure and matching primary-source vector are available.
+- **Historical status.** The archive visit starts and historical vectors are verified as described in the implementation update. Exact contributing exposure timing remains pending.
 
 Sources: [JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html), [independent Roman position cross-check](https://romantelescope.info/data/where-is-roman/), [STScI dataset F visit list](https://roman-docs.stsci.edu/files/278176899/278176925/1/1796739029988/visits_F.csv).
 
@@ -30,4 +40,4 @@ Sources: [JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html), [in
 
 ## Prototype check
 
-Select Roman, choose Fornax A, show the documented date range, and aim at the verified archive field center. Present the official image with its credits and a labeled sky-only state. Verify keyboard navigation, Skip, free pan and zoom, and Return to Now. Promote to a fully aligned replay after checking the preview geometry and obtaining a historical Roman vector for a selected exposure.
+Select Roman, choose Fornax A, show the documented date range, and aim at the verified archive field center. Fly to Roman at the first listed visit start and present the registered image with its credits. Verify keyboard navigation, Skip, free pan and zoom, and Return to Now.

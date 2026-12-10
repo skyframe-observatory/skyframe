@@ -1,0 +1,55 @@
+import { useFrame } from '@react-three/fiber'
+import { useMemo } from 'react'
+import type { RefObject } from 'react'
+import { MathUtils, Vector3 } from 'three'
+
+export default function SceneMarker({ anchor, position, minDistance = 0, maxDistance = Infinity, fadeWorldSize = 0, offset = false, avoid }: {
+  anchor: RefObject<HTMLElement | null>
+  position: Vector3 | null
+  minDistance?: number
+  maxDistance?: number
+  fadeWorldSize?: number
+  offset?: boolean
+  avoid?: Vector3[]
+}) {
+  const projected = useMemo(() => new Vector3(), [])
+  const segment = useMemo(() => new Vector3(), [])
+  const neighbor = useMemo(() => new Vector3(), [])
+  const closest = useMemo(() => new Vector3(), [])
+
+  useFrame(({ camera, size }) => {
+    const label = anchor.current
+    if (!label) return
+    const scale = camera.position.length()
+    if (!position || scale < minDistance || scale > maxDistance) {
+      label.hidden = true
+      return
+    }
+    camera.updateMatrixWorld()
+    segment.copy(position).sub(camera.position)
+    const t = -camera.position.dot(segment) / segment.lengthSq()
+    const occluded = position.lengthSq() > 1 && t > 0 && t < 1 && closest.copy(camera.position).addScaledVector(segment, t).lengthSq() < 1
+    const depth = -projected.copy(position).applyMatrix4(camera.matrixWorldInverse).z
+    const apparentPixels = depth > 0 ? fadeWorldSize * camera.projectionMatrix.elements[5] * size.height / (2 * depth) : 0
+    const opacity = 1 - MathUtils.smoothstep(apparentPixels, 10, 26)
+    projected.copy(position).project(camera)
+    const visible = opacity > 0.01 && !occluded && projected.z > -1 && projected.z < 1 &&
+      Math.abs(projected.x) < 0.84 && Math.abs(projected.y) < 0.82
+    const overlap = visible && avoid?.some(point => {
+      neighbor.copy(point).project(camera)
+      return neighbor.z > -1 && neighbor.z < 1 &&
+        Math.abs(neighbor.x - projected.x) * size.width / 2 < 38 &&
+        Math.abs(neighbor.y - projected.y) * size.height / 2 < 22
+    })
+    label.hidden = !visible || !!overlap
+    if (visible && !overlap) {
+      label.style.opacity = String(opacity)
+      label.dataset.popupSide = projected.x > 0 ? 'left' : 'right'
+      label.dataset.popupVertical = projected.y < -0.38 ? 'above' : 'below'
+      label.style.left = ((projected.x + 1) * size.width / 2 + (offset ? 8 : 0)) + 'px'
+      label.style.top = ((1 - projected.y) * size.height / 2) + 'px'
+    }
+  })
+
+  return null
+}
