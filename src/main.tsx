@@ -33,7 +33,7 @@ import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMis
 import type { BodyId, EarthPhoto, MoonPhoto } from "./missions/BodyMission";
 import { isMarsMoonId, marsMoonIds, marsMoons } from "./scene/bodies/marsSystem";
 import type { MarsMoonId } from "./scene/bodies/marsSystem";
-import type { MarsAsset } from "./scene/MarsAssetPending";
+import type { SceneAsset } from "./scene/SceneAssetPending";
 import type { MarsOverlay } from "./scene/bodies/MarsObjects";
 import { isPlanetId, planetIds, planetOrder, planets } from "./scene/bodies/planets";
 import type { PlanetId } from "./scene/bodies/planets";
@@ -187,10 +187,9 @@ function App() {
   const [command, setCommand] = useState<CameraCommand | null>(null);
   const [inspected, setInspected] = useState<CameraPreset | null>(null);
   const [viewAvailable, setViewAvailable] = useState(true);
-  const [issModelReady, setIssModelReady] = useState(false);
-  const [marsLoading, setMarsLoading] = useState<Partial<Record<MarsAsset, boolean>>>({});
-  const reportMarsLoading = useCallback((asset: MarsAsset, loading: boolean) => {
-    setMarsLoading(current => current[asset] === loading ? current : { ...current, [asset]: loading });
+  const [sceneLoading, setSceneLoading] = useState<Partial<Record<SceneAsset, number>>>({});
+  const reportSceneLoading = useCallback((asset: SceneAsset, loading: boolean) => {
+    setSceneLoading(current => ({ ...current, [asset]: Math.max(0, (current[asset] ?? 0) + (loading ? 1 : -1)) }));
   }, []);
   const [selectedTelescope, setSelectedTelescope] = useState<TelescopeId>("roman");
   const [observation, setObservation] = useState<Observation>(observations[0]);
@@ -298,12 +297,6 @@ function App() {
   );
   const viewedId = preset.startsWith("planet-") ? preset.slice(7) : "";
   const marsActive = !replay && !lunarHistory && (viewedId === "mars" || isMarsMoonId(viewedId));
-  const loadingMarsAssets = [marsLoading.mars && "Mars textures",
-    ...marsMoonIds.map(id => marsLoading[id] && marsMoons[id].name + " model")].filter(Boolean);
-  const loadingMessage = !viewAvailable ? null
-    : marsActive && loadingMarsAssets.length ? "Loading " + (loadingMarsAssets.length === 1 ? loadingMarsAssets[0] : "Mars textures and models")
-    : !replay && !lunarHistory && extraTelescope === "iss" && otherTelescopes.iss && !issModelReady ? "Loading ISS model"
-    : null;
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
   const bodyView =
     (preset === "planet-mars" ? marsOverlay?.name : undefined) ?? viewedPlanet?.name ?? (isMarsMoonId(viewedId) ? marsMoons[viewedId].name : undefined) ??
@@ -361,6 +354,16 @@ function App() {
             : "earth",
     } as const;
   })();
+  const loadingMarsAssets = [sceneLoading.mars && "Mars textures",
+    ...marsMoonIds.map(id => sceneLoading[id] && marsMoons[id].name + " model")].filter(Boolean);
+  const surfaceInView = viewFocus.kind === "body" ? viewFocus.id
+    : viewFocus.kind === "lunar-history" || viewFocus.kind === "moon-photo" ? "moon"
+    : viewFocus.kind === "earth-photo" ? "earth" : null;
+  const loadingMessage = !viewAvailable ? null
+    : marsActive && loadingMarsAssets.length ? "Loading " + (loadingMarsAssets.length === 1 ? loadingMarsAssets[0] : "Mars textures and models")
+    : viewFocus.kind === "telescope" && sceneLoading[viewFocus.telescope] ? "Loading " + telescopes[viewFocus.telescope].name + " model"
+    : surfaceInView && sceneLoading[surfaceInView] ? "Loading " + bodyName(surfaceInView) + " textures"
+    : null;
   const arrive = useCallback(() => {
     if (document.activeElement?.id === "skip") focusNext.current = true;
     setStage((current) =>
@@ -814,8 +817,6 @@ function App() {
               issOrbit={issOrbit}
               telescopeMarkers={telescopeMarkers}
               trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
-              issModelReady={issModelReady}
-              onIssModelReady={setIssModelReady}
               telescopeNow={time}
               issCapture={earthReplay ? earthPhoto?.iss : undefined}
               showIssCaptureLocation={showIssCaptureLocation}
@@ -841,7 +842,7 @@ function App() {
               lunarHistory={lunarHistory}
               moonMission={bodyMission === "moon"}
               marsActive={marsActive}
-              reportMarsLoading={reportMarsLoading}
+              reportSceneLoading={reportSceneLoading}
               marsOverlay={!replay && !lunarHistory && preset === "planet-mars" ? marsOverlay : null}
               overviewScale={scale}
               overviewAnchor={overviewAnchor}

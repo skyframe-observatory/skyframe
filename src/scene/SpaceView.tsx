@@ -22,7 +22,8 @@ import { OverviewScaleLine } from './OverviewScale'
 import type { overviewScale } from './OverviewScale'
 import RomanModel, { romanCloseDistance, romanMinDistance } from '../telescopes/RomanModel'
 import SolarBodies from './bodies/SolarBodies'
-import type { ReportMarsLoading } from './MarsAssetPending'
+import SceneAssetPending from './SceneAssetPending'
+import type { ReportSceneLoading } from './SceneAssetPending'
 import MarsObjects from './bodies/MarsObjects'
 import type { MarsMoonMarkers, MarsOverlay } from './bodies/MarsObjects'
 import { isMarsMoonId, marsMoonRadius, marsSiteVector } from './bodies/marsSystem'
@@ -50,8 +51,6 @@ type Props = {
   issOrbit: IssOrbit | null
   telescopeMarkers: Record<AdditionalTelescope, RefObject<HTMLDivElement | null>>
   trackedTelescope: AdditionalTelescope | null
-  issModelReady: boolean
-  onIssModelReady: (ready: boolean) => void
   telescopeNow: Date
   earthPhotoPosition: number[] | null
   issCapture?: IssCapture
@@ -71,7 +70,7 @@ type Props = {
   moonMission: boolean
   marsOverlay: MarsOverlay | null
   marsActive: boolean
-  reportMarsLoading: ReportMarsLoading
+  reportSceneLoading: ReportSceneLoading
   marsMoonMarkers: MarsMoonMarkers
   overviewScale: ReturnType<typeof overviewScale>
   overviewAnchor: RefObject<HTMLDivElement | null>
@@ -483,12 +482,13 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, issModelReady, onIssModelReady, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, reportMarsLoading, marsMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, reportSceneLoading, marsMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const [romanModelReady, setRomanModelReady] = useState(false)
   const [hubbleModelReady, setHubbleModelReady] = useState(false)
   const [webbModelReady, setWebbModelReady] = useState(false)
+  const [issModelReady, setIssModelReady] = useState(false)
   const modelReady = { hubble: hubbleModelReady, webb: webbModelReady, iss: issModelReady }
-  const setModelReady = { hubble: setHubbleModelReady, webb: setWebbModelReady, iss: onIssModelReady }
+  const setModelReady = { hubble: setHubbleModelReady, webb: setWebbModelReady, iss: setIssModelReady }
   const other = useMemo(() => ({
     hubble: otherTelescopes.hubble ? geocentricScenePosition(otherTelescopes.hubble) : null,
     webb: otherTelescopes.webb ? geocentricScenePosition(otherTelescopes.webb) : null,
@@ -525,10 +525,10 @@ export default function SpaceView({ observation, observationPosition, otherTeles
     >
       <color attach="background" args={['#070b15']} />
       <Suspense fallback={null}><MilkyWay /></Suspense>
-      <SolarBodies system={bodies} />
+      <SolarBodies system={bodies} reportSceneLoading={reportSceneLoading} />
       {overviewScale && <OverviewScaleLine scale={overviewScale} anchor={overviewAnchor} />}
-      <MarsObjects system={bodies} overlay={marsOverlay} markers={cameraOrigin ? null : marsMoonMarkers} showOrbits={showNaturalPaths} marsActive={marsActive} reportMarsLoading={reportMarsLoading} />
-      <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive} reportMarsLoading={reportMarsLoading} />
+      <MarsObjects system={bodies} overlay={marsOverlay} markers={cameraOrigin ? null : marsMoonMarkers} showOrbits={showNaturalPaths} marsActive={marsActive} reportSceneLoading={reportSceneLoading} />
+      <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive} reportSceneLoading={reportSceneLoading} />
       {!lunarHistory && !cameraOrigin && (
         <>
           <LunarSiteProjection system={bodies} anchors={siteAnchors} />
@@ -546,10 +546,10 @@ export default function SpaceView({ observation, observationPosition, otherTeles
         <TelescopeOrbit key={id} id={id} position={otherTelescopes[id]} date={telescopeNow} sun={bodies.sun}
           showPath={showRomanPath && !lunarHistory} issOrbit={issOrbit} modelReady={modelReady[id]} marker={telescopeMarkers[id]} />
       ))}
-      {trackedTelescope && telescopeModel && <Suspense fallback={null}>
+      {trackedTelescope && telescopeModel && <Suspense key={trackedTelescope} fallback={<SceneAssetPending asset={trackedTelescope} report={reportSceneLoading} />}>
         <RomanModel key={trackedTelescope} id={trackedTelescope} position={telescopeModel} onReady={setModelReady[trackedTelescope]} />
       </Suspense>}
-      {trackRoman && roman && <Suspense fallback={null}><RomanModel position={roman} onReady={setRomanModelReady} /></Suspense>}
+      {trackRoman && roman && <Suspense fallback={<SceneAssetPending asset="roman" report={reportSceneLoading} />}><RomanModel position={roman} onReady={setRomanModelReady} /></Suspense>}
       {observation && origin && geometry && !slewing && (
         <Suspense fallback={null}>
           <ObservationImage observation={observation} origin={origin} geometry={geometry} selectedVisit={selectedVisit} onFrame={onFrame} />

@@ -2,8 +2,8 @@ import { useLoader } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo } from 'react'
 import { Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import MarsAssetPending from '../MarsAssetPending'
-import type { ReportMarsLoading } from '../MarsAssetPending'
+import SceneAssetPending from '../SceneAssetPending'
+import type { ReportSceneLoading } from '../SceneAssetPending'
 import { EARTH_RADIUS_KM, skyDirection } from '../skyGeometry'
 import { marsMoonRadius, marsMoons } from './marsSystem'
 import type { MarsMoonId } from './marsSystem'
@@ -37,9 +37,9 @@ function MoonSurface({ id, sunlight }: { id: MarsMoonId; sunlight: Vector3 }) {
   return <primitive object={model} scale={1 / EARTH_RADIUS_KM} />
 }
 
-export default function MarsMoonModel({ id, position, mars, sun, marsActive, reportMarsLoading }: {
+export default function MarsMoonModel({ id, position, mars, sun, marsActive, reportSceneLoading }: {
   id: MarsMoonId; position: Vector3; mars: Vector3; sun: Vector3
-  marsActive: boolean; reportMarsLoading: ReportMarsLoading
+  marsActive: boolean; reportSceneLoading: ReportSceneLoading
 }) {
   const x = mars.clone().sub(position).normalize()
   const pole = marsMoons[id].pole
@@ -56,7 +56,7 @@ export default function MarsMoonModel({ id, position, mars, sun, marsActive, rep
   return (
     <group position={position} quaternion={rotation}>
       {marsActive ? (
-        <Suspense fallback={<>{fallback}<MarsAssetPending asset={id} report={reportMarsLoading} /></>}>
+        <Suspense fallback={<>{fallback}<SceneAssetPending asset={id} report={reportSceneLoading} /></>}>
           <MoonSurface id={id} sunlight={sunlight} />
         </Suspense>
       ) : fallback}

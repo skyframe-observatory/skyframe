@@ -5,8 +5,8 @@ import type { Texture } from 'three'
 import { DoubleSide, MeshBasicMaterial, RingGeometry, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import { planetIds, planetRadius, planets } from './planets'
 import type { PlanetId } from './planets'
-import MarsAssetPending from '../MarsAssetPending'
-import type { ReportMarsLoading } from '../MarsAssetPending'
+import SceneAssetPending from '../SceneAssetPending'
+import type { ReportSceneLoading } from '../SceneAssetPending'
 import SceneMarker from '../SceneMarker'
 import { useCloseView } from '../useCloseView'
 import type { SolarSystemState } from './solarSystem'
@@ -85,12 +85,13 @@ function SaturnRings({ detailed = false }: { detailed?: boolean }) {
   )
 }
 
-function PlanetGlobe({ id, system, marsActive, reportMarsLoading }: {
-  id: PlanetId; system: SolarSystemState; marsActive: boolean; reportMarsLoading: ReportMarsLoading
+function PlanetGlobe({ id, system, marsActive, reportSceneLoading }: {
+  id: PlanetId; system: SolarSystemState; marsActive: boolean; reportSceneLoading: ReportSceneLoading
 }) {
   const { position, rotation } = system.planets[id]
   const radius = planetRadius(id)
   const detailed = useCloseView(position, radius)
+  const pending = <SceneAssetPending asset={id} report={reportSceneLoading} />
   const light = system.sun.clone().sub(position).normalize().applyQuaternion(rotation.clone().invert())
   return (
     <group position={position} quaternion={rotation} scale={radius}>
@@ -99,20 +100,20 @@ function PlanetGlobe({ id, system, marsActive, reportMarsLoading }: {
         {id === 'mars' ? (
           <Suspense fallback={<>
             <meshBasicMaterial color={planets.mars.color} />
-            <MarsAssetPending asset="mars" report={reportMarsLoading} />
+            {pending}
           </>}>
             {marsActive ? <MarsSurface light={light} /> : <meshBasicMaterial color={planets.mars.color} />}
           </Suspense>
         ) : (
-          <Suspense fallback={<meshBasicMaterial color={planets[id].color} />}>
-            <Suspense fallback={<PlanetSurface id={id} light={light} />}>
+          <Suspense fallback={<><meshBasicMaterial color={planets[id].color} />{pending}</>}>
+            <Suspense fallback={<><PlanetSurface id={id} light={light} />{pending}</>}>
               <PlanetSurface id={id} light={light} detailed={detailed} />
             </Suspense>
           </Suspense>
         )}
       </mesh>
-      {id === 'saturn' && <Suspense fallback={null}>
-        <Suspense fallback={<SaturnRings />}><SaturnRings detailed={detailed} /></Suspense>
+      {id === 'saturn' && <Suspense fallback={pending}>
+        <Suspense fallback={<><SaturnRings />{pending}</>}><SaturnRings detailed={detailed} /></Suspense>
       </Suspense>}
     </group>
   )
@@ -120,9 +121,9 @@ function PlanetGlobe({ id, system, marsActive, reportMarsLoading }: {
 
 export type PlanetMarkers = Record<PlanetId, RefObject<HTMLDivElement | null>>
 
-export default function PlanetBodies({ system, markers, showMarkers, marsActive, reportMarsLoading }: {
+export default function PlanetBodies({ system, markers, showMarkers, marsActive, reportSceneLoading }: {
   system: SolarSystemState; markers: PlanetMarkers; showMarkers: boolean
-  marsActive: boolean; reportMarsLoading: ReportMarsLoading
+  marsActive: boolean; reportSceneLoading: ReportSceneLoading
 }) {
   return (
     <>
@@ -131,7 +132,7 @@ export default function PlanetBodies({ system, markers, showMarkers, marsActive,
         const radius = planetRadius(id)
         return (
           <group key={id}>
-            <PlanetGlobe id={id} system={system} marsActive={marsActive} reportMarsLoading={reportMarsLoading} />
+            <PlanetGlobe id={id} system={system} marsActive={marsActive} reportSceneLoading={reportSceneLoading} />
             {showMarkers && <SceneMarker anchor={markers[id]} position={position} minDistance={12}
               fadeWorldSize={radius * 2} avoid={[system.sun, ...planetIds.slice(0, index).map(earlier => system.planets[earlier].position)]} />}
           </group>

@@ -1,4 +1,6 @@
 import { useLoader } from '@react-three/fiber'
+import SceneAssetPending from '../SceneAssetPending'
+import type { ReportSceneLoading } from '../SceneAssetPending'
 import { Suspense, useMemo } from 'react'
 import { RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import type { SolarSystemState } from './solarSystem'
@@ -113,11 +115,12 @@ function EarthLayers({ sun }: { sun: Vector3 }) {
   )
 }
 
-export default function EarthGlobe({ system }: { system: SolarSystemState }) {
+export default function EarthGlobe({ system, reportSceneLoading }: { system: SolarSystemState; reportSceneLoading: ReportSceneLoading }) {
+  const pending = <SceneAssetPending asset="earth" report={reportSceneLoading} />
   return (
     <group quaternion={system.earthRotation}>
-      <Suspense fallback={<mesh><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color="#293954" /></mesh>}>
-        <Suspense fallback={<OverviewEarth />}>
+      <Suspense fallback={<><mesh><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color="#293954" /></mesh>{pending}</>}>
+        <Suspense fallback={<><OverviewEarth />{pending}</>}>
           <EarthLayers sun={system.sun} />
         </Suspense>
       </Suspense>

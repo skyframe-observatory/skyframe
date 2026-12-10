@@ -3,6 +3,8 @@ import { Suspense, useEffect, useMemo } from 'react'
 import { AdditiveBlending, CanvasTexture, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three'
 import { moonRadius, sunRadius } from './solarSystem'
 import type { SolarSystemState } from './solarSystem'
+import SceneAssetPending from '../SceneAssetPending'
+import type { ReportSceneLoading } from '../SceneAssetPending'
 import EarthGlobe from './EarthGlobe'
 import { useCloseView } from '../useCloseView'
 
@@ -19,13 +21,16 @@ function DetailedMoonSurface() {
   return <meshStandardMaterial map={map} normalMap={normalMap} roughness={0.95} />
 }
 
-function Moon({ system }: { system: SolarSystemState }) {
+type BodyProps = { system: SolarSystemState; reportSceneLoading: ReportSceneLoading }
+
+function Moon({ system, reportSceneLoading }: BodyProps) {
   const detailed = useCloseView(system.moon, moonRadius)
+  const pending = <SceneAssetPending asset="moon" report={reportSceneLoading} />
   return (
     <mesh position={system.moon} quaternion={system.moonRotation}>
       <sphereGeometry args={[moonRadius, 96, 64]} />
-      <Suspense fallback={<meshStandardMaterial color="#aaa6a1" />}>
-        <Suspense fallback={<OverviewMoonSurface />}>
+      <Suspense fallback={<><meshStandardMaterial color="#aaa6a1" />{pending}</>}>
+        <Suspense fallback={<><OverviewMoonSurface />{pending}</>}>
           {detailed ? <DetailedMoonSurface /> : <OverviewMoonSurface />}
         </Suspense>
       </Suspense>
@@ -66,28 +71,28 @@ function DetailedSunSurface() {
   return <meshBasicMaterial map={map} toneMapped={false} />
 }
 
-function Sun({ system }: { system: SolarSystemState }) {
+function Sun({ system, reportSceneLoading }: BodyProps) {
   const detailed = useCloseView(system.sun, sunRadius)
   const glowMaterial = <meshBasicMaterial color="#fff2cb" toneMapped={false} />
   return (
     <group position={system.sun}>
       <mesh>
         <sphereGeometry args={[sunRadius, 96, 64]} />
-        <Suspense fallback={glowMaterial}>{detailed ? <DetailedSunSurface /> : glowMaterial}</Suspense>
+        <Suspense fallback={<>{glowMaterial}<SceneAssetPending asset="sun" report={reportSceneLoading} /></>}>{detailed ? <DetailedSunSurface /> : glowMaterial}</Suspense>
       </mesh>
       <SunGlow />
     </group>
   )
 }
 
-export default function SolarBodies({ system }: { system: SolarSystemState }) {
+export default function SolarBodies({ system, reportSceneLoading }: BodyProps) {
   return (
     <>
       <ambientLight intensity={0.085} />
       <directionalLight color="#fff3df" position={system.sun} intensity={2.65} />
-      <EarthGlobe system={system} />
-      <Moon system={system} />
-      <Sun system={system} />
+      <EarthGlobe system={system} reportSceneLoading={reportSceneLoading} />
+      <Moon system={system} reportSceneLoading={reportSceneLoading} />
+      <Sun system={system} reportSceneLoading={reportSceneLoading} />
     </>
   )
 }

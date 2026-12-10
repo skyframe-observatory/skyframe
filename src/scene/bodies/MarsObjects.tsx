@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import type { RefObject } from 'react'
 import { BufferGeometry, Line, LineBasicMaterial, LineSegments, PerspectiveCamera, Vector3 } from 'three'
-import type { ReportMarsLoading } from '../MarsAssetPending'
+import type { ReportSceneLoading } from '../SceneAssetPending'
 import type { Mesh } from 'three'
 import MarsMoonModel from './MarsMoonModel'
 import SceneMarker from '../SceneMarker'
@@ -14,13 +14,13 @@ import type { SolarSystemState } from './solarSystem'
 export type MarsMoonMarkers = Record<MarsMoonId, RefObject<HTMLDivElement | null>>
 export type MarsOverlay = { site: MarsSite; name: string; route?: MarsSite[][]; showLocator?: boolean }
 
-export default function MarsObjects({ system, overlay, markers, showOrbits, marsActive, reportMarsLoading }: {
+export default function MarsObjects({ system, overlay, markers, showOrbits, marsActive, reportSceneLoading }: {
   system: SolarSystemState
   overlay: MarsOverlay | null
   markers: MarsMoonMarkers | null
   showOrbits: boolean
   marsActive: boolean
-  reportMarsLoading: ReportMarsLoading
+  reportSceneLoading: ReportSceneLoading
 }) {
   const mars = system.planets.mars
   return (
@@ -30,7 +30,7 @@ export default function MarsObjects({ system, overlay, markers, showOrbits, mars
         const position = system.marsMoons[id]
         return (
           <group key={id}>
-            <MarsMoonModel id={id} position={position} mars={mars.position} sun={system.sun} marsActive={marsActive} reportMarsLoading={reportMarsLoading} />
+            <MarsMoonModel id={id} position={position} mars={mars.position} sun={system.sun} marsActive={marsActive} reportSceneLoading={reportSceneLoading} />
             {markers && <SceneMarker anchor={markers[id]} position={position} maxObjectDistance={80}
               fadeWorldSize={radius * 2} avoid={[mars.position]} />}
           </group>

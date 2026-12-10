@@ -1,0 +1,15 @@
+import { useEffect } from 'react'
+import type { MarsMoonId } from './bodies/marsSystem'
+import type { PlanetId } from './bodies/planets'
+import type { TelescopeId } from '../telescopes/observation'
+
+export type SceneAsset = PlanetId | MarsMoonId | TelescopeId | 'earth' | 'moon' | 'sun'
+export type ReportSceneLoading = (asset: SceneAsset, loading: boolean) => void
+
+export default function SceneAssetPending({ asset, report }: { asset: SceneAsset; report: ReportSceneLoading }) {
+  useEffect(() => {
+    report(asset, true)
+    return () => report(asset, false)
+  }, [asset, report])
+  return null
+}
