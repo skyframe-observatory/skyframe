@@ -50,4 +50,4 @@ GitHub Actions checks all four spacecraft every Monday at 8:17 a.m. Central time
 
 Run `python scripts/refresh-trajectories.py --check` to validate all four feeds locally without saving files.
 
-See the [project roadmap](plan-files/00-start-here.md) and the [deployment story](plan-files/17-github-pages-deployment.md) for the planning history and release checks.
+See the [project roadmap](plan-files/00-start-here.md) and the [release checklist](plan-files/08-release-and-expansion.md) for the planning history and release checks.

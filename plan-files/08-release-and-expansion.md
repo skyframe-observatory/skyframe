@@ -16,7 +16,9 @@ As a visitor, I want the site to stay responsive and tell me when its observatio
 1. Document manual catalog additions and featured picks.
 2. Verify replay, alignment and details for all nine launch entries.
 3. Test desktop Chrome performance, keyboard controls and failure states.
-4. Deploy on the chosen host and check shared links, data freshness and catalog scope.
+4. Verify the published GitHub Pages URL loads directly and after refresh. In desktop Chrome, check Earth, at least one Roman replay, and a planetary gallery. Test image and exposure links in a fresh tab.
+5. Record the deployment run, deployed commit SHA, artifact size, and rollback steps. Restore a known-good revision on main and rerun the Pages workflow if a rollback is needed.
+6. Check that gallery coverage and update dates are visible, missing previews lead to usable details or archive records, and dated captures are distinguishable from publication dates.
 
 ## Acceptance criteria
 
