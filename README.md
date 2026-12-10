@@ -32,7 +32,7 @@ Run `npm run typecheck` to check TypeScript, `npm run build` to generate the sta
 
 ## Data and credits
 
-The app serves a curated catalog and bundled orbital samples. Current spacecraft views are predictions within the displayed coverage dates. The ISS orbit uses NASA/JSC ephemeris samples. Capture replays use archive data, and the gallery links to the original records and credits.
+The app serves a curated catalog and bundled orbital samples. Current spacecraft views are predictions within the displayed coverage dates. The ISS orbit uses NASA/JSC ephemeris samples, loaded separately from the startup bundle. The ISS opens with NASA Model B. Select **Detailed model** in its mission panel to load the larger IGOAL model. Capture replays use archive data, and the gallery links to the original records and credits.
 
 - Telescope imagery and observation metadata come from [MAST](https://mast.stsci.edu/), [AstroPix](https://www.astropix.org/), and mission archives. Telescope trajectories use [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/).
 - ISS photography comes from the [Gateway to Astronaut Photography of Earth](https://eol.jsc.nasa.gov/), with [NASA/JSC trajectory data](https://www.nasa.gov/general/spaceflight-nasa-gov-has-been-retired/) and an [official NASA IGOAL model](https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/).
@@ -43,5 +43,11 @@ The app serves a curated catalog and bundled orbital samples. Current spacecraft
 1. In the repository, open **Settings ? Pages** and choose **GitHub Actions** as the source.
 2. Push to `main` to run [Deploy SkyFrame Observatory to GitHub Pages](.github/workflows/deploy-pages.yml). You can also run it manually from **Actions** on `main`.
 3. Open the published URL from the workflow run. The workflow builds using the Pages base path and uploads `dist/`.
+
+### Refresh the ISS orbit
+
+In **Actions ? Deploy SkyFrame Observatory to GitHub Pages**, select **Run workflow** on `main` and enable **Refresh NASA ISS orbit data before publishing**. The workflow checks the new coverage, saves the data to `main` when it changes, and deploys that revision. A failed download or validation stops the refresh without replacing the previous prediction. The refresh job needs permission to push the data update to `main`.
+
+To check the NASA feed locally, run `python scripts/refresh-iss-orbit.py --check`.
 
 See the [project roadmap](plan-files/00-start-here.md) and the [deployment story](plan-files/17-github-pages-deployment.md) for the planning history and release checks.

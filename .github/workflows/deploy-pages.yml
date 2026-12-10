@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      refresh_iss:
+        description: Refresh NASA ISS orbit data before publishing
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,7 +18,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  refresh-iss:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.refresh_iss
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Validate NASA ISS predictions
+        run: python3 scripts/refresh-iss-orbit.py
+      - name: Save the validated trajectory
+        id: save
+        run: |
+          if ! git diff --quiet -- src/telescopes/iss-orbit.json; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh ISS trajectory' -- src/telescopes/iss-orbit.json
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: refresh-iss
+    if: ${{ !cancelled() && (needs.refresh-iss.result == 'success' || needs.refresh-iss.result == 'skipped') }}
     permissions:
       contents: read
       pages: read
@@ -21,6 +51,9 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.refresh-iss.outputs.revision || github.sha }}
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

@@ -26,6 +26,7 @@ import {
 } from "./telescopes/observation";
 import type { Observation, TelescopeId } from "./telescopes/observation";
 import { issPhotos } from "./telescopes/issPhotos";
+import { useIssOrbit } from "./telescopes/useIssOrbit";
 import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./telescopes/TelescopeOrbit";
 import { sceneColors } from "./scene/sceneColors";
 import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMission";
@@ -253,11 +254,13 @@ function App() {
     () => (replay ? null : currentRomanPosition(time.getTime())),
     [replay, time],
   );
+  const { samples: issOrbit, failed: issOrbitFailed } = useIssOrbit(!replay);
+  const [issDetailed, setIssDetailed] = useBooleanPreference("iss-detailed-model");
   const otherTelescopes = useMemo(() => ({
     hubble: telescopePosition("hubble", time.getTime()),
     webb: telescopePosition("webb", time.getTime()),
-    iss: telescopePosition("iss", time.getTime()),
-  }), [time]);
+    iss: telescopePosition("iss", time.getTime(), issOrbit),
+  }), [time, issOrbit]);
   const telescopePositions = { roman: currentPosition, ...otherTelescopes };
   const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
@@ -267,6 +270,13 @@ function App() {
   const stationGallery = selectedTelescope === "iss";
   const gallerySize = stationGallery ? issPhotos.length : telescopePhotos.length;
   const featuredPosition = telescopePositions[selectedTelescope];
+  const hasIssPosition = otherTelescopes.iss !== null;
+  useEffect(() => {
+    if (stage !== "telescope" || selectedTelescope !== "iss" || preset !== "earth" || !hasIssPosition) return;
+    setPreset("inspect-iss");
+    setCommand({ action: "inspect-iss" });
+  }, [stage, selectedTelescope, preset, hasIssPosition]);
+  const featuredCoverage = selectedTelescope === "roman" ? currentCoverage : telescopeCoverage(selectedTelescope, issOrbit);
   const scale = useMemo(
     () => replay || lunarHistory ? null : overviewScale(preset, bodies, currentPosition),
     [replay, lunarHistory, preset, bodies, currentPosition],
@@ -750,6 +760,8 @@ function App() {
               observation={replay && !surfaceReplay ? observation : null}
               observationPosition={replay && !surfaceReplay ? originVisit.position : null}
               otherTelescopes={otherTelescopes}
+              issOrbit={issOrbit}
+              issDetailed={issDetailed}
               telescopeMarkers={telescopeMarkers}
               trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
               telescopeNow={time}
@@ -1343,9 +1355,11 @@ function App() {
                   {featuredPosition
                     ? formatDistance(featuredPosition) +
                       " from Earth’s center · predicted"
-                    : "Current position outside the published sample window."}
+                    : stationGallery && !issOrbit
+                      ? issOrbitFailed ? "ISS orbit data unavailable." : "Loading ISS orbit data..."
+                      : "Current position outside the published sample window."}
                   <br />
-                  <small>{stationGallery ? "NASA/JSC" : "JPL"} trajectory samples · {selectedTelescope === "roman" ? currentCoverage : telescopeCoverage(selectedTelescope)}</small>
+                  {featuredCoverage && <small>{stationGallery ? "NASA/JSC" : "JPL"} trajectory samples &middot; {featuredCoverage}</small>}
                 </p>
                 <button
                   className="quiet"
@@ -1354,8 +1368,16 @@ function App() {
                 >
                   {stationGallery ? "Inspect ISS" : "Inspect telescope"}
                 </button>
+                {stationGallery && (
+                  <button type="button" className="quiet" aria-pressed={issDetailed}
+                    onClick={() => setIssDetailed(value => !value)}>
+                    Detailed model (60 MiB)
+                  </button>
+                )}
                 <small className="model-credit">
-                  <a href={featuredTelescope.modelSource}>
+                  <a href={stationGallery && !issDetailed
+                    ? "https://science.nasa.gov/3d-resources/international-space-station-iss-b/"
+                    : featuredTelescope.modelSource}>
                     {selectedTelescope === "roman" ? "3D model / NASA Goddard Conceptual Image Lab" : "3D model / NASA"}
                   </a>
                 </small>

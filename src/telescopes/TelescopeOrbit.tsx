@@ -8,12 +8,11 @@ import { sceneColors } from '../scene/sceneColors'
 import SceneMarker from '../scene/SceneMarker'
 import { EARTH_RADIUS_KM, geocentricScenePosition, skyDirection } from '../scene/skyGeometry'
 import tracks from './telescope-ephemerides.json'
-import issOrbit from './iss-orbit.json'
+import type { IssOrbit } from './useIssOrbit'
 
 export type AdditionalTelescope = Exclude<TelescopeId, 'roman'>
 export const additionalTelescopes = ['hubble', 'webb', 'iss'] as const
 
-const ephemerides = { hubble: tracks.hubble, webb: tracks.webb, iss: issOrbit }
 const eclipticNorth = skyDirection(270, 66.56)
 
 function solarRotation(antiSun: Vector3) {
@@ -23,8 +22,9 @@ function solarRotation(antiSun: Vector3) {
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(along, north, across))
 }
 
-export function telescopePosition(id: AdditionalTelescope, epoch: number) {
-  const samples = ephemerides[id]
+export function telescopePosition(id: AdditionalTelescope, epoch: number, issOrbit: IssOrbit | null = null) {
+  const samples = id === 'iss' ? issOrbit : tracks[id]
+  if (!samples?.length) return null
   if (epoch < samples[0][0] || epoch > samples.at(-1)![0]) return null
   const index = samples.findIndex(row => row[0] >= epoch)
   if (index === 0) return samples[0].slice(1, 4)
@@ -38,8 +38,9 @@ export function telescopePosition(id: AdditionalTelescope, epoch: number) {
     + (-2 * t3 + 3 * t2) * b[axis] + (t3 - t2) * step * b[axis + 3])
 }
 
-export function telescopeCoverage(id: AdditionalTelescope) {
-  const rows = ephemerides[id]
+export function telescopeCoverage(id: AdditionalTelescope, issOrbit: IssOrbit | null = null) {
+  const rows = id === 'iss' ? issOrbit : tracks[id]
+  if (!rows?.length) return null
   const format = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', dateStyle: 'medium' })
   return format.formatRange(new Date(rows[0][0]), new Date(rows.at(-1)![0])) + ' UTC'
 }
@@ -52,25 +53,25 @@ function webbPath() {
   })
 }
 
-export default function TelescopeOrbit({ id, position, date, sun, showPath, modelReady, marker }: {
+export default function TelescopeOrbit({ id, position, date, sun, showPath, modelReady, marker, issOrbit }: {
   id: AdditionalTelescope; position: number[] | null; date: Date; sun: Vector3; showPath: boolean; modelReady: boolean
-  marker: RefObject<HTMLDivElement | null>
+  marker: RefObject<HTMLDivElement | null>; issOrbit: IssOrbit | null
 }) {
   const epoch = date.getTime()
-  const samples = ephemerides[id]
+  const samples = id === 'iss' ? issOrbit : tracks[id]
   const step = id === 'iss' ? 240_000 : 120_000
   const pathPoints = id === 'iss' ? 25 : 50
-  const sample = Math.floor((epoch - samples[0][0]) / step)
+  const sample = samples?.length ? Math.floor((epoch - samples[0][0]) / step) : 0
   const hasPosition = position !== null
-  const firstPathSample = id === 'webb' ? 0 : Math.max(0, Math.min(samples.length - pathPoints, sample - Math.floor(pathPoints / 2)))
+  const firstPathSample = id === 'webb' ? 0 : Math.max(0, Math.min((samples?.length ?? 0) - pathPoints, sample - Math.floor(pathPoints / 2)))
   const line = useMemo(() => {
-    if (!showPath || !hasPosition) return null
+    if (!showPath || !hasPosition || !samples || samples.length < pathPoints) return null
     const points = id === 'webb' ? webbPath() : id === 'hubble'
       ? samples.slice(firstPathSample, firstPathSample + pathPoints).map(row => geocentricScenePosition(row.slice(1, 4)))
       : Array.from({ length: (pathPoints - 1) * 4 + 1 }, (_, i) => {
         const start = samples[firstPathSample][0]
         const end = samples[firstPathSample + pathPoints - 1][0]
-        return geocentricScenePosition(telescopePosition(id, start + (end - start) * i / ((pathPoints - 1) * 4))!)
+        return geocentricScenePosition(telescopePosition(id, start + (end - start) * i / ((pathPoints - 1) * 4), issOrbit)!)
       })
     const geometry = new BufferGeometry().setFromPoints(points)
     const material = new LineDashedMaterial({
@@ -80,7 +81,7 @@ export default function TelescopeOrbit({ id, position, date, sun, showPath, mode
     const path = new Line(geometry, material)
     path.computeLineDistances()
     return path
-  }, [id, firstPathSample, showPath, hasPosition, pathPoints, samples])
+  }, [id, firstPathSample, showPath, hasPosition, pathPoints, samples, issOrbit])
   useEffect(() => () => { line?.geometry.dispose(); line?.material.dispose() }, [line])
   const world = useMemo(() => position ? geocentricScenePosition(position) : null, [position])
 
