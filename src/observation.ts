@@ -10,7 +10,7 @@ export const telescopes = {
   hubble: { name: 'Hubble', fullName: 'Hubble Space Telescope', lengthKm: 0.0132,
     modelSource: 'https://science.nasa.gov/3d-resources/hubble-space-telescope-a/' },
   webb: { name: 'Webb', fullName: 'James Webb Space Telescope', lengthKm: 0.0212,
-    modelSource: 'https://science.nasa.gov/3d-resources/james-webb-space-telescope-a/' },
+    modelSource: 'https://science.nasa.gov/3d-resources/james-webb-space-telescope-b/' },
 } as const
 
 export type Visit = { id: string; start: string; filters: string; ra: number; dec: number; position: number[] }
