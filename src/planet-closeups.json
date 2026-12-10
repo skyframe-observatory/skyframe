@@ -1,0 +1,182 @@
+{
+  "mercury": [
+    {
+      "id": "mercury-caloris",
+      "title": "Caloris Basin",
+      "mission": "MESSENGER",
+      "alt": "A broad orange impact basin surrounded by mottled blue-gray terrain.",
+      "caption": "Enhanced colors distinguish the volcanic plains inside this enormous impact basin from the surrounding terrain.",
+      "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
+      "source": "https://science.nasa.gov/resource/mercurys-caloris-basin/"
+    },
+    {
+      "id": "mercury-spider",
+      "title": "The Spider",
+      "mission": "MESSENGER",
+      "alt": "Dark troughs radiate outward from near a round impact crater.",
+      "caption": "The narrow-angle camera reveals a system of troughs radiating across the floor of Caloris Basin.",
+      "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
+      "source": "https://science.nasa.gov/photojournal/the-spider-radial-troughs-within-caloris/"
+    }
+  ],
+  "venus": [
+    {
+      "id": "venus-maat",
+      "title": "Maat Mons",
+      "mission": "Magellan",
+      "alt": "A large volcano rises in the distance behind darker, ridged volcanic plains.",
+      "caption": "A perspective rendering combines Magellan radar imagery and elevation measurements to show one of Venus's largest volcanoes.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-maat-mons-2/"
+    },
+    {
+      "id": "venus-domes",
+      "title": "Pancake domes of Eistla",
+      "mission": "Magellan",
+      "alt": "Several broad, circular domes stand out against a grainy radar mosaic.",
+      "caption": "These broad, flat volcanic domes probably formed from thick lava that spread slowly outward.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/venus-eistla-region/"
+    }
+  ],
+  "earth": [
+    {
+      "id": "earth-richat",
+      "title": "Eye of the Sahara",
+      "mission": "Landsat 8 and 9",
+      "alt": "Concentric rings of exposed rock surrounded by sandy desert.",
+      "caption": "The Landsat mosaic shows layers of eroded rock forming a bull's-eye in Mauritania.",
+      "credit": "NASA Earth Observatory / Lauren Dauphin / USGS Landsat",
+      "source": "https://science.nasa.gov/earth/earth-observatory/eyeing-the-richat-structure/"
+    },
+    {
+      "id": "earth-bahamas",
+      "title": "Sand dunes of Tarpum Bay",
+      "mission": "Terra / ASTER",
+      "alt": "Turquoise shallows and darker channels form rippling patterns on the seafloor.",
+      "caption": "Ocean currents shaped sand from eroded coral reefs into dunes beneath these shallow waters.",
+      "credit": "NASA / GSFC / METI / ERSDAC / JAROS and the U.S.–Japan ASTER Science Team",
+      "source": "https://science.nasa.gov/photojournal/tarpum-bay-bahamas/"
+    }
+  ],
+  "mars": [
+    {
+      "id": "mars-dune",
+      "title": "Once in a Blue Dune",
+      "mission": "Mars Reconnaissance Orbiter / HiRISE",
+      "alt": "A turquoise crescent dune sits among rippled dunes in a color-enhanced image.",
+      "caption": "Enhanced color highlights a dune in Lyot Crater whose sand may be finer or compositionally different from its surroundings.",
+      "credit": "NASA / JPL-Caltech / University of Arizona",
+      "source": "https://science.nasa.gov/photojournal/once-in-a-blue-dune/"
+    },
+    {
+      "id": "mars-victoria",
+      "title": "Victoria Crater",
+      "mission": "Mars Reconnaissance Orbiter / HiRISE",
+      "alt": "A scalloped crater with layered cliffs and a dark dune field on its floor.",
+      "caption": "This orbital view shows the layered walls and wind-shaped floor of the crater explored by Opportunity.",
+      "credit": "NASA / JPL-Caltech / University of Arizona",
+      "source": "https://science.nasa.gov/photojournal/victoria-crater-at-meridiani-planum/"
+    }
+  ],
+  "jupiter": [
+    {
+      "id": "jupiter-red-spot",
+      "title": "The Great Red Spot",
+      "mission": "Juno / JunoCam",
+      "alt": "A red oval storm surrounded by tightly curling bands of white and brown clouds.",
+      "caption": "Juno's enhanced-color mosaic resolves cloud structure inside Jupiter's giant storm and in the turbulence around it.",
+      "credit": "NASA / JPL-Caltech / SwRI / MSSS. Processing by Kevin M. Gill (CC BY).",
+      "source": "https://science.nasa.gov/photojournal/the-great-red-spot/"
+    },
+    {
+      "id": "jupiter-cyclones",
+      "title": "Northern cyclones",
+      "mission": "Juno / JunoCam",
+      "alt": "Large spiraling cloud systems cluster near Jupiter's north pole.",
+      "caption": "Juno's polar perspective reveals tightly packed cyclones and the intricately curled clouds between them.",
+      "credit": "NASA / JPL-Caltech / SwRI / MSSS. Processing by Navaneeth Krishnan S (CC BY 3.0).",
+      "source": "https://science.nasa.gov/photojournal/nasas-juno-views-northern-cyclones-on-jupiter/"
+    }
+  ],
+  "saturn": [
+    {
+      "id": "saturn-rings",
+      "title": "Scanning the rings",
+      "mission": "Cassini",
+      "alt": "Bands of Saturn's rings run in parallel, broken by dark gaps and fine ringlets.",
+      "caption": "Cassini resolves fine structure across the A, B, and C rings, including the Encke Gap and Cassini Division.",
+      "credit": "NASA / JPL / Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/scanning-the-rings/"
+    },
+    {
+      "id": "saturn-hexagon",
+      "title": "Saturn's north-pole hexagon",
+      "mission": "Cassini",
+      "alt": "A six-sided jet stream surrounds a swirling storm at Saturn's north pole.",
+      "caption": "This false-color view emphasizes the clouds in and around Saturn's six-sided polar jet stream.",
+      "credit": "NASA / JPL-Caltech / SSI / Hampton University",
+      "source": "https://science.nasa.gov/photojournal/in-full-view-saturns-streaming-hexagon/"
+    }
+  ],
+  "uranus": [
+    {
+      "id": "uranus-rings",
+      "title": "Uranus and its faint rings",
+      "mission": "James Webb / NIRCam",
+      "alt": "A bright polar cap and narrow glowing rings stand out in an infrared view of Uranus.",
+      "caption": "Webb's near-infrared image reveals the seasonal polar cap and faint inner rings, including the diffuse Zeta ring.",
+      "credit": "NASA / ESA / CSA / STScI",
+      "source": "https://science.nasa.gov/missions/webb/nasas-webb-rings-in-holidays-with-ringed-planet-uranus/"
+    },
+    {
+      "id": "uranus-cloud",
+      "title": "A cloud on Uranus",
+      "mission": "Voyager 2",
+      "alt": "A small bright streak near the edge of Uranus in a false-color image.",
+      "caption": "False color brings out a cloud that would be difficult to see in a true-color view.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/uranus-discrete-cloud/"
+    }
+  ],
+  "neptune": [
+    {
+      "id": "neptune-clouds",
+      "title": "Clouds above Neptune",
+      "mission": "Voyager 2",
+      "alt": "Bright narrow clouds cast dark streaks over a lower cloud layer.",
+      "caption": "Voyager caught these bright streaks two hours before closest approach. Their shadows reveal the difference in height between cloud layers.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/resource/neptune-clouds-showing-vertical-relief/"
+    },
+    {
+      "id": "neptune-dark-spot",
+      "title": "The Great Dark Spot",
+      "mission": "Voyager 2",
+      "alt": "Neptune's blue disk shows a broad dark storm with nearby bright clouds.",
+      "caption": "This late full-disk Voyager view captures the Great Dark Spot, its bright companion, and the fast-moving cloud nicknamed Scooter.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/resource/neptune-full-disk-view/"
+    }
+  ],
+  "pluto": [
+    {
+      "id": "pluto-mountains",
+      "title": "Mountains at twilight",
+      "mission": "New Horizons",
+      "alt": "Backlit mountains and a smooth ice plain below thin layers of haze.",
+      "caption": "New Horizons looked back after closest approach, catching the icy peaks and Sputnik Planitia in low sunlight.",
+      "credit": "NASA / Johns Hopkins APL / Southwest Research Institute",
+      "source": "https://science.nasa.gov/resource/plutos-majestic-mountains-frozen-plains-and-foggy-hazes/"
+    },
+    {
+      "id": "pluto-shoreline",
+      "title": "The edge of Sputnik Planitia",
+      "mission": "New Horizons",
+      "alt": "Angular blocks of ice border a relatively smooth plain crossed by fine boundaries.",
+      "caption": "Huge blocks of water ice at the edge of the al-Idrisi mountains give way to the much smoother nitrogen-ice plain.",
+      "credit": "NASA / Johns Hopkins APL / Southwest Research Institute",
+      "source": "https://science.nasa.gov/photojournal/the-mountainous-shoreline-of-sputnik-planum/"
+    }
+  ]
+}

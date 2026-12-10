@@ -28,8 +28,8 @@ export default function ObjectPopover({ anchor, name, kind, color, onView, onMis
         trigger.current?.focus()
         setOpen(false)
       }}>
-      <button ref={trigger} className="object-trigger" aria-label={name + ' ' + kind}
-        aria-expanded={open} aria-controls={id} onClick={() => setOpen(true)}>
+      <button ref={trigger} className="object-trigger" aria-label={'View ' + name + ', ' + kind}
+        aria-describedby={open ? id : undefined} onClick={() => { setOpen(false); onView() }}>
         <span className="object-dot" aria-hidden="true" />
         <span className="object-name">{name}</span>
       </button>

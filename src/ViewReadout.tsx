@@ -1,0 +1,149 @@
+import { useState } from 'react'
+import type { Vector3 } from 'three'
+import type { EarthPhoto, MoonPhoto } from './BodyMission'
+import { KM_PER_AU } from 'astronomy-engine'
+import { isPlanetId, planets } from './planets'
+import type { PlanetId } from './planets'
+import { EARTH_RADIUS_KM, geocentricScenePosition, skyCoordinates } from './skyGeometry'
+import { moonRadius, sunRadius } from './solarSystem'
+import type { SolarSystemState } from './solarSystem'
+
+type Equatorial = { ra: number; dec: number }
+type CurrentView =
+  | { kind: 'body'; id: PlanetId | 'earth' | 'sun' | 'moon'; label?: string }
+  | { kind: 'roman'; position: number[] | null; label: string }
+  | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[] }
+  | { kind: 'earth-photo'; photo: EarthPhoto }
+  | { kind: 'moon-photo'; photo: MoonPhoto }
+  | { kind: 'system' }
+
+type Metric = { label: string; value: string; detail?: string; switchable?: boolean }
+type Readout = { title: string; metrics: Metric[] }
+
+function degrees(value: number) {
+  return value.toFixed(2) + '\u00b0'
+}
+
+function cardinalDegrees(value: number, positive: string, negative: string) {
+  return degrees(Math.abs(value)) + ' ' + (value < 0 ? negative : positive)
+}
+
+function geographic(lat: number, lon: number) {
+  const east = ((lon + 180) % 360 + 360) % 360 - 180
+  return cardinalDegrees(lat, 'N', 'S') + ' / ' + cardinalDegrees(east, 'E', 'W')
+}
+
+function equatorial(point: Equatorial) {
+  return 'RA ' + degrees(point.ra) + ' / Dec ' + (point.dec >= 0 ? '+' : '') + degrees(point.dec)
+}
+
+const kilometersPerMile = 1.609344
+const lightSpeedKmPerSecond = 299_792.458
+const wholeNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+const decimalNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
+const astronomicalUnits = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4 })
+
+function distanceUnits(km: number, precise = false) {
+  const formatter = precise ? decimalNumber : wholeNumber
+  return formatter.format(km) + ' km / ' + formatter.format(km / kilometersPerMile) + ' mi'
+}
+
+function lightTravelTime(km: number) {
+  const seconds = km / lightSpeedKmPerSecond
+  if (seconds < 60) return decimalNumber.format(seconds) + ' s'
+  const rounded = Math.round(seconds)
+  if (rounded < 3600) return Math.floor(rounded / 60) + ' min ' + (rounded % 60) + ' s'
+  return Math.floor(rounded / 3600) + ' h ' + Math.floor(rounded % 3600 / 60) + ' min'
+}
+
+function range(label: string, km: number): Metric {
+  return {
+    label,
+    value: distanceUnits(km),
+    detail: astronomicalUnits.format(km / KM_PER_AU) + ' AU \u00b7 ' + lightTravelTime(km) + ' one-way light time',
+  }
+}
+
+function diameter(radiusKm: number) {
+  return { label: 'Equatorial diameter', value: distanceUnits(2 * radiusKm) }
+}
+
+function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boolean): Readout {
+  const origin = fromSun ? 'Sun' : 'Earth'
+  const rangeFrom = (position: Vector3, prefix = 'Range', suffix = ''): Metric => {
+    const distance = fromSun ? position.distanceTo(system.sun) : position.length()
+    return { ...range(prefix + ' from ' + origin + suffix, distance * EARTH_RADIUS_KM), switchable: true }
+  }
+
+  switch (view.kind) {
+    case 'system':
+      return { title: 'Solar system', metrics: [{ label: 'Planets', value: '8' }] }
+    case 'sky':
+      return { title: view.label, metrics: [
+        { label: view.visit ? 'Visit pointing (J2000)' : 'Image center (J2000)', value: equatorial(view.pointing) },
+        rangeFrom(geocentricScenePosition(view.position), 'Roman range'),
+      ] }
+    case 'moon-photo':
+      return { title: 'Moon from LRO', metrics: [
+        { label: 'Photo center', value: geographic(view.photo.target[0], view.photo.target[1]) },
+        { label: 'Orbiter altitude', value: distanceUnits(view.photo.altitude, true) },
+      ] }
+    case 'earth-photo': {
+      const position = geocentricScenePosition(view.photo.position)
+      const point = skyCoordinates(position.clone().applyQuaternion(system.earthRotation.clone().invert()))
+      return { title: 'Earth from DSCOVR', metrics: [
+        { label: 'Point below spacecraft', value: geographic(point.dec, point.ra) },
+        rangeFrom(position, 'DSCOVR range'),
+      ] }
+    }
+    case 'roman':
+      return { title: view.label, metrics: view.position ? [
+        rangeFrom(geocentricScenePosition(view.position), 'Range', ' (predicted)'),
+        { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(geocentricScenePosition(view.position))) },
+      ] : [{ label: 'Position', value: 'Outside trajectory coverage' }] }
+    case 'body': {
+      const { id, label } = view
+      if (id === 'earth') {
+        const point = skyCoordinates(system.sun.clone().applyQuaternion(system.earthRotation.clone().invert()))
+        return { title: 'Earth', metrics: [
+          { label: 'Sun directly overhead', value: geographic(point.dec, point.ra) },
+          diameter(EARTH_RADIUS_KM),
+          range('Range to Sun', system.sun.length() * EARTH_RADIUS_KM),
+        ] }
+      }
+      const planet = isPlanetId(id) ? planets[id] : null
+      const position = id === 'moon' || id === 'sun' ? system[id] : system.planets[id].position
+      const name = planet?.name ?? (id === 'moon' ? 'Moon' : 'Sun')
+      const size = id === 'moon'
+        ? { label: 'Mean diameter', value: distanceUnits(moonRadius * EARTH_RADIUS_KM * 2) }
+        : diameter(planet?.km ?? sunRadius * EARTH_RADIUS_KM)
+      return { title: label ?? name, metrics: [
+        id === 'sun' ? range('Range from Earth', position.length() * EARTH_RADIUS_KM) : rangeFrom(position),
+        { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(position)) },
+        size,
+      ] }
+    }
+  }
+}
+
+export default function ViewReadout({ view, system }: { view: CurrentView; system: SolarSystemState }) {
+  const [fromSun, setFromSun] = useState(false)
+  const { title, metrics } = makeReadout(view, system, fromSun)
+  const switchLabel = 'Switch to range from ' + (fromSun ? 'Earth' : 'Sun')
+  return (
+    <div className="view-readout" role="group" aria-label="Current view information">
+      <strong>{title}</strong>
+      <dl>{metrics.map(({ label, value, detail, switchable }) => (
+        <div key={switchable ? 'range' : label}>
+          <dt>{switchable ? (
+            <button type="button" className="range-origin" title={switchLabel}
+              aria-label={label + '. ' + switchLabel} onClick={() => setFromSun(value => !value)}>
+              {label}<span aria-hidden="true"> ↔</span>
+            </button>
+          ) : label}</dt>
+          <dd>{value}{detail && <small>{detail}</small>}</dd>
+        </div>
+      ))}</dl>
+    </div>
+  )
+}

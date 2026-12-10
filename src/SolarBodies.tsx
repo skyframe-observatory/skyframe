@@ -1,13 +1,36 @@
 import { useLoader } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo } from 'react'
-import { AdditiveBlending, CanvasTexture, SRGBColorSpace, TextureLoader } from 'three'
+import { AdditiveBlending, CanvasTexture, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three'
 import { moonRadius, sunRadius } from './solarSystem'
 import type { SolarSystemState } from './solarSystem'
+import EarthGlobe from './EarthGlobe'
+import { useCloseView } from './useCloseView'
 
-function Surface({ body }: { body: 'earth' | 'moon' }) {
-  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + body + '.jpg')
+function OverviewMoonSurface() {
+  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'moon.jpg')
   map.colorSpace = SRGBColorSpace
   return <meshStandardMaterial map={map} roughness={0.95} />
+}
+
+function DetailedMoonSurface() {
+  const base = import.meta.env.BASE_URL
+  const [map, normalMap] = useLoader(TextureLoader, [base + 'moon-color.webp', base + 'moon-normal.webp'])
+  map.colorSpace = SRGBColorSpace
+  return <meshStandardMaterial map={map} normalMap={normalMap} roughness={0.95} />
+}
+
+function Moon({ system }: { system: SolarSystemState }) {
+  const detailed = useCloseView(system.moon, moonRadius)
+  return (
+    <mesh position={system.moon} quaternion={system.moonRotation}>
+      <sphereGeometry args={[moonRadius, 96, 64]} />
+      <Suspense fallback={<meshStandardMaterial color="#aaa6a1" />}>
+        <Suspense fallback={<OverviewMoonSurface />}>
+          {detailed ? <DetailedMoonSurface /> : <OverviewMoonSurface />}
+        </Suspense>
+      </Suspense>
+    </mesh>
+  )
 }
 
 function SunGlow() {
@@ -36,26 +59,35 @@ function SunGlow() {
   )
 }
 
+function DetailedSunSurface() {
+  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'planets/hd-sun.webp')
+  map.colorSpace = SRGBColorSpace
+  map.wrapS = RepeatWrapping
+  return <meshBasicMaterial map={map} toneMapped={false} />
+}
+
+function Sun({ system }: { system: SolarSystemState }) {
+  const detailed = useCloseView(system.sun, sunRadius)
+  const glowMaterial = <meshBasicMaterial color="#fff2cb" toneMapped={false} />
+  return (
+    <group position={system.sun}>
+      <mesh>
+        <sphereGeometry args={[sunRadius, 96, 64]} />
+        <Suspense fallback={glowMaterial}>{detailed ? <DetailedSunSurface /> : glowMaterial}</Suspense>
+      </mesh>
+      <SunGlow />
+    </group>
+  )
+}
+
 export default function SolarBodies({ system }: { system: SolarSystemState }) {
   return (
     <>
       <ambientLight intensity={0.085} />
       <directionalLight color="#fff3df" position={system.sun} intensity={2.65} />
-      <mesh quaternion={system.earthRotation}>
-        <sphereGeometry args={[1, 80, 56]} />
-        <Suspense fallback={<meshStandardMaterial color="#293954" />}><Surface body="earth" /></Suspense>
-      </mesh>
-      <mesh position={system.moon} quaternion={system.moonRotation}>
-        <sphereGeometry args={[moonRadius, 54, 36]} />
-        <Suspense fallback={<meshStandardMaterial color="#aaa6a1" />}><Surface body="moon" /></Suspense>
-      </mesh>
-      <group position={system.sun}>
-        <mesh>
-          <sphereGeometry args={[sunRadius, 64, 40]} />
-          <meshBasicMaterial color="#fff2cb" toneMapped={false} />
-        </mesh>
-        <SunGlow />
-      </group>
+      <EarthGlobe system={system} />
+      <Moon system={system} />
+      <Sun system={system} />
     </>
   )
 }

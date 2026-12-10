@@ -25,23 +25,39 @@ export function skyDirection(ra: number, dec: number) {
   return new Vector3(Math.cos(delta) * Math.cos(alpha), Math.sin(delta), -Math.cos(delta) * Math.sin(alpha))
 }
 
-export function imagePlane(wcs: ImageWcs, distance: number) {
+export function skyCoordinates(direction: Vector3) {
+  return {
+    ra: MathUtils.euclideanModulo(MathUtils.radToDeg(Math.atan2(-direction.z, direction.x)), 360),
+    dec: MathUtils.radToDeg(Math.atan2(direction.y, Math.hypot(direction.x, direction.z))),
+  }
+}
+
+function imageProjection(wcs: ImageWcs) {
   const [ra, dec] = wcs.sky
   const center = skyDirection(ra, dec)
   const east = skyDirection(ra + 90, 0)
   const north = center.clone().cross(east)
-  const corner = (u: number, v: number) => {
+  return (u: number, v: number) => {
     // AVM uses one-based pixel centers from the bottom left. UVs run along pixel edges.
     const dx = u * wcs.dimension[0] + 0.5 - wcs.pixel[0]
     const dy = v * wcs.dimension[1] + 0.5 - wcs.pixel[1]
     const xi = MathUtils.degToRad(wcs.cd[0] * dx + wcs.cd[1] * dy)
     const eta = MathUtils.degToRad(wcs.cd[2] * dx + wcs.cd[3] * dy)
-    return center.clone().addScaledVector(east, xi).addScaledVector(north, eta).multiplyScalar(distance)
+    return center.clone().addScaledVector(east, xi).addScaledVector(north, eta)
   }
+}
+
+export function imageCenter(wcs: ImageWcs) {
+  return imageProjection(wcs)(0.5, 0.5).normalize()
+}
+
+export function imagePlane(wcs: ImageWcs, distance: number) {
+  const project = imageProjection(wcs)
+  const corner = (u: number, v: number) => project(u, v).multiplyScalar(distance)
   const corners = [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]
   const plane = new BufferGeometry()
     .setAttribute('position', new Float32BufferAttribute(corners.flatMap(point => point.toArray()), 3))
     .setAttribute('uv', new Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2))
     .setIndex([0, 1, 2, 0, 2, 3])
-  return { plane, corners, aim: corner(0.5, 0.5).normalize() }
+  return { plane, corners, aim: project(0.5, 0.5).normalize() }
 }

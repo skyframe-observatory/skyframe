@@ -62,7 +62,68 @@
       "published": "2026-09-16",
       "source": "https://www.lroc.im-ldi.com/images/1501",
       "credit": "NASA/GSFC/Intuitive Machines",
-      "alt": "A Lunar Reconnaissance Orbiter Camera image of McGetchin Crater."
+      "alt": "A Lunar Reconnaissance Orbiter Camera image of McGetchin Crater.",
+      "start": "2026-08-26T15:04:20Z",
+      "end": "2026-08-26T15:04:53Z",
+      "date": "2026-08-26T15:04:36.500Z",
+      "target": [
+        1.3536,
+        67.1765
+      ],
+      "observer": [
+        1.48,
+        68.22,
+        1830.94
+      ],
+      "altitude": 93.68,
+      "footprints": [
+        [
+          [
+            2.17,
+            66.9
+          ],
+          [
+            2.19,
+            67.08
+          ],
+          [
+            0.52,
+            67.27
+          ],
+          [
+            0.5,
+            67.1
+          ]
+        ],
+        [
+          [
+            2.19,
+            67.07
+          ],
+          [
+            2.21,
+            67.24
+          ],
+          [
+            0.54,
+            67.44
+          ],
+          [
+            0.52,
+            67.27
+          ]
+        ]
+      ],
+      "observationLinks": [
+        {
+          "id": "M1542395927L",
+          "url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-2-EDR-V1.0/M1542395927LE"
+        },
+        {
+          "id": "M1542395927R",
+          "url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-2-EDR-V1.0/M1542395927RE"
+        }
+      ]
     },
     {
       "title": "Falcon 9 impact site",
@@ -70,7 +131,46 @@
       "published": "2026-08-18",
       "source": "https://www.lroc.im-ldi.com/images/1499",
       "credit": "NASA/GSFC/Intuitive Machines",
-      "alt": "A Lunar Reconnaissance Orbiter Camera image of Falcon 9 impact site."
+      "alt": "A Lunar Reconnaissance Orbiter Camera image of Falcon 9 impact site.",
+      "start": "2026-08-11T12:41:10Z",
+      "end": "2026-08-11T12:41:42Z",
+      "date": "2026-08-11T12:41:26.000Z",
+      "target": [
+        19.4759,
+        266.7138
+      ],
+      "observer": [
+        19.47,
+        266.82,
+        1828.25
+      ],
+      "altitude": 91,
+      "footprints": [
+        [
+          [
+            20.27,
+            266.51
+          ],
+          [
+            20.29,
+            266.66
+          ],
+          [
+            18.66,
+            266.89
+          ],
+          [
+            18.64,
+            266.73
+          ]
+        ]
+      ],
+      "observationLinks": [
+        {
+          "id": "M1541091337R",
+          "url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-2-EDR-V1.0/M1541091337RE"
+        }
+      ]
     }
   ]
 }

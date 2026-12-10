@@ -7,7 +7,7 @@ import { planetIds, planets } from './planets'
 
 function path(points: Vector3[], color: string) {
   const geometry = new BufferGeometry().setFromPoints(points)
-  const material = new LineBasicMaterial({ color, transparent: true, opacity: 0.82, depthWrite: false, toneMapped: false })
+  const material = new LineBasicMaterial({ color, transparent: true, opacity: 0.48, depthWrite: false, toneMapped: false })
   return new Line(geometry, material)
 }
 

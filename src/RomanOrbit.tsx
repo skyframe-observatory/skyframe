@@ -29,7 +29,7 @@ export default function RomanOrbit({ position, showPath, marker, modelReady }: {
 }) {
   const line = useMemo(() => {
     const geometry = new BufferGeometry().setFromPoints(path)
-    const material = new LineDashedMaterial({ color: sceneColors.roman, dashSize: 3.2, gapSize: 1.4, toneMapped: false })
+    const material = new LineDashedMaterial({ color: sceneColors.roman, dashSize: 3.2, gapSize: 1.4, transparent: true, opacity: 0.56, depthWrite: false, toneMapped: false })
     const result = new Line(geometry, material)
     result.computeLineDistances()
     return result

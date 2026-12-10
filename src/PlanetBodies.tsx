@@ -1,15 +1,19 @@
 import { useLoader } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
-import { DoubleSide, MeshBasicMaterial, RingGeometry, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
+import { DoubleSide, MeshBasicMaterial, RingGeometry, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import { planetIds, planetRadius, planets } from './planets'
 import type { PlanetId } from './planets'
 import SceneMarker from './SceneMarker'
+import { useCloseView } from './useCloseView'
 import type { SolarSystemState } from './solarSystem'
 
-function PlanetSurface({ id, light }: { id: PlanetId; light: Vector3 }) {
-  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'planets/' + planets[id].map + '.jpg')
+function PlanetSurface({ id, light, detailed = false }: { id: PlanetId; light: Vector3; detailed?: boolean }) {
+  const directory = import.meta.env.BASE_URL + 'planets/'
+  const file = planets[id].map
+  const map = useLoader(TextureLoader, directory + (detailed ? 'hd-' + file + '.webp' : file + '.jpg'))
   map.colorSpace = SRGBColorSpace
+  map.wrapS = RepeatWrapping
   const sunlight = useMemo(() => ({ value: new Vector3() }), [])
   sunlight.value.copy(light)
   const material = useMemo(() => {
@@ -31,8 +35,9 @@ function PlanetSurface({ id, light }: { id: PlanetId; light: Vector3 }) {
   return <primitive object={material} attach="material" />
 }
 
-function SaturnRings() {
-  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'planets/saturn_ring_alpha.png')
+function SaturnRings({ detailed = false }: { detailed?: boolean }) {
+  const file = detailed ? 'hd-saturn_ring_alpha.webp' : 'saturn_ring_alpha.png'
+  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'planets/' + file)
   map.colorSpace = SRGBColorSpace
   const geometry = useMemo(() => {
     const inner = 1.24
@@ -54,6 +59,28 @@ function SaturnRings() {
   )
 }
 
+function PlanetGlobe({ id, system }: { id: PlanetId; system: SolarSystemState }) {
+  const { position, rotation } = system.planets[id]
+  const radius = planetRadius(id)
+  const detailed = useCloseView(position, radius)
+  const light = system.sun.clone().sub(position).normalize().applyQuaternion(rotation.clone().invert())
+  return (
+    <group position={position} quaternion={rotation} scale={radius}>
+      <mesh scale={[1, planets[id].polarKm / planets[id].km, 1]}>
+        <sphereGeometry args={[1, 96, 64]} />
+        <Suspense fallback={<meshBasicMaterial color={planets[id].color} />}>
+          <Suspense fallback={<PlanetSurface id={id} light={light} />}>
+            <PlanetSurface id={id} light={light} detailed={detailed} />
+          </Suspense>
+        </Suspense>
+      </mesh>
+      {id === 'saturn' && <Suspense fallback={null}>
+        <Suspense fallback={<SaturnRings />}><SaturnRings detailed={detailed} /></Suspense>
+      </Suspense>}
+    </group>
+  )
+}
+
 export type PlanetMarkers = Record<PlanetId, RefObject<HTMLDivElement | null>>
 
 export default function PlanetBodies({ system, markers, showMarkers }: {
@@ -62,20 +89,11 @@ export default function PlanetBodies({ system, markers, showMarkers }: {
   return (
     <>
       {planetIds.map((id, index) => {
-        const { position, rotation } = system.planets[id]
+        const { position } = system.planets[id]
         const radius = planetRadius(id)
-        const light = system.sun.clone().sub(position).normalize().applyQuaternion(rotation.clone().invert())
         return (
           <group key={id}>
-            <group position={position} quaternion={rotation} scale={radius}>
-              <mesh scale={[1, planets[id].polarKm / planets[id].km, 1]}>
-                <sphereGeometry args={[1, 56, 36]} />
-                <Suspense fallback={<meshBasicMaterial color={planets[id].color} />}>
-                  <PlanetSurface id={id} light={light} />
-                </Suspense>
-              </mesh>
-              {id === 'saturn' && <Suspense fallback={null}><SaturnRings /></Suspense>}
-            </group>
+            <PlanetGlobe id={id} system={system} />
             {showMarkers && <SceneMarker anchor={markers[id]} position={position} minDistance={12}
               fadeWorldSize={radius * 2} avoid={[system.sun, ...planetIds.slice(0, index).map(earlier => system.planets[earlier].position)]} />}
           </group>

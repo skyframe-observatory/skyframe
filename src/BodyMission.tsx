@@ -5,10 +5,13 @@ import { formatDistance } from './observation'
 
 import { isPlanetId, planetFactsSource, planets } from './planets'
 import type { PlanetId } from './planets'
+import PlanetCloseups from './PlanetCloseups'
+import { sceneColors } from './sceneColors'
 
 export type BodyId = 'earth' | 'moon' | 'sun' | PlanetId
 export type EarthPhoto = typeof photos.earth[number]
-type Photo = EarthPhoto | typeof photos.sun[number] | typeof photos.moon[number]
+export type MoonPhoto = typeof photos.moon[number]
+type Photo = EarthPhoto | typeof photos.sun[number] | MoonPhoto
 
 const bodyNames = { earth: 'Earth', moon: 'Moon', sun: 'Sun' } as const
 export function bodyName(id: BodyId) { return isPlanetId(id) ? planets[id].name : bodyNames[id] }
@@ -80,12 +83,32 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
   )
 }
 
-export default function BodyMission({ body, heading, onBack, onView, onEarthPhoto }: {
+export function LunarPhoto({ photo }: { photo: MoonPhoto }) {
+  return <>
+    <figure>
+      <img src={asset(photo.file)} alt={photo.alt} />
+      <figcaption>{photo.credit}</figcaption>
+    </figure>
+    <p>The white outline shows the original LROC observation footprint. The published photo is a crop within that area.</p>
+    <details>
+      <summary>Capture details</summary>
+      <dl>
+        <div><dt>Start</dt><dd>{photoTime(photo.start)}</dd></div>
+        <div><dt>End</dt><dd>{photoTime(photo.end)}</dd></div>
+        <div><dt>Orbiter altitude</dt><dd>{photo.altitude} km</dd></div>
+      </dl>
+    </details>
+    <div className="sources"><a href={photo.source}>Published image</a>{photo.observationLinks.map(link => <a key={link.id} href={link.url}>{link.id}</a>)}</div>
+  </>
+}
+
+export default function BodyMission({ body, heading, onBack, onInspect, onEarthPhoto, onMoonPhoto }: {
   body: BodyId
   heading: RefObject<HTMLHeadingElement | null>
   onBack: () => void
-  onView: () => void
+  onInspect: () => void
   onEarthPhoto: (photo: EarthPhoto) => void
+  onMoonPhoto: (photo: MoonPhoto) => void
 }) {
   const [selected, setSelected] = useState<Photo | null>(null)
   if (isPlanetId(body)) {
@@ -93,18 +116,32 @@ export default function BodyMission({ body, heading, onBack, onView, onEarthPhot
     return <>
       <button className="quiet back" onClick={onBack}>All missions</button>
       <p className="eyebrow">{planet.kind}</p>
-      <h1 ref={heading} tabIndex={-1}>{planet.name}</h1>
+      <h1 ref={heading} tabIndex={-1} style={{ color: planet.color }}>{planet.name}</h1>
       <p>{planet.fact}</p>
-      <button className="quiet" onClick={onView}>View {planet.name}</button>
+      <button className="quiet" onClick={onInspect}>Inspect {planet.name}</button>
       <details open><summary>Facts</summary><dl>
         <div><dt>Equatorial radius</dt><dd>{planet.km.toLocaleString('en-US')} km</dd></div>
         <div><dt>Orbital period</dt><dd>{planet.period < 1000 ? planet.period.toLocaleString('en-US') + ' Earth days' : (planet.period / 365.25).toFixed(1) + ' Earth years'}</dd></div>
       </dl>
-      {body === 'pluto' && <p className="muted">Dark gaps in the New Horizons map are areas without image coverage.</p>}
+      {body === 'pluto' && <p className="muted">The map is sharpest on the hemisphere New Horizons photographed at closest approach. Areas with limited coverage are filled in.</p>}
       <p className="sources"><a href={planetFactsSource(body)}>NASA facts and images</a></p></details>
-      <p className="sources">{body === 'pluto' ? (
-        <a href="https://science.nasa.gov/resource/pluto-global-color-map/">New Horizons map (NASA/JHUAPL/SwRI)</a>
-      ) : <><a href="https://www.solarsystemscope.com/textures/">Planet textures (Solar System Scope)</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></>}</p>
+      <PlanetCloseups body={body} />
+      <p className="sources">
+        {body === 'pluto' || body === 'uranus' ? <>
+          <a href="https://github.com/CelestiaProject/CelestiaContent#readme">
+            {body === 'pluto' ? 'Pluto composite by Askaniy Anpilogov (Celestia)' : 'Uranus composite by Askaniy Anpilogov, NASA/JPL-Caltech, Bjorn Jonsson, and Simon et al. (Celestia)'}
+          </a>
+          <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
+        </> : body === 'neptune' ? <>
+          <a href="https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/neptune.jpg.license">Neptune mosaic by ItzImcool and NASA/JPL (Celestia)</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </> : <>
+          <a href="https://www.solarsystemscope.com/textures/">Planet textures by Solar System Scope</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </>}
+        <span>Textures resized and compressed for SkyFrame.</span>
+      </p>
+      {body === 'neptune' && <p className="muted">The map includes reconstructed detail in the north.</p>}
     </>
   }
   const mission = missions[body]
@@ -112,9 +149,9 @@ export default function BodyMission({ body, heading, onBack, onView, onEarthPhot
     <>
       <button className="quiet back" onClick={onBack}>All missions</button>
       <p className="eyebrow">{mission.kind}</p>
-      <h1 ref={heading} tabIndex={-1}>{bodyNames[body]}</h1>
+      <h1 ref={heading} tabIndex={-1} style={{ color: sceneColors[body] }}>{bodyNames[body]}</h1>
       <p>{mission.description}</p>
-      <button className="quiet" onClick={onView}>View {bodyNames[body]}</button>
+      <button className="quiet" onClick={onInspect}>Inspect {bodyNames[body]}</button>
       <details>
         <summary>Facts</summary>
         <dl>{mission.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
@@ -124,11 +161,11 @@ export default function BodyMission({ body, heading, onBack, onView, onEarthPhot
       <div className="featured-list">
         {(photos[body] as Photo[]).map(photo => (
           <button key={photo.file} className="featured" aria-pressed={selected === photo || undefined}
-            onClick={() => 'position' in photo ? onEarthPhoto(photo) : setSelected(photo)}>
+            onClick={() => 'position' in photo ? onEarthPhoto(photo) : 'footprints' in photo ? onMoonPhoto(photo) : setSelected(photo)}>
             <img src={asset(photo.file)} alt="" loading="lazy" />
             <span><strong>{photo.title}</strong>
-              <small>{'date' in photo ? photoTime(photo.date) : 'Published ' + photo.published}</small>
-              {'position' in photo && <small>Replay spacecraft viewpoint</small>}
+              <small>{photoTime(photo.date)}</small>
+              {('position' in photo || 'footprints' in photo) && <small>Replay spacecraft viewpoint</small>}
             </span>
           </button>
         ))}
@@ -142,7 +179,20 @@ export default function BodyMission({ body, heading, onBack, onView, onEarthPhot
           </figcaption>
         </figure>
       )}
-      <p className="sources"><a href={mission.archive}>Browse the official image archive</a></p>
+      {body === 'earth' && <PlanetCloseups body="earth" />}
+      <p className="sources">
+        <a href={mission.archive}>Browse the official image archive</a>
+        {body === 'sun' && <>
+          <a href="https://www.solarsystemscope.com/textures/">Illustrative solar texture by Solar System Scope, compressed for SkyFrame</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </>}
+        {body === 'moon' && <a href="https://svs.gsfc.nasa.gov/4720/">Moon color and elevation from NASA SVS</a>}
+        {body === 'earth' && <>
+          <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">NASA Earth surface</a>
+          <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">NASA cloud composite</a>
+          <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA night lights</a>
+        </>}
+      </p>
     </>
   )
 }

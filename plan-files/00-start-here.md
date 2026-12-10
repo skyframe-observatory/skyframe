@@ -21,7 +21,7 @@ Target desktop Chrome for the first release. Defer mobile optimization, touch-sp
 3. [Build the image browser](04-image-browser.md).
 4. [Replay an observation](05-observation-replay.md) and [align the image with the sky](06-sky-footprint.md).
 5. [Explain the image in the details panel](07-image-details.md) and [explore the exposures behind a mosaic](10-mosaic-exposures.md).
-6. [Evaluate hosting and image performance](15-hosting-and-image-performance.md), then [expand the catalog and verify a release](08-release-and-expansion.md).
+6. [Evaluate hosting and image performance](15-hosting-and-image-performance.md), [test a GitHub Pages preview](17-github-pages-deployment.md), then [expand the catalog and verify a release](08-release-and-expansion.md).
 
 Record your choices in [the product decisions story](09-product-decisions.md).
 

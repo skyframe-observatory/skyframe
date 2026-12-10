@@ -1,12 +1,14 @@
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
-  BufferGeometry, DoubleSide, Float32BufferAttribute, LineBasicMaterial, LineLoop,
-  MathUtils, PerspectiveCamera, Quaternion, SRGBColorSpace, Spherical, TextureLoader, Vector3,
+  BackSide, BufferGeometry, DoubleSide, LineBasicMaterial, LineLoop,
+  MathUtils, PerspectiveCamera, Quaternion, RepeatWrapping, SRGBColorSpace, Spherical, TextureLoader, Vector3,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import type { RefObject } from 'react'
 import RomanOrbit, { romanOverview } from './RomanOrbit'
+import LunarFootprint, { lunarReplayGeometry } from './LunarFootprint'
+import type { MoonPhoto } from './BodyMission'
 import type { Observation, Visit } from './observation'
 import { frameBodies, geocentricScenePosition, imagePlane, skyDirection } from './skyGeometry'
 import SceneMarker from './SceneMarker'
@@ -17,14 +19,17 @@ import type { PlanetMarkers } from './PlanetBodies'
 import { isPlanetId, planetExtent } from './planets'
 import type { PlanetId } from './planets'
 import NaturalOrbits from './NaturalOrbits'
-import { au, moonRadius, solarSystemAt, sunRadius } from './solarSystem'
+import { au, moonRadius, sunRadius } from './solarSystem'
 import type { SolarSystemState } from './solarSystem'
 
 export type ViewAction = 'left' | 'right' | 'up' | 'down' | 'zoom-in' | 'zoom-out' | 'reset' | 'wide' | 'moon' | 'solar' | 'inspect-roman' | 'inspect-moon' | 'inspect-sun' | 'system' | `planet-${PlanetId}`
+export type CameraCommand = { action: ViewAction; closest?: boolean }
+
 type Props = {
   observation: Observation | null
   originVisit: Visit | null
   earthPhotoPosition: number[] | null
+  lunarPhoto: MoonPhoto | null
   selectedVisit: Visit | null
   currentRoman: number[] | null
   trackRoman: boolean
@@ -34,12 +39,13 @@ type Props = {
   bodyMarkers: { earth: RefObject<HTMLDivElement | null>; moon: RefObject<HTMLDivElement | null>; sun: RefObject<HTMLDivElement | null> }
   planetMarkers: PlanetMarkers
   date: Date
+  bodies: SolarSystemState
   slewing: boolean
-  command: { action: ViewAction } | null
+  command: CameraCommand | null
   onArrive: () => void
   onFrame: () => void
 }
-type CameraProps = Pick<Props, 'slewing' | 'command' | 'onArrive'> & { origin: Vector3 | null; aim: Vector3 | null; bodies: SolarSystemState; roman: Vector3 | null; initialFov: number }
+type CameraProps = Pick<Props, 'slewing' | 'command' | 'onArrive'> & { origin: Vector3 | null; aim: Vector3 | null; bodies: SolarSystemState; roman: Vector3 | null; initialFov: number; orbitRadius: number }
 
 const earthCenter = new Vector3()
 
@@ -48,6 +54,8 @@ function earthHome(sun: Vector3) {
 }
 const radius = 0.02
 const skyFov = 3.8
+const minReplayFov = 0.045
+const maxReplayFov = 38
 const maxEarthDistance = 85000
 const maxSystemDistance = 9_500_000
 
@@ -57,9 +65,12 @@ function systemOverview(sun: Vector3, aspect: number, fov: number) {
   return sun.clone().addScaledVector(skyDirection(270, 66.56), 1.13 * 50 * au / Math.sin(limit))
 }
 const earthDragSpeed = 0.24
+// Replays look through the orbit pivot at a distant target, so the background moves
+// opposite to a globe's near surface. Reverse orbit input to keep screen motion consistent.
+const replayDragSpeed = (fov: number) => -fov / 420
 const duration = 1.95
 
-function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, onArrive }: CameraProps) {
+function CameraRig({ origin, aim, bodies, roman, initialFov, orbitRadius, slewing, command, onArrive }: CameraProps) {
   const { camera, gl } = useThree()
   const view = camera as PerspectiveCamera
   const controls = useMemo(() => new OrbitControls(view), [view])
@@ -76,7 +87,7 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, o
   const trackedBody = useRef<'roman' | 'moon' | 'sun' | PlanetId | null>(null)
   const trackingOffset = useMemo(() => new Vector3(), [])
   useLayoutEffect(() => { system.current = bodies; romanPosition.current = roman }, [bodies, roman])
-  const destination = useMemo(() => origin && aim ? origin.clone().addScaledVector(aim, -radius) : null, [origin, aim])
+  const destination = useMemo(() => origin && aim ? origin.clone().addScaledVector(aim, -orbitRadius) : null, [origin, aim, orbitRadius])
   const replay = origin !== null
 
   useEffect(() => {
@@ -91,7 +102,7 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, o
       event.preventDefault()
       const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1)
       const factor = Math.exp(MathUtils.clamp(pixels, -135, 135) * 0.00075)
-      zoomGoal.current = MathUtils.clamp(zoomGoal.current * factor, 0.45, 38)
+      zoomGoal.current = MathUtils.clamp(zoomGoal.current * factor, minReplayFov, maxReplayFov)
     }
     canvas.addEventListener('wheel', zoomSky, { passive: false })
     return () => {
@@ -111,8 +122,8 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, o
     clearInertia()
     trackedBody.current = null
     controls.enableZoom = !replay
-    controls.minDistance = replay ? radius : 1.2
-    controls.maxDistance = replay ? radius : maxEarthDistance
+    controls.minDistance = replay ? orbitRadius : 1.2
+    controls.maxDistance = replay ? orbitRadius : maxEarthDistance
     view.near = 0.002
     controls.enabled = !slewing
     controls.target.copy(origin ?? new Vector3())
@@ -132,13 +143,13 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, o
     }
     view.fov = replay && !slewing ? initialFov : 39
     zoomGoal.current = view.fov
-    controls.rotateSpeed = replay ? view.fov / 420 : earthDragSpeed
+    controls.rotateSpeed = replay ? replayDragSpeed(view.fov) : earthDragSpeed
     view.updateProjectionMatrix()
-  }, [view, controls, origin, destination, replay, slewing, clearInertia, initialFov])
+  }, [view, controls, origin, destination, replay, slewing, clearInertia, initialFov, orbitRadius])
 
   useEffect(() => {
     if (!command || slewing) return
-    const { action } = command
+    const { action, closest = false } = command
     const candidate = action.startsWith('planet-') ? action.slice(7) : ''
     const planet = isPlanetId(candidate) ? candidate : null
     position.copy(view.position).sub(controls.target)
@@ -159,20 +170,20 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, o
         const direction = system.current.sun.clone().sub(target).normalize().applyAxisAngle(new Vector3(0, 1, 0), 0.5)
         direction.y += 0.15
         controls.target.copy(target)
-        view.position.copy(target).add(direction.setLength(planetExtent(planet) * 4.15))
+        view.position.copy(target).add(direction.setLength(closest ? controls.minDistance : planetExtent(planet) * 4.15))
       } else if (action === 'inspect-moon' || action === 'inspect-sun') {
         const isMoon = action === 'inspect-moon'
         const target = isMoon ? system.current.moon : system.current.sun
         const direction = isMoon ? system.current.sun.clone().sub(target) : target.clone().negate()
         direction.normalize().applyAxisAngle(new Vector3(0, 1, 0), 0.45)
         controls.target.copy(target)
-        view.position.copy(target).add(direction.setLength((isMoon ? moonRadius : sunRadius) * 4.5))
+        view.position.copy(target).add(direction.setLength(closest ? controls.minDistance : (isMoon ? moonRadius : sunRadius) * 4.5))
       } else if (action === 'inspect-roman' && current) {
         const sunward = system.current.sun.clone().sub(current).normalize()
         sunward.applyAxisAngle(new Vector3(0, 1, 0), 0.65)
         sunward.y += 0.24
         controls.target.copy(current)
-        view.position.copy(current).add(sunward.setLength(romanCloseDistance))
+        view.position.copy(current).add(sunward.setLength(closest ? controls.minDistance : romanCloseDistance))
       } else {
         const overview = action === 'wide' ? romanOverview(view.aspect, 39, current) : frameBodies(
           [earthCenter, action === 'moon' ? system.current.moon : system.current.sun], view.aspect, 39, action === 'moon' ? 1 : sunRadius,
@@ -189,19 +200,20 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, o
         controls.target.set(0, 0, 0)
       }
       view.position.copy(destination ?? earthHome(system.current.sun))
+      if (closest && !replay) view.position.setLength(controls.minDistance)
       view.fov = replay ? initialFov : 39
       zoomGoal.current = view.fov
     } else if (action === 'zoom-in' || action === 'zoom-out') {
       if (replay) {
         const factor = action === 'zoom-in' ? 1 / 1.12 : 1.12
-        zoomGoal.current = MathUtils.clamp(zoomGoal.current * factor, 0.45, 38)
+        zoomGoal.current = MathUtils.clamp(zoomGoal.current * factor, minReplayFov, maxReplayFov)
       } else {
         const factor = action === 'zoom-in' ? 0.77 : 1.3
         view.position.copy(position.setLength(MathUtils.clamp(position.length() * factor, controls.minDistance, controls.maxDistance))).add(controls.target)
       }
     } else {
       offset.setFromVector3(position)
-      const step = MathUtils.degToRad(view.fov / (replay ? 14 : 9))
+      const step = MathUtils.degToRad(view.fov / (replay ? -14 : 9))
       if (action === 'left' || action === 'right') offset.theta += action === 'left' ? step : -step
       if (action === 'up' || action === 'down') offset.phi += action === 'up' ? step : -step
       offset.makeSafe()
@@ -215,7 +227,7 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, o
     if (!slewing) {
       if (replay) {
         view.fov = controls.enableDamping ? MathUtils.damp(view.fov, zoomGoal.current, 18, dt) : zoomGoal.current
-        controls.rotateSpeed = view.fov / 420
+        controls.rotateSpeed = replayDragSpeed(view.fov)
         view.updateProjectionMatrix()
       }
       const tracked = trackedBody.current
@@ -258,36 +270,53 @@ function CameraRig({ origin, aim, bodies, roman, initialFov, slewing, command, o
   return null
 }
 
-function Stars() {
-  const geometry = useMemo(() => {
-    let seed = 734623
-    const random = () => {
-      seed = (1664525 * seed + 1013904223) >>> 0
-      return seed / 4294967296
-    }
-    const positions = [], colors = []
-    for (let i = 0; i < 15_000; i++) {
-      const y = random() * 2 - 1
-      const angle = random() * Math.PI * 2
-      const distance = 800 * Math.sqrt(1 - y * y)
-      positions.push(distance * Math.cos(angle), y * 800, distance * Math.sin(angle))
-      const light = 0.12 + 0.72 * random() ** 3
-      colors.push(light * 0.85, light * 0.92, light)
-    }
-    return new BufferGeometry()
-      .setAttribute('position', new Float32BufferAttribute(positions, 3))
-      .setAttribute('color', new Float32BufferAttribute(colors, 3))
-  }, [])
-  useEffect(() => () => geometry.dispose(), [geometry])
-  const points = useRef<import('three').Points>(null)
-  useFrame(({ camera }) => points.current?.position.copy(camera.position))
+function MilkyWay() {
+  const maxTextureSize = useThree(({ gl }) => gl.capabilities.maxTextureSize)
+  const resolution = maxTextureSize >= 8192 ? '8k' : '4k'
+  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'milky-way-' + resolution + '.webp')
+  const uniforms = useMemo(() => ({ skyMap: { value: map } }), [map])
+
+  useLayoutEffect(() => {
+    map.wrapS = RepeatWrapping
+    map.colorSpace = SRGBColorSpace
+    map.needsUpdate = true
+  }, [map])
+
   return (
-    <points ref={points} geometry={geometry} frustumCulled={false} renderOrder={-10}>
-      <pointsMaterial size={1.4} sizeAttenuation={false} vertexColors toneMapped={false} depthTest={false} depthWrite={false} />
-    </points>
+    <mesh frustumCulled={false} renderOrder={-10}>
+      <sphereGeometry args={[800, 32, 16]} />
+      <shaderMaterial
+        uniforms={uniforms} side={BackSide} toneMapped={false} depthTest={false} depthWrite={false}
+        vertexShader={`
+          varying vec3 skyDirection;
+          void main() {
+            skyDirection = position;
+            // Use the camera's rotation only. The sky has no scene-scale parallax.
+            gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0);
+          }
+        `}
+        fragmentShader={`
+          uniform sampler2D skyMap;
+          varying vec3 skyDirection;
+          void main() {
+            vec3 direction = normalize(skyDirection);
+            // Invert the scene's equatorial basis. NASA centers RA 0 and RA increases left.
+            float ra = atan(-direction.z, direction.x);
+            float dec = atan(direction.y, length(direction.xz));
+            vec2 uv = vec2(0.5 - ra / 6.28318530718, 0.5 + dec / 3.14159265359);
+            // Keep mipmap derivatives continuous across the RA 180-degree seam.
+            vec2 dx = dFdx(uv);
+            vec2 dy = dFdy(uv);
+            dx.x -= round(dx.x);
+            dy.x -= round(dy.x);
+            gl_FragColor = textureGrad(skyMap, uv, dx, dy);
+            #include <colorspace_fragment>
+          }
+        `}
+      />
+    </mesh>
   )
 }
-
 function ObservationImage({ observation, origin, geometry, selectedVisit, onFrame }: {
   observation: Observation; origin: Vector3; geometry: ReturnType<typeof imagePlane>; selectedVisit: Visit | null; onFrame: () => void
 }) {
@@ -318,17 +347,19 @@ function ObservationImage({ observation, origin, geometry, selectedVisit, onFram
   )
 }
 
-export default function SpaceView({ observation, originVisit, earthPhotoPosition, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, originVisit, earthPhotoPosition, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, slewing, command, onArrive, onFrame }: Props) {
   const [romanModelReady, setRomanModelReady] = useState(false)
-  const bodies = useMemo(() => solarSystemAt(date), [date])
   const roman = useMemo(() => currentRoman ? geocentricScenePosition(currentRoman) : null, [currentRoman])
   const geometry = useMemo(() => observation ? imagePlane(observation.wcs, 30) : null, [observation])
   useEffect(() => () => geometry?.plane.dispose(), [geometry])
   const origin = useMemo(() => originVisit ? geocentricScenePosition(originVisit.position) : null, [originVisit])
   const epic = useMemo(() => earthPhotoPosition ? geocentricScenePosition(earthPhotoPosition) : null, [earthPhotoPosition])
-  const aim = useMemo(() => epic ? epic.clone().normalize().negate() : selectedVisit ? skyDirection(selectedVisit.ra, selectedVisit.dec) : geometry?.aim ?? null, [epic, geometry, selectedVisit])
+  const lunar = useMemo(() => lunarPhoto ? lunarReplayGeometry(lunarPhoto, bodies) : null, [lunarPhoto, bodies])
+  const orbitRadius = lunar ? 0.00002 : radius
+  const aim = useMemo(() => lunar?.aim ?? (epic ? epic.clone().normalize().negate() : selectedVisit ? skyDirection(selectedVisit.ra, selectedVisit.dec) : geometry?.aim ?? null), [lunar, epic, geometry, selectedVisit])
   // CameraRig is offset from its target by radius. Place the EPIC target just ahead of the published observer.
-  const cameraOrigin = useMemo(() => epic && aim ? epic.clone().addScaledVector(aim, radius) : origin, [epic, aim, origin])
+  const observer = lunar?.observer ?? epic
+  const cameraOrigin = useMemo(() => observer && aim ? observer.clone().addScaledVector(aim, orbitRadius) : origin, [observer, aim, orbitRadius, origin])
   return (
     <Canvas
       camera={{ position: [0, 0, 3.75], far: 12_000_000, fov: 39 }}
@@ -338,21 +369,22 @@ export default function SpaceView({ observation, originVisit, earthPhotoPosition
       fallback={<p className="canvas-fallback">3D is unavailable. You can still explore the observation.</p>}
     >
       <color attach="background" args={['#070b15']} />
-      <Stars />
+      <Suspense fallback={null}><MilkyWay /></Suspense>
       <SolarBodies system={bodies} />
       <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} />
       {showNaturalPaths && <NaturalOrbits date={date} sun={bodies.sun} />}
       <SceneMarker position={earthCenter} anchor={bodyMarkers.earth} minDistance={12} />
       <SceneMarker position={bodies.moon} anchor={bodyMarkers.moon} maxDistance={950} fadeWorldSize={moonRadius * 2} />
       <SceneMarker position={bodies.sun} anchor={bodyMarkers.sun} fadeWorldSize={sunRadius * 2} />
-      {!observation && !epic && <RomanOrbit position={currentRoman} showPath={showRomanPath} marker={romanMarker} modelReady={romanModelReady} />}
+      {!observation && !observer && <RomanOrbit position={currentRoman} showPath={showRomanPath} marker={romanMarker} modelReady={romanModelReady} />}
       {trackRoman && roman && <Suspense fallback={null}><RomanModel position={roman} onReady={setRomanModelReady} /></Suspense>}
       {observation && origin && geometry && !slewing && (
         <Suspense fallback={null}>
           <ObservationImage observation={observation} origin={origin} geometry={geometry} selectedVisit={selectedVisit} onFrame={onFrame} />
         </Suspense>
       )}
-      <CameraRig origin={cameraOrigin} aim={aim} bodies={bodies} roman={roman} initialFov={epic ? 0.92 : skyFov} slewing={slewing} command={command} onArrive={onArrive} />
+      {lunar && !slewing && <LunarFootprint corners={lunar.corners} center={bodies.moon} />}
+      <CameraRig origin={cameraOrigin} aim={aim} bodies={bodies} roman={roman} initialFov={lunar?.fov ?? (epic ? 0.92 : skyFov)} orbitRadius={orbitRadius} slewing={slewing} command={command} onArrive={onArrive} />
     </Canvas>
   )
 }

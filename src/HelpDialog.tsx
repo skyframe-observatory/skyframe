@@ -1,0 +1,71 @@
+import { useRef, useState } from 'react'
+import { glossary, guide, units } from './helpContent'
+
+const pages = [
+  { id: 'guide', label: 'Site guide' },
+  { id: 'units', label: 'Units' },
+  { id: 'glossary', label: 'Abbreviations' },
+] as const
+
+export default function HelpDialog() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const content = useRef<HTMLDivElement>(null)
+  const [page, setPage] = useState<typeof pages[number]['id']>('guide')
+  const [search, setSearch] = useState('')
+  const query = search.trim().toLocaleLowerCase()
+  const entries = (page === 'units' ? units : glossary).filter(entry =>
+    (entry.term + ' ' + entry.description).toLocaleLowerCase().includes(query),
+  )
+
+  return (
+    <>
+      <button type="button" className="quiet help-toggle" aria-haspopup="dialog" aria-controls="skyframe-help"
+        onClick={() => dialog.current?.showModal()}>Help</button>
+      <dialog ref={dialog} id="skyframe-help" className="help-dialog" aria-labelledby="skyframe-help-title">
+        <header className="help-header">
+          <h2 id="skyframe-help-title">SkyFrame Help</h2>
+          <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
+        </header>
+        <nav className="help-pages" aria-label="Help sections">
+          {pages.map(item => (
+            <button key={item.id} type="button" className="quiet" aria-pressed={page === item.id}
+              onClick={() => {
+                setPage(item.id)
+                setSearch('')
+                content.current?.scrollTo(0, 0)
+              }}>{item.label}</button>
+          ))}
+        </nav>
+        <div ref={content} className="help-content">
+          {page === 'guide' ? (
+            guide.map(section => (
+              <section key={section.title}>
+                <h3>{section.title}</h3>
+                {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              </section>
+            ))
+          ) : (
+            <>
+              <label className="help-search">
+                {page === 'units' ? 'Find a unit' : 'Find a term'}
+                <input type="search" value={search} onChange={event => setSearch(event.currentTarget.value)} />
+              </label>
+              {entries.length > 0 ? (
+                <dl className="help-definitions">
+                  {entries.map(entry => (
+                    <div key={entry.term}>
+                      <dt>{entry.term}</dt>
+                      <dd>{entry.description}
+                        {entry.source && <small><a href={entry.source.url} target="_blank" rel="noreferrer">{entry.source.label}</a></small>}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : <p role="status">No matching terms.</p>}
+            </>
+          )}
+        </div>
+      </dialog>
+    </>
+  )
+}
