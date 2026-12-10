@@ -17,6 +17,15 @@
       "caption": "The narrow-angle camera reveals a system of troughs radiating across the floor of Caloris Basin.",
       "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
       "source": "https://science.nasa.gov/photojournal/the-spider-radial-troughs-within-caloris/"
+    },
+    {
+      "id": "pia15611",
+      "title": "Debussy Crater at the limb",
+      "mission": "MESSENGER",
+      "alt": "Light-colored impact rays extend across Mercury's curved limb.",
+      "caption": "Light-colored impact rays extend across Mercury's curved limb.",
+      "credit": "NASA/Johns Hopkins APL/Carnegie Institution of Washington",
+      "source": "https://science.nasa.gov/photojournal/debussy-red-debussy-green-debussy-blue/"
     }
   ],
   "venus": [
@@ -37,6 +46,15 @@
       "caption": "These broad, flat volcanic domes probably formed from thick lava that spread slowly outward.",
       "credit": "NASA / JPL",
       "source": "https://science.nasa.gov/photojournal/venus-eistla-region/"
+    },
+    {
+      "id": "pia00107",
+      "title": "Sapas Mons",
+      "mission": "Magellan",
+      "alt": "This radar-derived perspective shows a broad volcano and its surrounding lava flows.",
+      "caption": "This radar-derived perspective shows a broad volcano and its surrounding lava flows.",
+      "credit": "NASA/JPL",
+      "source": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-sapas-mons/"
     }
   ],
   "earth": [
@@ -57,6 +75,15 @@
       "caption": "Ocean currents shaped sand from eroded coral reefs into dunes beneath these shallow waters.",
       "credit": "NASA / GSFC / METI / ERSDAC / JAROS and the U.S.–Japan ASTER Science Team",
       "source": "https://science.nasa.gov/photojournal/tarpum-bay-bahamas/"
+    },
+    {
+      "id": "himalayas-from-iss",
+      "title": "Alpenglow on the Himalayas",
+      "mission": "International Space Station",
+      "alt": "Golden light illuminates snow-covered Himalayan peaks.",
+      "caption": "An astronaut captured golden light on high mountain ridges as the valleys remained in shadow.",
+      "credit": "NASA/JSC",
+      "source": "https://science.nasa.gov/earth/earth-observatory/alpenglow-bathes-himalayan-peaks-in-gold/"
     }
   ],
   "mars": [
@@ -77,6 +104,15 @@
       "caption": "This orbital view shows the layered walls and wind-shaped floor of the crater explored by Opportunity.",
       "credit": "NASA / JPL-Caltech / University of Arizona",
       "source": "https://science.nasa.gov/photojournal/victoria-crater-at-meridiani-planum/"
+    },
+    {
+      "id": "hirise-avalanche",
+      "title": "An Avalanche on Mars",
+      "mission": "Mars Reconnaissance Orbiter",
+      "alt": "HiRISE caught falling material forming a cloud below a north-polar cliff on May 29, 2019.",
+      "caption": "HiRISE caught falling material forming a cloud below a north-polar cliff on May 29, 2019.",
+      "credit": "NASA/JPL-Caltech/University of Arizona",
+      "source": "https://science.nasa.gov/resource/hirise-catches-an-avalanche-on-mars/"
     }
   ],
   "jupiter": [
@@ -97,6 +133,15 @@
       "caption": "Juno's polar perspective reveals tightly packed cyclones and the intricately curled clouds between them.",
       "credit": "NASA / JPL-Caltech / SwRI / MSSS. Processing by Navaneeth Krishnan S (CC BY 3.0).",
       "source": "https://science.nasa.gov/photojournal/nasas-juno-views-northern-cyclones-on-jupiter/"
+    },
+    {
+      "id": "pia04866",
+      "title": "Cassini's Jupiter portrait",
+      "mission": "Cassini",
+      "alt": "The spacecraft combined narrow-angle views to show cloud belts, storms, and the full disk.",
+      "caption": "The spacecraft combined narrow-angle views to show cloud belts, storms, and the full disk.",
+      "credit": "NASA/JPL/Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/cassini-jupiter-portrait/"
     }
   ],
   "saturn": [
@@ -117,6 +162,15 @@
       "caption": "This false-color view emphasizes the clouds in and around Saturn's six-sided polar jet stream.",
       "credit": "NASA / JPL-Caltech / SSI / Hampton University",
       "source": "https://science.nasa.gov/photojournal/in-full-view-saturns-streaming-hexagon/"
+    },
+    {
+      "id": "pia00335",
+      "title": "Crescent Saturn and ring shadows",
+      "mission": "Voyager 1",
+      "alt": "Saturn and its rings cast shadows across one another in this departing view.",
+      "caption": "Saturn and its rings cast shadows across one another in this departing view.",
+      "credit": "NASA/JPL",
+      "source": "https://science.nasa.gov/photojournal/full-disk-color-image-of-crescent-saturn-with-rings-and-ring-shadows/"
     }
   ],
   "uranus": [
@@ -137,6 +191,15 @@
       "caption": "False color brings out a cloud that would be difficult to see in a true-color view.",
       "credit": "NASA / JPL",
       "source": "https://science.nasa.gov/photojournal/uranus-discrete-cloud/"
+    },
+    {
+      "id": "pia00143",
+      "title": "Voyager's last view of Uranus",
+      "mission": "Voyager 2",
+      "alt": "Uranus appears as a narrow blue-green crescent as Voyager departs.",
+      "caption": "Uranus appears as a narrow blue-green crescent as Voyager departs.",
+      "credit": "NASA/JPL",
+      "source": "https://science.nasa.gov/resource/uranus-final-image/"
     }
   ],
   "neptune": [
@@ -157,6 +220,15 @@
       "caption": "This late full-disk Voyager view captures the Great Dark Spot, its bright companion, and the fast-moving cloud nicknamed Scooter.",
       "credit": "NASA / JPL",
       "source": "https://science.nasa.gov/resource/neptune-full-disk-view/"
+    },
+    {
+      "id": "pia00048",
+      "title": "Neptune's Scooter clouds",
+      "mission": "Voyager 2",
+      "alt": "Bright and fast-moving cloud features accompany the Great Dark Spot.",
+      "caption": "Bright and fast-moving cloud features accompany the Great Dark Spot.",
+      "credit": "NASA/JPL",
+      "source": "https://science.nasa.gov/photojournal/neptune-great-dark-spot-and-scooter/"
     }
   ],
   "pluto": [
@@ -177,6 +249,15 @@
       "caption": "Huge blocks of water ice at the edge of the al-Idrisi mountains give way to the much smoother nitrogen-ice plain.",
       "credit": "NASA / Johns Hopkins APL / Southwest Research Institute",
       "source": "https://science.nasa.gov/photojournal/the-mountainous-shoreline-of-sputnik-planum/"
+    },
+    {
+      "id": "pia19710",
+      "title": "Icy mountains of Pluto",
+      "mission": "New Horizons",
+      "alt": "A close-up of water-ice peaks near Pluto's equator.",
+      "caption": "A close-up of water-ice peaks near Pluto's equator.",
+      "credit": "NASA/Johns Hopkins APL/SwRI",
+      "source": "https://science.nasa.gov/photojournal/the-icy-mountains-of-pluto/"
     }
   ]
 }

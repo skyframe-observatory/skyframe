@@ -19,6 +19,7 @@ export type Observation = {
   image: string; thumb?: string; source: string; wcs: ImageWcs; visits: readonly Visit[];
   filters: string; instrument: string; color?: string; credit: string;
   reference?: { start: string; position: number[]; id: string };
+  detectorPreview?: boolean;
 }
 
 const archive = 'https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets'
@@ -53,7 +54,7 @@ const romanObservations = [
 export const observations: Observation[] = [
   ...romanObservations,
   ...extraObservations.map(observation => ({
-    ...observation, telescope: observation.telescope === 'hubble' ? 'hubble' as const : 'webb' as const,
+    ...observation, telescope: observation.telescope as TelescopeId,
     image: asset('telescopes/' + observation.id + '.webp'),
     thumb: asset('telescopes/' + observation.id + '-thumb.webp'), visits: [],
   })),

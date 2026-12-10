@@ -53,6 +53,14 @@
       "source": "https://sdo.gsfc.nasa.gov/assets/img/browse/2026/12/09/20261209_235854_1024_0304.jpg",
       "alt": "An extreme ultraviolet full-disk image of the Sun.",
       "wavelength": "304 Å"
+    },
+    {
+      "title": "A magnetic filament erupts",
+      "file": "pia18167.webp",
+      "date": "2012-08-31",
+      "source": "https://science.nasa.gov/photojournal/magnificent-outburst/",
+      "alt": "A flare precedes the eruption of a long filament above the solar surface.",
+      "wavelength": "304 angstroms"
     }
   ],
   "moon": [

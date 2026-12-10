@@ -402,12 +402,12 @@ export default function SpaceView({ observation, observationPosition, otherTeles
   const geometry = useMemo(() => observation ? imagePlane(observation.wcs, 30) : null, [observation])
   useEffect(() => () => geometry?.plane.dispose(), [geometry])
   const origin = useMemo(() => observation ? geocentricScenePosition(observationPosition ?? [0, 0, 0]) : null, [observation, observationPosition])
-  const imageFov = observation && observation.telescope !== 'roman' && geometry
+  const imageFov = observation?.reference && geometry
     ? Math.max(0.05, MathUtils.radToDeg(Math.max(...geometry.corners.map(corner => geometry.aim.angleTo(corner)))) * 2.5)
     : skyFov
   const epic = useMemo(() => earthPhotoPosition ? geocentricScenePosition(earthPhotoPosition) : null, [earthPhotoPosition])
   const lunar = useMemo(() => lunarPhoto ? lunarReplayGeometry(lunarPhoto, bodies) : null, [lunarPhoto, bodies])
-  const archiveObserver = observation && observation.telescope !== 'roman' ? origin : null
+  const archiveObserver = observation?.reference ? origin : null
   const orbitRadius = lunar || archiveObserver ? 0.00002 : radius
   const aim = useMemo(() => lunar?.aim ?? (epic ? epic.clone().normalize().negate() : selectedVisit ? skyDirection(selectedVisit.ra, selectedVisit.dec) : geometry?.aim ?? null), [lunar, epic, geometry, selectedVisit])
   // CameraRig is offset from its target by radius. Place the EPIC target just ahead of the published observer.

@@ -244,5 +244,1283 @@
       ],
       "id": "jw02727-o002_t062_nircam_clear-f090w"
     }
+  },
+  {
+    "id": "heic0601a",
+    "telescope": "hubble",
+    "name": "Orion Nebula",
+    "window": "2004-10-12 to 2005-04-26 UTC (matching archive records)",
+    "program": "10246",
+    "description": "Visible and infrared observations trace stars and glowing gas in the Orion stellar nursery.",
+    "source": "https://www.astropix.org/image/esahubble/heic0601a",
+    "wcs": {
+      "dimension": [
+        18000.0,
+        18000.0
+      ],
+      "pixel": [
+        9000.0,
+        9000.0
+      ],
+      "sky": [
+        83.7905320053,
+        -5.41397796614
+      ],
+      "cd": [
+        -2.78028143237e-05,
+        -0.0,
+        -0.0,
+        2.78028143237e-05
+      ]
+    },
+    "filters": "Z, I, H-alpha, V, -, B",
+    "instrument": "ACS/WFC",
+    "credit": "NASA, ESA, M. Robberto ( Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+    "reference": {
+      "id": "j93k09nnq",
+      "start": "2005-04-06T04:26:25.187Z",
+      "position": [
+        6657.1530445,
+        1981.6753975,
+        -85.8641088
+      ]
+    }
+  },
+  {
+    "id": "heic0515a",
+    "telescope": "hubble",
+    "name": "Crab Nebula",
+    "window": "October 1999, January 2000, and December 2000 UTC",
+    "program": "8222",
+    "description": "The optical mosaic captures tangled debris left by a stellar explosion.",
+    "source": "https://www.astropix.org/image/esahubble/heic0515a",
+    "wcs": {
+      "dimension": [
+        3864.0,
+        3864.0
+      ],
+      "pixel": [
+        1933.0,
+        1933.0
+      ],
+      "sky": [
+        83.6355343,
+        22.0152411
+      ],
+      "cd": [
+        -2.76551527063e-05,
+        -0.0,
+        -0.0,
+        2.76381692778e-05
+      ]
+    },
+    "filters": "OIII, SII, OI",
+    "instrument": "WFPC2/PC",
+    "credit": "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",
+    "reference": {
+      "id": "hst_8222_03_wfpc2_pc_f631n_u5d103",
+      "start": "1999-10-24T15:25:13.614Z",
+      "position": [
+        -217.0427481,
+        6642.511084,
+        2089.7746888
+      ]
+    }
+  },
+  {
+    "id": "heic1808a",
+    "telescope": "hubble",
+    "name": "Lagoon Nebula",
+    "window": "2018-02-12 to 2018-02-14 UTC (matching archive records)",
+    "program": "15449",
+    "description": "Radiation from young stars illuminates the surrounding clouds of the Lagoon Nebula.",
+    "source": "https://www.astropix.org/image/esahubble/heic1808a",
+    "wcs": {
+      "dimension": [
+        4782.0,
+        6028.0
+      ],
+      "pixel": [
+        2391.5,
+        3014.0
+      ],
+      "sky": [
+        270.914268559,
+        -24.3804918109
+      ],
+      "cd": [
+        -7.84259326416497e-06,
+        7.875513237575513e-06,
+        7.875513237575513e-06,
+        7.84259326416497e-06
+      ]
+    },
+    "filters": "y, OIII, H-alpha, NII",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, STScI",
+    "reference": {
+      "id": "hst_15449_11_wfc3_uvis_f502n_idry11",
+      "start": "2018-02-12T18:06:48.660Z",
+      "position": [
+        -6548.3791959,
+        183.000177,
+        -2221.6465465
+      ]
+    }
+  },
+  {
+    "id": "2009-25f",
+    "telescope": "hubble",
+    "name": "Butterfly Nebula",
+    "window": "2009-07-27 UTC",
+    "program": "11504",
+    "description": "Expanding lobes surround a dying star in this planetary nebula.",
+    "source": "https://www.astropix.org/image/stsci/2009-25f",
+    "wcs": {
+      "dimension": [
+        3527.0,
+        4110.0
+      ],
+      "pixel": [
+        1764.5,
+        2056.0
+      ],
+      "sky": [
+        258.456751,
+        -37.1161973
+      ],
+      "cd": [
+        6.899336854663303e-06,
+        8.70483275780007e-06,
+        8.704796707901034e-06,
+        -6.899365427461197e-06
+      ]
+    },
+    "filters": "[O II], He II, [O III], Halpha, [N II], [S II]",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, and the Hubble SM4 ERO Team",
+    "reference": {
+      "id": "hst_11504_02_wfc3_uvis_f673n_iaco02",
+      "start": "2009-07-27T06:38:13.616Z",
+      "position": [
+        -6812.0007957,
+        -1105.5684171,
+        -726.7132279
+      ]
+    }
+  },
+  {
+    "id": "heic1608a",
+    "telescope": "hubble",
+    "name": "Bubble Nebula",
+    "window": "2016-02-24 to 2016-02-29 UTC (matching archive records)",
+    "program": "14471",
+    "description": "A massive star blows a bubble into the surrounding gas.",
+    "source": "https://www.astropix.org/image/esahubble/heic1608a",
+    "wcs": {
+      "dimension": [
+        7857.0,
+        7462.0
+      ],
+      "pixel": [
+        3928.5,
+        3731.0
+      ],
+      "sky": [
+        350.175386125,
+        61.1912206849
+      ],
+      "cd": [
+        -9.173278065437345e-06,
+        -6.0900968888075e-06,
+        -6.0900968888075e-06,
+        9.173278065437345e-06
+      ]
+    },
+    "filters": "N II, H-alpha, O III",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, Hubble Heritage Team",
+    "reference": {
+      "id": "hst_14471_02_wfc3_uvis_f656n_id3b02",
+      "start": "2016-02-24T03:28:23.747Z",
+      "position": [
+        1979.8127961,
+        -6620.6169475,
+        -321.9787794
+      ]
+    }
+  },
+  {
+    "id": "heic1007a",
+    "telescope": "hubble",
+    "name": "Mystic Mountain",
+    "window": "2010-02-01 to 2010-02-02 UTC (matching archive records)",
+    "program": "12050",
+    "description": "Newborn stars and jets shape a pillar of gas and dust in the Carina Nebula.",
+    "source": "https://www.astropix.org/image/esahubble/heic1007a",
+    "wcs": {
+      "dimension": [
+        2104.0,
+        1937.0
+      ],
+      "pixel": [
+        1053.0,
+        969.5
+      ],
+      "sky": [
+        161.0099338,
+        -59.5082083
+      ],
+      "cd": [
+        1.0635008869538127e-05,
+        -2.752369422955089e-06,
+        -2.7523806976589136e-06,
+        -1.0634965304861454e-05
+      ]
+    },
+    "filters": "Sii, H-alpha + Nii, Oiii",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI)",
+    "reference": {
+      "id": "hst_12050_11_wfc3_uvis_f673n_ibdz11",
+      "start": "2010-02-01T03:36:24.960Z",
+      "position": [
+        -4470.6408354,
+        4145.0847213,
+        3309.3553303
+      ]
+    }
+  },
+  {
+    "id": "heic1406a",
+    "telescope": "hubble",
+    "name": "Monkey Head Nebula",
+    "window": "2014-02-07 to 2014-02-24 UTC (matching archive records)",
+    "program": "13623",
+    "description": "Infrared light reveals stars embedded in the clouds of NGC 2174.",
+    "source": "https://www.astropix.org/image/esahubble/heic1406a",
+    "wcs": {
+      "dimension": [
+        1858.0,
+        1858.0
+      ],
+      "pixel": [
+        929.0,
+        929.0
+      ],
+      "sky": [
+        92.2911771762,
+        20.4590681203
+      ],
+      "cd": [
+        2.9214516092768654e-05,
+        2.0410664772301296e-05,
+        2.0410664772301296e-05,
+        -2.9214516092768654e-05
+      ]
+    },
+    "filters": "H, J, Y",
+    "instrument": "WFC3/IR",
+    "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)",
+    "reference": {
+      "id": "hst_13623_01_wfc3_ir_f105w_ichx01",
+      "start": "2014-02-07T06:02:04.606Z",
+      "position": [
+        5747.0891701,
+        3182.0617327,
+        -2214.3170018
+      ]
+    }
+  },
+  {
+    "id": "heic1520a",
+    "telescope": "hubble",
+    "name": "Veil Nebula",
+    "window": "2015-04-14 to 2015-04-17 UTC (matching archive records)",
+    "program": "14056",
+    "description": "Fine filaments trace the shock front of a supernova remnant.",
+    "source": "https://www.astropix.org/image/esahubble/heic1520a",
+    "wcs": {
+      "dimension": [
+        10681.0,
+        7121.0
+      ],
+      "pixel": [
+        5340.5,
+        3560.5
+      ],
+      "sky": [
+        311.427588625,
+        30.9649765181
+      ],
+      "cd": [
+        8.204950105123131e-06,
+        -7.4764076848636395e-06,
+        -7.4764076848636395e-06,
+        -8.204950105123131e-06
+      ]
+    },
+    "filters": "OIII, H-alpha, SII, V, I",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, Hubble Heritage Team",
+    "reference": {
+      "id": "hst_14056_01_wfc3_uvis_f555w_icsv01",
+      "start": "2015-04-14T20:45:14.005Z",
+      "position": [
+        -4857.984416,
+        -4850.1636796,
+        876.554437
+      ]
+    }
+  },
+  {
+    "id": "heic1907a",
+    "telescope": "hubble",
+    "name": "Southern Crab Nebula",
+    "window": "2019-03-11 to 2019-03-13 UTC (matching archive records)",
+    "program": "15677",
+    "description": "Nested hourglass shapes mark gas expelled from a binary star system.",
+    "source": "https://www.astropix.org/image/esahubble/heic1907a",
+    "wcs": {
+      "dimension": [
+        2100.0,
+        2460.0
+      ],
+      "pixel": [
+        1050.0,
+        1230.0
+      ],
+      "sky": [
+        212.967601826,
+        -51.4413667094
+      ],
+      "cd": [
+        -1.0549521983529686e-05,
+        -3.088893888183722e-06,
+        -3.088893888183722e-06,
+        1.0549521983529686e-05
+      ]
+    },
+    "filters": "H-alpha, N II, O III, S II",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, and STScI",
+    "reference": {
+      "id": "hst_15677_01_wfc3_uvis_f656n_idyh01",
+      "start": "2019-03-11T13:01:24.585Z",
+      "position": [
+        -6074.9498135,
+        3292.8432114,
+        288.7601069
+      ]
+    }
+  },
+  {
+    "id": "2013-13a",
+    "telescope": "hubble",
+    "name": "Ring Nebula",
+    "window": "2011-09-19 to 2011-09-25 UTC (matching archive records)",
+    "program": "12309",
+    "description": "A glowing ring surrounds the remnant of a dying star. This image also uses ground-based telescope data.",
+    "source": "https://www.astropix.org/image/stsci/2013-13a",
+    "wcs": {
+      "dimension": [
+        7000.0,
+        6500.0
+      ],
+      "pixel": [
+        3465.53442230595,
+        3339.55036230873
+      ],
+      "sky": [
+        283.39672894285,
+        33.02918183049
+      ],
+      "cd": [
+        -1.099466587558497e-05,
+        -9.523294984180606e-09,
+        -9.523294984180606e-09,
+        1.099466587558497e-05
+      ]
+    },
+    "filters": "He II, [O III], [N II]",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, C.R. O'Dell (Vanderbilt University), and D. Thompson (Large Binocular Telescope Observatory)",
+    "reference": {
+      "id": "ibh601050",
+      "start": "2011-09-19T03:10:48.173Z",
+      "position": [
+        -1914.0384126,
+        -6111.628337,
+        2660.4688687
+      ]
+    }
+  },
+  {
+    "id": "2022-035a",
+    "telescope": "webb",
+    "name": "Webb's First Deep Field",
+    "window": "2022-06-07 UTC",
+    "program": "2736",
+    "description": "This infrared field shows distant galaxies whose light is bent by a foreground galaxy cluster.",
+    "source": "https://www.astropix.org/image/stsci/2022-035a",
+    "wcs": {
+      "dimension": [
+        4537.0,
+        4630.0
+      ],
+      "pixel": [
+        3164.45080566,
+        3546.60713196
+      ],
+      "sky": [
+        110.785677941,
+        -73.4497732804
+      ],
+      "cd": [
+        -6.826740163210547e-06,
+        -4.774551885477377e-06,
+        -4.774551885477377e-06,
+        6.826740163210547e-06
+      ]
+    },
+    "filters": "900, 1500, 2000, 2770, 3560, 4440 microns",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+    "reference": {
+      "id": "jw02736-o001_t001_nircam_clear-f277w",
+      "start": "2022-06-07T00:35:04.285Z",
+      "position": [
+        224149.445017,
+        -1394282.7166497,
+        -911738.8694197
+      ]
+    }
+  },
+  {
+    "id": "2022-033b",
+    "telescope": "webb",
+    "name": "Southern Ring Nebula",
+    "window": "2022-06-03 UTC",
+    "program": "2733",
+    "description": "Infrared observations trace shells released by a dying star.",
+    "source": "https://www.astropix.org/image/stsci/2022-033b",
+    "wcs": {
+      "dimension": [
+        4833.0,
+        4501.0
+      ],
+      "pixel": [
+        2401.40007552582,
+        2371.89879593347
+      ],
+      "sky": [
+        151.7570552015,
+        -40.43643336052
+      ],
+      "cd": [
+        3.1206194724653478e-06,
+        7.72812768192077e-06,
+        7.72812768192077e-06,
+        -3.1206194724653478e-06
+      ]
+    },
+    "filters": "900, 1870, 2120, 3560, 4050, 4700 microns",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+    "reference": {
+      "id": "jw02733-o001_t001_nircam_clear-f212n",
+      "start": "2022-06-03T16:01:45.100Z",
+      "position": [
+        182438.2177898,
+        -1402946.1447857,
+        -872562.3212736
+      ]
+    }
+  },
+  {
+    "id": "2022-034a",
+    "telescope": "webb",
+    "name": "Stephan's Quintet",
+    "window": "2022-06-11 UTC",
+    "program": "2732",
+    "description": "A compact galaxy group reveals tidal debris and regions of star formation.",
+    "source": "https://www.astropix.org/image/stsci/2022-034a",
+    "wcs": {
+      "dimension": [
+        12654.0,
+        12132.0
+      ],
+      "pixel": [
+        6077.86560792786,
+        6000.62105317815
+      ],
+      "sky": [
+        338.99780427050644,
+        33.959096990697375
+      ],
+      "cd": [
+        -3.943810078949624e-06,
+        7.355298013756843e-06,
+        7.355298013756843e-06,
+        3.943810078949624e-06
+      ]
+    },
+    "filters": "900, 1500, 2000, 2770, 3560, 4440, 7770, 10000 microns",
+    "instrument": "NIRCam + MIRI",
+    "credit": "NASA, ESA, CSA, STScI, Webb ERO Production Team",
+    "reference": {
+      "id": "jw02732-o001_t001_nircam_clear-f090w",
+      "start": "2022-06-11T15:59:45.837Z",
+      "position": [
+        276360.5192893,
+        -1380991.5138662,
+        -960490.1912226
+      ]
+    }
+  },
+  {
+    "id": "2023-128a",
+    "telescope": "webb",
+    "name": "Rho Ophiuchi",
+    "window": "2023-03-07 to 2023-04-06 UTC (matching archive records)",
+    "program": "2739",
+    "description": "Infrared light reveals young stars and their outflows in a nearby stellar nursery.",
+    "source": "https://www.astropix.org/image/stsci/2023-128a",
+    "wcs": {
+      "dimension": [
+        12778.0,
+        11968.0
+      ],
+      "pixel": [
+        7029.63085445234,
+        3787.14403212984
+      ],
+      "sky": [
+        246.62731126043,
+        -24.38325107015
+      ],
+      "cd": [
+        1.1455310279036424e-06,
+        -4.3383713658134464e-06,
+        -4.3383713658134464e-06,
+        -1.1455310279036424e-06
+      ]
+    },
+    "filters": "1870, 2000, 3350, 4440, 4700 microns",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI, Klaus Pontoppidan and Alyssa Pagan (STScI)",
+    "reference": {
+      "id": "jw02739-o009_t007_nircam_clear-f187n",
+      "start": "2023-03-07T22:54:48.308Z",
+      "position": [
+        -1063926.0584979,
+        717493.4048274,
+        471294.2290525
+      ]
+    }
+  },
+  {
+    "id": "2023-101a",
+    "telescope": "webb",
+    "name": "NGC 346",
+    "window": "July 16, 2022 UTC (reference observation)",
+    "program": "1227",
+    "description": "Young stars illuminate a knot of gas in the Small Magellanic Cloud.",
+    "source": "https://www.astropix.org/image/stsci/2023-101a",
+    "wcs": {
+      "dimension": [
+        7884.0,
+        11451.0
+      ],
+      "pixel": [
+        3897.27403691253,
+        6267.92856030056
+      ],
+      "sky": [
+        14.77057810141,
+        -72.16910364881
+      ],
+      "cd": [
+        -8.638945567532349e-06,
+        8.254312844284534e-07,
+        8.254312844284534e-07,
+        8.638945567532349e-06
+      ]
+    },
+    "filters": "2000, 2770, 3350, 4440 microns",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, M. Meixner, G. DeMarchi, O. Jones, L. Lenkic, L. Chu, A. Pagan (STScI)",
+    "reference": {
+      "id": "jw01227-o002_t005_nircam_clear-f335m",
+      "start": "2022-07-16T08:34:07.149Z",
+      "position": [
+        464536.4762127,
+        -1298591.594045,
+        -1072803.7392455
+      ]
+    }
+  },
+  {
+    "id": "2024-119b",
+    "telescope": "webb",
+    "name": "Horsehead Nebula",
+    "window": "2023-01-30 UTC",
+    "program": "1192",
+    "description": "Mid-infrared light traces the narrow edge of a dark molecular cloud.",
+    "source": "https://www.astropix.org/image/stsci/2024-119b",
+    "wcs": {
+      "dimension": [
+        678.0,
+        1046.0
+      ],
+      "pixel": [
+        339.0,
+        523.0
+      ],
+      "sky": [
+        85.22388080088557,
+        -2.467653128945985
+      ],
+      "cd": [
+        1.1548001949352123e-05,
+        -2.8496354895629953e-05,
+        -2.8496354895629953e-05,
+        -1.1548001949352123e-05
+      ]
+    },
+    "filters": "5600, 7700, 10000, 11300, 12800, 15000, 18000, 21000, 25500 microns",
+    "instrument": "MIRI",
+    "credit": "ESA/Webb, NASA, CSA, K. Misselt (University of Arizona) and Abergel (IAS/University Paris-Saclay, CNRS)",
+    "reference": {
+      "id": "jw01192-o010_t002_miri_f560w",
+      "start": "2023-01-30T02:02:02.573Z",
+      "position": [
+        -491656.5189285,
+        1549891.0418778,
+        308328.0649905
+      ]
+    }
+  },
+  {
+    "id": "2022-052a",
+    "telescope": "webb",
+    "name": "Pillars of Creation",
+    "window": "2022-08-14 UTC",
+    "program": "2739",
+    "description": "Infrared light peers into the dust of the Eagle Nebula and reveals newly formed stars.",
+    "source": "https://www.astropix.org/image/stsci/2022-052a",
+    "wcs": {
+      "dimension": [
+        8423.0,
+        14589.0
+      ],
+      "pixel": [
+        4248.17530921143,
+        7300.92638900652
+      ],
+      "sky": [
+        274.72992785796,
+        -13.85173905846
+      ],
+      "cd": [
+        -8.326731557834467e-06,
+        3.729613521044482e-07,
+        3.729613521044482e-07,
+        8.326731557834467e-06
+      ]
+    },
+    "filters": "900, 1870, 2000, 3350, 4440, 4700 microns",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI, and Alyssa Pagan (STScI)",
+    "reference": {
+      "id": "jw02739-o001_t001_nircam_clear-f187n",
+      "start": "2022-08-14T08:33:45.296Z",
+      "position": [
+        703947.9646178,
+        -1255297.4617577,
+        -801779.4372261
+      ]
+    }
+  },
+  {
+    "id": "2023-505b",
+    "telescope": "webb",
+    "name": "Ring Nebula",
+    "window": "2022-07-04 to 2022-08-20 UTC (matching archive records)",
+    "program": "1558",
+    "description": "Mid-infrared light traces the shells around the central star of NGC 6720.",
+    "source": "https://www.astropix.org/image/stsci/2023-505b",
+    "wcs": {
+      "dimension": [
+        1257.0,
+        1015.0
+      ],
+      "pixel": [
+        628.5,
+        507.5
+      ],
+      "sky": [
+        283.39639957968876,
+        33.029010843598876
+      ],
+      "cd": [
+        2.1018841713935406e-05,
+        2.2603139944480145e-05,
+        2.2603139944480145e-05,
+        -2.1018841713935406e-05
+      ]
+    },
+    "filters": "5600, 7700, 10000, 11300, 12800, 15000, 18000, 21000, 25500 microns",
+    "instrument": "MIRI",
+    "credit": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",
+    "reference": {
+      "id": "jw01558-o001_t001_miri_f560w",
+      "start": "2022-08-20T16:36:54.833Z",
+      "position": [
+        787295.8833543,
+        -1205458.3995372,
+        -690029.4480028
+      ]
+    }
+  },
+  {
+    "id": "2023-149a",
+    "telescope": "webb",
+    "name": "Cassiopeia A",
+    "window": "2022-11-05 UTC",
+    "program": "1947",
+    "description": "Near-infrared light reveals debris and fine structures in a supernova remnant.",
+    "source": "https://www.astropix.org/image/stsci/2023-149a",
+    "wcs": {
+      "dimension": [
+        11694.0,
+        13392.0
+      ],
+      "pixel": [
+        5808.21243906735,
+        6707.21328093398
+      ],
+      "sky": [
+        350.84989417695,
+        58.8150609894
+      ],
+      "cd": [
+        -7.717009911084808e-06,
+        3.963843877124685e-06,
+        3.963843877124685e-06,
+        7.717009911084808e-06
+      ]
+    },
+    "filters": "1620, 3560, 4440 microns",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, D. Milisavljevic(Purdue), A. Pagan (STScI)",
+    "reference": {
+      "id": "jw01947-o013_t001_nircam_f150w2-f162m",
+      "start": "2022-11-05T21:49:17.673Z",
+      "position": [
+        459215.1898413,
+        1193256.3834624,
+        658545.4040066
+      ]
+    }
+  },
+  {
+    "id": "2026-127a",
+    "telescope": "webb",
+    "name": "Lion Nebula",
+    "window": "2025-11-19 UTC",
+    "program": "9548",
+    "description": "Infrared observations trace structure within the Lion Nebula.",
+    "source": "https://www.astropix.org/image/stsci/2026-127a",
+    "wcs": {
+      "dimension": [
+        3505.0,
+        3505.0
+      ],
+      "pixel": [
+        2028.93,
+        1650.29
+      ],
+      "sky": [
+        112.2977521138,
+        20.9125529168
+      ],
+      "cd": [
+        8.534659042482959e-06,
+        -1.5018943230120285e-06,
+        -1.5012734363366676e-06,
+        -8.538188749963267e-06
+      ]
+    },
+    "filters": "F115W, F187N (Pa-alpha), F212N (H2), F335M, F1000W",
+    "instrument": "NIRCam + MIRI",
+    "credit": "Image: NASA, ESA, CSA, STScI; Image processing: A. Pagan (STScI)",
+    "reference": {
+      "id": "jw09548-o002_t001_nircam_clear-f187n",
+      "start": "2025-11-19T04:53:29.564Z",
+      "position": [
+        285597.0493871,
+        1574342.5208511,
+        441133.8643723
+      ]
+    }
+  },
+  {
+    "id": "2025-128b",
+    "telescope": "webb",
+    "name": "Bullet Cluster",
+    "window": "January 20, 2025 UTC (reference observation)",
+    "program": "4598",
+    "description": "Webb resolves galaxies behind a collision between galaxy clusters.",
+    "source": "https://www.astropix.org/image/stsci/2025-128b",
+    "wcs": {
+      "dimension": [
+        11235.0,
+        4714.0
+      ],
+      "pixel": [
+        5621.97220490254,
+        2379.90126332956
+      ],
+      "sky": [
+        104.61441603758,
+        -55.94836176568
+      ],
+      "cd": [
+        -8.339261850269626e-06,
+        2.4064398628549988e-06,
+        2.4064398628549988e-06,
+        8.339261850269626e-06
+      ]
+    },
+    "filters": "4440, 4100, 3560, 2770, 2000, 1500, 1150, 900 microns",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI, CXC; Science: James Jee (Yonsei University, UC Davis), Sangjun Cha (Yonsei University), Kyle Finner (Caltech/IPAC); Image Processing: Joseph DePasquale (STScI)",
+    "reference": {
+      "id": "jw04598-o001_t001_nircam_clear-f277w",
+      "start": "2025-01-20T05:14:02.700Z",
+      "position": [
+        -180063.3825268,
+        1596310.6726516,
+        386204.2503781
+      ]
+    }
+  },
+  {
+    "id": "roman-abell",
+    "telescope": "roman",
+    "name": "Abell 3128",
+    "window": "2026-10-26 to 2026-10-27 UTC (public visit log)",
+    "program": "1061",
+    "description": "Roman resolves galaxies and foreground stars across this galaxy cluster.",
+    "source": "https://www.stsci.edu/contents/media/images/01M8PR7VW15VN734N59F9GHHET",
+    "wcs": {
+      "dimension": [
+        31000.0,
+        21000.0
+      ],
+      "pixel": [
+        15501.92392665285,
+        10499.362564832925
+      ],
+      "sky": [
+        52.649679092104215,
+        -52.591604721498385
+      ],
+      "cd": [
+        -7.573802472459927e-06,
+        -2.924098705764482e-05,
+        -2.9246650317131086e-05,
+        7.57233589737409e-06
+      ]
+    },
+    "filters": "F062 F106 F146 F158 F213",
+    "instrument": "Wide Field Instrument",
+    "credit": "NASA, STScI, Caltech/IPAC; Image Processing: Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Joseph DePasquale (STScI), Dario Fadda (STScI), Vihang Mehta (Caltech/IPAC), Maxime Rizzo (NASA Goddard)",
+    "reference": {
+      "id": "0106101001001005001",
+      "start": "2026-10-27T00:39:44.750Z",
+      "position": [
+        1475706.6963473,
+        34169.3554205,
+        -58776.5014755
+      ]
+    }
+  },
+  {
+    "id": "roman-galactic-center",
+    "telescope": "roman",
+    "name": "Galactic Center",
+    "window": "2026-10-07 to 2026-10-20 UTC (public visit log)",
+    "program": "1054",
+    "description": "Infrared light reveals stars in the crowded central region of the Milky Way.",
+    "source": "https://www.stsci.edu/contents/media/images/01M8PYYY8JHFNCGTSHXPYW0YYF",
+    "wcs": {
+      "dimension": [
+        97501.0,
+        107819.0
+      ],
+      "pixel": [
+        91817.0,
+        95802.0
+      ],
+      "sky": [
+        269.012781144,
+        -28.4497401326
+      ],
+      "cd": [
+        1.50757470692e-05,
+        2.657750600817e-05,
+        2.657750600817e-05,
+        -1.50757470692e-05
+      ]
+    },
+    "filters": "F062 F106 F158 F184 F213",
+    "instrument": "Wide Field Instrument",
+    "credit": "NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard)",
+    "reference": {
+      "id": "0105403009001001001",
+      "start": "2026-10-08T00:32:08.916Z",
+      "position": [
+        1412296.0229129,
+        -247955.8947939,
+        -296035.7394866
+      ]
+    }
+  },
+  {
+    "id": "roman-orion",
+    "telescope": "roman",
+    "name": "Orion Nebula",
+    "window": "2026-10-08 to 2026-10-08 UTC (public visit log)",
+    "program": "1083",
+    "description": "Infrared imaging maps gas and young stars throughout this stellar nursery.",
+    "source": "https://www.stsci.edu/contents/media/images/01M8PTXZE1G93VD0VKC93WE705",
+    "wcs": {
+      "dimension": [
+        55320.0,
+        57844.0
+      ],
+      "pixel": [
+        42026.0,
+        7729.0
+      ],
+      "sky": [
+        83.1479857731,
+        -5.75880723219
+      ],
+      "cd": [
+        -2.647326714233e-05,
+        1.525805040363e-05,
+        1.525805040363e-05,
+        2.647326714233e-05
+      ]
+    },
+    "filters": "F062 F106 F146 F213",
+    "instrument": "Wide Field Instrument",
+    "credit": "NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard)",
+    "reference": {
+      "id": "0108303005001002008",
+      "start": "2026-10-08T11:53:23.642Z",
+      "position": [
+        1416646.0856115,
+        -243906.9029435,
+        -292299.0218174
+      ]
+    }
+  },
+  {
+    "id": "r0100801001001001001_0001_wfi16_f213",
+    "telescope": "roman",
+    "name": "Large Magellanic Cloud (WFI16, F213)",
+    "window": "2026-10-24 UTC",
+    "program": "1008",
+    "description": "A single infrared exposure from the Wide Field Instrument, shown in grayscale. The white frame approximates the detector footprint from the archive.",
+    "source": "https://mast.stsci.edu/api/latest/Download/file?uri=mast%3AROMAN%2Fproduct%2Fr0100801001001001001_0001_wfi16_f213_preview.png",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        80.57043473899999,
+        -69.50294210524999
+      ],
+      "cd": [
+        -0.018717949431985112,
+        0.12243450398165776,
+        0.12220822943574207,
+        0.01582149344858806
+      ]
+    },
+    "filters": "F213",
+    "instrument": "Wide Field Instrument / WFI16",
+    "credit": "NASA, STScI, MAST",
+    "detectorPreview": true,
+    "reference": {
+      "id": "r0100801001001001001_0001_wfi16_f213",
+      "start": "2026-10-24T06:00:10.244Z",
+      "position": [
+        1486367.1629437,
+        -21929.2515837,
+        -103303.285874
+      ]
+    }
+  },
+  {
+    "id": "r0100801001001001005_0001_wfi01_f213",
+    "telescope": "roman",
+    "name": "Large Magellanic Cloud (WFI01, F213)",
+    "window": "2026-10-24 UTC",
+    "program": "1008",
+    "description": "A single infrared exposure from the Wide Field Instrument, shown in grayscale. The white frame approximates the detector footprint from the archive.",
+    "source": "https://mast.stsci.edu/api/latest/Download/file?uri=mast%3AROMAN%2Fproduct%2Fr0100801001001001005_0001_wfi01_f213_preview.png",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        81.00833003175,
+        -69.74058011375
+      ],
+      "cd": [
+        -0.018109710496112263,
+        0.12134165941646559,
+        0.12381891062675633,
+        0.018443586143675438
+      ]
+    },
+    "filters": "F213",
+    "instrument": "Wide Field Instrument / WFI01",
+    "credit": "NASA, STScI, MAST",
+    "detectorPreview": true,
+    "reference": {
+      "id": "r0100801001001001005_0001_wfi01_f213",
+      "start": "2026-10-24T06:25:36.736Z",
+      "position": [
+        1486326.3313753,
+        -21583.8241234,
+        -103027.1384936
+      ]
+    }
+  },
+  {
+    "id": "r0104901001001001001_0001_wfi01_f062",
+    "telescope": "roman",
+    "name": "COSMOS Field (WFI01, F062)",
+    "window": "2026-10-24 UTC",
+    "program": "1049",
+    "description": "A single infrared exposure from the Wide Field Instrument, shown in grayscale. The white frame approximates the detector footprint from the archive.",
+    "source": "https://mast.stsci.edu/api/latest/Download/file?uri=mast%3AROMAN%2Fproduct%2Fr0104901001001001001_0001_wfi01_f062_preview.png",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        150.038734482,
+        2.20448837375
+      ],
+      "cd": [
+        -0.08819986142136438,
+        0.08661025772876627,
+        0.08880237770387563,
+        0.08699541437298146
+      ]
+    },
+    "filters": "F062",
+    "instrument": "Wide Field Instrument / WFI01",
+    "credit": "NASA, STScI, MAST",
+    "detectorPreview": true,
+    "reference": {
+      "id": "r0104901001001001001_0001_wfi01_f062",
+      "start": "2026-10-24T10:40:17.024Z",
+      "position": [
+        1485898.6715957,
+        -18117.0666646,
+        -100257.2820448
+      ]
+    }
+  },
+  {
+    "id": "r0104901001001001001_0001_wfi04_f062",
+    "telescope": "roman",
+    "name": "COSMOS Field (WFI04, F062)",
+    "window": "2026-10-24 UTC",
+    "program": "1049",
+    "description": "A single infrared exposure from the Wide Field Instrument, shown in grayscale. The white frame approximates the detector footprint from the archive.",
+    "source": "https://mast.stsci.edu/api/latest/Download/file?uri=mast%3AROMAN%2Fproduct%2Fr0104901001001001001_0001_wfi04_f062_preview.png",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        149.96165440425,
+        2.31901647225
+      ],
+      "cd": [
+        -0.08738557357123673,
+        0.08628174661480971,
+        0.08891671267107387,
+        0.08760312808005156
+      ]
+    },
+    "filters": "F062",
+    "instrument": "Wide Field Instrument / WFI04",
+    "credit": "NASA, STScI, MAST",
+    "detectorPreview": true,
+    "reference": {
+      "id": "r0104901001001001001_0001_wfi04_f062",
+      "start": "2026-10-24T10:40:17.024Z",
+      "position": [
+        1485898.6715957,
+        -18117.0666646,
+        -100257.2820448
+      ]
+    }
+  },
+  {
+    "id": "r0105401002001001001_0001_wfi01_f146",
+    "telescope": "roman",
+    "name": "Milky Way Center (WFI01, F146)",
+    "window": "2026-09-15 UTC",
+    "program": "1054",
+    "description": "A single infrared exposure from the Wide Field Instrument, shown in grayscale. The white frame approximates the detector footprint from the archive.",
+    "source": "https://mast.stsci.edu/api/latest/Download/file?uri=mast%3AROMAN%2Fproduct%2Fr0105401002001001001_0001_wfi01_f146_preview.png",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        268.54450282224997,
+        -28.680629200250003
+      ],
+      "cd": [
+        0.1078056654223099,
+        -0.06166491123447826,
+        -0.0634769409937285,
+        -0.10609669166640504
+      ]
+    },
+    "filters": "F146",
+    "instrument": "Wide Field Instrument / WFI01",
+    "credit": "NASA, STScI, MAST",
+    "detectorPreview": true,
+    "reference": {
+      "id": "r0105401002001001001_0001_wfi01_f146",
+      "start": "2026-09-15T22:08:36.885Z",
+      "position": [
+        1009253.2778485,
+        -324153.9653836,
+        -349985.485385
+      ]
+    }
+  },
+  {
+    "id": "r0106201001001001001_0001_wfi01_f062",
+    "telescope": "roman",
+    "name": "Euclid Deep Field South (WFI01, F062)",
+    "window": "2026-09-29 UTC",
+    "program": "1062",
+    "description": "A single infrared exposure from the Wide Field Instrument, shown in grayscale. The white frame approximates the detector footprint from the archive.",
+    "source": "https://mast.stsci.edu/api/latest/Download/file?uri=mast%3AROMAN%2Fproduct%2Fr0106201001001001001_0001_wfi01_f062_preview.png",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        58.620620588499996,
+        -49.362772443500006
+      ],
+      "cd": [
+        -0.07019818567105363,
+        0.10120678922353205,
+        0.10357391510656229,
+        0.06943252449468947
+      ]
+    },
+    "filters": "F062",
+    "instrument": "Wide Field Instrument / WFI01",
+    "credit": "NASA, STScI, MAST",
+    "detectorPreview": true,
+    "reference": {
+      "id": "r0106201001001001001_0001_wfi01_f062",
+      "start": "2026-09-29T02:31:31.838Z",
+      "position": [
+        1306940.8498508,
+        -308209.3376022,
+        -349205.1346192
+      ]
+    }
+  },
+  {
+    "id": "r0106201001001001001_0001_wfi12_f062",
+    "telescope": "roman",
+    "name": "Euclid Deep Field South (WFI12, F062)",
+    "window": "2026-09-29 UTC",
+    "program": "1062",
+    "description": "A single infrared exposure from the Wide Field Instrument, shown in grayscale. The white frame approximates the detector footprint from the archive.",
+    "source": "https://mast.stsci.edu/api/latest/Download/file?uri=mast%3AROMAN%2Fproduct%2Fr0106201001001001001_0001_wfi12_f062_preview.png",
+    "wcs": {
+      "dimension": [
+        1,
+        1
+      ],
+      "pixel": [
+        1,
+        1
+      ],
+      "sky": [
+        58.38662242,
+        -49.63069857475
+      ],
+      "cd": [
+        -0.06967464945251042,
+        0.09723477339451049,
+        0.10156812590580752,
+        0.06532052369977594
+      ]
+    },
+    "filters": "F062",
+    "instrument": "Wide Field Instrument / WFI12",
+    "credit": "NASA, STScI, MAST",
+    "detectorPreview": true,
+    "reference": {
+      "id": "r0106201001001001001_0001_wfi12_f062",
+      "start": "2026-09-29T02:31:31.838Z",
+      "position": [
+        1306940.8498508,
+        -308209.3376022,
+        -349205.1346192
+      ]
+    }
   }
 ]

@@ -246,6 +246,9 @@ function App() {
   const telescopePositions = { roman: currentPosition, ...otherTelescopes };
   const extraTelescope = preset === "inspect-hubble" ? "hubble" : preset === "inspect-webb" ? "webb" : null;
   const featuredTelescope = telescopes[selectedTelescope];
+  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 6, hubble: 6, webb: 6 });
+  const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
+  const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const featuredPosition = telescopePositions[selectedTelescope];
   const scale = useMemo(
     () => replay || lunarHistory ? null : overviewScale(preset, bodies, currentPosition),
@@ -1279,9 +1282,9 @@ function App() {
                   </a>
                 </small>
                 {selectedTelescope === "webb" && <p className="muted">The orbit path rotates with the Earth-Sun line to show Webb's motion around L2.</p>}
-                <p className="muted">Featured observations</p>
+                <p className="muted">Selected observations</p>
                 <div className="featured-list">
-                  {observations.filter(item => item.telescope === selectedTelescope).map((item) => (
+                  {telescopePhotos.slice(0, telescopePhotoLimit).map((item) => (
                     <button
                       key={item.id}
                       className="featured"
@@ -1295,6 +1298,13 @@ function App() {
                     </button>
                   ))}
                 </div>
+                {telescopePhotoLimit < telescopePhotos.length && (
+                  <button className="quiet" onClick={() => setTelescopePhotoLimits(limits => ({
+                    ...limits, [selectedTelescope]: limits[selectedTelescope] + 6,
+                  }))}>
+                    Load more ({telescopePhotos.length - telescopePhotoLimit} remaining)
+                  </button>
+                )}
               </>
             ) : (
               <>
@@ -1397,7 +1407,9 @@ function App() {
                 )}
                 <details ref={technical}>
                   <summary>Technical details</summary>
-                  {observation.reference && <p className="muted">This release image combines exposures. The camera starts at the JPL spacecraft position for the listed archive exposure.</p>}
+                  {observation.reference && <p className="muted">{observation.detectorPreview
+                    ? "This is a single-detector archive preview. The camera starts at the spacecraft position for that exposure."
+                    : "The replay uses a matching archive observation and the JPL spacecraft position at that time. A composite can combine data collected at several times."}</p>}
                   <dl>
                     <div>
                       <dt>Observing window</dt>

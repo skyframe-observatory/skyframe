@@ -198,5 +198,15 @@
     "date": "2026-04-06",
     "credit": "NASA",
     "source": "https://images.nasa.gov/details/art002e009566"
+  },
+  {
+    "id": "tycho-central-peak",
+    "title": "Sunrise over Tycho's central peak",
+    "mission": "Lunar Reconnaissance Orbiter",
+    "alt": "Low sunlight illuminates the central mountain complex of Tycho crater.",
+    "caption": "Low sunlight illuminates the central mountain complex of Tycho crater.",
+    "credit": "NASA Goddard/Arizona State University",
+    "source": "https://science.nasa.gov/resource/tycho-craters-central-peak-on-the-moon/",
+    "date": "2011-06-10"
   }
 ]
