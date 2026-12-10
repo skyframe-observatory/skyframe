@@ -24,6 +24,8 @@ Give each planet an Earth-style mission overview with **Moons**, **Spacecraft**,
 - For replays, store image source, credit, camera or instrument, capture time, and the target body. Show the observer's position and use verified pointing or surface footprints where available. When exact geometry is unavailable, label the view as approximate or open the image and notes without a position replay.
 - Build a complete time-linked example before expanding each catalog. Verify one current or dated moon position and one spacecraft checkpoint against an independent source. Test search, shared links, and keyboard navigation in desktop Chrome.
 
+Reuse the mission category and entry styles from the Mars and Moon catalogs when adding planet systems. Use category labels and expanded states alongside color.
+
 ### Planet plans
 
 - [Mercury](18-mercury-system.md)

@@ -1,9 +1,12 @@
 import { useLoader } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
+import type { Texture } from 'three'
 import { DoubleSide, MeshBasicMaterial, RingGeometry, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import { planetIds, planetRadius, planets } from './planets'
 import type { PlanetId } from './planets'
+import MarsAssetPending from '../MarsAssetPending'
+import type { ReportMarsLoading } from '../MarsAssetPending'
 import SceneMarker from '../SceneMarker'
 import { useCloseView } from '../useCloseView'
 import type { SolarSystemState } from './solarSystem'
@@ -12,27 +15,50 @@ function PlanetSurface({ id, light, detailed = false }: { id: PlanetId; light: V
   const directory = import.meta.env.BASE_URL + 'planets/'
   const file = planets[id].map
   const map = useLoader(TextureLoader, directory + (detailed ? 'hd-' + file + '.webp' : file + '.jpg'))
+  return <SurfaceMaterial map={map} light={light} />
+}
+
+function SurfaceMaterial({ map, light, relief }: { map: Texture; light: Vector3; relief?: Texture }) {
   map.colorSpace = SRGBColorSpace
   map.wrapS = RepeatWrapping
   const sunlight = useMemo(() => ({ value: new Vector3() }), [])
   sunlight.value.copy(light)
   const material = useMemo(() => {
     const result = new MeshBasicMaterial({ map, toneMapped: false })
+    result.customProgramCacheKey = () => relief ? 'planet-mola-relief' : 'planet-smooth'
     result.onBeforeCompile = shader => {
       shader.uniforms.planetSunlight = sunlight
+      if (relief) shader.uniforms.planetRelief = { value: relief }
       shader.vertexShader = 'varying vec3 planetNormal;\n' + shader.vertexShader.replace(
         '#include <begin_vertex>', '#include <begin_vertex>\nplanetNormal = normal;',
       )
-      shader.fragmentShader = 'varying vec3 planetNormal;\nuniform vec3 planetSunlight;\n' + shader.fragmentShader.replace(
-        '#include <map_fragment>',
-        '#include <map_fragment>\nfloat daylight = max(dot(normalize(planetNormal), planetSunlight), 0.0);\n' +
-        'diffuseColor.rgb *= 0.035 + 0.965 * pow(daylight, 0.65);',
-      )
+      const reliefNormal = relief ? `
+        vec3 east = normalize(vec3(surfaceNormal.z, 0.0, -surfaceNormal.x) + vec3(0.00001, 0.0, 0.0));
+        vec3 north = cross(surfaceNormal, east);
+        vec3 localRelief = texture2D(planetRelief, vMapUv).rgb * 2.0 - 1.0;
+        surfaceNormal = normalize(surfaceNormal * localRelief.z + east * localRelief.x + north * localRelief.y);
+      ` : ''
+      shader.fragmentShader = 'varying vec3 planetNormal;\nuniform vec3 planetSunlight;\n' +
+        (relief ? 'uniform sampler2D planetRelief;\n' : '') + shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          `#include <map_fragment>
+          vec3 surfaceNormal = normalize(planetNormal);
+          ${reliefNormal}
+          float daylight = max(dot(surfaceNormal, planetSunlight), 0.0);
+          diffuseColor.rgb *= 0.035 + 0.965 * pow(daylight, 0.65);`,
+        )
     }
     return result
-  }, [map, sunlight])
+  }, [map, relief, sunlight])
   useEffect(() => () => material.dispose(), [material])
   return <primitive object={material} attach="material" />
+}
+
+function MarsSurface({ light }: { light: Vector3 }) {
+  const directory = import.meta.env.BASE_URL + 'planets/'
+  const [map, relief] = useLoader(TextureLoader, [directory + 'hd-mars.webp', directory + 'mars-mola-normal.webp'])
+  relief.wrapS = RepeatWrapping
+  return <SurfaceMaterial map={map} light={light} relief={relief} />
 }
 
 function SaturnRings({ detailed = false }: { detailed?: boolean }) {
@@ -59,7 +85,9 @@ function SaturnRings({ detailed = false }: { detailed?: boolean }) {
   )
 }
 
-function PlanetGlobe({ id, system }: { id: PlanetId; system: SolarSystemState }) {
+function PlanetGlobe({ id, system, marsActive, reportMarsLoading }: {
+  id: PlanetId; system: SolarSystemState; marsActive: boolean; reportMarsLoading: ReportMarsLoading
+}) {
   const { position, rotation } = system.planets[id]
   const radius = planetRadius(id)
   const detailed = useCloseView(position, radius)
@@ -68,11 +96,20 @@ function PlanetGlobe({ id, system }: { id: PlanetId; system: SolarSystemState })
     <group position={position} quaternion={rotation} scale={radius}>
       <mesh scale={[1, planets[id].polarKm / planets[id].km, 1]}>
         <sphereGeometry args={[1, 96, 64]} />
-        <Suspense fallback={<meshBasicMaterial color={planets[id].color} />}>
-          <Suspense fallback={<PlanetSurface id={id} light={light} />}>
-            <PlanetSurface id={id} light={light} detailed={detailed} />
+        {id === 'mars' ? (
+          <Suspense fallback={<>
+            <meshBasicMaterial color={planets.mars.color} />
+            <MarsAssetPending asset="mars" report={reportMarsLoading} />
+          </>}>
+            {marsActive ? <MarsSurface light={light} /> : <meshBasicMaterial color={planets.mars.color} />}
           </Suspense>
-        </Suspense>
+        ) : (
+          <Suspense fallback={<meshBasicMaterial color={planets[id].color} />}>
+            <Suspense fallback={<PlanetSurface id={id} light={light} />}>
+              <PlanetSurface id={id} light={light} detailed={detailed} />
+            </Suspense>
+          </Suspense>
+        )}
       </mesh>
       {id === 'saturn' && <Suspense fallback={null}>
         <Suspense fallback={<SaturnRings />}><SaturnRings detailed={detailed} /></Suspense>
@@ -83,8 +120,9 @@ function PlanetGlobe({ id, system }: { id: PlanetId; system: SolarSystemState })
 
 export type PlanetMarkers = Record<PlanetId, RefObject<HTMLDivElement | null>>
 
-export default function PlanetBodies({ system, markers, showMarkers }: {
+export default function PlanetBodies({ system, markers, showMarkers, marsActive, reportMarsLoading }: {
   system: SolarSystemState; markers: PlanetMarkers; showMarkers: boolean
+  marsActive: boolean; reportMarsLoading: ReportMarsLoading
 }) {
   return (
     <>
@@ -93,7 +131,7 @@ export default function PlanetBodies({ system, markers, showMarkers }: {
         const radius = planetRadius(id)
         return (
           <group key={id}>
-            <PlanetGlobe id={id} system={system} />
+            <PlanetGlobe id={id} system={system} marsActive={marsActive} reportMarsLoading={reportMarsLoading} />
             {showMarkers && <SceneMarker anchor={markers[id]} position={position} minDistance={12}
               fadeWorldSize={radius * 2} avoid={[system.sun, ...planetIds.slice(0, index).map(earlier => system.planets[earlier].position)]} />}
           </group>

@@ -3,11 +3,12 @@ import { useLayoutEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import { MathUtils, Vector3 } from 'three'
 
-export default function SceneMarker({ anchor, position, minDistance = 0, maxDistance = Infinity, fadeWorldSize = 0, offset = false, avoid }: {
+export default function SceneMarker({ anchor, position, minDistance = 0, maxDistance = Infinity, maxObjectDistance = Infinity, fadeWorldSize = 0, offset = false, avoid }: {
   anchor: RefObject<HTMLElement | null>
   position: Vector3 | null
   minDistance?: number
   maxDistance?: number
+  maxObjectDistance?: number
   fadeWorldSize?: number
   offset?: boolean
   avoid?: Vector3[]
@@ -32,6 +33,10 @@ export default function SceneMarker({ anchor, position, minDistance = 0, maxDist
     }
     camera.updateMatrixWorld()
     segment.copy(position).sub(camera.position)
+    if (segment.lengthSq() > maxObjectDistance ** 2) {
+      label.hidden = true
+      return
+    }
     const t = -camera.position.dot(segment) / segment.lengthSq()
     const occluded = position.lengthSq() > 1 && t > 0 && t < 1 && closest.copy(camera.position).addScaledVector(segment, t).lengthSq() < 1
     const depth = -projected.copy(position).applyMatrix4(camera.matrixWorldInverse).z

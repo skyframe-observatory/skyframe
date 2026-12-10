@@ -31,6 +31,10 @@ import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./te
 import { sceneColors } from "./scene/sceneColors";
 import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMission";
 import type { BodyId, EarthPhoto, MoonPhoto } from "./missions/BodyMission";
+import { isMarsMoonId, marsMoonIds, marsMoons } from "./scene/bodies/marsSystem";
+import type { MarsMoonId } from "./scene/bodies/marsSystem";
+import type { MarsAsset } from "./scene/MarsAssetPending";
+import type { MarsOverlay } from "./scene/bodies/MarsObjects";
 import { isPlanetId, planetIds, planetOrder, planets } from "./scene/bodies/planets";
 import type { PlanetId } from "./scene/bodies/planets";
 import type { PlanetMarkers } from "./scene/bodies/PlanetBodies";
@@ -46,6 +50,7 @@ import useBooleanPreference from "./hooks/useBooleanPreference";
 import type { SearchTarget } from "./ui/SceneSearch";
 import PlaybackIcon from "./ui/PlaybackIcon";
 import { overviewScale, OverviewScaleLabel } from "./scene/OverviewScale";
+import { MarsSiteButtons } from "./missions/mars/MarsExplore";
 import { LunarSiteButtons } from "./missions/lunar/LunarExplore";
 import type { LunarMission } from "./missions/lunar/lunarMissions";
 import { historyEpoch, historyViewLabel, isPlayable, loadFlightTrack, playbackDuration, playbackElapsed, seekPlayback } from "./missions/lunar/LunarHistory";
@@ -70,7 +75,7 @@ type CameraPreset =
   | "inspect-moon"
   | "inspect-sun"
   | "system"
-  | `planet-${PlanetId}`;
+  | `planet-${PlanetId | MarsMoonId}`;
 
 const nearBodyPresets = {
   earth: "earth",
@@ -78,7 +83,7 @@ const nearBodyPresets = {
   sun: "inspect-sun",
 } as const;
 const bodyPreset = (body: BodyId): CameraPreset =>
-  isPlanetId(body) ? `planet-${body}` : nearBodyPresets[body];
+  (isPlanetId(body) || isMarsMoonId(body)) ? `planet-${body}` : nearBodyPresets[body];
 
 const cameraShortcuts = [
   { id: "earth", label: "Earth", color: sceneColors.earth },
@@ -88,6 +93,7 @@ const cameraShortcuts = [
 const sunMoonViews = [
   { id: "inspect-sun", body: "sun", label: "Sun", color: sceneColors.sun },
   { id: "inspect-moon", body: "moon", label: "Moon", color: sceneColors.moon },
+  ...marsMoonIds.map(body => ({ id: `planet-${body}` as const, body, label: marsMoons[body].name, color: marsMoons[body].color })),
 ] as const;
 
 const overviewViews = [
@@ -138,11 +144,13 @@ function App() {
   const [missionsOpen, setMissionsOpen] = useBooleanPreference("missions-open");
   const [showViewHelp, setShowViewHelp] = useState(true);
   const [showViewLabel, setShowViewLabel] = useState(true);
+  const [marsOverlay, setMarsOverlay] = useState<MarsOverlay | null>(null);
   const [bodyMission, setBodyMission] = useState<BodyId | null>(null);
   const [searchedPhoto, setSearchedPhoto] = useState<{ id: string; selection: number } | null>(null);
   const searchSelection = useRef(0);
   const searchFlight = useRef<AbortController | null>(null);
   const [selectedLunarMission, setSelectedLunarMission] = useState<LunarMission | null>(null);
+  const marsSiteAnchors = useRef<(HTMLButtonElement | null)[]>([]);
   const lunarSiteAnchors = useRef<(HTMLButtonElement | null)[]>([]);
   const [earthPhoto, setEarthPhoto] = useState<EarthPhoto | null>(null);
   const [issImageOpen, setIssImageOpen] = useState(false);
@@ -179,6 +187,11 @@ function App() {
   const [command, setCommand] = useState<CameraCommand | null>(null);
   const [inspected, setInspected] = useState<CameraPreset | null>(null);
   const [viewAvailable, setViewAvailable] = useState(true);
+  const [issModelReady, setIssModelReady] = useState(false);
+  const [marsLoading, setMarsLoading] = useState<Partial<Record<MarsAsset, boolean>>>({});
+  const reportMarsLoading = useCallback((asset: MarsAsset, loading: boolean) => {
+    setMarsLoading(current => current[asset] === loading ? current : { ...current, [asset]: loading });
+  }, []);
   const [selectedTelescope, setSelectedTelescope] = useState<TelescopeId>("roman");
   const [observation, setObservation] = useState<Observation>(observations[0]);
   const [showRomanPath, setShowRomanPath] = useState(true);
@@ -191,6 +204,9 @@ function App() {
   const earthMarker = useRef<HTMLDivElement>(null);
   const moonMarker = useRef<HTMLDivElement>(null);
   const sunMarker = useRef<HTMLDivElement>(null);
+  const phobosMarker = useRef<HTMLDivElement>(null);
+  const deimosMarker = useRef<HTMLDivElement>(null);
+  const marsMoonMarkers = { phobos: phobosMarker, deimos: deimosMarker };
   const planetMarkers = useMemo(
     () =>
       Object.fromEntries(
@@ -281,9 +297,16 @@ function App() {
     [replay, lunarHistory, preset, bodies, currentPosition],
   );
   const viewedId = preset.startsWith("planet-") ? preset.slice(7) : "";
+  const marsActive = !replay && !lunarHistory && (viewedId === "mars" || isMarsMoonId(viewedId));
+  const loadingMarsAssets = [marsLoading.mars && "Mars textures",
+    ...marsMoonIds.map(id => marsLoading[id] && marsMoons[id].name + " model")].filter(Boolean);
+  const loadingMessage = !viewAvailable ? null
+    : marsActive && loadingMarsAssets.length ? "Loading " + (loadingMarsAssets.length === 1 ? loadingMarsAssets[0] : "Mars textures and models")
+    : !replay && !lunarHistory && extraTelescope === "iss" && otherTelescopes.iss && !issModelReady ? "Loading ISS model"
+    : null;
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
   const bodyView =
-    viewedPlanet?.name ??
+    (preset === "planet-mars" ? marsOverlay?.name : undefined) ?? viewedPlanet?.name ?? (isMarsMoonId(viewedId) ? marsMoons[viewedId].name : undefined) ??
     (preset === "inspect-moon"
       ? "Moon"
       : preset === "inspect-sun"
@@ -322,7 +345,8 @@ function App() {
         label: preset === "wide" ? "Roman orbit" : "Roman",
       } as const;
     }
-    if (isPlanetId(viewedId)) return { kind: "body", id: viewedId } as const;
+    if (isPlanetId(viewedId) || isMarsMoonId(viewedId))
+      return { kind: "body", id: viewedId, label: viewedId === "mars" ? marsOverlay?.name : undefined } as const;
     if (preset === "moon")
       return { kind: "body", id: "moon", label: "Earth & Moon" } as const;
     if (preset === "solar")
@@ -370,10 +394,10 @@ function App() {
   }, [replay]);
   useEffect(() => {
     if (focusNext.current) {
-      if (missionsOpen) heading.current?.focus();
+      if (missionsOpen) heading.current?.focus({ preventScroll: Boolean(searchedPhoto) });
       focusNext.current = false;
     }
-  }, [stage, bodyMission, missionsOpen]);
+  }, [stage, bodyMission, missionsOpen, searchedPhoto]);
 
   const startReplay = (item: Observation, linkedVisit: number | null = null, immediate = false) => {
     setEarthPhoto(null);
@@ -404,6 +428,7 @@ function App() {
     setLunarHistory(null);
     const next =
       requested === "inspect-roman" && !currentPosition ? "wide" : requested;
+    setMarsOverlay(null);
     setPreset(next);
     setInspected(closest ? next : null);
     setCommand({ action: next === "earth" ? "reset" : next, closest });
@@ -425,7 +450,7 @@ function App() {
     }
     setMissionsOpen(true);
     focusNext.current = true;
-    if (body === bodyMission && stage === "earth") heading.current?.focus();
+    if (body === bodyMission && stage === "earth") heading.current?.focus({ preventScroll: true });
     setBodyMission(body);
     if (body !== "moon") setSelectedLunarMission(null);
     if (replay) {
@@ -447,6 +472,12 @@ function App() {
     setSelectedLunarMission(null);
     openBodyMission(body);
     choosePreset(bodyPreset(body));
+  };
+
+  const focusMarsSite = (overlay: MarsOverlay) => {
+    choosePreset("planet-mars");
+    setMarsOverlay(overlay);
+    setCommand({ action: "planet-mars", marsSite: overlay.site, showTraverse: Boolean(overlay.route) });
   };
 
   const selectTelescopeMission = (id: TelescopeId, wide = false) => {
@@ -551,6 +582,16 @@ function App() {
         selectMission(target.kind === "sun-photo" ? "sun" : target.body);
         setSearchedPhoto({ id: target.photoId, selection: ++searchSelection.current });
         break;
+      case "mars-mission": {
+        const { mission, photo } = target;
+        selectMission("mars");
+        setSearchedPhoto({ id: photo?.id ?? mission.name, selection: ++searchSelection.current });
+        const waypoint = photo?.sol !== undefined ? mission.survey?.photoSites[photo.sol] : undefined;
+        const site = photo ? waypoint?.site : mission.landing?.site;
+        const name = waypoint ? mission.name + " waypoint / Sol " + waypoint.sol : mission.landing?.name ?? mission.name;
+        if (site) focusMarsSite({ name, site, route: mission.survey?.route, showLocator: Boolean(waypoint) });
+        break;
+      }
       case "lunar-mission": {
         const { mission } = target;
         openLunarMission(mission);
@@ -773,6 +814,8 @@ function App() {
               issOrbit={issOrbit}
               telescopeMarkers={telescopeMarkers}
               trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
+              issModelReady={issModelReady}
+              onIssModelReady={setIssModelReady}
               telescopeNow={time}
               issCapture={earthReplay ? earthPhoto?.iss : undefined}
               showIssCaptureLocation={showIssCaptureLocation}
@@ -792,13 +835,18 @@ function App() {
                 sun: sunMarker,
               }}
               planetMarkers={planetMarkers}
+              marsMoonMarkers={marsMoonMarkers}
               date={sceneDate}
               bodies={bodies}
               lunarHistory={lunarHistory}
               moonMission={bodyMission === "moon"}
+              marsActive={marsActive}
+              reportMarsLoading={reportMarsLoading}
+              marsOverlay={!replay && !lunarHistory && preset === "planet-mars" ? marsOverlay : null}
               overviewScale={scale}
               overviewAnchor={overviewAnchor}
               siteAnchors={lunarSiteAnchors}
+              marsSiteAnchors={marsSiteAnchors}
               slewing={slewing}
               command={command}
               onArrive={arrive}
@@ -814,9 +862,18 @@ function App() {
               }}
             />
           </ViewBoundary>
+          {loadingMessage && (
+            <p className="scene-asset-loading" role="status">
+              <span aria-hidden="true" />
+              {loadingMessage}
+            </p>
+          )}
           {scale && <OverviewScaleLabel scale={scale} anchor={overviewAnchor} />}
           {!replay && !lunarHistory && (
-            <LunarSiteButtons anchors={lunarSiteAnchors} onOpen={openLunarMission} />
+            <>
+              <LunarSiteButtons anchors={lunarSiteAnchors} onOpen={openLunarMission} />
+              <MarsSiteButtons anchors={marsSiteAnchors} onOpen={mission => openSearchResult({ kind: "mars-mission", mission })} />
+            </>
           )}
           {!replay && (
             <>
@@ -866,6 +923,10 @@ function App() {
                   onMission={() => selectMission("sun")}
                 />
               )}
+              {marsMoonIds.filter(id => inspected !== bodyPreset(id)).map(id => (
+                <ObjectPopover key={id} anchor={marsMoonMarkers[id]} name={marsMoons[id].name}
+                  kind="Mars moon" color={marsMoons[id].color} onView={() => jumpToBody(id)} onMission={() => selectMission(id)} />
+              ))}
               {planetIds
                 .filter((id) => inspected !== bodyPreset(id))
                 .map((id) => (
@@ -926,8 +987,10 @@ function App() {
                           : trackRoman
                             ? "Roman telescope"
                             : extraTelescope ? telescopes[extraTelescope].name + " telescope"
-                            : viewedPlanet
-                              ? viewedPlanet.name +
+                            : isMarsMoonId(viewedId)
+                              ? marsMoons[viewedId].name + " (Mars moon)"
+                              : viewedPlanet
+                              ? bodyView +
                                 " (" +
                                 viewedPlanet.kind.toLowerCase() +
                                 ")"
@@ -1139,7 +1202,7 @@ function App() {
                       ))}
                     </select>
                     <select
-                      aria-label="Sun and Moon"
+                      aria-label="Sun and Moons"
                       className="camera-select quiet"
                       value={
                         sunMoonViews.some((view) => view.id === preset)
@@ -1159,7 +1222,7 @@ function App() {
                       }}
                     >
                       <option value="" disabled hidden>
-                        Sun &amp; Moon
+                        Sun &amp; Moons
                       </option>
                       {sunMoonViews.map((view) => (
                         <option
@@ -1277,6 +1340,8 @@ function App() {
                 heading={heading}
                 onBack={() => openBodyMission(null)}
                 onInspect={() => choosePreset(bodyPreset(bodyMission), true)}
+                onSelectBody={selectMission}
+                onMarsFocus={focusMarsSite}
                 onEarthPhoto={startEarthPhoto}
                 onMoonPhoto={startMoonPhoto}
                 lunarHistory={lunarHistory}
@@ -1326,19 +1391,19 @@ function App() {
                   ))}
                 </details>
                 <details open className="mission-menu">
-                  <summary>Sun &amp; Moon</summary>
-                  {(["sun", "moon"] as const).map((body) => (
+                  <summary>Sun &amp; Moons</summary>
+                  {sunMoonViews.map(({ body, color }) => (
                     <button
                       key={body}
                       className="mission"
-                      style={{ color: sceneColors[body] }}
+                      style={{ color }}
                       onClick={() => selectMission(body)}
                     >
                       <span className="mission-dot" aria-hidden="true" />
                       <span>
                         <strong>{bodyName(body)}</strong>
                         <small>
-                          {body === "moon" ? "Natural satellite" : "Our Star"}
+                          {body === "sun" ? "Our Star" : body === "moon" ? "Earth's moon" : "Mars moon"}
                         </small>
                       </span>
                     </button>

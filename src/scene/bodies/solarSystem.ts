@@ -1,5 +1,6 @@
 import { Body, GeoMoon, HelioVector, KM_PER_AU, MakeTime, RotateVector, RotationAxis, Rotation_EQD_EQJ, SiderealTime, Vector } from 'astronomy-engine'
 import { Matrix4, MathUtils, Quaternion, Vector3 } from 'three'
+import { marsMoonOffset } from './marsSystem'
 import { planetIds, planets } from './planets'
 import type { PlanetId } from './planets'
 import { EARTH_RADIUS_KM, geocentricScenePosition, skyDirection } from '../skyGeometry'
@@ -51,15 +52,20 @@ export function solarSystemAt(date: Date) {
     return bodyOrientation(prime, north)
   }
   const sun = positionFromAu(earth).negate()
+  const planetStates = planetRecord(id => ({
+    position: positionFromAu(HelioVector(planets[id].body, time)).add(sun),
+    rotation: rotationAt(planets[id].body),
+  }))
   return {
     sun,
     moon: positionFromAu(moon),
     earthRotation: bodyOrientation(earthPrime, earthNorth),
     moonRotation: rotationAt(Body.Moon),
-    planets: planetRecord(id => ({
-      position: positionFromAu(HelioVector(planets[id].body, time)).add(sun),
-      rotation: rotationAt(planets[id].body),
-    })),
+    planets: planetStates,
+    marsMoons: {
+      phobos: marsMoonOffset('phobos', date).add(planetStates.mars.position),
+      deimos: marsMoonOffset('deimos', date).add(planetStates.mars.position),
+    },
   }
 }
 

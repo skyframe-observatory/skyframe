@@ -2,6 +2,12 @@
 
 Explore the two moons, orbiting instruments, landing sites, rover tracks, and flight paths of Mars missions.
 
+## Implemented
+
+- Phobos and Deimos are selectable from Mars and the Sun & Moons menu. Their scene positions use approximate JPL mean elements, and their mission pages include HiRISE imagery.
+- The Mars mission catalog includes landing markers and selected images. Curiosity and Perseverance use dated NASA/JPL MMGIS snapshots for their latest published waypoints and simplified traverses. Weekly Pages refreshes attempt to update both snapshots.
+- Selected rover photos can jump to an archived waypoint from the same or a nearby sol, labeled with the waypoint sol. Camera poses, terrain-level photo footprints, and orbital image replays still need source data.
+
 ## Plan
 
 - **Moons.** Add Phobos and Deimos as selectable bodies with separate ephemerides and sources. Link applicable spacecraft encounters and plan a JAXA MMX mission entry.

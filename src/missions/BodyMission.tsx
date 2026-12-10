@@ -1,9 +1,14 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import photos from "./solar-photos.json";
 import moonGallery from "./moon-selected-photos.json";
 import { formatDistance } from "../telescopes/observation";
 
+import MarsMissionCatalog from "./mars/MarsMissionCatalog";
+import { marsPhoto } from "./mars/marsMissions";
+import { isMarsMoonId, marsMoonIds, marsMoons } from "../scene/bodies/marsSystem";
+import type { MarsMoonId } from "../scene/bodies/marsSystem";
+import type { MarsOverlay } from "../scene/bodies/MarsObjects";
 import { isPlanetId, planetFactsSource, planets } from "../scene/bodies/planets";
 import type { PlanetId } from "../scene/bodies/planets";
 import PlanetCloseups, { CloseupViewer, closeupDirectory } from "./PlanetCloseups";
@@ -13,14 +18,14 @@ import type { LunarMission } from "./lunar/lunarMissions";
 import type { LunarHistory } from "./lunar/LunarHistory";
 import { sceneColors } from "../scene/sceneColors";
 
-export type BodyId = "earth" | "moon" | "sun" | PlanetId;
+export type BodyId = "earth" | "moon" | "sun" | PlanetId | MarsMoonId;
 export type EarthPhoto = (typeof photos.earth)[number] & { iss?: import("../telescopes/issPhotos").IssCapture };
 export type MoonPhoto = (typeof photos.moon)[number];
 type Photo = EarthPhoto | (typeof photos.sun)[number] | MoonPhoto;
 
 const bodyNames = { earth: "Earth", moon: "Moon", sun: "Sun" } as const;
 export function bodyName(id: BodyId) {
-  return isPlanetId(id) ? planets[id].name : bodyNames[id];
+  return isPlanetId(id) ? planets[id].name : isMarsMoonId(id) ? marsMoons[id].name : bodyNames[id];
 }
 function FactValue({ label, value, alternate }: {
   label: string;
@@ -197,6 +202,8 @@ export default function BodyMission({
   heading,
   onBack,
   onInspect,
+  onSelectBody,
+  onMarsFocus,
   onEarthPhoto,
   onMoonPhoto,
   lunarHistory,
@@ -211,6 +218,8 @@ export default function BodyMission({
   heading: RefObject<HTMLHeadingElement | null>;
   onBack: () => void;
   onInspect: () => void;
+  onSelectBody: (body: BodyId) => void;
+  onMarsFocus: (overlay: MarsOverlay) => void;
   onEarthPhoto: (photo: EarthPhoto) => void;
   onMoonPhoto: (photo: MoonPhoto) => void;
   lunarHistory: LunarHistory | null;
@@ -228,6 +237,27 @@ export default function BodyMission({
     body === "moon" ? moonGallery.find(photo => photo.id === initialPhotoId) ?? null : null,
   );
   const [visiblePhotos, setVisiblePhotos] = useState(6);
+  const linkedPhoto = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    linkedPhoto.current?.scrollIntoView({ block: "nearest" });
+  }, [initialPhotoId]);
+  if (isMarsMoonId(body)) {
+    const moon = marsMoons[body];
+    const source = "https://science.nasa.gov/photojournal/" + moon.article + "/";
+    return (
+      <>
+        <button type="button" className="quiet back" onClick={() => onSelectBody("mars")}>Back to Mars</button>
+        <p className="eyebrow">Mars moon</p>
+        <h1 ref={heading} tabIndex={-1} style={{ color: moon.color }}>{moon.name}</h1>
+        <p>Orbits Mars in about {moon.hours} hours. The scene uses an approximate position from JPL mean orbital elements.</p>
+        <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
+        <p>Mean orbital radius <DistanceFact label="Mean orbital radius" kilometers={moon.orbitKm} /></p>
+        <MissionImage src={marsPhoto(body)} title={moon.name + " from Mars orbit"} alt={moon.name}
+          caption="NASA/JPL-Caltech/University of Arizona" />
+        <p className="sources"><a href={source}>HiRISE image source</a><a href={"https://science.nasa.gov/resource/" + body + "-mars-moon-3d-model/"}>NASA/JPL-Caltech 3D model</a><a href="https://ssd.jpl.nasa.gov/sats/elem/">JPL orbital elements</a></p>
+      </>
+    );
+  }
   if (isPlanetId(body)) {
     const planet = planets[body];
     const days = planet.period.toLocaleString("en-US") + " Earth days";
@@ -274,8 +304,21 @@ export default function BodyMission({
           )}
           <p className="sources">
             <a href={planetFactsSource(body)}>NASA facts and images</a>
+            {body === "mars" && <a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">Mars surface relief from the MOLA Science Team</a>}
           </p>
         </details>
+        {body === "mars" && (
+          <>
+            <h2 className="mission-subheading">Moons</h2>
+            {marsMoonIds.map(id => (
+              <button key={id} type="button" className="mission" style={{ color: marsMoons[id].color }} onClick={() => onSelectBody(id)}>
+                <span className="mission-dot" aria-hidden="true" />
+                <span><strong>{marsMoons[id].name}</strong><small>Natural satellite</small></span>
+              </button>
+            ))}
+            <MarsMissionCatalog onFocus={onMarsFocus} initialSelection={initialPhotoId} />
+          </>
+        )}
         <PlanetCloseups body={body} initialPhotoId={initialPhotoId} />
         <p className="sources">
           {body === "pluto" || body === "uranus" ? (
@@ -352,6 +395,15 @@ export default function BodyMission({
           <a href={mission.factsSource}>NASA facts</a>
         </p>
       </details>
+      {body === "earth" && (
+        <>
+          <h2 className="mission-subheading">Moons</h2>
+          <button type="button" className="mission" style={{ color: sceneColors.moon }} onClick={() => onSelectBody("moon")}>
+            <span className="mission-dot" aria-hidden="true" />
+            <span><strong>Moon</strong><small>Natural satellite</small></span>
+          </button>
+        </>
+      )}
       {body === "moon" && (
         <LunarMissionCatalog history={lunarHistory} onView={onLunarHistory}
           selected={selectedLunarMission} onSelect={onSelectLunarMission}
@@ -397,7 +449,7 @@ export default function BodyMission({
           )}
           {selectedMoonImage && <CloseupViewer photo={selectedMoonImage} onClose={() => setSelectedMoonImage(null)} />}
           {selected && (
-            <figure ref={initialPhotoId === selected.file ? element => element?.scrollIntoView({ block: "nearest" }) : undefined}>
+            <figure ref={initialPhotoId === selected.file ? linkedPhoto : undefined}>
               <MissionImage src={asset(selected.file)} alt={selected.alt} title={selected.title}
                 caption={"credit" in selected ? selected.credit : mission.credit} />
               <figcaption>

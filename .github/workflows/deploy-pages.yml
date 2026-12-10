@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh_trajectories:
-        description: Refresh spacecraft trajectories
+        description: Refresh spacecraft trajectories and Mars rover maps
         type: boolean
         default: false
 
@@ -39,11 +39,16 @@ jobs:
           ref: main
       - name: Refresh and validate spacecraft predictions
         run: python3 scripts/refresh-trajectories.py
-      - name: Save the validated trajectories
+      - name: Refresh NASA Mars rover traverses
+        continue-on-error: true
+        run: python3 scripts/refresh-mars-rovers.py
+      - name: Save the validated trajectories and rover traverses
         id: save
         run: |
-          if ! git diff --quiet -- src/telescopes/iss-orbit.json src/telescopes/roman-data.json src/telescopes/telescope-ephemerides.json; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh spacecraft trajectories' -- src/telescopes/iss-orbit.json src/telescopes/roman-data.json src/telescopes/telescope-ephemerides.json
+          data_files=(src/telescopes/iss-orbit.json src/telescopes/roman-data.json src/telescopes/telescope-ephemerides.json
+            src/missions/mars/perseverance-route.json src/missions/mars/curiosity-route.json)
+          if ! git diff --quiet -- "${data_files[@]}"; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh spacecraft trajectories and rover traverses' -- "${data_files[@]}"
             git push origin HEAD:main
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi

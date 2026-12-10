@@ -6,6 +6,9 @@ import type { LunarMission } from '../missions/lunar/lunarMissions'
 import { issPhotos } from '../telescopes/issPhotos'
 import { observations, telescopeIds, telescopes } from '../telescopes/observation'
 import type { Observation, TelescopeId } from '../telescopes/observation'
+import { marsMissions } from '../missions/mars/marsMissions'
+import type { MarsMission, MarsPicture } from '../missions/mars/marsMissions'
+import { marsMoonIds } from '../scene/bodies/marsSystem'
 import { planetIds } from '../scene/bodies/planets'
 import type { PlanetId } from '../scene/bodies/planets'
 import closeups from '../missions/planet-closeups.json'
@@ -20,14 +23,22 @@ export type SearchTarget =
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'sun-photo'; photoId: string }
   | { kind: 'closeup'; body: PlanetId | 'earth' | 'moon'; photoId: string }
+  | { kind: 'mars-mission'; mission: MarsMission; photo?: MarsPicture }
   | { kind: 'lunar-mission'; mission: LunarMission }
 
 type Result = { id: string; title: string; context: string; keywords?: string; target: SearchTarget }
 
-const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds]
+const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds]
 const galleryBodies = ['earth', ...planetIds] as const
 const results: Result[] = [
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
+  ...marsMissions.flatMap((mission): Result[] => [
+    { id: 'mars-mission-' + mission.name, title: mission.name, context: 'Mars mission', keywords: mission.agency + ' ' + (mission.landing?.name ?? ''), target: { kind: 'mars-mission', mission } },
+    ...(mission.pictures ?? []).map(photo => ({
+      id: 'mars-photo-' + photo.id, title: photo.title, context: 'Mars / ' + mission.name,
+      target: { kind: 'mars-mission' as const, mission, photo },
+    })),
+  ]),
   ...telescopeIds.map(telescope => ({
     id: telescope, title: telescopes[telescope].fullName, context: telescope === 'iss' ? 'Space station mission' : 'Telescope mission',
     keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'iss' ? 'ISS' : 'RST',

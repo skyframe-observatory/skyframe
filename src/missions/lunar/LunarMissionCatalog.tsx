@@ -178,10 +178,11 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
       <section className="lunar-catalog" hidden={selected !== null}>
         <h2 className="mission-subheading">Lunar missions</h2>
         {([{ label: 'Apollo', list: apolloMissions }, { label: 'Artemis', list: artemisMissions }] as const).map(program => (
-          <details key={program.label} className="mission-menu">
+          <details key={program.label} className="mission-group" data-tone={program.label === 'Apollo' ? 'warm' : 'cool'}>
             <summary>{program.label}</summary>
+            <div className="mission-group-list">
             {program.list.slice(0, visible[program.label]).map(mission => (
-              <button key={mission.id} type="button" className="mission" onClick={event => {
+              <button key={mission.id} type="button" className="mission mission-entry" onClick={event => {
                 openedFrom.current = event.currentTarget
                 onSelect(mission)
               }}>
@@ -193,6 +194,7 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
               <button type="button" className="quiet gallery-more" aria-label={'Load more ' + program.label + ' missions'}
                 onClick={() => setVisible(counts => ({ ...counts, [program.label]: counts[program.label] + 8 }))}>Load More</button>
             )}
+            </div>
           </details>
         ))}
       </section>

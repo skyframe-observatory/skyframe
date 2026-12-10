@@ -4,6 +4,8 @@ import type { EarthPhoto, MoonPhoto } from '../missions/BodyMission'
 import { telescopes } from '../telescopes/observation'
 import type { TelescopeId } from '../telescopes/observation'
 import { KM_PER_AU } from 'astronomy-engine'
+import { isMarsMoonId, marsMoons } from '../scene/bodies/marsSystem'
+import type { MarsMoonId } from '../scene/bodies/marsSystem'
 import { isPlanetId, planets } from '../scene/bodies/planets'
 import type { PlanetId } from '../scene/bodies/planets'
 import { EARTH_RADIUS_KM, geocentricScenePosition, skyCoordinates } from '../scene/skyGeometry'
@@ -15,7 +17,7 @@ import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
 type Equatorial = { ra: number; dec: number }
 type CurrentView =
-  | { kind: 'body'; id: PlanetId | 'earth' | 'sun' | 'moon'; label?: string }
+  | { kind: 'body'; id: PlanetId | MarsMoonId | 'earth' | 'sun' | 'moon'; label?: string }
   | { kind: 'telescope'; position: number[] | null; label: string; telescope: TelescopeId }
   | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId }
   | { kind: 'earth-photo'; photo: EarthPhoto }
@@ -151,6 +153,15 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
           diameter(EARTH_RADIUS_KM),
           gravity(earthGravity),
           range('Range to Sun', system.sun.length() * EARTH_RADIUS_KM),
+        ] }
+      }
+      if (isMarsMoonId(id)) {
+        const moon = marsMoons[id]
+        return { title: moon.name, metrics: [
+          rangeFrom(system.marsMoons[id]),
+          range('Range from Mars', system.marsMoons[id].distanceTo(system.planets.mars.position) * EARTH_RADIUS_KM),
+          diameter(moon.radiusKm),
+          { label: 'Orbital period', value: moon.hours + ' hours' },
         ] }
       }
       const planet = isPlanetId(id) ? planets[id] : null
