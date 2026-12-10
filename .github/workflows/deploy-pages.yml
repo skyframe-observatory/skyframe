@@ -3,10 +3,13 @@ name: Deploy SkyFrame Observatory to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 8 * * 1"
+      timezone: America/Chicago
   workflow_dispatch:
     inputs:
-      refresh_iss:
-        description: Refresh NASA ISS orbit data before publishing
+      refresh_trajectories:
+        description: Refresh spacecraft trajectories
         type: boolean
         default: false
 
@@ -18,32 +21,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  refresh-iss:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.refresh_iss
+  refresh-trajectories:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.refresh_trajectories))
     runs-on: ubuntu-latest
     permissions:
       contents: write
     outputs:
       revision: ${{ steps.save.outputs.revision }}
+      changed: ${{ steps.save.outputs.changed }}
     steps:
       - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-      - name: Validate NASA ISS predictions
-        run: python3 scripts/refresh-iss-orbit.py
-      - name: Save the validated trajectory
+      - name: Refresh and validate spacecraft predictions
+        run: python3 scripts/refresh-trajectories.py
+      - name: Save the validated trajectories
         id: save
         run: |
-          if ! git diff --quiet -- src/telescopes/iss-orbit.json; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh ISS trajectory' -- src/telescopes/iss-orbit.json
+          if ! git diff --quiet -- src/telescopes/iss-orbit.json src/telescopes/roman-data.json src/telescopes/telescope-ephemerides.json; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh spacecraft trajectories' -- src/telescopes/iss-orbit.json src/telescopes/roman-data.json src/telescopes/telescope-ephemerides.json
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   build:
-    needs: refresh-iss
-    if: ${{ !cancelled() && (needs.refresh-iss.result == 'success' || needs.refresh-iss.result == 'skipped') }}
+    needs: refresh-trajectories
+    if: >-
+      ${{ !cancelled() &&
+      (needs.refresh-trajectories.result == 'success' || needs.refresh-trajectories.result == 'skipped') &&
+      (github.event_name != 'schedule' || needs.refresh-trajectories.outputs.changed == 'true') }}
     permissions:
       contents: read
       pages: read
@@ -52,7 +63,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.refresh-iss.outputs.revision || github.sha }}
+          ref: ${{ needs.refresh-trajectories.outputs.revision || github.sha }}
           persist-credentials: false
 
       - name: Set up Node.js

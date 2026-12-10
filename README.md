@@ -44,10 +44,10 @@ The app serves a curated catalog and bundled orbital samples. Current spacecraft
 2. Push to `main` to run [Deploy SkyFrame Observatory to GitHub Pages](.github/workflows/deploy-pages.yml). You can also run it manually from **Actions** on `main`.
 3. Open the published URL from the workflow run. The workflow builds using the Pages base path and uploads `dist/`.
 
-### Refresh the ISS orbit
+### Refresh spacecraft trajectories
 
-In **Actions ? Deploy SkyFrame Observatory to GitHub Pages**, select **Run workflow** on `main` and enable **Refresh NASA ISS orbit data before publishing**. The workflow checks the new coverage, saves the data to `main` when it changes, and deploys that revision. A failed download or validation stops the refresh without replacing the previous prediction. The refresh job needs permission to push the data update to `main`.
+GitHub Actions checks all four spacecraft every Monday at 8:17 a.m. Central time. A scheduled run deploys only when trajectory data changes. For an extra refresh, open **Deploy SkyFrame Observatory to GitHub Pages** in **Actions**, select **Run workflow** on `main`, and enable **Refresh spacecraft trajectories**. The workflow checks NASA/JSC data for the ISS and JPL Horizons data for Roman, Hubble, and Webb. It saves successful updates to `main` and deploys that revision. A failed refresh keeps the previous data for that spacecraft. The workflow summary lists each result. If every refresh fails, the site stays on its current deployment.
 
-To check the NASA feed locally, run `python scripts/refresh-iss-orbit.py --check`.
+Run `python scripts/refresh-trajectories.py --check` to validate all four feeds locally without saving files.
 
 See the [project roadmap](plan-files/00-start-here.md) and the [deployment story](plan-files/17-github-pages-deployment.md) for the planning history and release checks.

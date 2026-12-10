@@ -64,7 +64,10 @@ export const observations: Observation[] = [
 export const archiveSource = archive
 export const trajectorySource = 'https://ssd.jpl.nasa.gov/horizons/'
 export const romanOrbitSamples = data.current
-export const currentCoverage = 'December 9, 2026–January 10, 2027 UTC'
+const coverageDate = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', dateStyle: 'medium' })
+export const currentCoverage = coverageDate.formatRange(
+  new Date(romanOrbitSamples[0][0]), new Date(romanOrbitSamples.at(-1)![0]),
+) + ' UTC'
 
 export function currentRomanPosition(time: number) {
   const rows = data.current
