@@ -65,11 +65,12 @@ function MoonPaths() {
   return lines.map((line, index) => <primitive key={jupiterMoonIds[index]} object={line} />)
 }
 
-export function OtherMoons({ date, moons, offset, colorFor }: {
+export function OtherMoons({ date, moons, offset, colorFor, fadeRange }: {
   date: Date
   moons: JupiterMoonRecord[]
   offset: (moon: JupiterMoonRecord, date: Date) => Vector3
   colorFor: (moon: JupiterMoonRecord) => string
+  fadeRange?: [number, number]
 }) {
   const lines = useMemo(() => moons.map(moon => {
     const span = moon.periodDays * 86_400_000
@@ -127,7 +128,7 @@ export function OtherMoons({ date, moons, offset, colorFor }: {
   }, [lines, points, material])
   return (
     <>
-      <OuterSwarmFade lines={outerLines} />
+      <OuterSwarmFade lines={outerLines} range={fadeRange} />
       {lines.map((line, index) => <primitive key={moons[index].id} object={line} />)}
       <points geometry={points} material={material} renderOrder={2} />
       <MoonHover lines={lines} places={points} moons={moons} colorFor={colorFor} />
@@ -229,7 +230,7 @@ function MoonHover({ lines, places, moons, colorFor }: { lines: Line[], places: 
   return null
 }
 
-function OuterSwarmFade({ lines }: { lines: Line[] }) {
+function OuterSwarmFade({ lines, range = [1200, 2600] }: { lines: Line[]; range?: [number, number] }) {
   const group = useRef<Group>(null)
   const center = useMemo(() => new Vector3(), [])
   useFrame(({ camera }) => {
@@ -237,7 +238,7 @@ function OuterSwarmFade({ lines }: { lines: Line[] }) {
     if (!node) return
     node.updateWorldMatrix(true, false)
     const distance = camera.position.distanceTo(node.getWorldPosition(center))
-    const opacity = MathUtils.smoothstep(distance, 1200, 2600) * 0.22
+    const opacity = MathUtils.smoothstep(distance, range[0], range[1]) * 0.22
     for (const line of lines) (line.material as LineBasicMaterial).opacity = opacity
   })
   return <group ref={group} />

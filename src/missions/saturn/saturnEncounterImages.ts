@@ -1,5 +1,6 @@
 ﻿import { voyagerPhoto } from '../../scene/bodies/voyagerTrajectory'
 import { encounterCenter } from '../giantPlanetTracks'
+import { isSaturnMoonId } from '../../scene/bodies/saturnSystem'
 import type { GiantPlanetTrackId } from '../giantPlanetTracks'
 import { saturnImages } from './saturnMissions'
 
@@ -116,7 +117,7 @@ export function saturnEncounterImages(id: GiantPlanetTrackId): SaturnEncounterIm
   if (id.endsWith('voyager-1')) return [voyagerOneMontage]
   if (id.endsWith('voyager-2')) return [voyagerTwoOverview]
   const moon = encounterCenter(id)
-  return moon !== 'jupiter' && moon !== 'saturn'
+  return isSaturnMoonId(moon)
     ? [saturnPhoto(moon, 'Cassini image from its survey of this moon during the Saturn mission.')]
     : []
 }

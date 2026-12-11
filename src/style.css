@@ -1002,11 +1002,11 @@ dd { margin: 0; text-align: right; }
   background: #361d2c;
 }
 
-.saturn-encounter-photo {
+.encounter-photo {
   margin: 0.75rem 0 0.9rem;
 }
 
-.saturn-encounter-photo figcaption {
+.encounter-photo figcaption {
   margin-top: 0.35rem;
   font-size: 0.82rem;
   line-height: 1.4;

@@ -10,7 +10,7 @@ import { jupiterMoonRadius } from './jupiterSystem'
 import type { JupiterMoonId } from './jupiterSystem'
 import { galileanMoons } from './jupiterSystem'
 
-function MoonSurface({ file, radius, sunlight }: { file: string; radius: number; sunlight: Vector3 }) {
+function MoonSurface({ file, radius, sunlight, partialMap }: { file: string; radius: number; sunlight: Vector3; partialMap: boolean }) {
   const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + file)
   const flashlightEnabled = useFlashlight()
   const light = useMemo(() => ({ value: new Vector3() }), [])
@@ -28,12 +28,13 @@ function MoonSurface({ file, radius, sunlight }: { file: string; radius: number;
       material.onBeforeCompile = shader => {
         shader.uniforms.moonLight = light
         shader.uniforms.flashlightEnabled = flashlightEnabled
+        shader.uniforms.partialMoonMap = { value: Number(partialMap) }
         shader.vertexShader = flashlightVertex + 'varying vec3 moonNormal;\n' + shader.vertexShader.replace(
           '#include <begin_vertex>', '#include <begin_vertex>\nmoonNormal = normal;\n' + flashlightPosition,
         )
-        shader.fragmentShader = flashlightFragment + 'varying vec3 moonNormal;\nuniform vec3 moonLight;\n' + shader.fragmentShader.replace(
+        shader.fragmentShader = flashlightFragment + 'varying vec3 moonNormal;\nuniform vec3 moonLight;\nuniform float partialMoonMap;\n' + shader.fragmentShader.replace(
           '#include <map_fragment>',
-          '#include <map_fragment>\nfloat shade = max(dot(normalize(moonNormal), moonLight), 0.0);\nfloat beam = flashlightBeam(dot(normalize(moonNormal), normalize(flashlightLocal)));\ndiffuseColor.rgb *= 0.09 + 0.91 * max(shade, beam);',
+          '#include <map_fragment>\nfloat shade = max(dot(normalize(moonNormal), moonLight), 0.0);\nfloat beam = flashlightBeam(dot(normalize(moonNormal), normalize(flashlightLocal)));\nfloat missing = partialMoonMap * step(-0.25, moonNormal.y) * (1.0 - step(0.005, max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b))));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.07, 0.09, 0.11), missing);\nfloat ambient = mix(0.09, 0.30, partialMoonMap);\ndiffuseColor.rgb *= mix(ambient, 1.0, max(shade, beam));',
         )
       }
       object.material = material
@@ -42,7 +43,7 @@ function MoonSurface({ file, radius, sunlight }: { file: string; radius: number;
     copy.position.copy(center).multiplyScalar(-scale)
     copy.scale.setScalar(scale)
     return { model: copy, materials }
-  }, [scene, radius, light, flashlightEnabled])
+  }, [scene, radius, light, flashlightEnabled, partialMap])
   useEffect(() => () => materials.forEach(material => material.dispose()), [materials])
   return <primitive object={model} />
 }
@@ -59,9 +60,10 @@ export default function JupiterMoonModel({ id, position, sun, active, reportScen
     position={position} sun={sun} active={active} reportSceneLoading={reportSceneLoading} rotation={rotation} />
 }
 
-export function MoonModel({ id, file, radius, color, position, sun, active, reportSceneLoading, rotation }: {
-  id: Parameters<ReportSceneLoading>[0]; file: string; radius: number; color: string; position: Vector3; sun: Vector3;
+export function MoonModel({ id, file, radius, modelRadius = radius, color, position, sun, active, reportSceneLoading, rotation, partialMap = false }: {
+  id: Parameters<ReportSceneLoading>[0]; file?: string; radius: number; modelRadius?: number; color: string; position: Vector3; sun: Vector3;
   active: boolean; reportSceneLoading: ReportSceneLoading; rotation: Quaternion
+  partialMap?: boolean
 }) {
   const sunlight = sun.clone().sub(position).normalize().applyQuaternion(rotation.clone().invert())
   const fallback = (
@@ -72,9 +74,9 @@ export function MoonModel({ id, file, radius, color, position, sun, active, repo
   )
   return (
     <group position={position} quaternion={rotation}>
-      {active ? (
+      {active && file ? (
         <Suspense fallback={<>{fallback}<SceneAssetPending asset={id} report={reportSceneLoading} /></>}>
-          <MoonSurface file={file} radius={radius} sunlight={sunlight} />
+          <MoonSurface file={file} radius={modelRadius} sunlight={sunlight} partialMap={partialMap} />
         </Suspense>
       ) : fallback}
     </group>

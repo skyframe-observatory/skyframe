@@ -1,11 +1,15 @@
 import { MathUtils, Vector3 } from 'three'
 import { EARTH_RADIUS_KM, geocentricScenePosition } from '../scene/skyGeometry'
 import jupiterArchive from './jupiter/jupiter-tracks.json'
+import neptuneArchive from './neptune/neptune-tracks.json'
+import { isNeptuneMoonId, neptuneMoonIds, neptuneMoonRecord } from '../scene/bodies/neptuneSystem'
+import uranusArchive from './uranus/uranus-tracks.json'
+import { isUranusMoonId, uranusMoonIds, uranusMoonRecord } from '../scene/bodies/uranusSystem'
 import saturnArchive from './saturn/saturn-tracks.json'
 import { isSaturnMoonId, saturnMoonRecord } from '../scene/bodies/saturnSystem'
 import type { SolarSystemState } from '../scene/bodies/solarSystem'
 
-const archive = { ...jupiterArchive, ...saturnArchive }
+const archive = { ...jupiterArchive, ...saturnArchive, ...uranusArchive, ...neptuneArchive }
 
 export type GiantPlanetTrackId = keyof typeof archive
 export type GiantPlanetFlight = { id: GiantPlanetTrackId; name: string; label: string; kind: 'orbit' | 'flyby' | 'descent' }
@@ -13,21 +17,37 @@ export type GiantPlanetReplay = { flight: GiantPlanetFlight; elapsed: number; fo
 
 export function encounterCenter(id: GiantPlanetTrackId) {
   const prefix = id.split('-')[0]
+  if (prefix === 'neptune') {
+    const subject = id.split('-').at(-1) ?? ''
+    return isNeptuneMoonId(subject) ? subject : 'neptune'
+  }
+  if (prefix === 'uranus') {
+    const subject = id.split('-').at(-1) ?? ''
+    return isUranusMoonId(subject) ? subject : 'uranus'
+  }
   if (isSaturnMoonId(prefix)) return prefix
   return prefix === 'saturn' ? 'saturn' : 'jupiter'
 }
 
-export function encounterPlanet(id: GiantPlanetTrackId): 'jupiter' | 'saturn' {
-  return encounterCenter(id) === 'jupiter' ? 'jupiter' : 'saturn'
+export function encounterPlanet(id: GiantPlanetTrackId): 'jupiter' | 'saturn' | 'uranus' | 'neptune' {
+  const center = encounterCenter(id)
+  if (isSaturnMoonId(center)) return 'saturn'
+  if (isUranusMoonId(center)) return 'uranus'
+  if (isNeptuneMoonId(center)) return 'neptune'
+  return center
 }
 
 export function encounterCenterName(id: GiantPlanetTrackId) {
   const body = encounterCenter(id)
-  return isSaturnMoonId(body) ? saturnMoonRecord(body).name : body === 'saturn' ? 'Saturn' : 'Jupiter'
+  if (isUranusMoonId(body)) return uranusMoonRecord(body).name
+  if (isNeptuneMoonId(body)) return neptuneMoonRecord(body).name
+  return isSaturnMoonId(body) ? saturnMoonRecord(body).name : body[0].toUpperCase() + body.slice(1)
 }
 
 export function encounterPosition(id: GiantPlanetTrackId, system: SolarSystemState) {
   const body = encounterCenter(id)
+  if (isUranusMoonId(body)) return system.uranusMoons[body]
+  if (isNeptuneMoonId(body)) return system.neptuneMoons[body]
   return isSaturnMoonId(body) ? system.saturnMoons[body] : system.planets[body].position
 }
 
@@ -72,6 +92,36 @@ export function encounterTrackPosition(id: GiantPlanetTrackId, elapsed: number) 
     (-2 * t3 + 3 * t2) * b[axis] +
     (t3 - t2) * seconds * b[axis + 3],
   ))
+}
+
+function voyagerMoonPositions<Moon extends string>(
+  planetTrack: 'uranus-voyager-2' | 'neptune-voyager-2',
+  center: Vector3, epoch: number, positions: Record<Moon, Vector3>,
+  moonIds: Moon[], trackId: (moon: Moon) => GiantPlanetTrackId,
+) {
+  const elapsed = epoch - trackFor(planetTrack).start
+  if (elapsed < 0 || elapsed > trackDuration(planetTrack)) return positions
+  const voyager = encounterTrackPosition(planetTrack, elapsed).add(center)
+  const moons = { ...positions }
+  // Same-epoch, geometric Voyager vectors share a common origin after subtraction.
+  for (const moon of moonIds) {
+    const id = trackId(moon)
+    const moonElapsed = epoch - trackFor(id).start
+    if (moonElapsed >= 0 && moonElapsed <= trackDuration(id)) {
+      moons[moon] = voyager.clone().sub(encounterTrackPosition(id, moonElapsed))
+    }
+  }
+  return moons
+}
+
+export function uranusEncounterPositions(system: SolarSystemState, epoch: number) {
+  return voyagerMoonPositions('uranus-voyager-2', system.planets.uranus.position, epoch, system.uranusMoons,
+    uranusMoonIds, moon => `uranus-voyager-2-${moon}`)
+}
+
+export function neptuneEncounterPositions(system: SolarSystemState, epoch: number) {
+  return voyagerMoonPositions('neptune-voyager-2', system.planets.neptune.position, epoch, system.neptuneMoons,
+    neptuneMoonIds, moon => `neptune-voyager-2-${moon}`)
 }
 
 export function encounterTrackFrame(id: GiantPlanetTrackId, center: Vector3, aspect: number, fov: number) {

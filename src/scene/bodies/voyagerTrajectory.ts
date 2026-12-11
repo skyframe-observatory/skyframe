@@ -40,7 +40,7 @@ export const voyagerStatusSource = 'https://science.nasa.gov/blogs/voyager/2026/
 export const voyagerMeters = 17
 export const voyagerSceneLength = voyagerMeters * 0.001 / EARTH_RADIUS_KM
 
-export type VoyagerSubject = 'earth' | 'moon' | 'io' | 'jupiter' | 'saturn' | 'uranus' | 'neptune'
+export type VoyagerSubject = 'earth' | 'moon' | 'io' | 'triton' | 'jupiter' | 'saturn' | 'uranus' | 'neptune'
 
 export type VoyagerPhoto = {
   id: string
@@ -133,7 +133,7 @@ export const voyagerPhotos: VoyagerPhoto[] = [
   },
   {
     id: 'v2-triton', craft: 'voyager-2', title: 'Triton in crescent',
-    epoch: Date.UTC(1989, 7, 25, 12), taken: 'August 25, 1989', subjects: ['neptune'],
+    epoch: Date.UTC(1989, 7, 25, 12), taken: 'August 25, 1989', subjects: ['triton'],
     file: file('v2-triton.webp'),
     alt: 'A thin crescent of Triton after Voyager 2 flew past',
     summary: 'A parting view after closest approach to Triton, from 90,000 kilometers (56,000 miles). Only a thin crescent of the south polar region is lit.',

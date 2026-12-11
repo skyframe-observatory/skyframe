@@ -1,0 +1,68 @@
+import { useState } from 'react'
+import { AllMoonsToggle } from './jupiter/JupiterMoonCatalog'
+import { jupiterMoonGravity } from '../scene/bodies/jupiterSystem'
+import type { JupiterMoonRecord } from '../scene/bodies/jupiterSystem'
+import { ringSources } from '../scene/bodies/planetRings'
+
+type IceGiant = 'uranus' | 'neptune'
+
+const km = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 })
+
+export function IceGiantAllMoons({ host, count, pressed, onToggle }: { host: string; count: number; pressed: boolean; onToggle: () => void }) {
+  return <>
+    <AllMoonsToggle pressed={pressed} onToggle={onToggle} />
+    <p className="muted">Draws {count} moon paths. Hover the smaller moons for their names and zoom out to see the distant orbits. The paths stay on while you explore {host} and its moons.</p>
+  </>
+}
+
+export default function IceGiantMoonCatalog<MoonId extends string>({ planet, host, moons, featured, onSelect, showAllMoons, onToggleAllMoons }: {
+  planet: IceGiant
+  host: string
+  moons: JupiterMoonRecord[]
+  featured: { id: MoonId; color: string; moon: JupiterMoonRecord }[]
+  onSelect: (id: MoonId) => void
+  showAllMoons: boolean
+  onToggleAllMoons: () => void
+}) {
+  const [query, setQuery] = useState('')
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const other = moons.filter(moon => !featured.some(entry => entry.id === moon.id))
+  const matches = other.filter(moon => normalize(moon.name).includes(normalize(query)))
+  return <>
+    <h2 className="mission-subheading">Moons</h2>
+    <IceGiantAllMoons host={host} count={moons.length} pressed={showAllMoons} onToggle={onToggleAllMoons} />
+    {featured.map(({ id, color, moon }) => {
+      const gravity = jupiterMoonGravity(moon)
+      return <button key={id} type="button" className="mission" style={{ color }} onClick={() => onSelect(id)}>
+        <span className="mission-dot" aria-hidden="true" />
+        <span><strong>{moon.name}</strong><small>{km.format(moon.orbitKm)} km mean distance{gravity !== null && ' · ' + decimal.format(gravity) + ' m/s²'}</small></span>
+      </button>
+    })}
+    <details className="mission-group">
+      <summary>Other recognized moons ({other.length})</summary>
+      <div className="mission-group-list">
+        <label className="help-search">Moon name
+          <input value={query} onChange={event => setQuery(event.currentTarget.value)} placeholder="Search names or designations" />
+        </label>
+        {(['inner', 'irregular'] as const).map(group => {
+          const moons = matches.filter(moon => moon.group === group)
+          if (!moons.length) return null
+          return <section key={group}>
+            <h3>{group === 'inner' ? 'Inner moons' : 'Irregular moons'}</h3>
+            {moons.map(moon => <p key={moon.id}><strong>{moon.name}</strong> <span className="muted">
+              {km.format(moon.orbitKm)} km from {host} · {decimal.format(moon.periodDays)} days · {moon.inclination > 90 ? 'Retrograde' : 'Prograde'}
+            </span></p>)}
+          </section>
+        })}
+        {!matches.length && <p className="muted">No moon matches that name.</p>}
+      </div>
+    </details>
+    <p className="sources">
+      <a href={'https://science.nasa.gov/' + planet + '/moons/'}>NASA moon catalog</a>
+      <a href="https://ssd.jpl.nasa.gov/sats/elem/">JPL mean orbital elements</a>
+      <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL physical parameters</a>
+      <a href={ringSources[planet]}>NASA PDS ring data</a>
+    </p>
+  </>
+}

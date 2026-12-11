@@ -937,6 +937,153 @@
   ],
   "uranus": [
     {
+      "id": "uranus-discovery-webb",
+      "title": "Webb spots Uranus’s 29th moon",
+      "mission": "James Webb",
+      "alt": "A labeled infrared view of Uranus shows a faint new moon just outside the rings.",
+      "caption": "Webb detected S/2025 U 1 in NIRCam exposures. Fourteen moons are labeled alongside the rings and bright polar cap.",
+      "credit": "NASA / ESA / CSA / STScI / Maryame El Moutamid / Matthew Hedman / Joseph DePasquale",
+      "source": "https://science.nasa.gov/asset/webb/uranus-new-moon-annotated/",
+      "capture": {
+        "date": "2025-02-02",
+        "instrument": "NIRCam",
+        "region": "Inner Uranian system"
+      }
+    },
+    {
+      "id": "uranus-voyager-true-false",
+      "title": "Uranus in true and false color",
+      "mission": "Voyager 2",
+      "alt": "Two side-by-side views show a pale cyan planet and a highly enhanced view of its cloud bands.",
+      "caption": "The natural-color disk looks nearly featureless. The false-color panel highlights haze and subtle bands around the southern pole.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/uranus-in-true-and-false-color/",
+      "capture": {
+        "date": "1986-01-17",
+        "instrument": "Imaging Science Subsystem",
+        "region": "Southern hemisphere"
+      }
+    },
+    {
+      "id": "uranus-hubble-seasons",
+      "title": "Twenty years of Uranian seasons",
+      "mission": "Hubble",
+      "alt": "A grid of Hubble observations compares color, haze, and methane across four observing years.",
+      "caption": "Hubble observed Uranus in 2002, 2012, 2015, and 2022. Over that span the south darkened into winter while the north polar region brightened.",
+      "credit": "NASA / ESA / Erich Karkoschka (LPL)",
+      "source": "https://science.nasa.gov/missions/hubble/20-year-hubble-study-of-uranus-yields-new-atmospheric-insights/"
+    },
+    {
+      "id": "uranus-webb-wide",
+      "title": "Webb’s first close infrared portrait",
+      "mission": "James Webb",
+      "alt": "A light-blue disk, a bright polar cap, and nested rings in a near-infrared view.",
+      "caption": "Webb’s February 2023 portrait reveals the bright polar cap and faint rings around the ice giant.",
+      "credit": "NASA / ESA / CSA / STScI / Joseph DePasquale",
+      "source": "https://science.nasa.gov/asset/webb/uranus-nircam-image/",
+      "capture": {
+        "date": "2023-02-06",
+        "instrument": "NIRCam",
+        "region": "Atmosphere and rings"
+      }
+    },
+    {
+      "id": "uranus-polar-cyclone",
+      "title": "A cyclone at Uranus’s north pole",
+      "mission": "Very Large Array",
+      "alt": "False-color radio maps show a warm spot beside the north pole of Uranus.",
+      "caption": "Microwave observations revealed a compact warm feature near the north pole. Its structure is consistent with a polar cyclone.",
+      "credit": "NASA / JPL-Caltech / VLA",
+      "source": "https://science.nasa.gov/photojournal/uranus-cyclone-with-color-added/"
+    },
+    {
+      "id": "uranus-voyager-ring-plane",
+      "title": "Through the ring plane",
+      "mission": "Voyager 2",
+      "alt": "A wide-angle image shows multiple narrow Uranian rings as the spacecraft approached the ring plane.",
+      "caption": "Voyager 2 obtained this view less than an hour before it passed closest to Uranus.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/uranus-rings-2/",
+      "capture": {
+        "date": "1986-01-24",
+        "instrument": "Wide-angle camera",
+        "region": "Main ring system"
+      }
+    },
+    {
+      "id": "uranus-voyager-portrait",
+      "title": "The Voyager 2 portrait of Uranus",
+      "mission": "Voyager 2",
+      "alt": "A pale blue globe fills the image with subtle changes in color near its limb.",
+      "caption": "The first spacecraft encounter provided a direct look at Uranus from close range.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/uranus-as-seen-by-nasas-voyager-2/"
+    },
+    {
+      "id": "uranus-outer-rings",
+      "title": "Voyager approaches the rings",
+      "mission": "Voyager 2",
+      "alt": "Faint rings surround Uranus in a view taken approaching its ring plane.",
+      "caption": "Voyager’s camera recorded the thin ring structure from a viewing angle unavailable from Earth.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/uranus-far-flung-rings/"
+    },
+    {
+      "id": "uranus-epsilon-color",
+      "title": "Nine rings in false color",
+      "mission": "Voyager 2",
+      "alt": "The bright epsilon ring and eight fainter bands appear in an enhanced image.",
+      "caption": "Six exposures were combined to highlight subtle differences among the nine rings visible in this observation.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/uranus-rings-in-false-color/",
+      "capture": {
+        "date": "1986-01-21",
+        "instrument": "Narrow-angle camera",
+        "region": "Main ring system"
+      }
+    },
+    {
+      "id": "uranus-hubble-moons",
+      "title": "Hubble resolves rings and inner moons",
+      "mission": "Hubble",
+      "alt": "Faint rings and small moons are visible around Uranus in this Hubble image.",
+      "caption": "The frame shows several small inner moons and highlights the narrow, bright rings against the sky.",
+      "credit": "NASA / ESA / STScI",
+      "source": "https://science.nasa.gov/photojournal/hubble-observes-the-moons-and-rings-of-uranus/"
+    },
+    {
+      "id": "uranus-hubble-atmosphere",
+      "title": "Cloud layers through Hubble’s filters",
+      "mission": "Hubble",
+      "alt": "The filtered disk of Uranus shows haze and subtle atmospheric features.",
+      "caption": "Hubble used wavelength-dependent contrast to distinguish deeper atmospheric features from higher haze.",
+      "credit": "NASA / ESA / STScI",
+      "source": "https://science.nasa.gov/photojournal/hubble-captures-detailed-image-of-uranus-atmosphere/"
+    },
+    {
+      "id": "uranus-keck-clouds",
+      "title": "Keck’s view of clouds and storms",
+      "mission": "Keck II",
+      "alt": "Paired near-infrared views show bright clouds and bands on Uranus.",
+      "caption": "Adaptive optics sharpened these Earth-based images, revealing cloud bands and bright storm features.",
+      "credit": "Imke de Pater (UC Berkeley) / Heidi Hammel (AURA) / W. M. Keck Observatory",
+      "source": "https://science.nasa.gov/resource/uranus-in-detail/"
+    },
+    {
+      "id": "uranus-clipper-star-tracker",
+      "title": "Uranus from Europa Clipper",
+      "mission": "Europa Clipper",
+      "alt": "A star-tracker image shows Uranus as a point of light near the left of a star field.",
+      "caption": "Europa Clipper captured this distant view from about 3.2 billion km away while testing a navigation camera on its way to Jupiter.",
+      "credit": "NASA / JPL-Caltech",
+      "source": "https://science.nasa.gov/photojournal/europa-clipper-captures-uranus-with-star-tracker-camera/",
+      "capture": {
+        "date": "2025-11-05",
+        "instrument": "Stellar reference unit",
+        "region": "Uranus in the background star field"
+      }
+    },
+    {
       "id": "uranus-rings",
       "title": "Uranus and its faint rings",
       "mission": "James Webb / NIRCam",
@@ -991,6 +1138,159 @@
       "caption": "Bright and fast-moving cloud features accompany the Great Dark Spot.",
       "credit": "NASA/JPL",
       "source": "https://science.nasa.gov/photojournal/neptune-great-dark-spot-and-scooter/"
+    },
+    {
+      "id": "neptune-webb-rings",
+      "title": "Neptune’s rings and seven moons",
+      "mission": "Webb / NIRCam",
+      "alt": "Bright rings encircle Neptune in infrared. Labels identify seven of its moons.",
+      "caption": "Bright rings encircle Neptune in infrared. Labels identify seven of its moons.",
+      "credit": "NASA / ESA / CSA / STScI",
+      "source": "https://science.nasa.gov/asset/webb/neptune-nircam-labeled/"
+    },
+    {
+      "id": "neptune-auroras",
+      "title": "Neptune’s infrared auroras",
+      "mission": "Hubble and Webb",
+      "alt": "Cyan patches mark infrared auroral emission away from the poles. The visible-light background comes from Hubble.",
+      "caption": "Cyan patches mark infrared auroral emission away from the poles. The visible-light background comes from Hubble.",
+      "credit": "NASA / ESA / CSA / STScI",
+      "source": "https://science.nasa.gov/asset/webb/neptune-auroras-hubble-and-webb-image/"
+    },
+    {
+      "id": "neptune-voyager-portrait",
+      "title": "Voyager’s portrait of Neptune",
+      "mission": "Voyager 2",
+      "alt": "Bright clouds trail around the Great Dark Spot in this full-disk Voyager view.",
+      "caption": "Bright clouds trail around the Great Dark Spot in this full-disk Voyager view.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/asset/webb/neptune-voyager-2/"
+    },
+    {
+      "id": "neptune-ring-arcs",
+      "title": "Arcs in the Adams ring",
+      "mission": "Voyager 2",
+      "alt": "A processed view separates three bright concentrations of material in the outer Adams ring.",
+      "caption": "A processed view separates three bright concentrations of material in the outer Adams ring.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/neptune-ring-arcs/"
+    },
+    {
+      "id": "neptune-entire-ring-system",
+      "title": "Neptune’s ring system",
+      "mission": "Voyager 2",
+      "alt": "Long exposures reveal the faint rings on both sides of Neptune.",
+      "caption": "Long exposures reveal the faint rings on both sides of Neptune.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/neptune-full-ring-system/"
+    },
+    {
+      "id": "neptune-crescents",
+      "title": "Crescents of Neptune and Triton",
+      "mission": "Voyager 2",
+      "alt": "Voyager looked back to see the sunlit edges of Neptune and Triton after the encounter.",
+      "caption": "Voyager looked back to see the sunlit edges of Neptune and Triton after the encounter.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/crescents-of-neptune-and-triton/"
+    },
+    {
+      "id": "neptune-closest",
+      "title": "Neptune near closest approach",
+      "mission": "Voyager 2",
+      "alt": "Voyager’s close view resolves bright clouds above Neptune’s blue atmosphere.",
+      "caption": "Voyager’s close view resolves bright clouds above Neptune’s blue atmosphere.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/neptune-closest-approach/"
+    },
+    {
+      "id": "neptune-spot-detail",
+      "title": "The Great Dark Spot up close",
+      "mission": "Voyager 2",
+      "alt": "Bright clouds follow the edge of Neptune’s large dark storm in this close view.",
+      "caption": "Bright clouds follow the edge of Neptune’s large dark storm in this close view.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/neptune-great-dark-spot-in-high-resolution/"
+    },
+    {
+      "id": "neptune-d2",
+      "title": "The smaller dark storm",
+      "mission": "Voyager 2",
+      "alt": "Voyager resolved bright cloud structure inside the compact dark storm known as D2.",
+      "caption": "Voyager resolved bright cloud structure inside the compact dark storm known as D2.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/neptunes-small-dark-spot-d2/"
+    },
+    {
+      "id": "neptune-cloud-shadows",
+      "title": "Clouds casting shadows",
+      "mission": "Voyager 2",
+      "alt": "High clouds cast shadows onto the deeper layers of Neptune’s atmosphere.",
+      "caption": "High clouds cast shadows onto the deeper layers of Neptune’s atmosphere.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/neptune-shadows/"
+    },
+    {
+      "id": "neptune-hubble-dark-spot",
+      "title": "A new dark spot",
+      "mission": "Hubble",
+      "alt": "Hubble found a dark storm in Neptune’s northern hemisphere after Voyager’s southern storm disappeared.",
+      "caption": "Hubble found a dark storm in Neptune’s northern hemisphere after Voyager’s southern storm disappeared.",
+      "credit": "NASA / ESA / STScI",
+      "source": "https://science.nasa.gov/photojournal/hubble-finds-new-dark-spot-on-neptune/"
+    },
+    {
+      "id": "neptune-hubble-view",
+      "title": "Neptune through Hubble",
+      "mission": "Hubble",
+      "alt": "Hubble’s view shows bright clouds in Neptune’s atmosphere several years after Voyager 2.",
+      "caption": "Hubble’s view shows bright clouds in Neptune’s atmosphere several years after Voyager 2.",
+      "credit": "NASA / ESA / STScI",
+      "source": "https://science.nasa.gov/photojournal/hubbles-view-of-neptune/"
+    },
+    {
+      "id": "neptune-southern-vortex",
+      "title": "Neptune’s south pole",
+      "mission": "Voyager 2",
+      "alt": "Voyager photographed the clouds around Neptune’s south pole as it departed.",
+      "caption": "Voyager photographed the clouds around Neptune’s south pole as it departed.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/post-encounter-view-of-neptunes-south-pole/"
+    },
+    {
+      "id": "neptune-cassini",
+      "title": "Neptune from Saturn",
+      "mission": "Cassini",
+      "alt": "Cassini imaged the distant disk of Neptune while orbiting Saturn in 2017.",
+      "caption": "Cassini imaged the distant disk of Neptune while orbiting Saturn in 2017.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/missions/cassini/neptune-from-saturn/"
+    },
+    {
+      "id": "neptune-new-horizons",
+      "title": "Neptune from New Horizons",
+      "mission": "New Horizons / LORRI",
+      "alt": "Neptune appears as a small, bright spot against a star field.",
+      "caption": "Neptune appeared slightly wider than a star in this navigation camera exposure taken during the cruise to Pluto.",
+      "credit": "NASA / Johns Hopkins APL / Southwest Research Institute",
+      "source": "https://science.nasa.gov/photojournal/in-tune-with-neptune/"
+    },
+    {
+      "id": "neptune-hippocamp",
+      "title": "Hubble finds Hippocamp",
+      "mission": "Hubble",
+      "alt": "A composite of Hubble images identifies tiny Hippocamp among Neptune’s inner moons.",
+      "caption": "A composite of Hubble images identifies tiny Hippocamp among Neptune’s inner moons.",
+      "credit": "NASA / ESA / STScI",
+      "source": "https://science.nasa.gov/resource/neptunes-moon-hippocamp/"
+    },
+    {
+      "id": "neptune-anniversary",
+      "title": "Four views of Neptune",
+      "mission": "Hubble",
+      "alt": "Four Hubble portraits show changes in cloud patterns as Neptune rotates.",
+      "caption": "Four Hubble portraits show changes in cloud patterns as Neptune rotates.",
+      "credit": "NASA / ESA / STScI",
+      "source": "https://science.nasa.gov/asset/hubble/neptunes-anniversary-portraits/"
     }
   ],
   "pluto": [

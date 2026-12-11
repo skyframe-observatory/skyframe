@@ -1,0 +1,17 @@
+import IceGiantMissionCatalog from '../IceGiantMissionCatalog'
+import type { GiantPlanetFlight } from '../giantPlanetTracks'
+import type { UranusMoonId } from '../../scene/bodies/uranusSystem'
+import { uranusEncounters, uranusMissions, uranusMoonPhotos, uranusVoyagerGallery } from './uranusMissions'
+
+export { EncounterImage as UranusImage } from '../IceGiantMissionCatalog'
+
+const voyager = {
+  encounters: uranusEncounters, moonPhotos: uranusMoonPhotos, portraits: uranusVoyagerGallery,
+  planetPhotoIds: ['uranus-voyager-portrait', 'uranus-voyager-true-false', 'uranus-voyager-ring-plane', 'uranus-epsilon-color', 'pia00143'],
+}
+
+export default function UranusMissionCatalog(props: {
+  moon?: UranusMoonId; initialSelection?: string; onFlight: (flight: GiantPlanetFlight) => void
+}) {
+  return <IceGiantMissionCatalog planet='uranus' missions={uranusMissions} voyager={voyager} {...props} />
+}

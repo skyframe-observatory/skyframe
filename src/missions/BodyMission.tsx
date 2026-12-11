@@ -8,6 +8,19 @@ import InnerPlanetMissionCatalog from "./InnerPlanetMissionCatalog";
 import MissionMilestoneCatalog from "./MissionMilestoneCatalog";
 import type { InnerPlanetId, InnerPlanetSite } from "./innerPlanetMissions";
 import { marsPhoto } from "./mars/marsMissions";
+import { isRingPlanet, ringSources } from "../scene/bodies/planetRings";
+import type { RingPlanet } from "../scene/bodies/planetRings";
+import NeptuneMissionCatalog from "./neptune/NeptuneMissionCatalog";
+import NeptuneMoonCatalog, { NeptuneAllMoons } from "./neptune/NeptuneMoonCatalog";
+import { neptuneMoonPhotos } from "./neptune/neptuneMissions";
+import { EncounterImage } from "./IceGiantMissionCatalog";
+import { isNeptuneMoonId, neptuneMoonOffset, neptuneMoonProfiles, neptuneMoonRecord } from "../scene/bodies/neptuneSystem";
+import type { NeptuneMoonId } from "../scene/bodies/neptuneSystem";
+import UranusMissionCatalog, { UranusImage } from "./uranus/UranusMissionCatalog";
+import UranusMoonCatalog, { UranusAllMoons } from "./uranus/UranusMoonCatalog";
+import { uranusMoonPhotos } from "./uranus/uranusMissions";
+import { isUranusMoonId, uranusMoonOffset, uranusMoonProfiles, uranusMoonRadiusKm, uranusMoonRecord } from "../scene/bodies/uranusSystem";
+import type { UranusMoonId } from "../scene/bodies/uranusSystem";
 import SaturnMissionCatalog, { SaturnImage } from "./saturn/SaturnMissionCatalog";
 import SaturnMoonCatalog, { SaturnAllMoons } from "./saturn/SaturnMoonCatalog";
 import { saturnElementsSource, saturnPhysicalSource } from "./saturn/saturnMissions";
@@ -33,7 +46,7 @@ import type { LunarMission } from "./lunar/lunarMissions";
 import type { LunarHistory } from "./lunar/LunarHistory";
 import { sceneColors } from "../scene/sceneColors";
 
-export type BodyId = "earth" | "moon" | "sun" | PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId;
+export type BodyId = "earth" | "moon" | "sun" | PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId;
 type EpicArchivePhoto = (typeof photos.earth)[number];
 export type EarthPhoto = Omit<EpicArchivePhoto, "epic"> & {
   epic?: EpicArchivePhoto["epic"];
@@ -46,7 +59,7 @@ const bodyNames = { earth: "Earth (Terra)", moon: "Moon (Luna)", sun: "Sun (Sol)
 const marsOrbitDistance = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const marsSurfaceGravity = new Intl.NumberFormat("en-US", { minimumFractionDigits: 5, maximumFractionDigits: 5 });
 export function bodyName(id: BodyId) {
-  return isPlanetId(id) ? planets[id].name : isMarsMoonId(id) ? marsMoons[id].name : isJupiterMoonId(id) ? jupiterMoonRecord(id).name : isSaturnMoonId(id) ? saturnMoonRecord(id).name : bodyNames[id];
+  return isPlanetId(id) ? planets[id].name : isMarsMoonId(id) ? marsMoons[id].name : isJupiterMoonId(id) ? jupiterMoonRecord(id).name : isSaturnMoonId(id) ? saturnMoonRecord(id).name : isUranusMoonId(id) ? uranusMoonRecord(id).name : isNeptuneMoonId(id) ? neptuneMoonRecord(id).name : bodyNames[id];
 }
 function FactValue({ label, value, alternate }: {
   label: string;
@@ -241,6 +254,12 @@ export default function BodyMission({
   onInnerPlanetSite,
   onMarsFlight,
   onGiantPlanetFlight,
+  ringPlanet,
+  onToggleRings,
+  showAllNeptuneMoons,
+  onToggleAllNeptuneMoons,
+  showAllUranusMoons,
+  onToggleAllUranusMoons,
   showAllSaturnMoons,
   onToggleAllSaturnMoons,
   showAllJupiterMoons,
@@ -266,6 +285,12 @@ export default function BodyMission({
   onInnerPlanetSite: (body: InnerPlanetId, site: InnerPlanetSite) => void;
   onMarsFlight: (flight: MarsFlight) => void;
   onGiantPlanetFlight: (flight: GiantPlanetFlight) => void;
+  ringPlanet: RingPlanet | null;
+  onToggleRings: (planet: RingPlanet) => void;
+  showAllNeptuneMoons: boolean;
+  onToggleAllNeptuneMoons: () => void;
+  showAllUranusMoons: boolean;
+  onToggleAllUranusMoons: () => void;
   showAllSaturnMoons: boolean;
   onToggleAllSaturnMoons: () => void;
   showAllJupiterMoons: boolean;
@@ -292,61 +317,88 @@ export default function BodyMission({
   useLayoutEffect(() => {
     linkedPhoto.current?.scrollIntoView({ block: "nearest" });
   }, [initialPhotoId]);
-  const parent = body === "moon" ? "earth" : isMarsMoonId(body) ? "mars" : isJupiterMoonId(body) ? "jupiter" : isSaturnMoonId(body) ? "saturn" : null;
+  const parent = body === "moon" ? "earth" : isMarsMoonId(body) ? "mars" : isJupiterMoonId(body) ? "jupiter" : isSaturnMoonId(body) ? "saturn" : isUranusMoonId(body) ? "uranus" : isNeptuneMoonId(body) ? "neptune" : null;
+  const ringSystem = isRingPlanet(body) ? body : parent && isRingPlanet(parent) ? parent : null;
+  const ringToggle = ringSystem && (
+    <>
+      <button type="button" className="quiet all-moons-toggle" aria-pressed={ringPlanet === ringSystem}
+        onClick={() => onToggleRings(ringSystem)}>Rings</button>
+      <p className="muted">Show {bodyName(ringSystem)}’s rings in the scene. They stay on while you explore this system. Narrow bands and brightness are exaggerated for visibility. <a href={ringSources[ringSystem]}>NASA ring data</a></p>
+    </>
+  );
   const moonNavigation = parent && (
     <nav className="moon-mission-back back" aria-label="Moon mission navigation">
       <button type="button" className="quiet" onClick={() => onSelectBody(parent)}>Back to {bodyName(parent)}</button>
       <button type="button" className="quiet" onClick={onBack}>Back to missions</button>
     </nav>
   );
-  if (isSaturnMoonId(body)) {
-    const moon = saturnMoonRecord(body);
-    const profile = saturnMoonProfiles[body];
+  if (isSaturnMoonId(body) || isUranusMoonId(body) || isNeptuneMoonId(body)) {
+    const uranus = isUranusMoonId(body);
+    const neptune = isNeptuneMoonId(body);
+    const host = neptune ? "Neptune" : uranus ? "Uranus" : "Saturn";
+    const moon = neptune ? neptuneMoonRecord(body) : uranus ? uranusMoonRecord(body) : saturnMoonRecord(body);
+    const profile = neptune ? neptuneMoonProfiles[body] : uranus ? uranusMoonProfiles[body] : saturnMoonProfiles[body];
+    const radiusKm = uranus ? uranusMoonRadiusKm(body) : moon.radiusKm!;
+    const frame = neptune ? neptuneMoonRecord(body).frame : uranus ? uranusMoonRecord(body).frame : moon.pole ? "laplace" : "ecliptic";
     const hours = (moon.periodDays * 24).toLocaleString("en-US", { maximumFractionDigits: 2 });
     const days = moon.periodDays.toLocaleString("en-US", { maximumFractionDigits: 3 });
-    const surfaceGravity = jupiterMoonGravity(moon)!;
-    const escape = jupiterMoonEscape(moon)!;
-    const orbitSpeed = Math.sqrt(37931206.2 / moon.orbitKm);
+    const surfaceGravity = jupiterMoonGravity(moon);
+    const escape = jupiterMoonEscape(moon);
+    const orbitSpeed = Math.sqrt((neptune ? 6_835_100 : uranus ? 5793951.322 : 37931206.2) / moon.orbitKm);
     const range = jupiterMoonRange(moon);
-    const viewedKm = saturnMoonOffset(body, date).length() * EARTH_RADIUS_KM;
+    const viewedKm = (neptune ? neptuneMoonOffset(body, date) : uranus ? uranusMoonOffset(body, date) : saturnMoonOffset(body, date)).length() * EARTH_RADIUS_KM;
     const gravity = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
     const speed = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const density = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 4 });
     return (
       <>
         {moonNavigation}
-        <p className="eyebrow">Saturn moon</p>
+        <p className="eyebrow">{host} moon</p>
         <h1 ref={heading} tabIndex={-1} style={{ color: profile.color }}>{moon.name}</h1>
         <p>{profile.summary}</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
-        <SaturnAllMoons pressed={showAllSaturnMoons} onToggle={onToggleAllSaturnMoons} />
+        {ringToggle}
+        {neptune ? <NeptuneAllMoons pressed={showAllNeptuneMoons} onToggle={onToggleAllNeptuneMoons} />
+          : uranus ? <UranusAllMoons pressed={showAllUranusMoons} onToggle={onToggleAllUranusMoons} />
+          : <SaturnAllMoons pressed={showAllSaturnMoons} onToggle={onToggleAllSaturnMoons} />}
         <details open>
           <summary>Facts</summary>
           <dl>
-            <div><dt>Mean radius</dt><dd><DistanceFact label="Mean radius" kilometers={moon.radiusKm!} /></dd></div>
-            <div><dt>Surface gravity</dt><dd><FactValue label="Surface gravity" value={gravity.format(surfaceGravity) + " m/s²"} alternate={gravity.format(surfaceGravity / 9.8) + "× Earth"} /></dd></div>
-            <div><dt>Mean density</dt><dd><FactValue label="Mean density" value={density.format(moon.densityGcm3!) + " g/cm³"} alternate={density.format(moon.densityGcm3!) + "× water"} /></dd></div>
-            <div><dt>Escape speed</dt><dd><FactValue label="Escape speed" value={speed.format(escape) + " km/s"} alternate={speed.format(escape * 3600 / 1.609344) + " mph"} /></dd></div>
+            <div><dt>Mean radius</dt><dd><DistanceFact label="Mean radius" kilometers={radiusKm} /></dd></div>
+            {surfaceGravity !== null && <div><dt>Surface gravity</dt><dd><FactValue label="Surface gravity" value={gravity.format(surfaceGravity) + " m/s²"} alternate={gravity.format(surfaceGravity / 9.8) + "× Earth"} /></dd></div>}
+            {moon.densityGcm3 != null && <div><dt>Mean density</dt><dd><FactValue label="Mean density" value={density.format(moon.densityGcm3!) + " g/cm³"} alternate={density.format(moon.densityGcm3!) + "× water"} /></dd></div>}
+            {escape !== null && <div><dt>Escape speed</dt><dd><FactValue label="Escape speed" value={speed.format(escape) + " km/s"} alternate={speed.format(escape * 3600 / 1.609344) + " mph"} /></dd></div>}
             <div><dt>Distance in this view</dt><dd><DistanceFact label="Distance in this view" kilometers={viewedKm} /></dd></div>
-            <div><dt>Closest to Saturn</dt><dd><DistanceFact label="Closest to Saturn" kilometers={range.closestKm} /></dd></div>
-            <div><dt>Mean distance from Saturn</dt><dd><DistanceFact label="Mean distance from Saturn" kilometers={moon.orbitKm} /></dd></div>
-            <div><dt>Farthest from Saturn</dt><dd><DistanceFact label="Farthest from Saturn" kilometers={range.farthestKm} /></dd></div>
+            <div><dt>Closest to {host}</dt><dd><DistanceFact label={"Closest to " + host} kilometers={range.closestKm} /></dd></div>
+            <div><dt>Mean distance from {host}</dt><dd><DistanceFact label={"Mean distance from " + host} kilometers={moon.orbitKm} /></dd></div>
+            <div><dt>Farthest from {host}</dt><dd><DistanceFact label={"Farthest from " + host} kilometers={range.farthestKm} /></dd></div>
             <div><dt>Orbital period</dt><dd><FactValue label="Orbital period" value={days + " days"} alternate={hours + " hours"} /></dd></div>
             <div><dt>Mean orbital speed</dt><dd><FactValue label="Mean orbital speed" value={speed.format(orbitSpeed) + " km/s"} alternate={speed.format(orbitSpeed * 3600 / 1.609344) + " mph"} /></dd></div>
             <div><dt>Eccentricity</dt><dd>{moon.eccentricity}</dd></div>
-            <div><dt>Inclination</dt><dd>{moon.inclination}°{moon.pole ? " to the local Laplace plane" : " to the ecliptic"}</dd></div>
+            <div><dt>Inclination</dt><dd>{moon.inclination}°{frame === "laplace" ? " to the local Laplace plane" : frame === "equatorial" ? " to the planet’s equator" : " to the ecliptic"}</dd></div>
           </dl>
           <p className="muted">Closest and farthest use the mean orbit and eccentricity. Surface gravity and escape speed use the JPL GM and mean radius. Mean orbital speed treats the path as a circle. Distance in this view follows the clock from approximate JPL mean elements at the published JPL epoch.</p>
           <p className="sources">
-            <a href={saturnMoonSource(body)}>NASA moon page</a>
-            <a href={saturnMoonModelSource(body)}>NASA 3D model</a>
+            <a href={neptune ? "https://science.nasa.gov/neptune/moons/" : uranus ? "https://science.nasa.gov/uranus/moons/" + body + "/" : saturnMoonSource(body)}>NASA moon page</a>
+            {neptune ? (body === "triton" ? <a href="https://science.nasa.gov/resource/triton-3d-model/">NASA 3D model</a>
+              : body !== "nereid" && <a href="https://pubs.usgs.gov/imap/2410/plate-1.pdf">USGS moon shapes</a>)
+              : uranus ? body !== "puck" && <a href="https://maps.jpl.nasa.gov/tmaps/uranus.html">NASA/JPL Voyager surface maps</a>
+              : <a href={saturnMoonModelSource(body)}>NASA 3D model</a>}
             <a href={saturnElementsSource}>JPL orbital elements</a>
             <a href={saturnPhysicalSource}>JPL physical parameters</a>
           </p>
         </details>
-        <SaturnImage image={body} />
+        {neptune ? <p className="muted">{body === "triton" ? "The NASA globe uses Voyager imagery." : "The globe shows the moon’s approximate size and shape. The Voyager photos show the observed surface."}</p>
+          : uranus ? <p className="muted">{body === "puck" ? "Puck’s globe shows its approximate size. Voyager’s photo shows the observed surface." : "The globe uses a NASA/JPL Voyager surface map. Smooth blue-gray areas mark gaps in the image coverage."}</p>
+          : <SaturnImage image={body} />}
         {body === "enceladus" && <p className="muted">The pale jets in the close-up view illustrate water vapor and ice escaping from the south polar tiger stripes. Cassini flew through the plume and sampled material from the ocean below.</p>}
-        <SaturnMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onHuygensSite={onHuygensSite} />
+        {neptune ? <>
+          <EncounterImage photo={neptuneMoonPhotos[body][0]} />
+          <NeptuneMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+        </> : uranus ? <>
+          <UranusImage photo={uranusMoonPhotos[body][0]} />
+          <UranusMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+        </> : <SaturnMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onHuygensSite={onHuygensSite} />}
       </>
     );
   }
@@ -371,6 +423,7 @@ export default function BodyMission({
         <p>{profile.summary}</p>
         <p>{profile.visits}</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
+        {ringToggle}
         <AllMoonsToggle pressed={showAllJupiterMoons} onToggle={onToggleAllJupiterMoons} />
         <details open>
           <summary>Facts</summary>
@@ -511,6 +564,7 @@ export default function BodyMission({
             {body === "mars" && <a href="https://pds-geosciences.wustl.edu/missions/mgs/megdr.html">Mars surface relief from the MOLA Science Team</a>}
           </p>
         </details>
+        {ringToggle}
         {body === "mars" && (
           <>
             <h2 className="mission-subheading">Moons</h2>
@@ -525,6 +579,18 @@ export default function BodyMission({
         )}
         {(body === "mercury" || body === "venus") && (
           <InnerPlanetMissionCatalog body={body} initialSelection={initialPhotoId} onViewSite={onInnerPlanetSite} />
+        )}
+        {body === "neptune" && (
+          <>
+            <NeptuneMoonCatalog onSelect={onSelectBody} showAllMoons={showAllNeptuneMoons} onToggleAllMoons={onToggleAllNeptuneMoons} />
+            <NeptuneMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+          </>
+        )}
+        {body === "uranus" && (
+          <>
+            <UranusMoonCatalog onSelect={onSelectBody} showAllMoons={showAllUranusMoons} onToggleAllMoons={onToggleAllUranusMoons} />
+            <UranusMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+          </>
         )}
         {body === "saturn" && (
           <>

@@ -19,7 +19,7 @@ const distance = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 
 function EncounterPhoto({ photo }: { photo: SaturnEncounterImage }) {
   return (
-    <figure className="saturn-encounter-photo">
+    <figure className="encounter-photo">
       <MissionImage src={import.meta.env.BASE_URL + photo.file} title={photo.title} alt={photo.title}
         caption={<><p>{photo.description}</p><span>{photo.credit} · </span><a href={photo.source}>Image source</a></>} />
       {photo.description && <figcaption>{photo.description}</figcaption>}
