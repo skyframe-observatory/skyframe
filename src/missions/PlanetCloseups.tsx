@@ -9,7 +9,7 @@ export const closeupDirectory = import.meta.env.BASE_URL + 'planet-gallery/'
 export function CloseupViewer({ photo, onClose }: { photo: Closeup; onClose: () => void }) {
   return (
     <MissionImage src={closeupDirectory + photo.id + '.webp'} alt={photo.alt} title={photo.title} onClose={onClose}
-      caption={<>{photo.caption} <span>{photo.credit}</span> <a href={photo.source}>Official NASA image</a></>} />
+      caption={<>{photo.caption} <span>{photo.credit}</span> <a href={photo.source}>Official image source</a></>} />
   )
 }
 

@@ -2,6 +2,10 @@
 
 Explore Venus through radar-mapping orbiters, atmospheric probes, balloons, and surface landers.
 
+## Implemented
+
+The Missions drawer now includes surface and atmospheric missions, orbiters and flybys, attempted missions, and upcoming missions. Venera 13 and Magellan imagery can be opened fullscreen.
+
 ## Plan
 
 - **Moons.** Venus has no known natural moons.

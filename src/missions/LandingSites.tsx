@@ -21,12 +21,13 @@ export function LandingSiteButton({ anchors, index, mission, site, onOpen }: {
   )
 }
 
-export function LandingSiteProjection({ anchors, center, radius, sites, scaleRings = false }: {
+export function LandingSiteProjection({ anchors, center, radius, sites, scaleRings = false, startIndex = 0 }: {
   anchors: SiteMarkerRefs
   center: Vector3
   radius: number
   sites: Vector3[]
   scaleRings?: boolean
+  startIndex?: number
 }) {
   const { camera } = useThree()
   const offset = useMemo(() => new Vector3(), [])
@@ -40,7 +41,7 @@ export function LandingSiteProjection({ anchors, center, radius, sites, scaleRin
     offset.copy(camera.position).sub(center)
     const zoomedIn = offset.lengthSq() < (radius * 5) ** 2
     for (const [index, site] of sites.entries()) {
-      const element = anchors.current[index]
+      const element = anchors.current[startIndex + index]
       if (!element) continue
       const visibleSide = zoomedIn && offset.dot(site) > site.lengthSq()
       projected.copy(center).addScaledVector(site, 1 + 1 / (site.length() * EARTH_RADIUS_KM)).project(camera)

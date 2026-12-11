@@ -11,6 +11,8 @@ import type { MarsMission, MarsPicture } from '../missions/mars/marsMissions'
 import { marsMoonIds } from '../scene/bodies/marsSystem'
 import { planetIds } from '../scene/bodies/planets'
 import type { PlanetId } from '../scene/bodies/planets'
+import { innerMissionKey, innerPlanetIds, innerPlanetMissions } from '../missions/innerPlanetMissions'
+import type { InnerPlanetId } from '../missions/innerPlanetMissions'
 import closeups from '../missions/planet-closeups.json'
 import photos from '../missions/solar-photos.json'
 import moonGallery from '../missions/moon-selected-photos.json'
@@ -25,6 +27,7 @@ export type SearchTarget =
   | { kind: 'closeup'; body: PlanetId | 'earth' | 'moon'; photoId: string }
   | { kind: 'mars-mission'; mission: MarsMission; photo?: MarsPicture }
   | { kind: 'lunar-mission'; mission: LunarMission }
+  | { kind: 'inner-planet-mission'; body: InnerPlanetId; missionId: string }
 
 type Result = { id: string; title: string; context: string; keywords?: string; target: SearchTarget }
 
@@ -32,6 +35,14 @@ const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds]
 const galleryBodies = ['earth', ...planetIds] as const
 const results: Result[] = [
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
+  ...innerPlanetIds.flatMap(body => innerPlanetMissions[body].map(mission => {
+    const id = innerMissionKey(body, mission.id)
+    return {
+      id, title: mission.name, context: bodyName(body) + ' mission',
+      keywords: mission.agency + ' ' + (mission.year ?? '') + ' ' + mission.group,
+      target: { kind: 'inner-planet-mission' as const, body, missionId: id },
+    }
+  })),
   ...marsMissions.flatMap((mission): Result[] => [
     { id: 'mars-mission-' + mission.name, title: mission.name, context: 'Mars mission', keywords: mission.agency + ' ' + (mission.landing?.name ?? ''), target: { kind: 'mars-mission', mission } },
     ...(mission.pictures ?? []).map(photo => ({

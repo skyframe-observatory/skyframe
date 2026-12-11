@@ -39,6 +39,8 @@ import { marsTrackFrame, marsTrackPosition } from '../missions/mars/marsTracks'
 import type { MarsReplay, MarsTrackId } from '../missions/mars/marsTracks'
 import LunarHistoryOverlay from '../missions/lunar/LunarHistoryOverlay'
 import { MarsSiteProjection } from '../missions/mars/MarsExplore'
+import { InnerPlanetSiteProjection, innerPlanetSiteOffset } from '../missions/InnerPlanetSites'
+import type { InnerPlanetId, InnerPlanetSite } from '../missions/innerPlanetMissions'
 import { LunarSiteProjection } from '../missions/lunar/LunarExplore'
 import { isPlayable, spacecraftPosition, focusLunarHistory } from '../missions/lunar/LunarHistory'
 import type { LunarHistory } from '../missions/lunar/LunarHistory'
@@ -46,7 +48,7 @@ import { au, moonRadius, sunRadius } from './bodies/solarSystem'
 import type { SolarSystemState } from './bodies/solarSystem'
 
 export type ViewAction = 'left' | 'right' | 'up' | 'down' | 'zoom-in' | 'zoom-out' | 'reset' | 'lunar-history' | 'wide' | 'moon' | 'solar' | 'inspect-roman' | 'inspect-hubble' | 'inspect-webb' | 'inspect-iss' | 'inspect-moon' | 'inspect-sun' | 'system' | `planet-${PlanetId | MarsMoonId}`
-export type CameraCommand = { action: ViewAction; closest?: boolean; marsSite?: MarsSite; showTraverse?: boolean; marsTrack?: MarsTrackId }
+export type CameraCommand = { action: ViewAction; closest?: boolean; marsSite?: MarsSite; showTraverse?: boolean; marsTrack?: MarsTrackId; innerPlanetSite?: { body: InnerPlanetId; coordinates: InnerPlanetSite['coordinates'] } }
 
 type Props = {
   observation: Observation | null
@@ -82,6 +84,7 @@ type Props = {
   overviewAnchor: RefObject<HTMLDivElement | null>
   siteAnchors: RefObject<(HTMLButtonElement | null)[]>
   marsSiteAnchors: RefObject<(HTMLButtonElement | null)[]>
+  innerPlanetSiteAnchors: RefObject<(HTMLButtonElement | null)[]>
   slewing: boolean
   command: CameraCommand | null
   onArrive: () => void
@@ -134,6 +137,7 @@ function CameraRig({ origin, aim, bodies, roman, other, initialFov, orbitRadius,
   const otherPositions = useRef(other)
   const trackedBody = useRef<'roman' | AdditionalTelescope | 'moon' | 'sun' | PlanetId | MarsMoonId | null>(null)
   const trackedMarsSite = useRef<MarsSite | null>(null)
+  const trackedInnerPlanetSite = useRef<CameraCommand['innerPlanetSite']>(undefined)
   const trackingOffset = useMemo(() => new Vector3(), [])
   useLayoutEffect(() => { system.current = bodies; romanPosition.current = roman; otherPositions.current = other; historicalView.current = lunarHistory; historicalMarsFlight.current = marsFlight }, [bodies, roman, other, lunarHistory, marsFlight])
   const destination = useMemo(() => origin && aim ? origin.clone().addScaledVector(aim, -orbitRadius) : null, [origin, aim, orbitRadius])
@@ -226,6 +230,7 @@ function CameraRig({ origin, aim, bodies, roman, other, initialFov, orbitRadius,
       if (action === 'inspect-roman' && !current || telescope && !telescopePosition) return
       clearInertia()
       trackedMarsSite.current = command.marsSite ?? null
+      trackedInnerPlanetSite.current = command.innerPlanetSite
       trackedBody.current = telescope ?? planet ?? marsMoon ?? (action === 'inspect-moon' ? 'moon' : action === 'inspect-sun' ? 'sun' :
         current && (action === 'wide' || action === 'inspect-roman') ? 'roman' : null)
       controls.maxDistance = action === 'system' || action === 'moon' || action === 'inspect-moon' ? maxSystemDistance : maxEarthDistance
@@ -263,6 +268,12 @@ function CameraRig({ origin, aim, bodies, roman, other, initialFov, orbitRadius,
         controls.minDistance = 0.001
         controls.target.copy(target)
         view.position.copy(target).addScaledVector(normal, command.showTraverse ? 0.023 : 0.04)
+      } else if (command.innerPlanetSite && planet === command.innerPlanetSite.body) {
+        const { body, coordinates } = command.innerPlanetSite
+        const offset = innerPlanetSiteOffset(body, coordinates, system.current)
+        controls.minDistance = 0.001
+        controls.target.copy(system.current.planets[body].position).add(offset)
+        view.position.copy(controls.target).addScaledVector(offset.normalize(), planetExtent(body) * 0.5)
       } else if (planet) {
         const target = system.current.planets[planet].position
         const direction = system.current.sun.clone().sub(target).normalize().applyAxisAngle(new Vector3(0, 1, 0), 0.5)
@@ -335,12 +346,16 @@ function CameraRig({ origin, aim, bodies, roman, other, initialFov, orbitRadius,
       const telescopeTracked = tracked === 'roman' || trackedTelescope !== undefined
       const marsReplay = historicalMarsFlight.current
       const marsTracking = tracked === 'mars' && marsReplay?.follow
+      const surfaceSite = trackedInnerPlanetSite.current
+      const surfaceTarget = surfaceSite && tracked === surfaceSite.body
+        ? innerPlanetSiteOffset(surfaceSite.body, surfaceSite.coordinates, system.current).add(system.current.planets[surfaceSite.body].position)
+        : null
       const target = marsTracking ? marsTrackPosition(marsReplay.flight.id, marsReplay.elapsed).add(system.current.planets.mars.position)
         : following ? spacecraftPosition(history, system.current) : tracked === 'roman' ? romanPosition.current :
         trackedTelescope ? otherPositions.current[trackedTelescope] : tracked === 'moon' || tracked === 'sun'
           ? system.current[tracked] : tracked && isMarsMoonId(tracked) ? system.current.marsMoons[tracked]
             : tracked === 'mars' && trackedMarsSite.current ? marsSiteVector(trackedMarsSite.current, system.current)
-              : tracked && isPlanetId(tracked) ? system.current.planets[tracked].position : null
+              : surfaceTarget ?? (tracked && isPlanetId(tracked) ? system.current.planets[tracked].position : null)
       if (target) {
         trackingOffset.copy(target).sub(controls.target)
         view.position.add(trackingOffset)
@@ -353,7 +368,7 @@ function CameraRig({ origin, aim, bodies, roman, other, initialFov, orbitRadius,
       }
       const distance = view.position.distanceTo(controls.target)
       controls.zoomSpeed = telescopeTracked ? (distance > 0.02 ? 5 : 1.75) : 1.6
-      const near = following || telescopeTracked || tracked && isMarsMoonId(tracked) || tracked === 'mars' && trackedMarsSite.current ? Math.min(0.002, distance * 0.1) : 0.002
+      const near = following || surfaceTarget || telescopeTracked || tracked && isMarsMoonId(tracked) || tracked === 'mars' && trackedMarsSite.current ? Math.min(0.002, distance * 0.1) : 0.002
       if (view.near !== near) {
         view.near = near
         view.updateProjectionMatrix()
@@ -504,7 +519,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, marsFlight, reportSceneLoading, flashlight, marsMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, marsFlight, reportSceneLoading, flashlight, marsMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
@@ -558,6 +573,8 @@ export default function SpaceView({ observation, observationPosition, otherTeles
         <>
           <LunarSiteProjection system={bodies} anchors={siteAnchors} />
           <MarsSiteProjection system={bodies} anchors={marsSiteAnchors} />
+          <InnerPlanetSiteProjection body="mercury" system={bodies} anchors={innerPlanetSiteAnchors} />
+          <InnerPlanetSiteProjection body="venus" system={bodies} anchors={innerPlanetSiteAnchors} />
         </>
       )}
       {marsFlight && <MarsFlightOverlay replay={marsFlight} center={bodies.planets.mars.position} />}

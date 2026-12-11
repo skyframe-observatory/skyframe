@@ -1,6 +1,24 @@
 {
   "mercury": [
     {
+      "id": "mercury-messenger-final",
+      "title": "MESSENGER' final image",
+      "mission": "MESSENGER",
+      "alt": "A tight monochrome view of cratered terrain on the floor of Jokai.",
+      "caption": "MESSENGER took its last image from orbit on April 30, 2015. It shows Jokai Crater' floor, away from the impact site.",
+      "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
+      "source": "https://science.nasa.gov/photojournal/messengers-final-image/"
+    },
+    {
+      "id": "mercury-messenger-impact",
+      "title": "MESSENGER' estimated impact site",
+      "mission": "MESSENGER",
+      "alt": "An annotated Mercury map marking the estimated point of impact.",
+      "caption": "NASA' post-mission estimate marks where the orbiter struck Mercury on April 30, 2015.",
+      "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
+      "source": "https://science.nasa.gov/photojournal/best-determination-of-messengers-impact-location/"
+    },
+    {
       "id": "mercury-caloris",
       "title": "Caloris Basin",
       "mission": "MESSENGER",
@@ -26,9 +44,99 @@
       "caption": "Light-colored impact rays extend across Mercury's curved limb.",
       "credit": "NASA/Johns Hopkins APL/Carnegie Institution of Washington",
       "source": "https://science.nasa.gov/photojournal/debussy-red-debussy-green-debussy-blue/"
+    },
+    {
+      "id": "mercury-mariner-10",
+      "title": "Mercury after closest approach",
+      "mission": "Mariner 10",
+      "alt": "A mosaic of Mercury' cratered hemisphere.",
+      "caption": "Mariner 10 photographed this hemisphere on March 29, 1974, after its first Mercury encounter.",
+      "credit": "NASA / JPL / Northwestern University",
+      "source": "https://science.nasa.gov/photojournal/outgoing-hemisphere/"
+    },
+    {
+      "id": "mercury-bepi-north",
+      "title": "Mercury' sunlit north",
+      "mission": "BepiColombo",
+      "alt": "Mercury' cratered northern terrain behind parts of the spacecraft.",
+      "caption": "The Mercury Transfer Module' monitoring camera took this image during the sixth flyby on January 8, 2025.",
+      "credit": "ESA / BepiColombo / MTM (CC BY-SA 3.0 IGO, resized)",
+      "source": "https://www.esa.int/ESA_Multimedia/Images/2025/01/Mercury_s_sunlit_north_viewed_by_M-CAM_1"
+    },
+    {
+      "id": "mercury-bepi-fifth",
+      "title": "Mercury on BepiColombo' fifth flyby",
+      "mission": "BepiColombo",
+      "alt": "The sunlit portion of Mercury, partly framed by spacecraft hardware.",
+      "caption": "A Mercury Transfer Module camera recorded this view on December 1, 2024, as BepiColombo approached the planet.",
+      "credit": "ESA / BepiColombo / MTM (CC BY-SA 3.0 IGO, resized)",
+      "source": "https://www.esa.int/media/mercury-during-bepicolombo-s-fifth-flyby"
+    },
+    {
+      "id": "mercury-mpo-first",
+      "title": "MPO' first science-camera view of Mercury",
+      "mission": "BepiColombo / Mercury Planetary Orbiter",
+      "alt": "The disk of Mercury recorded by BepiColombo' science camera.",
+      "caption": "The SIMBIO-SYS camera aboard ESA' MPO photographed the full disk on October 18, 2026, before orbit insertion.",
+      "credit": "ESA / BepiColombo / SIMBIO-SYS team (resized)",
+      "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+    },
+    {
+      "id": "mercury-messenger-encounter",
+      "title": "Mercury after MESSENGER' first close approach",
+      "mission": "MESSENGER",
+      "alt": "A cratered view of Mercury with a shadowed edge.",
+      "caption": "MESSENGER' wide-angle camera took this image nine minutes after closest approach on January 14, 2008.",
+      "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
+      "source": "https://science.nasa.gov/photojournal/messengers-first-image-after-closest-approach/"
+    },
+    {
+      "id": "mercury-mariner-first",
+      "title": "The first spacecraft photo of Mercury",
+      "mission": "Mariner 10",
+      "alt": "Mercury' cratered disk seen during the first Mariner 10 encounter.",
+      "caption": "Mariner 10 returned this image in 1974.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/planet-mercury/"
     }
   ],
   "venus": [
+    {
+      "id": "venus-venera-9",
+      "title": "Venera 9' first surface photo",
+      "mission": "Venera 9",
+      "alt": "Black-and-white panorama of angular rocks beside the Venus lander.",
+      "caption": "Captured on October 22, 1975, this is the first photograph returned from the surface of another planet.",
+      "credit": "Soviet Venera program / NASA NSSDC archive",
+      "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v09_lander.html"
+    },
+    {
+      "id": "venus-venera-10",
+      "title": "Venera 10 surface panorama",
+      "mission": "Venera 10",
+      "alt": "Black-and-white scan showing slabs and fine material near the lander.",
+      "caption": "An archival scan of the panorama Venera 10 sent from its landing site on October 25, 1975.",
+      "credit": "Soviet Venera program / NASA NSSDC archive",
+      "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v10_lander_raw.html"
+    },
+    {
+      "id": "venus-venera-13",
+      "title": "Venera 13 surface panorama",
+      "mission": "Venera 13",
+      "alt": "A wide color panorama of rocky Venusian ground in front of the lander.",
+      "caption": "Venera 13 returned this color view from the surface of Venus on March 1, 1982.",
+      "credit": "USSR Venera 13 / NASA NSSDC archive",
+      "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_vg261_262.html"
+    },
+    {
+      "id": "venus-venera-14",
+      "title": "Venera 14 surface panoramas",
+      "mission": "Venera 14",
+      "alt": "Two monochrome views of flat, fractured rocks and pieces of the lander.",
+      "caption": "Venera 14 sent these two views from the surface on March 5, 1982.",
+      "credit": "Soviet Venera program / NASA NSSDC archive",
+      "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v14_yg06848.html"
+    },
     {
       "id": "venus-maat",
       "title": "Maat Mons",
@@ -55,6 +163,96 @@
       "caption": "This radar-derived perspective shows a broad volcano and its surrounding lava flows.",
       "credit": "NASA/JPL",
       "source": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-sapas-mons/"
+    },
+    {
+      "id": "venus-mariner-10",
+      "title": "Mariner 10' first Venus close-up",
+      "mission": "Mariner 10",
+      "alt": "A bright crescent with patterned clouds.",
+      "caption": "Mariner 10 used an ultraviolet filter during its February 5, 1974 flyby. Color enhancement brings out the cloud structure.",
+      "credit": "NASA",
+      "source": "https://www.nasa.gov/image-article/mariner-10s-first-close-up-photo-of-venus/"
+    },
+    {
+      "id": "venus-galileo-clouds",
+      "title": "Venus in violet and near-infrared",
+      "mission": "Galileo",
+      "alt": "Two crescent views of Venus showing different cloud structures.",
+      "caption": "Galileo photographed the clouds on February 13, 1990, using violet and near-infrared filters.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/venus-in-violet-and-near-infrared-light/"
+    },
+    {
+      "id": "venus-messenger-departure",
+      "title": "MESSENGER' farewell to Venus",
+      "mission": "MESSENGER",
+      "alt": "A sequence of Venus receding after a flyby.",
+      "caption": "The wide-angle camera looked back at Venus during MESSENGER' departure on June 5, 2007.",
+      "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
+      "source": "https://science.nasa.gov/resource/messenger-bids-farewell-to-venus/"
+    },
+    {
+      "id": "venus-venera-radar",
+      "title": "Venus through Venera and Magellan radar",
+      "mission": "Venera 15/16 and Magellan",
+      "alt": "Two radar views of the same Venusian terrain, with finer detail on the left.",
+      "caption": "Magellan' radar view is on the left. On the right, radar data from the Venera 15/16 mapping program show the same region.",
+      "credit": "NASA / JPL / Soviet Venera program",
+      "source": "https://science.nasa.gov/photojournal/venus-comparison-of-venera-and-magellan-resolutions/"
+    },
+    {
+      "id": "venus-parker-wispr",
+      "title": "Venus' nightside from Parker Solar Probe",
+      "mission": "Parker Solar Probe",
+      "alt": "A dark Venus disk with a glowing rim and faint surface features.",
+      "caption": "Parker' WISPR instrument recorded this view during the July 2020 Venus flyby.",
+      "credit": "NASA / Johns Hopkins APL / Naval Research Laboratory / Guillermo Stenborg and Brendan Gallagher",
+      "source": "https://science.nasa.gov/blogs/the-sun-spot/2021/12/10/solar-tour-pit-stop-8-venus/"
+    },
+    {
+      "id": "venus-express-ultraviolet",
+      "title": "Venus Express sees the southern hemisphere",
+      "mission": "Venus Express",
+      "alt": "Colorized Venus cloud bands around the south pole.",
+      "caption": "The Venus Monitoring Camera recorded this false-color ultraviolet view on July 23, 2007.",
+      "credit": "ESA / MPS / DLR-PF / IDA (resized)",
+      "source": "https://www.esa.int/ESA_Multimedia/Images/2007/11/Venus_southern_hemisphere_in_the_ultraviolet"
+    },
+    {
+      "id": "venus-bepicolombo-2020",
+      "title": "BepiColombo' close approach to Venus",
+      "mission": "BepiColombo",
+      "alt": "Venus appears above parts of the spacecraft.",
+      "caption": "A monitoring camera photographed Venus during BepiColombo' October 2020 gravity assist.",
+      "credit": "ESA / BepiColombo / MTM (CC BY-SA 3.0 IGO, resized)",
+      "source": "https://www.esa.int/ESA_Multimedia/Images/2020/10/BepiColombo_images_Venus_during_close_approach"
+    },
+    {
+      "id": "venus-solar-orbiter",
+      "title": "Venus, Earth, and Mars from Solar Orbiter",
+      "mission": "Solar Orbiter",
+      "alt": "Three bright planets in a wide-field spacecraft image.",
+      "caption": "Solar Orbiter' heliospheric camera caught Venus, Earth, and Mars in the same frame on November 18, 2020. Venus is a bright point in this wide view.",
+      "credit": "Solar Orbiter / SoloHI Team / ESA & NASA / U.S. Naval Research Laboratory (resized)",
+      "source": "https://www.esa.int/media/solar-orbiter-snaps-venus-earth-and-mars"
+    },
+    {
+      "id": "venus-akatsuki-thermal",
+      "title": "Venus' clouds in thermal infrared",
+      "mission": "Akatsuki",
+      "alt": "A color-mapped view of the heat emitted by Venus' cloud tops.",
+      "caption": "Akatsuki' Longwave Infrared Camera recorded this view on December 8, 2015. The colors represent thermal infrared measurements.",
+      "credit": "JAXA / PLANET-C Project Team",
+      "source": "https://akatsuki.isas.jaxa.jp/en/gallery/data/001046.html"
+    },
+    {
+      "id": "venus-pioneer-devana",
+      "title": "Devana Chasma in radar and topography",
+      "mission": "Pioneer Venus Orbiter and Magellan",
+      "alt": "A topographic and radar composite showing a broad Venusian valley.",
+      "caption": "This composite overlays early Magellan radar observations on topography measured by Pioneer Venus Orbiter.",
+      "credit": "NASA / JPL",
+      "source": "https://www.nasa.gov/missions/pioneer-venus/"
     }
   ],
   "earth": [

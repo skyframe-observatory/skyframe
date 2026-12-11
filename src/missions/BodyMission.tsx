@@ -5,6 +5,8 @@ import moonGallery from "./moon-selected-photos.json";
 import { formatDistance } from "../telescopes/observation";
 
 import MarsMissionCatalog from "./mars/MarsMissionCatalog";
+import InnerPlanetMissionCatalog from "./InnerPlanetMissionCatalog";
+import type { InnerPlanetId, InnerPlanetSite } from "./innerPlanetMissions";
 import { marsPhoto } from "./mars/marsMissions";
 import { isMarsMoonId, marsMoonIds, marsMoons } from "../scene/bodies/marsSystem";
 import type { MarsMoonId } from "../scene/bodies/marsSystem";
@@ -205,6 +207,7 @@ export default function BodyMission({
   onInspect,
   onSelectBody,
   onMarsFocus,
+  onInnerPlanetSite,
   onMarsFlight,
   onEarthPhoto,
   onMoonPhoto,
@@ -222,6 +225,7 @@ export default function BodyMission({
   onInspect: () => void;
   onSelectBody: (body: BodyId) => void;
   onMarsFocus: (overlay: MarsOverlay) => void;
+  onInnerPlanetSite: (body: InnerPlanetId, site: InnerPlanetSite) => void;
   onMarsFlight: (flight: MarsFlight) => void;
   onEarthPhoto: (photo: EarthPhoto) => void;
   onMoonPhoto: (photo: MoonPhoto) => void;
@@ -328,6 +332,9 @@ export default function BodyMission({
             ))}
             <MarsMissionCatalog onFocus={onMarsFocus} onFlight={onMarsFlight} initialSelection={initialPhotoId} />
           </>
+        )}
+        {(body === "mercury" || body === "venus") && (
+          <InnerPlanetMissionCatalog body={body} initialSelection={initialPhotoId} onViewSite={onInnerPlanetSite} />
         )}
         <PlanetCloseups body={body} initialPhotoId={initialPhotoId} />
         <p className="sources">

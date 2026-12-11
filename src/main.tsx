@@ -54,6 +54,9 @@ import type { SearchTarget } from "./ui/SceneSearch";
 import PlaybackIcon from "./ui/PlaybackIcon";
 import { overviewScale, OverviewScaleLabel } from "./scene/OverviewScale";
 import { MarsSiteButtons } from "./missions/mars/MarsExplore";
+import { InnerPlanetSiteButtons } from "./missions/InnerPlanetSites";
+import { innerMissionKey, innerPlanetMissions } from "./missions/innerPlanetMissions";
+import type { InnerPlanetId, InnerPlanetSite } from "./missions/innerPlanetMissions";
 import { LunarSiteButtons } from "./missions/lunar/LunarExplore";
 import type { LunarMission } from "./missions/lunar/lunarMissions";
 import { historyEpoch, historyViewLabel, isPlayable, loadFlightTrack, playbackDuration, playbackElapsed, seekPlayback } from "./missions/lunar/LunarHistory";
@@ -174,6 +177,7 @@ function App() {
   const searchFlight = useRef<AbortController | null>(null);
   const [selectedLunarMission, setSelectedLunarMission] = useState<LunarMission | null>(null);
   const marsSiteAnchors = useRef<(HTMLButtonElement | null)[]>([]);
+  const innerPlanetSiteAnchors = useRef<(HTMLButtonElement | null)[]>([]);
   const lunarSiteAnchors = useRef<(HTMLButtonElement | null)[]>([]);
   const [earthPhoto, setEarthPhoto] = useState<EarthPhoto | null>(null);
   const [issImageOpen, setIssImageOpen] = useState(false);
@@ -537,6 +541,12 @@ function App() {
     setMarsFlight(current => current ? { ...current, elapsed: Math.max(0, Math.min(marsEnd, elapsed)) } : current);
   };
 
+  const focusInnerPlanetSite = (body: InnerPlanetId, site: InnerPlanetSite) => {
+    const action = `planet-${body}` as const;
+    choosePreset(action);
+    setCommand({ action, innerPlanetSite: { body, coordinates: site.coordinates } });
+  };
+
   const focusMarsSite = (overlay: MarsOverlay) => {
     choosePreset("planet-mars");
     setMarsOverlay(overlay);
@@ -652,6 +662,15 @@ function App() {
         selectMission(target.kind === "sun-photo" ? "sun" : target.body);
         setSearchedPhoto({ id: target.photoId, selection: ++searchSelection.current });
         break;
+      case "inner-planet-mission": {
+        const { body, missionId } = target;
+        openBodyMission(body);
+        setSearchedPhoto({ id: missionId, selection: ++searchSelection.current });
+        const site = innerPlanetMissions[body].find(mission => innerMissionKey(body, mission.id) === missionId)?.site;
+        if (site) focusInnerPlanetSite(body, site);
+        else choosePreset(bodyPreset(body));
+        break;
+      }
       case "mars-mission": {
         const { mission, photo } = target;
         selectMission("mars");
@@ -938,6 +957,7 @@ function App() {
               overviewAnchor={overviewAnchor}
               siteAnchors={lunarSiteAnchors}
               marsSiteAnchors={marsSiteAnchors}
+              innerPlanetSiteAnchors={innerPlanetSiteAnchors}
               slewing={slewing}
               command={command}
               onArrive={arrive}
@@ -964,6 +984,9 @@ function App() {
             <>
               <LunarSiteButtons anchors={lunarSiteAnchors} onOpen={openLunarMission} />
               <MarsSiteButtons anchors={marsSiteAnchors} onOpen={mission => openSearchResult({ kind: "mars-mission", mission })} />
+              <InnerPlanetSiteButtons anchors={innerPlanetSiteAnchors} onOpen={(body, missionId) =>
+                openSearchResult({ kind: "inner-planet-mission", body, missionId: innerMissionKey(body, missionId) })
+              } />
             </>
           )}
           {!replay && (
@@ -1161,7 +1184,7 @@ function App() {
               >
                 <span id="view-help" hidden={!showViewHelp}>
                   Drag or use arrow keys &middot; Scroll or use + / &minus; to
-                  zoom
+                  zoom &middot; Flashlight (F)
                 </span>
               </button>
               <div
@@ -1438,6 +1461,7 @@ function App() {
                 onInspect={() => choosePreset(bodyPreset(bodyMission), true)}
                 onSelectBody={selectMission}
                 onMarsFocus={focusMarsSite}
+                onInnerPlanetSite={focusInnerPlanetSite}
                 onMarsFlight={startMarsFlight}
                 onEarthPhoto={startEarthPhoto}
                 onMoonPhoto={startMoonPhoto}

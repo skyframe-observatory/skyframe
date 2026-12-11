@@ -2,6 +2,10 @@
 
 Explore Mercury through its flybys, orbital mapping, and spacecraft milestones.
 
+## Implemented
+
+The Missions drawer now includes Mariner 10, MESSENGER, and BepiColombo, with separate MPO and Mio entries. Mariner 10 and BepiColombo images join the existing MESSENGER imagery.
+
 ## Plan
 
 - **Moons.** Mercury has no known natural moons. Show the Mercury system and its spacecraft history directly.
