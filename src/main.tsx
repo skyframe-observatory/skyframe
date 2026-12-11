@@ -33,7 +33,9 @@ import { sceneColors } from "./scene/sceneColors";
 import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMission";
 import type { BodyId, EarthPhoto, MoonPhoto } from "./missions/BodyMission";
 import { isNeptuneMoonId, neptuneMoonIds, neptuneMoonProfiles, neptuneMoonRecord } from "./scene/bodies/neptuneSystem";
+import { isPlutoMoonId, plutoMoonIds, plutoMoonProfiles, plutoMoonRecord } from "./scene/bodies/plutoSystem";
 import type { NeptuneMoonId } from "./scene/bodies/neptuneSystem";
+import type { PlutoMoonId } from "./scene/bodies/plutoSystem";
 import { isUranusMoonId, uranusMoonIds, uranusMoonProfiles, uranusMoonRecord } from "./scene/bodies/uranusSystem";
 import type { UranusMoonId } from "./scene/bodies/uranusSystem";
 import { huygensLanding, isSaturnMoonId, saturnMoonIds, saturnMoonProfiles, saturnMoonRecord } from "./scene/bodies/saturnSystem";
@@ -44,7 +46,7 @@ import { isMarsMoonId, marsMoonIds, marsMoons } from "./scene/bodies/marsSystem"
 import type { MarsMoonId } from "./scene/bodies/marsSystem";
 import type { SceneAsset } from "./scene/SceneAssetPending";
 import GiantPlanetFlightControls from "./missions/GiantPlanetFlightControls";
-import { encounterCenter, encounterCenterName, encounterPlanet, trackDuration as giantPlanetTrackDuration, trackFor as giantPlanetTrackFor, uranusEncounterPositions, neptuneEncounterPositions } from "./missions/giantPlanetTracks";
+import { encounterCenter, encounterCenterName, encounterPlanet, trackDuration as giantPlanetTrackDuration, trackFor as giantPlanetTrackFor, uranusEncounterPositions, neptuneEncounterPositions, plutoEncounterPositions } from "./missions/giantPlanetTracks";
 import type { GiantPlanetFlight, GiantPlanetReplay, GiantPlanetTrackId } from "./missions/giantPlanetTracks";
 import MarsFlightControls from "./missions/mars/MarsFlightControls";
 import { trackDuration, trackFor } from "./missions/mars/marsTracks";
@@ -111,7 +113,7 @@ type CameraPreset =
   | "inspect-voyager-2"
   | "voyager-1-path"
   | "voyager-2-path"
-  | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId}`;
+  | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`;
 
 const nearBodyPresets = {
   earth: "earth",
@@ -121,7 +123,7 @@ const nearBodyPresets = {
 const encounterAction = (track: GiantPlanetTrackId) => (`planet-${encounterCenter(track)}`) as const;
 
 const bodyPreset = (body: BodyId): CameraPreset =>
-  (isPlanetId(body) || isMarsMoonId(body) || isJupiterMoonId(body) || isSaturnMoonId(body) || isUranusMoonId(body) || isNeptuneMoonId(body)) ? `planet-${body}` : nearBodyPresets[body];
+  (isPlanetId(body) || isMarsMoonId(body) || isJupiterMoonId(body) || isSaturnMoonId(body) || isUranusMoonId(body) || isNeptuneMoonId(body) || isPlutoMoonId(body)) ? `planet-${body}` : nearBodyPresets[body];
 
 const cameraShortcuts = [
   { id: "earth", label: bodyName("earth"), color: sceneColors.earth },
@@ -135,6 +137,7 @@ const sunMoonViews = [
   ...[...saturnMoonIds].sort((a, b) => saturnMoonRecord(a).orbitKm - saturnMoonRecord(b).orbitKm).map(body => ({ id: `planet-${body}` as const, body, label: saturnMoonRecord(body).name, color: saturnMoonProfiles[body].color })),
   ...[...uranusMoonIds].sort((a, b) => uranusMoonRecord(a).orbitKm - uranusMoonRecord(b).orbitKm).map(body => ({ id: `planet-${body}` as const, body, label: uranusMoonRecord(body).name, color: uranusMoonProfiles[body].color })),
   ...[...neptuneMoonIds].sort((a, b) => neptuneMoonRecord(a).orbitKm - neptuneMoonRecord(b).orbitKm).map(body => ({ id: `planet-${body}` as const, body, label: neptuneMoonRecord(body).name, color: neptuneMoonProfiles[body].color })),
+  ...[...plutoMoonIds].sort((a, b) => plutoMoonRecord(a).orbitKm - plutoMoonRecord(b).orbitKm).map(body => ({ id: `planet-${body}` as const, body, label: plutoMoonRecord(body).name, color: plutoMoonProfiles[body].color })),
   { id: "inspect-sun", body: "sun", label: bodyName("sun"), color: sceneColors.sun },
 ] as const;
 
@@ -344,6 +347,7 @@ function App() {
   const [saturnMoonMarkers] = useState(() => Object.fromEntries(saturnMoonIds.map(id => [id, createRef<HTMLDivElement>()])) as Record<SaturnMoonId, ReturnType<typeof createRef<HTMLDivElement>>>);
   const [uranusMoonMarkers] = useState(() => Object.fromEntries(uranusMoonIds.map(id => [id, createRef<HTMLDivElement>()])) as Record<UranusMoonId, ReturnType<typeof createRef<HTMLDivElement>>>);
   const [neptuneMoonMarkers] = useState(() => Object.fromEntries(neptuneMoonIds.map(id => [id, createRef<HTMLDivElement>()])) as Record<NeptuneMoonId, ReturnType<typeof createRef<HTMLDivElement>>>);
+  const [plutoMoonMarkers] = useState(() => Object.fromEntries(plutoMoonIds.map(id => [id, createRef<HTMLDivElement>()])) as Record<PlutoMoonId, ReturnType<typeof createRef<HTMLDivElement>>>);
   const jupiterMoonMarkers = { io: ioMarker, europa: europaMarker, ganymede: ganymedeMarker, callisto: callistoMarker };
   const planetMarkers = useMemo(
     () =>
@@ -451,6 +455,7 @@ function App() {
     const system = solarSystemAt(sceneDate);
     system.uranusMoons = uranusEncounterPositions(system, sceneDate.getTime());
     system.neptuneMoons = neptuneEncounterPositions(system, sceneDate.getTime());
+    system.plutoMoons = plutoEncounterPositions(system, sceneDate.getTime());
     return system;
   }, [sceneDate]);
   const roadsterPosition = useMemo(() => roadsterOffset(sceneDate.getTime())?.add(bodies.sun) ?? null, [sceneDate, bodies.sun]);
@@ -509,7 +514,9 @@ function App() {
   const uranusActive = !replay && !lunarHistory && (viewedId === "uranus" || uranusMoon !== null);
   useEffect(() => { if (!uranusActive) setShowAllUranusMoons(false); }, [uranusActive]);
   const neptuneMoon = isNeptuneMoonId(viewedId) ? viewedId : null;
+  const plutoMoon = isPlutoMoonId(viewedId) ? viewedId : null;
   const neptuneActive = !replay && !lunarHistory && (viewedId === "neptune" || neptuneMoon !== null);
+  const plutoActive = !replay && !lunarHistory && (viewedId === "pluto" || plutoMoon !== null);
   useEffect(() => { if (!neptuneActive) setShowAllNeptuneMoons(false); }, [neptuneActive]);
   const jupiterActive = !replay && !lunarHistory && (viewedId === "jupiter" || isJupiterMoonId(viewedId));
   useEffect(() => {
@@ -525,6 +532,7 @@ function App() {
     (roadsterView ? roadsterName : undefined) ??
     (preset === "planet-mars" ? marsOverlay?.name : undefined) ?? viewedPlanet?.name ?? (isMarsMoonId(viewedId) ? marsMoons[viewedId].name : undefined) ??
     (neptuneMoon ? neptuneMoonRecord(neptuneMoon).name : undefined) ??
+    (plutoMoon ? plutoMoonRecord(plutoMoon).name : undefined) ??
     (uranusMoon ? uranusMoonRecord(uranusMoon).name : undefined) ??
     (saturnMoon ? saturnMoonRecord(saturnMoon).name : undefined) ??
     (isJupiterMoonId(viewedId) ? jupiterMoonRecord(viewedId).name : undefined) ??
@@ -573,7 +581,7 @@ function App() {
         label: preset === "wide" ? "Roman orbit" : "Roman",
       } as const;
     }
-    if (isPlanetId(viewedId) || isMarsMoonId(viewedId) || isJupiterMoonId(viewedId) || isSaturnMoonId(viewedId) || isUranusMoonId(viewedId) || isNeptuneMoonId(viewedId))
+    if (isPlanetId(viewedId) || isMarsMoonId(viewedId) || isJupiterMoonId(viewedId) || isSaturnMoonId(viewedId) || isUranusMoonId(viewedId) || isNeptuneMoonId(viewedId) || isPlutoMoonId(viewedId))
       return { kind: "body", id: viewedId, label: viewedId === "mars" ? marsOverlay?.name : undefined } as const;
     if (preset === "moon")
       return { kind: "body", id: "moon", label: "Earth & Moon" } as const;
@@ -597,6 +605,7 @@ function App() {
     : viewFocus.kind === "earth-photo" ? "earth" : null;
   const loadingMessage = !viewAvailable ? null
     : marsActive && loadingMarsAssets.length ? "Loading " + (loadingMarsAssets.length === 1 ? loadingMarsAssets[0] : "Mars textures and models")
+    : plutoMoon && sceneLoading[plutoMoon] ? "Loading " + plutoMoonRecord(plutoMoon).name + " model"
     : neptuneMoon && sceneLoading[neptuneMoon] ? "Loading " + neptuneMoonRecord(neptuneMoon).name + " model"
     : uranusMoon && sceneLoading[uranusMoon] ? "Loading " + uranusMoonRecord(uranusMoon).name + " model"
     : saturnMoon && sceneLoading[saturnMoon] ? "Loading " + saturnMoonRecord(saturnMoon).name + " model"
@@ -1302,6 +1311,8 @@ function App() {
               uranusMoon={uranusActive ? uranusMoon : null}
               showAllUranusMoons={showAllUranusMoons && uranusActive}
               neptuneMoonMarkers={neptuneMoonMarkers}
+              plutoMoonMarkers={plutoMoonMarkers}
+              plutoActive={plutoActive}
               neptuneMoon={neptuneActive ? neptuneMoon : null}
               showAllNeptuneMoons={showAllNeptuneMoons && neptuneActive}
               jupiterMoonMarkers={jupiterMoonMarkers}
@@ -1439,6 +1450,10 @@ function App() {
                 <ObjectPopover key={id} anchor={neptuneMoonMarkers[id]} name={neptuneMoonRecord(id).name}
                   kind="Neptune moon" color={neptuneMoonProfiles[id].color} onView={() => jumpToBody(id)} onMission={() => selectMission(id)} />
               ))}
+              {plutoMoonIds.filter(id => inspected !== bodyPreset(id)).map(id => (
+                <ObjectPopover key={id} anchor={plutoMoonMarkers[id]} name={plutoMoonRecord(id).name}
+                  kind="Pluto moon" color={plutoMoonProfiles[id].color} onView={() => jumpToBody(id)} onMission={() => selectMission(id)} />
+              ))}
               {jupiterMoonIds.filter(id => inspected !== bodyPreset(id)).map(id => (
                 <ObjectPopover key={id} anchor={jupiterMoonMarkers[id]} name={jupiterMoonRecord(id).name}
                   kind="Jupiter moon" color={galileanMoons[id].color} onView={() => jumpToBody(id)} onMission={() => selectMission(id)} />
@@ -1506,6 +1521,7 @@ function App() {
                             : extraTelescope ? telescopes[extraTelescope].name + " telescope"
                             : isMarsMoonId(viewedId)
                               ? marsMoons[viewedId].name + " (Mars moon)"
+                              : plutoMoon ? plutoMoonRecord(plutoMoon).name + " (Pluto moon)"
                               : neptuneMoon ? neptuneMoonRecord(neptuneMoon).name + " (Neptune moon)"
                               : uranusMoon ? uranusMoonRecord(uranusMoon).name + " (Uranus moon)"
                               : saturnMoon ? saturnMoonRecord(saturnMoon).name + " (Saturn moon)"
@@ -2035,7 +2051,7 @@ function App() {
                       <span>
                         <strong>{bodyName(body)}</strong>
                         <small>
-                          {body === "sun" ? "Our Star" : body === "moon" ? "Earth's moon" : isNeptuneMoonId(body) ? "Neptune moon" : isUranusMoonId(body) ? "Uranus moon" : isSaturnMoonId(body) ? "Saturn moon" : isJupiterMoonId(body) ? "Jupiter moon" : "Mars moon"}
+                          {body === "sun" ? "Our Star" : body === "moon" ? "Earth's moon" : isPlutoMoonId(body) ? "Pluto moon" : isNeptuneMoonId(body) ? "Neptune moon" : isUranusMoonId(body) ? "Uranus moon" : isSaturnMoonId(body) ? "Saturn moon" : isJupiterMoonId(body) ? "Jupiter moon" : "Mars moon"}
                         </small>
                       </span>
                     </button>

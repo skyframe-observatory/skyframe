@@ -1,6 +1,7 @@
 import { Body, GeoMoon, HelioVector, KM_PER_AU, MakeTime, RotateVector, RotationAxis, Rotation_EQD_EQJ, SiderealTime, Vector } from 'astronomy-engine'
 import { Matrix4, MathUtils, Quaternion, Vector3 } from 'three'
 import { jupiterMoonIds, jupiterMoonOffset } from './jupiterSystem'
+import { plutoMoonIds, plutoMoonOffset } from './plutoSystem'
 import { neptuneMoonIds, neptuneMoonOffset } from './neptuneSystem'
 import { uranusMoonIds, uranusMoonOffset } from './uranusSystem'
 import { saturnMoonIds, saturnMoonOffset } from './saturnSystem'
@@ -77,6 +78,7 @@ export function solarSystemAt(date: Date) {
     },
     saturnMoons: Object.fromEntries(saturnMoonIds.map(id => [id, saturnMoonOffset(id, date).add(planetStates.saturn.position)])) as Record<typeof saturnMoonIds[number], Vector3>,
     uranusMoons: Object.fromEntries(uranusMoonIds.map(id => [id, uranusMoonOffset(id, date).add(planetStates.uranus.position)])) as Record<typeof uranusMoonIds[number], Vector3>,
+    plutoMoons: Object.fromEntries(plutoMoonIds.map(id => [id, plutoMoonOffset(id, date).add(planetStates.pluto.position)])) as Record<typeof plutoMoonIds[number], Vector3>,
     neptuneMoons: Object.fromEntries(neptuneMoonIds.map(id => [id, neptuneMoonOffset(id, date).add(planetStates.neptune.position)])) as Record<typeof neptuneMoonIds[number], Vector3>,
     jupiterMoons: Object.fromEntries(jupiterMoonIds.map(id => [id, jupiterMoonOffset(id, date).add(planetStates.jupiter.position)])) as Record<typeof jupiterMoonIds[number], Vector3>,
   }

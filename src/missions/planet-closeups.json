@@ -1295,6 +1295,70 @@
   ],
   "pluto": [
     {
+      "id": "pluto-true-color",
+      "title": "Pluto in natural color",
+      "mission": "New Horizons",
+      "alt": "The bright nitrogen-ice plain Sputnik Planitia fills the western half of Pluto’s heart-shaped region.",
+      "caption": "The bright nitrogen-ice plain Sputnik Planitia fills the western half of Pluto’s heart-shaped region.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/resource/true-colors-of-pluto/",
+      "capture": {
+        "date": "2015-07-14",
+        "instrument": "Ralph / MVIC",
+        "region": "Encounter hemisphere"
+      }
+    },
+    {
+      "id": "pluto-snakeskin",
+      "title": "Snakeskin ridges at Tartarus Dorsa",
+      "mission": "New Horizons",
+      "alt": "Enhanced color highlights closely spaced blue-gray ridges and reddish terrain near the day-night boundary.",
+      "caption": "Enhanced color highlights closely spaced blue-gray ridges and reddish terrain near the day-night boundary.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/snakeskin-terrain/"
+    },
+    {
+      "id": "pluto-blue-sky",
+      "title": "Pluto’s blue sky",
+      "mission": "New Horizons",
+      "alt": "The thin ring of blue haze is lit from behind as New Horizons looks back at Pluto.",
+      "caption": "The thin ring of blue haze is lit from behind as New Horizons looks back at Pluto.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/plutos-blue-sky/"
+    },
+    {
+      "id": "pluto-canyons",
+      "title": "Frozen canyons at the north pole",
+      "mission": "New Horizons",
+      "alt": "An enhanced-color mosaic reveals long canyons cutting through Pluto’s north polar terrain.",
+      "caption": "An enhanced-color mosaic reveals long canyons cutting through Pluto’s north polar terrain.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/the-frozen-canyons-of-plutos-north-pole/"
+    },
+    {
+      "id": "pluto-wright-mons",
+      "title": "A possible ice volcano",
+      "mission": "New Horizons",
+      "alt": "A topographic view shows a broad mountain with a central depression. Wright Mons may have formed through eruptions of ice-rich material.",
+      "caption": "A topographic view shows a broad mountain with a central depression. Wright Mons may have formed through eruptions of ice-rich material.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/ice-volcanoes-on-pluto/"
+    },
+    {
+      "id": "pluto-farewell",
+      "title": "A blue crescent on departure",
+      "mission": "New Horizons",
+      "alt": "Sunlight scattered by haze traces the narrow crescent in this high-resolution departure image.",
+      "caption": "Sunlight scattered by haze traces the narrow crescent in this high-resolution departure image.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/blue-rays-new-horizons-high-res-farewell-to-pluto/",
+      "capture": {
+        "date": "2015-07-14",
+        "instrument": "Ralph / MVIC",
+        "region": "Atmospheric haze"
+      }
+    },
+    {
       "id": "pluto-mountains",
       "title": "Mountains at twilight",
       "mission": "New Horizons",
@@ -1320,6 +1384,138 @@
       "caption": "A close-up of water-ice peaks near Pluto's equator.",
       "credit": "NASA/Johns Hopkins APL/SwRI",
       "source": "https://science.nasa.gov/photojournal/the-icy-mountains-of-pluto/"
+    },
+    {
+      "id": "pluto-glacier",
+      "title": "Northern Sputnik Planitia",
+      "mission": "New Horizons",
+      "alt": "A color mosaic shows Pluto’s vast nitrogen-ice glacier and the terrain along its northern margin.",
+      "caption": "A color mosaic shows Pluto’s vast nitrogen-ice glacier and the terrain along its northern margin.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/blogs/science-news/2026/08/05/nasas-new-horizons-finds-evidence-of-recent-liquid-on-plutos-surface/"
+    },
+    {
+      "id": "pluto-family",
+      "title": "Family portrait of Pluto’s moons",
+      "mission": "New Horizons",
+      "alt": "A New Horizons composite shows Styx, Nix, Kerberos, and Hydra above the curved edge of Charon.",
+      "caption": "A New Horizons composite shows Styx, Nix, Kerberos, and Hydra above the curved edge of Charon.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/family-portrait-of-plutos-moons/"
+    },
+    {
+      "id": "pluto-and-charon",
+      "title": "Pluto and Charon together",
+      "mission": "New Horizons",
+      "alt": "Enhanced-color images from the same encounter show Pluto’s bright heart and the reddish polar cap on Charon.",
+      "caption": "Enhanced-color images from the same encounter show Pluto’s bright heart and the reddish polar cap on Charon.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/asset/webb/pluto-and-charon-new-horizons/"
+    },
+    {
+      "id": "pluto-full-crescent",
+      "title": "The full backlit crescent",
+      "mission": "New Horizons",
+      "alt": "A wide view reveals haze tracing the whole globe and the silhouettes of rugged terrain along the limb.",
+      "caption": "A wide view reveals haze tracing the whole globe and the silhouettes of rugged terrain along the limb.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/a-full-view-of-plutos-stunning-crescent/",
+      "capture": {
+        "date": "2015-07-14",
+        "instrument": "LORRI",
+        "region": "Atmosphere and limb"
+      }
+    },
+    {
+      "id": "pluto-twilight",
+      "title": "Terrain at the edge of twilight",
+      "mission": "New Horizons",
+      "alt": "Light filtering through the haze outlines mountains and the southern edge of Sputnik Planitia.",
+      "caption": "Light filtering through the haze outlines mountains and the southern edge of Sputnik Planitia.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/secrets-revealed-from-plutos-twilight-zone/",
+      "capture": {
+        "date": "2015-07-14",
+        "instrument": "LORRI",
+        "region": "Southern Sputnik Planitia"
+      }
+    },
+    {
+      "id": "pluto-topography",
+      "title": "Topography of Pluto and Charon",
+      "mission": "New Horizons",
+      "alt": "Colorized elevation data overlaid on image mosaics reveal how the surfaces of both worlds vary in height.",
+      "caption": "Colorized elevation data overlaid on image mosaics reveal how the surfaces of both worlds vary in height.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/global-mosaics-of-pluto-and-charon/"
+    },
+    {
+      "id": "pluto-zigzag",
+      "title": "A swath across Pluto",
+      "mission": "New Horizons",
+      "alt": "The annotated high-resolution strip crosses cratered plains, dark terrain, faults, and Wright Mons.",
+      "caption": "The annotated high-resolution strip crosses cratered plains, dark terrain, faults, and Wright Mons.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/resource/zigzagging-across-pluto/"
+    },
+    {
+      "id": "pluto-best-close-up",
+      "title": "Detail from Pluto’s highest-resolution mosaic",
+      "mission": "New Horizons",
+      "alt": "A close-up shows light-colored ice divided into broad, gently edged cells.",
+      "caption": "This detail comes from a LORRI strip that crosses terrain from cratered uplands to cellular ice plains at roughly 80 meters per pixel.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/new-horizons-best-close-up-of-plutos-surface/",
+      "capture": {
+        "date": "2015-07-14",
+        "instrument": "LORRI",
+        "region": "Encounter hemisphere"
+      }
+    },
+    {
+      "id": "pluto-five",
+      "title": "New Horizons finds all five moons",
+      "mission": "New Horizons",
+      "alt": "Processed approach images reveal tiny Styx and Kerberos, with a diagram locating the four small moons.",
+      "caption": "Processed approach images reveal tiny Styx and Kerberos, with a diagram locating the four small moons.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/photojournal/that-makes-five/"
+    },
+    {
+      "id": "pluto-global-map",
+      "title": "Global color map of Pluto",
+      "mission": "New Horizons",
+      "alt": "A color mosaic maps the encounter hemisphere in detail, with sparser coverage elsewhere.",
+      "caption": "A color mosaic maps the encounter hemisphere in detail, with sparser coverage elsewhere.",
+      "credit": "NASA / Johns Hopkins APL / SwRI",
+      "source": "https://science.nasa.gov/resource/pluto-global-color-map/"
+    },
+    {
+      "id": "pluto-hubble",
+      "title": "Pluto as seen by Hubble",
+      "mission": "Hubble",
+      "alt": "Images taken in 2002 and 2003 show bright and dark patches at different points in Pluto’s rotation.",
+      "caption": "Images taken in 2002 and 2003 show bright and dark patches at different points in Pluto’s rotation.",
+      "credit": "NASA / ESA / M. Buie (SwRI)",
+      "source": "https://esahubble.org/images/opo1006a/"
+    },
+    {
+      "id": "pluto-hubble-moons",
+      "title": "Hubble discovers Styx",
+      "mission": "Hubble",
+      "alt": "The green circle identifies Styx as a faint point in the discovery image. Charon and the other three small moons are also labeled.",
+      "caption": "The green circle identifies Styx as a faint point in the discovery image. Charon and the other three small moons are also labeled.",
+      "credit": "NASA / ESA / M. Showalter (SETI Institute)",
+      "source": "https://esahubble.org/images/heic1212a/"
+    },
+    {
+      "id": "pluto-webb-spectrum",
+      "title": "Webb’s Charon surface observations",
+      "mission": "James Webb / NIRSpec",
+      "alt": "The research team used Webb to identify carbon dioxide and hydrogen peroxide on Charon’s icy surface.",
+      "caption": "The research team used Webb to identify carbon dioxide and hydrogen peroxide on Charon’s icy surface.",
+      "credit": "SwRI / Protopapa et al. / NASA / ESA / CSA / STScI / Johns Hopkins APL",
+      "source": "https://www.swri.org/newsroom/press-releases/swri-led-team-discovers-carbon-dioxide-hydrogen-peroxide-pluto-s-moon-charon"
     }
   ]
 }

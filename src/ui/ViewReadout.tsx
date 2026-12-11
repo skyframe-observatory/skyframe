@@ -1,3 +1,5 @@
+import { isPlutoMoonId, plutoMoonRecord } from "../scene/bodies/plutoSystem"
+import type { PlutoMoonId } from "../scene/bodies/plutoSystem"
 import { isNeptuneMoonId, neptuneMoonRecord } from "../scene/bodies/neptuneSystem"
 import type { NeptuneMoonId } from "../scene/bodies/neptuneSystem"
 import { isUranusMoonId, uranusMoonRadiusKm, uranusMoonRecord } from "../scene/bodies/uranusSystem"
@@ -30,7 +32,7 @@ import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
 type Equatorial = { ra: number; dec: number }
 type CurrentView =
-  | { kind: 'body'; id: PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | 'earth' | 'sun' | 'moon'; label?: string }
+  | { kind: 'body'; id: PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId | 'earth' | 'sun' | 'moon'; label?: string }
   | { kind: 'telescope'; position: number[] | null; label: string; telescope: TelescopeId }
   | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId }
   | { kind: 'earth-photo'; photo: EarthPhoto }
@@ -242,6 +244,17 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
           ...(surfaceGravity === null ? [] : [gravity(surfaceGravity, 'Surface gravity', 3)]),
         ] }
       }
+      if (isPlutoMoonId(id)) {
+        const moon = plutoMoonRecord(id)
+        const position = system.plutoMoons[id]
+        const surfaceGravity = jupiterMoonGravity(moon)
+        return { title: moon.name, metrics: [
+          rangeFrom(position),
+          { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(position)) },
+          diameter(moon.radiusKm!),
+          ...(surfaceGravity === null ? [] : [gravity(surfaceGravity, 'Surface gravity', 3)]),
+        ] }
+      }
       if (isUranusMoonId(id)) {
         const moon = uranusMoonRecord(id)
         const position = system.uranusMoons[id]
@@ -301,18 +314,20 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
   const lunar = view.kind === 'lunar-history'
   const mars = view.kind === 'mars-flight'
   const giantPlanet = view.kind === 'giant-planet-flight'
+  const [plutoFromEarth, setPlutoFromEarth] = useBooleanPreference('pluto-range-from-earth')
   const [neptuneFromEarth, setNeptuneFromEarth] = useBooleanPreference('neptune-range-from-earth')
   const [uranusFromEarth, setUranusFromEarth] = useBooleanPreference('uranus-range-from-earth')
   const home = giantPlanet ? encounterPlanet(view.replay.flight.id) : null
   const mission = lunar || mars || giantPlanet
   const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo'
   const compactReplay = mission || surfacePhoto || view.kind === 'sky' || view.kind === 'roadster-launch'
-  const missionFromEarth = mars ? marsFromEarth : home === "neptune" ? neptuneFromEarth : home === "uranus" ? uranusFromEarth : home === "saturn" ? saturnFromEarth : giantPlanet ? jupiterFromEarth : lunarFromEarth
+  const missionFromEarth = mars ? marsFromEarth : home === "pluto" ? plutoFromEarth : home === "neptune" ? neptuneFromEarth : home === "uranus" ? uranusFromEarth : home === "saturn" ? saturnFromEarth : giantPlanet ? jupiterFromEarth : lunarFromEarth
   const { title, metrics } = makeReadout(view, system, fromSun, missionFromEarth)
   const nextOrigin = mission ? (missionFromEarth ? (mars ? 'Mars' : view.kind === 'giant-planet-flight' ? encounterCenterName(view.replay.flight.id) : 'Moon') : 'Earth') : (fromSun ? 'Earth' : 'Sun')
   const switchLabel = 'Switch to range from ' + nextOrigin
   const toggleOrigin = () => {
     if (mars) setMarsFromEarth(value => !value)
+    else if (home === "pluto") setPlutoFromEarth(value => !value)
     else if (home === "neptune") setNeptuneFromEarth(value => !value)
     else if (home === "uranus") setUranusFromEarth(value => !value)
     else if (home === "saturn") setSaturnFromEarth(value => !value)

@@ -1,5 +1,5 @@
 import type { UranusMoonId } from '../../scene/bodies/uranusSystem'
-import type { EncounterPhoto, IceGiantEncounter, IceGiantMission } from '../IceGiantMissionCatalog'
+import type { EncounterPhoto, OuterSystemEncounter, OuterSystemMission } from '../OuterSystemMissionCatalog'
 
 const nasa = 'https://science.nasa.gov/'
 const voyagerCredit = 'NASA / JPL'
@@ -31,7 +31,7 @@ export const uranusVoyagerGallery = [
   voyager('inner-moons', 'Newly discovered inner moons', 'Three of the small satellites Voyager 2 discovered appear in this approach frame.', 'uranus-satellites'),
 ]
 
-export const uranusEncounters: IceGiantEncounter[] = [
+export const uranusEncounters: OuterSystemEncounter[] = [
   { id: 'uranus-voyager-2', label: 'Uranus · January 24, 1986', note: 'Voyager 2 measured the atmosphere and magnetic field, found new rings and moons, and used Uranus’s gravity to continue toward Neptune.' },
   { id: 'uranus-voyager-2-miranda', label: 'Miranda close flyby', note: 'The closest encounter with a major Uranian moon resolved Miranda’s grooved regions and steep fault scarps.' },
   { id: 'uranus-voyager-2-ariel', label: 'Ariel encounter', note: 'Voyager photographed canyons and cratered terrain in Ariel’s illuminated southern hemisphere.' },
@@ -41,7 +41,7 @@ export const uranusEncounters: IceGiantEncounter[] = [
   { id: 'uranus-voyager-2-puck', label: 'Puck encounter', note: 'Voyager discovered the largest small inner moon of Uranus in approach images and obtained a closer view showing craters.' },
 ]
 
-export const uranusMissions: IceGiantMission[] = [
+export const uranusMissions: OuterSystemMission[] = [
   { id: 'voyager-2', group: 'Orbit and flyby', name: 'Voyager 2', period: '1986', agency: 'NASA / JPL',
     description: 'The only spacecraft to visit Uranus. It flew past on January 24, 1986 and returned the first close views of its atmosphere, rings, and moons.',
     source: nasa + 'gallery/voyager-at-uranus/', moons: ['puck', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon'] },

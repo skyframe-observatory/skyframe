@@ -12,6 +12,8 @@ import { observations, telescopeIds, telescopes } from '../telescopes/observatio
 import type { Observation, TelescopeId } from '../telescopes/observation'
 import { marsMissions } from '../missions/mars/marsMissions'
 import type { MarsMission, MarsPicture } from '../missions/mars/marsMissions'
+import { plutoMissions } from "../missions/pluto/plutoMissions"
+import { plutoMoonIds } from "../scene/bodies/plutoSystem"
 import { neptuneMissions } from "../missions/neptune/neptuneMissions"
 import { neptuneMoonIds } from "../scene/bodies/neptuneSystem"
 import { uranusMissions } from "../missions/uranus/uranusMissions"
@@ -47,7 +49,7 @@ export type SearchTarget =
 
 type Result = { id: string; title: string; context: string; keywords?: string; target: SearchTarget }
 
-const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds, ...jupiterMoonIds, ...saturnMoonIds, ...uranusMoonIds, ...neptuneMoonIds]
+const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds, ...jupiterMoonIds, ...saturnMoonIds, ...uranusMoonIds, ...neptuneMoonIds, ...plutoMoonIds]
 const galleryBodies = ['earth', ...planetIds] as const
 const results: Result[] = [
   { id: 'roadster', title: roadsterName, context: 'Falcon Heavy demonstration flight', keywords: 'Starman SpaceX Elon Musk 2018', target: { kind: 'roadster' } },
@@ -87,6 +89,11 @@ const results: Result[] = [
     id: "neptune-mission-" + mission.id, title: mission.name, context: "Neptune mission",
     keywords: mission.agency + " " + mission.description,
     target: { kind: "mission-milestone" as const, body: "neptune" as const, missionId: mission.id },
+  })),
+  ...plutoMissions.map(mission => ({
+    id: "pluto-mission-" + mission.id, title: mission.name, context: "Pluto mission",
+    keywords: mission.agency + " " + mission.description,
+    target: { kind: "mission-milestone" as const, body: "pluto" as const, missionId: mission.id },
   })),
   ...jupiterMissions.map(mission => ({
     id: 'jupiter-mission-' + mission.id, title: mission.name, context: 'Jupiter mission',

@@ -1,9 +1,10 @@
-﻿import IceGiantMissionCatalog from '../IceGiantMissionCatalog'
+﻿import OuterSystemMissionCatalog from '../OuterSystemMissionCatalog'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { NeptuneMoonId } from '../../scene/bodies/neptuneSystem'
 import { neptuneEncounters, neptuneMissions, neptuneMoonPhotos, neptuneVoyagerGallery } from './neptuneMissions'
 
 const voyager = {
+  missionId: 'voyager-2', name: 'Voyager 2', modelSource: 'https://science.nasa.gov/resource/voyager-3d-model/',
   encounters: neptuneEncounters,
   moonPhotos: neptuneMoonPhotos,
   portraits: neptuneVoyagerGallery,
@@ -16,5 +17,5 @@ const voyager = {
 export default function NeptuneMissionCatalog(props: {
   moon?: NeptuneMoonId; initialSelection?: string; onFlight: (flight: GiantPlanetFlight) => void
 }) {
-  return <IceGiantMissionCatalog planet="neptune" missions={neptuneMissions} voyager={voyager} {...props} />
+  return <OuterSystemMissionCatalog planet="neptune" missions={neptuneMissions} flyby={voyager} {...props} />
 }

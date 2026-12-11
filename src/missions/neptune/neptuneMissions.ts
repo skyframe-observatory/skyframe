@@ -1,4 +1,4 @@
-﻿import type { EncounterPhoto, IceGiantEncounter, IceGiantMission } from '../IceGiantMissionCatalog'
+﻿import type { EncounterPhoto, OuterSystemEncounter, OuterSystemMission } from '../OuterSystemMissionCatalog'
 import type { NeptuneMoonId } from '../../scene/bodies/neptuneSystem'
 
 const nasa = 'https://science.nasa.gov/'
@@ -34,7 +34,7 @@ export const neptuneVoyagerGallery = [
   voyager('inner-moons', 'Three new inner moons', 'Voyager 2 approach imagery revealed small satellites close to Neptune that were difficult to distinguish from Earth.', 'neptune-three-new-satellites'),
 ]
 
-export const neptuneEncounters: IceGiantEncounter[] = [
+export const neptuneEncounters: OuterSystemEncounter[] = [
   { id: 'neptune-voyager-2', label: 'Neptune · August 25, 1989', note: 'Voyager flew above Neptune’s north pole, photographed storms and faint rings, and discovered six moons before heading toward Triton.' },
   { id: 'neptune-voyager-2-triton', label: 'Triton close flyby', note: 'The final close encounter of Voyager’s planetary tour revealed a thin nitrogen atmosphere, varied icy terrain, and active geyser-like plumes.' },
   { id: 'neptune-voyager-2-larissa', label: 'Larissa encounter', note: 'Voyager recovered the moon previously inferred from an occultation and obtained images of its irregular shape.' },
@@ -42,7 +42,7 @@ export const neptuneEncounters: IceGiantEncounter[] = [
   { id: 'neptune-voyager-2-nereid', label: 'Distant pass by Nereid', note: 'Voyager imaged Nereid from several million kilometers away during the Neptune encounter.' },
 ]
 
-export const neptuneMissions: IceGiantMission[] = [
+export const neptuneMissions: OuterSystemMission[] = [
   { id: 'voyager-2', group: 'Orbit and flyby', name: 'Voyager 2', period: '1989', agency: 'NASA / JPL',
     description: 'The only spacecraft to visit Neptune. Its final planetary flyby gave us the first close views of Neptune, its rings, and Triton.',
     source: nasa + 'gallery/voyager-at-neptune/', moons: ['larissa', 'proteus', 'triton', 'nereid'] },

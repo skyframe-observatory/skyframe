@@ -4,26 +4,26 @@ import { jupiterMoonGravity } from '../scene/bodies/jupiterSystem'
 import type { JupiterMoonRecord } from '../scene/bodies/jupiterSystem'
 import { ringSources } from '../scene/bodies/planetRings'
 
-type IceGiant = 'uranus' | 'neptune'
+type OuterSystem = 'uranus' | 'neptune' | 'pluto'
 
 const km = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 })
 
-export function IceGiantAllMoons({ host, count, pressed, onToggle }: { host: string; count: number; pressed: boolean; onToggle: () => void }) {
+export function OuterSystemAllMoons({ host, count, pressed, onToggle }: { host: string; count: number; pressed: boolean; onToggle: () => void }) {
   return <>
     <AllMoonsToggle pressed={pressed} onToggle={onToggle} />
     <p className="muted">Draws {count} moon paths. Hover the smaller moons for their names and zoom out to see the distant orbits. The paths stay on while you explore {host} and its moons.</p>
   </>
 }
 
-export default function IceGiantMoonCatalog<MoonId extends string>({ planet, host, moons, featured, onSelect, showAllMoons, onToggleAllMoons }: {
-  planet: IceGiant
+export default function OuterSystemMoonCatalog<MoonId extends string>({ planet, host, moons, featured, onSelect, showAllMoons = false, onToggleAllMoons }: {
+  planet: OuterSystem
   host: string
   moons: JupiterMoonRecord[]
   featured: { id: MoonId; color: string; moon: JupiterMoonRecord }[]
   onSelect: (id: MoonId) => void
-  showAllMoons: boolean
-  onToggleAllMoons: () => void
+  showAllMoons?: boolean
+  onToggleAllMoons?: () => void
 }) {
   const [query, setQuery] = useState('')
   const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -31,7 +31,8 @@ export default function IceGiantMoonCatalog<MoonId extends string>({ planet, hos
   const matches = other.filter(moon => normalize(moon.name).includes(normalize(query)))
   return <>
     <h2 className="mission-subheading">Moons</h2>
-    <IceGiantAllMoons host={host} count={moons.length} pressed={showAllMoons} onToggle={onToggleAllMoons} />
+    {onToggleAllMoons && <OuterSystemAllMoons host={host} count={moons.length} pressed={showAllMoons} onToggle={onToggleAllMoons} />}
+    {planet === 'pluto' && <p className="muted">Charon’s distance is measured from Pluto. The four smaller moons orbit the pair’s common center of mass.</p>}
     {featured.map(({ id, color, moon }) => {
       const gravity = jupiterMoonGravity(moon)
       return <button key={id} type="button" className="mission" style={{ color }} onClick={() => onSelect(id)}>
@@ -39,7 +40,7 @@ export default function IceGiantMoonCatalog<MoonId extends string>({ planet, hos
         <span><strong>{moon.name}</strong><small>{km.format(moon.orbitKm)} km mean distance{gravity !== null && ' · ' + decimal.format(gravity) + ' m/s²'}</small></span>
       </button>
     })}
-    <details className="mission-group">
+    {other.length > 0 && <details className="mission-group">
       <summary>Other recognized moons ({other.length})</summary>
       <div className="mission-group-list">
         <label className="help-search">Moon name
@@ -57,12 +58,12 @@ export default function IceGiantMoonCatalog<MoonId extends string>({ planet, hos
         })}
         {!matches.length && <p className="muted">No moon matches that name.</p>}
       </div>
-    </details>
+    </details>}
     <p className="sources">
-      <a href={'https://science.nasa.gov/' + planet + '/moons/'}>NASA moon catalog</a>
+      <a href={'https://science.nasa.gov/' + (planet === 'pluto' ? 'dwarf-planets/pluto' : planet) + '/moons/'}>NASA moon catalog</a>
       <a href="https://ssd.jpl.nasa.gov/sats/elem/">JPL mean orbital elements</a>
       <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL physical parameters</a>
-      <a href={ringSources[planet]}>NASA PDS ring data</a>
+      {planet !== 'pluto' && <a href={ringSources[planet]}>NASA PDS ring data</a>}
     </p>
   </>
 }
