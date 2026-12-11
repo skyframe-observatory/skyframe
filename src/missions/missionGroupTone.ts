@@ -6,6 +6,7 @@ const toneByGroup: Record<string, MissionGroupTone> = {
   'Surface and atmosphere': 'surface',
   Apollo: 'surface',
   'Orbit and flyby': 'flown',
+  'En route': 'upcoming',
   'Robotic missions': 'flown',
   history: 'flown',
   upcoming: 'upcoming',

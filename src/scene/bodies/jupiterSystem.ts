@@ -1,0 +1,114 @@
+import { MathUtils } from 'three'
+import { EARTH_RADIUS_KM, skyDirection } from '../skyGeometry'
+import catalog from './jupiter-moons.json'
+
+export type JupiterMoonGroup = 'galilean' | 'inner' | 'irregular'
+
+export type JupiterMoonRecord = {
+  id: string
+  name: string
+  group: JupiterMoonGroup
+  radiusKm: number | null
+  gmKm3s2?: number
+  densityGcm3?: number
+  orbitKm: number
+  eccentricity: number
+  periapsis: number
+  mean: number
+  inclination: number
+  node: number
+  periodDays: number
+  pole: [number, number] | null
+}
+
+export const jupiterMoonCatalog = catalog as JupiterMoonRecord[]
+
+// Scene colors distinguish the four moons from Jupiter's cloud bands.
+export const galileanMoons = {
+  io: {
+    color: '#e6b15a',
+    summary: 'The most volcanically active world in the solar system. Jupiter, Europa, and Ganymede flex its interior, and hundreds of volcanoes resurface it.',
+    visits: 'Voyager 1 found active volcanoes in 1979. Most of what is known comes from Galileo. Juno made a close approach on Dec. 30, 2023.',
+    source: 'https://science.nasa.gov/jupiter/jupiter-moons/io/',
+    model: 'https://science.nasa.gov/resource/io-3d-model/',
+  },
+  europa: {
+    color: '#d5e4ef',
+    summary: 'An ice-covered moon with strong evidence of a saltwater ocean. NASA launched Europa Clipper on Oct. 14, 2024 to study whether places below the ice could support life.',
+    visits: 'Pioneer 10 and 11, Voyager 1 and 2, Galileo, and Juno have observed Europa. JunoCam flew by on Sept. 29, 2022. Europa Clipper is the first mission sent for a detailed investigation.',
+    source: 'https://science.nasa.gov/jupiter/jupiter-moons/europa/',
+    model: 'https://science.nasa.gov/resource/europa-3d-model/',
+  },
+  ganymede: {
+    color: '#c4b6a4',
+    summary: 'The largest moon in the solar system, bigger than Mercury, and the only moon known to have its own magnetic field. There is strong evidence of an underground saltwater ocean.',
+    visits: 'Pioneer 10 returned the first close images. Galileo’s first Ganymede encounter was June 26, 1996, and Juno photographed it on June 7, 2021.',
+    source: 'https://science.nasa.gov/jupiter/jupiter-moons/ganymede/',
+    model: 'https://science.nasa.gov/resource/ganymede-3d-model/',
+  },
+  callisto: {
+    color: '#9a9086',
+    summary: 'The most heavily cratered object in the solar system. Galileo data from the 1990s indicate it may hide a salty ocean. Galileo Galilei discovered it, with the other three large moons, in 1610.',
+    visits: 'The Galileo orbiter studied Callisto through 2003. Cassini and New Horizons also observed it.',
+    source: 'https://science.nasa.gov/jupiter/jupiter-moons/callisto/',
+    model: 'https://science.nasa.gov/resource/callisto-3d-model/',
+  },
+} as const
+
+export type JupiterMoonId = keyof typeof galileanMoons
+export const jupiterMoonIds = Object.keys(galileanMoons) as JupiterMoonId[]
+export const isJupiterMoonId = (id: string): id is JupiterMoonId => Object.hasOwn(galileanMoons, id)
+
+export function jupiterMoonRecord(id: JupiterMoonId) {
+  const moon = jupiterMoonCatalog.find(entry => entry.id === id)
+  if (!moon?.radiusKm || !moon.pole) throw new Error('Missing Galilean moon record')
+  return moon
+}
+
+export const jupiterMoonRadius = (id: JupiterMoonId) => jupiterMoonRecord(id).radiusKm! / EARTH_RADIUS_KM
+
+// GM / mean-radius², from the JPL satellite physical parameters. km³/s² and km give m/s².
+export function jupiterMoonGravity(moon: Pick<JupiterMoonRecord, 'gmKm3s2' | 'radiusKm'>) {
+  if (moon.gmKm3s2 == null || moon.radiusKm == null) return null
+  return 1000 * moon.gmKm3s2 / moon.radiusKm ** 2
+}
+
+// Jupiter system GM from the same JPL physical-parameter table, km³/s².
+const jupiterGmKm3s2 = 126686531.9
+
+export function jupiterMoonEscape(moon: Pick<JupiterMoonRecord, 'gmKm3s2' | 'radiusKm'>) {
+  if (moon.gmKm3s2 == null || moon.radiusKm == null) return null
+  return Math.sqrt(2 * moon.gmKm3s2 / moon.radiusKm)
+}
+
+export function jupiterMoonOrbitSpeed(moon: Pick<JupiterMoonRecord, 'orbitKm'>) {
+  return Math.sqrt(jupiterGmKm3s2 / moon.orbitKm)
+}
+
+export function jupiterMoonRange(moon: Pick<JupiterMoonRecord, 'orbitKm' | 'eccentricity'>) {
+  return {
+    closestKm: moon.orbitKm * (1 - moon.eccentricity),
+    farthestKm: moon.orbitKm * (1 + moon.eccentricity),
+  }
+}
+
+// JPL JUP365 mean elements, projected in each moon's local Laplace plane.
+// The approximation uses a fixed node and apsis and is intended for scene context.
+export function jupiterMoonOffset(id: JupiterMoonId, date: Date) {
+  const moon = jupiterMoonRecord(id)
+  const days = (date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86_400_000
+  const mean = MathUtils.degToRad(MathUtils.euclideanModulo(moon.mean + days / moon.periodDays * 360, 360))
+  const anomaly = mean + moon.eccentricity * Math.sin(mean)
+  const x = moon.orbitKm * (Math.cos(anomaly) - moon.eccentricity)
+  const y = moon.orbitKm * Math.sqrt(1 - moon.eccentricity ** 2) * Math.sin(anomaly)
+  const pole = skyDirection(moon.pole![0], moon.pole![1])
+  const node = skyDirection(moon.pole![0] + 90, 0).applyAxisAngle(pole, MathUtils.degToRad(moon.node))
+  const orbitPole = pole.clone().applyAxisAngle(node, MathUtils.degToRad(moon.inclination))
+  const periapsis = node.applyAxisAngle(orbitPole, MathUtils.degToRad(moon.periapsis))
+  return periapsis.clone().multiplyScalar(x).addScaledVector(orbitPole.cross(periapsis), y).divideScalar(EARTH_RADIUS_KM)
+}
+
+export function jupiterFrameDistance() {
+  const callisto = jupiterMoonRecord('callisto').orbitKm / EARTH_RADIUS_KM
+  return callisto / Math.tan(MathUtils.degToRad(19.5)) * 1.15
+}

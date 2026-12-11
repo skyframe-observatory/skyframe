@@ -76,6 +76,14 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 .range-origin:hover { color: var(--accent); }
 .view-readout dd { text-align: start; font: 0.76rem ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 .view-readout dd small { display: block; margin-top: 0.2rem; font-size: 0.68rem; }
+.topbar--jupiter-moon .clock { margin-left: 0; }
+.view-readout--jupiter-moon {
+  flex: 1;
+  justify-content: center;
+}
+.view-readout--jupiter-moon dl { justify-content: center; }
+.view-readout--jupiter-moon dl div,
+.view-readout--jupiter-moon :is(dt, dd, .range-origin) { text-align: center; }
 @media (max-width: 1250px) {
   .topbar { flex-wrap: wrap; }
   .view-readout {

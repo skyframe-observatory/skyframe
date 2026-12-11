@@ -10,6 +10,8 @@ import { observations, telescopeIds, telescopes } from '../telescopes/observatio
 import type { Observation, TelescopeId } from '../telescopes/observation'
 import { marsMissions } from '../missions/mars/marsMissions'
 import type { MarsMission, MarsPicture } from '../missions/mars/marsMissions'
+import { jupiterMissions } from '../missions/jupiter/jupiterMissions'
+import { jupiterMoonIds } from '../scene/bodies/jupiterSystem'
 import { marsMoonIds } from '../scene/bodies/marsSystem'
 import { planetIds } from '../scene/bodies/planets'
 import type { PlanetId } from '../scene/bodies/planets'
@@ -36,7 +38,7 @@ export type SearchTarget =
 
 type Result = { id: string; title: string; context: string; keywords?: string; target: SearchTarget }
 
-const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds]
+const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds, ...jupiterMoonIds]
 const galleryBodies = ['earth', ...planetIds] as const
 const results: Result[] = [
   { id: 'roadster', title: roadsterName, context: 'Falcon Heavy demonstration flight', keywords: 'Starman SpaceX Elon Musk 2018', target: { kind: 'roadster' } },
@@ -56,6 +58,11 @@ const results: Result[] = [
       keywords: mission.agency + ' ' + (mission.year ?? '') + ' ' + mission.group,
       target: { kind: 'inner-planet-mission' as const, body, missionId: id },
     }
+  })),
+  ...jupiterMissions.map(mission => ({
+    id: 'jupiter-mission-' + mission.id, title: mission.name, context: 'Jupiter mission',
+    keywords: mission.agency + ' ' + mission.kind + ' ' + mission.description,
+    target: { kind: 'mission-milestone' as const, body: 'jupiter' as const, missionId: mission.id },
   })),
   ...marsMissions.flatMap((mission): Result[] => [
     { id: 'mars-mission-' + mission.name, title: mission.name, context: 'Mars mission', keywords: mission.agency + ' ' + mission.description + ' ' + (mission.landing?.name ?? ''), target: { kind: 'mars-mission', mission } },

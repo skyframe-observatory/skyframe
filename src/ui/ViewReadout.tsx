@@ -1,3 +1,5 @@
+import { jupiterTrackPosition } from '../missions/jupiter/jupiterTracks'
+import type { JupiterReplay } from '../missions/jupiter/jupiterTracks'
 import { marsTrackPosition } from '../missions/mars/marsTracks'
 import type { MarsReplay } from '../missions/mars/marsTracks'
 import { earthLaunchPhase, earthLaunchPosition } from '../scene/bodies/earthLaunchPath'
@@ -7,6 +9,8 @@ import type { EarthPhoto, MoonPhoto } from '../missions/BodyMission'
 import { telescopes } from '../telescopes/observation'
 import type { TelescopeId } from '../telescopes/observation'
 import { KM_PER_AU } from 'astronomy-engine'
+import { isJupiterMoonId, jupiterMoonGravity, jupiterMoonRecord } from '../scene/bodies/jupiterSystem'
+import type { JupiterMoonId } from '../scene/bodies/jupiterSystem'
 import { isMarsMoonId, marsMoons } from '../scene/bodies/marsSystem'
 import type { MarsMoonId } from '../scene/bodies/marsSystem'
 import { isPlanetId, planets } from '../scene/bodies/planets'
@@ -20,7 +24,7 @@ import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
 type Equatorial = { ra: number; dec: number }
 type CurrentView =
-  | { kind: 'body'; id: PlanetId | MarsMoonId | 'earth' | 'sun' | 'moon'; label?: string }
+  | { kind: 'body'; id: PlanetId | MarsMoonId | JupiterMoonId | 'earth' | 'sun' | 'moon'; label?: string }
   | { kind: 'telescope'; position: number[] | null; label: string; telescope: TelescopeId }
   | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId }
   | { kind: 'earth-photo'; photo: EarthPhoto }
@@ -29,6 +33,7 @@ type CurrentView =
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
   | { kind: 'roadster-launch'; progress: number }
   | { kind: 'mars-flight'; replay: MarsReplay }
+  | { kind: 'jupiter-flight'; replay: JupiterReplay }
   | { kind: 'lunar-history'; history: LunarHistory }
 
 type Metric = { label: string; value: string; detail?: string; switchable?: boolean }
@@ -86,11 +91,12 @@ const earthGravity = 9.80 // NASA/JPL planetary physical parameters, m/s\u00b2
 const moonGravity = 1.62 // https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
 const sunGravity = 274.0 // https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
 
-function gravity(acceleration: number, label = 'Surface gravity'): Metric {
+function gravity(acceleration: number, label = 'Surface gravity', fractionDigits = 2): Metric {
+  const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: fractionDigits })
   return {
     label,
-    value: decimalNumber.format(acceleration) + ' m/s²',
-    detail: decimalNumber.format(acceleration / earthGravity) + '× Earth gravity',
+    value: format.format(acceleration) + ' m/s²',
+    detail: format.format(acceleration / earthGravity) + '× Earth gravity',
   }
 }
 
@@ -102,6 +108,16 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
   }
 
   switch (view.kind) {
+    case 'jupiter-flight': {
+      const { flight, elapsed } = view.replay
+      const offset = jupiterTrackPosition(flight.id, elapsed)
+      const center = missionFromEarth ? 'Earth' : 'Jupiter'
+      const distance = missionFromEarth ? offset.clone().add(system.planets.jupiter.position).length() : offset.length()
+      return { title: flight.name, metrics: [
+        { label: 'View', value: flight.kind === 'orbit' ? 'Archived orbit' : 'Archived flyby' },
+        { ...range('Range from ' + center + (missionFromEarth ? '' : ' center'), distance * EARTH_RADIUS_KM), switchable: true },
+      ] }
+    }
     case 'mars-flight': {
       const { flight, elapsed } = view.replay
       const offset = marsTrackPosition(flight.id, elapsed)
@@ -192,6 +208,16 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
           { label: 'Orbital period', value: moon.hours + ' hours' },
         ] }
       }
+      if (isJupiterMoonId(id)) {
+        const moon = jupiterMoonRecord(id)
+        const position = system.jupiterMoons[id]
+        return { title: moon.name, metrics: [
+          rangeFrom(position),
+          { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(position)) },
+          diameter(moon.radiusKm!),
+          gravity(jupiterMoonGravity(moon)!, 'Surface gravity', 3),
+        ] }
+      }
       const planet = isPlanetId(id) ? planets[id] : null
       const position = id === 'moon' || id === 'sun' ? system[id] : system.planets[id].position
       const name = planet?.name ?? (id === 'moon' ? 'Moon (Luna)' : 'Sun (Sol)')
@@ -215,22 +241,26 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
   const [fromSun, setFromSun] = useBooleanPreference('range-from-sun')
   const [lunarFromEarth, setLunarFromEarth] = useBooleanPreference('lunar-range-from-earth')
   const [marsFromEarth, setMarsFromEarth] = useBooleanPreference('mars-range-from-earth')
+  const [jupiterFromEarth, setJupiterFromEarth] = useBooleanPreference('jupiter-range-from-earth')
   const lunar = view.kind === 'lunar-history'
   const mars = view.kind === 'mars-flight'
-  const mission = lunar || mars
+  const jupiter = view.kind === 'jupiter-flight'
+  const mission = lunar || mars || jupiter
   const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo'
   const compactReplay = mission || surfacePhoto || view.kind === 'sky' || view.kind === 'roadster-launch'
-  const missionFromEarth = mars ? marsFromEarth : lunarFromEarth
+  const jupiterMoon = view.kind === 'body' && isJupiterMoonId(view.id)
+  const missionFromEarth = mars ? marsFromEarth : jupiter ? jupiterFromEarth : lunarFromEarth
   const { title, metrics } = makeReadout(view, system, fromSun, missionFromEarth)
-  const nextOrigin = mission ? (missionFromEarth ? (mars ? 'Mars' : 'Moon') : 'Earth') : (fromSun ? 'Earth' : 'Sun')
+  const nextOrigin = mission ? (missionFromEarth ? (mars ? 'Mars' : jupiter ? 'Jupiter' : 'Moon') : 'Earth') : (fromSun ? 'Earth' : 'Sun')
   const switchLabel = 'Switch to range from ' + nextOrigin
   const toggleOrigin = () => {
     if (mars) setMarsFromEarth(value => !value)
+    else if (jupiter) setJupiterFromEarth(value => !value)
     else if (lunar) setLunarFromEarth(value => !value)
     else setFromSun(value => !value)
   }
   return (
-    <div className={'view-readout' + (compactReplay ? ' view-readout--replay' : '') + (surfacePhoto ? ' view-readout--surface-photo' : '')} role="group" aria-label="Current view information">
+    <div className={'view-readout' + (compactReplay ? ' view-readout--replay' : '') + (surfacePhoto ? ' view-readout--surface-photo' : '') + (jupiterMoon ? ' view-readout--jupiter-moon' : '')} role="group" aria-label="Current view information">
       {!compactReplay && <strong>{title}</strong>}
       <dl>{metrics.map(({ label, value, detail, switchable }, index) => (
         <div key={switchable ? 'range' : label} className={compactReplay && switchable ? 'replay-range' : undefined}>

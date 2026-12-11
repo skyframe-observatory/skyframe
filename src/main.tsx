@@ -32,9 +32,14 @@ import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./te
 import { sceneColors } from "./scene/sceneColors";
 import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMission";
 import type { BodyId, EarthPhoto, MoonPhoto } from "./missions/BodyMission";
+import { galileanMoons, isJupiterMoonId, jupiterMoonIds, jupiterMoonRecord } from "./scene/bodies/jupiterSystem";
+import type { JupiterMoonId } from "./scene/bodies/jupiterSystem";
 import { isMarsMoonId, marsMoonIds, marsMoons } from "./scene/bodies/marsSystem";
 import type { MarsMoonId } from "./scene/bodies/marsSystem";
 import type { SceneAsset } from "./scene/SceneAssetPending";
+import JupiterFlightControls from "./missions/jupiter/JupiterFlightControls";
+import { trackDuration as jupiterTrackDuration, trackFor as jupiterTrackFor } from "./missions/jupiter/jupiterTracks";
+import type { JupiterFlight, JupiterReplay } from "./missions/jupiter/jupiterTracks";
 import MarsFlightControls from "./missions/mars/MarsFlightControls";
 import { trackDuration, trackFor } from "./missions/mars/marsTracks";
 import type { MarsFlight, MarsReplay } from "./missions/mars/marsTracks";
@@ -90,7 +95,7 @@ type CameraPreset =
   | "inspect-roadster"
   | "roadster-orbit"
   | "roadster-earth-launch"
-  | `planet-${PlanetId | MarsMoonId}`;
+  | `planet-${PlanetId | MarsMoonId | JupiterMoonId}`;
 
 const nearBodyPresets = {
   earth: "earth",
@@ -98,7 +103,7 @@ const nearBodyPresets = {
   sun: "inspect-sun",
 } as const;
 const bodyPreset = (body: BodyId): CameraPreset =>
-  (isPlanetId(body) || isMarsMoonId(body)) ? `planet-${body}` : nearBodyPresets[body];
+  (isPlanetId(body) || isMarsMoonId(body) || isJupiterMoonId(body)) ? `planet-${body}` : nearBodyPresets[body];
 
 const cameraShortcuts = [
   { id: "earth", label: bodyName("earth"), color: sceneColors.earth },
@@ -109,6 +114,7 @@ const sunMoonViews = [
   { id: "inspect-sun", body: "sun", label: bodyName("sun"), color: sceneColors.sun },
   { id: "inspect-moon", body: "moon", label: bodyName("moon"), color: sceneColors.moon },
   ...marsMoonIds.map(body => ({ id: `planet-${body}` as const, body, label: marsMoons[body].name, color: marsMoons[body].color })),
+  ...jupiterMoonIds.map(body => ({ id: `planet-${body}` as const, body, label: jupiterMoonRecord(body).name, color: galileanMoons[body].color })),
 ] as const;
 
 const overviewViews = [
@@ -162,6 +168,12 @@ function App() {
   const [showViewHelp, setShowViewHelp] = useState(true);
   const [showViewLabel, setShowViewLabel] = useState(true);
   const [marsFlight, setMarsFlight] = useState<MarsReplay | null>(null);
+  const [jupiterFlight, setJupiterFlight] = useState<JupiterReplay | null>(null);
+  const [jupiterPlaying, setJupiterPlaying] = useState(false);
+  const [jupiterSpeed, setJupiterSpeed] = useState(1);
+  const jupiterFlightId = jupiterFlight?.flight.id;
+  const jupiterEnd = jupiterFlightId ? jupiterTrackDuration(jupiterFlightId) : 0;
+  const jupiterFlightPlaying = jupiterPlaying && Boolean(jupiterFlight && jupiterFlight.elapsed < jupiterEnd);
   const [marsPlaying, setMarsPlaying] = useState(false);
   const [marsSpeed, setMarsSpeed] = useState(1);
   const marsFlightId = marsFlight?.flight.id;
@@ -180,6 +192,19 @@ function App() {
     }, 100);
     return () => window.clearInterval(timer);
   }, [marsFlightPlaying, marsFlightId, marsEnd, marsSpeed]);
+  useEffect(() => {
+    if (!jupiterFlightPlaying || !jupiterFlightId) return;
+    let previous = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const advance = (now - previous) * jupiterEnd * jupiterSpeed / 60000;
+      previous = now;
+      setJupiterFlight(current => current?.flight.id === jupiterFlightId
+        ? { ...current, elapsed: Math.min(jupiterEnd, current.elapsed + advance) }
+        : current);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [jupiterFlightPlaying, jupiterFlightId, jupiterEnd, jupiterSpeed]);
   const [marsOverlay, setMarsOverlay] = useState<MarsOverlay | null>(null);
   const [bodyMission, setBodyMission] = useState<BodyId | null>(null);
   const [searchedPhoto, setSearchedPhoto] = useState<{ id: string; selection: number } | null>(null);
@@ -275,6 +300,11 @@ function App() {
   const phobosMarker = useRef<HTMLDivElement>(null);
   const deimosMarker = useRef<HTMLDivElement>(null);
   const marsMoonMarkers = { phobos: phobosMarker, deimos: deimosMarker };
+  const ioMarker = useRef<HTMLDivElement>(null);
+  const europaMarker = useRef<HTMLDivElement>(null);
+  const ganymedeMarker = useRef<HTMLDivElement>(null);
+  const callistoMarker = useRef<HTMLDivElement>(null);
+  const jupiterMoonMarkers = { io: ioMarker, europa: europaMarker, ganymede: ganymedeMarker, callisto: callistoMarker };
   const planetMarkers = useMemo(
     () =>
       Object.fromEntries(
@@ -335,6 +365,7 @@ function App() {
   const replayDate = useMemo(() => new Date(replayStamp), [replayStamp]);
   const missionEpoch = lunarHistory ? historyEpoch(lunarHistory)
     : marsFlight ? trackFor(marsFlight.flight.id).start + marsFlight.elapsed
+    : jupiterFlight ? jupiterTrackFor(jupiterFlight.flight.id).start + jupiterFlight.elapsed
     : earthLaunch ? earthLaunchTime(earthLaunch.progress) : null;
   const missionDate = useMemo(
     () => (missionEpoch === null ? null : new Date(missionEpoch)),
@@ -372,15 +403,17 @@ function App() {
   }, [stage, selectedTelescope, preset, hasIssPosition]);
   const featuredCoverage = selectedTelescope === "roman" ? currentCoverage : telescopeCoverage(selectedTelescope, issOrbit);
   const scale = useMemo(
-    () => replay || lunarHistory || marsFlightId ? null : overviewScale(preset, bodies, currentPosition),
-    [replay, lunarHistory, marsFlightId, preset, bodies, currentPosition],
+    () => replay || lunarHistory || marsFlightId || jupiterFlightId ? null : overviewScale(preset, bodies, currentPosition),
+    [replay, lunarHistory, marsFlightId, jupiterFlightId, preset, bodies, currentPosition],
   );
   const viewedId = preset.startsWith("planet-") ? preset.slice(7) : "";
   const marsActive = !replay && !lunarHistory && (viewedId === "mars" || isMarsMoonId(viewedId));
+  const jupiterActive = !replay && !lunarHistory && (viewedId === "jupiter" || isJupiterMoonId(viewedId));
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
   const bodyView =
     (roadsterView ? roadsterName : undefined) ??
     (preset === "planet-mars" ? marsOverlay?.name : undefined) ?? viewedPlanet?.name ?? (isMarsMoonId(viewedId) ? marsMoons[viewedId].name : undefined) ??
+    (isJupiterMoonId(viewedId) ? jupiterMoonRecord(viewedId).name : undefined) ??
     (preset === "inspect-moon"
       ? "Moon"
       : preset === "inspect-sun"
@@ -393,6 +426,7 @@ function App() {
     currentPosition !== null;
   const viewFocus = (() => {
     if (marsFlight) return { kind: "mars-flight", replay: marsFlight } as const;
+    if (jupiterFlight) return { kind: "jupiter-flight", replay: jupiterFlight } as const;
     if (lunarHistory)
       return { kind: "lunar-history", history: lunarHistory } as const;
     if (lunarReplay && moonPhoto)
@@ -422,7 +456,7 @@ function App() {
         label: preset === "wide" ? "Roman orbit" : "Roman",
       } as const;
     }
-    if (isPlanetId(viewedId) || isMarsMoonId(viewedId))
+    if (isPlanetId(viewedId) || isMarsMoonId(viewedId) || isJupiterMoonId(viewedId))
       return { kind: "body", id: viewedId, label: viewedId === "mars" ? marsOverlay?.name : undefined } as const;
     if (preset === "moon")
       return { kind: "body", id: "moon", label: "Earth & Moon" } as const;
@@ -440,11 +474,13 @@ function App() {
   })();
   const loadingMarsAssets = [sceneLoading.mars && "Mars textures",
     ...marsMoonIds.map(id => sceneLoading[id] && marsMoons[id].name + " model")].filter(Boolean);
+  const loadingJupiterAssets = jupiterMoonIds.map(id => sceneLoading[id] && jupiterMoonRecord(id).name + " model").filter(Boolean);
   const surfaceInView = viewFocus.kind === "body" ? viewFocus.id
     : viewFocus.kind === "lunar-history" || viewFocus.kind === "moon-photo" ? "moon"
     : viewFocus.kind === "earth-photo" ? "earth" : null;
   const loadingMessage = !viewAvailable ? null
     : marsActive && loadingMarsAssets.length ? "Loading " + (loadingMarsAssets.length === 1 ? loadingMarsAssets[0] : "Mars textures and models")
+    : jupiterActive && loadingJupiterAssets.length ? "Loading " + (loadingJupiterAssets.length === 1 ? loadingJupiterAssets[0] : "Jupiter moon models")
     : viewFocus.kind === "telescope" && sceneLoading[viewFocus.telescope] ? "Loading " + telescopes[viewFocus.telescope].name + " model"
     : surfaceInView && sceneLoading[surfaceInView] ? "Loading " + bodyName(surfaceInView) + " textures"
     : null;
@@ -465,6 +501,8 @@ function App() {
     setEarthLaunchPlaying(false);
     setMarsFlight(null);
     setMarsPlaying(false);
+    setJupiterFlight(null);
+    setJupiterPlaying(false);
     setLunarPlaying(false);
     setLunarHistory(null);
     setIssImageOpen(false);
@@ -530,6 +568,8 @@ function App() {
     setMarsOverlay(null);
     setMarsFlight(null);
     setMarsPlaying(false);
+    setJupiterFlight(null);
+    setJupiterPlaying(false);
     setPreset(next);
     setInspected(closest ? next : null);
     setCommand({ action: next === "earth" ? "reset" : next, closest });
@@ -580,6 +620,18 @@ function App() {
     setMarsFlight({ flight, elapsed: 0, follow: true });
     setMarsPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setCommand({ action: "planet-mars", marsTrack: flight.id });
+  };
+
+  const startJupiterFlight = (flight: JupiterFlight) => {
+    choosePreset("planet-jupiter");
+    setJupiterFlight({ flight, elapsed: 0, follow: false });
+    setJupiterPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setCommand({ action: "planet-jupiter", jupiterTrack: flight.id });
+  };
+
+  const seekJupiterFlight = (elapsed: number) => {
+    setJupiterPlaying(false);
+    setJupiterFlight(current => current ? { ...current, elapsed: Math.max(0, Math.min(jupiterEnd, elapsed)) } : current);
   };
 
   const seekMarsFlight = (elapsed: number) => {
@@ -654,6 +706,8 @@ function App() {
     searchFlight.current?.abort();
     setMarsFlight(null);
     setMarsPlaying(false);
+    setJupiterFlight(null);
+    setJupiterPlaying(false);
     setLunarPlaying(play);
     setLunarHistory(view);
     if (refit) {
@@ -819,7 +873,7 @@ function App() {
         caption="NASA/JSC Crew Earth Observations"
         onClose={() => setIssImageOpen(false)}
       />}
-      <header className={marsFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory || earthLaunch ? "topbar topbar-replay" : "topbar"}>
+      <header className={(marsFlight || jupiterFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory || earthLaunch ? "topbar topbar-replay" : "topbar") + (viewFocus.kind === "body" && isJupiterMoonId(viewFocus.id) ? " topbar--jupiter-moon" : "")}>
         <span className="brand">
           <button type="button" className="brand-mark" aria-label="Animate the SkyFrame logo" onClick={event => {
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -840,7 +894,7 @@ function App() {
           onSearch={openSearchResult}
           onNow={() => selectMission("earth")}
           date={sceneDate}
-          replay={replay || lunarHistory !== null || marsFlight !== null || earthLaunch !== null}
+          replay={replay || lunarHistory !== null || marsFlight !== null || jupiterFlight !== null || earthLaunch !== null}
           reference={
             lunarHistory
               ? lunarHistory.kind !== "track"
@@ -869,6 +923,23 @@ function App() {
                 }} />
             </label>
           </div>
+        )}
+        {jupiterFlight && (
+          <JupiterFlightControls replay={jupiterFlight} playing={jupiterFlightPlaying} speed={jupiterSpeed}
+            onPlay={() => {
+              if (jupiterFlightPlaying) {
+                setJupiterPlaying(false);
+                return;
+              }
+              setJupiterFlight({ ...jupiterFlight, elapsed: jupiterFlight.elapsed >= jupiterEnd ? 0 : jupiterFlight.elapsed, follow: jupiterFlight.follow });
+              setCommand({ action: "planet-jupiter", jupiterTrack: jupiterFlight.flight.id });
+              setJupiterPlaying(true);
+            }}
+            onSeek={seekJupiterFlight} onSpeed={setJupiterSpeed}
+            onToggleView={() => {
+              setJupiterFlight({ ...jupiterFlight, follow: !jupiterFlight.follow });
+              setCommand({ action: "planet-jupiter", jupiterTrack: jupiterFlight.flight.id });
+            }} />
         )}
         {marsFlight && (
           <MarsFlightControls replay={marsFlight} playing={marsFlightPlaying} speed={marsSpeed}
@@ -947,12 +1018,16 @@ function App() {
           </button>
         )}
         {shareHash && !slewing && <ShareReplay hash={shareHash} />}
-        {(replay || lunarHistory || marsFlight || earthLaunch) && (
+        {(replay || lunarHistory || marsFlight || jupiterFlight || earthLaunch) && (
           <button
             className="quiet replay-return"
             onClick={() => {
               if (marsFlight) {
                 choosePreset("planet-mars");
+                return;
+              }
+              if (jupiterFlight) {
+                choosePreset("planet-jupiter");
                 return;
               }
               if (!lunarHistory) setBodyMission(null);
@@ -1039,12 +1114,15 @@ function App() {
               }}
               planetMarkers={planetMarkers}
               marsMoonMarkers={marsMoonMarkers}
+              jupiterMoonMarkers={jupiterMoonMarkers}
               date={sceneDate}
               bodies={bodies}
               lunarHistory={lunarHistory}
               moonMission={bodyMission === "moon"}
               marsActive={marsActive}
+              jupiterActive={jupiterActive}
               marsFlight={marsFlight}
+              jupiterFlight={jupiterFlight}
               reportSceneLoading={reportSceneLoading}
               flashlight={flashlight}
               marsOverlay={!replay && !lunarHistory && preset === "planet-mars" ? marsOverlay : null}
@@ -1138,6 +1216,10 @@ function App() {
                 <ObjectPopover key={id} anchor={marsMoonMarkers[id]} name={marsMoons[id].name}
                   kind="Mars moon" color={marsMoons[id].color} onView={() => jumpToBody(id)} onMission={() => selectMission(id)} />
               ))}
+              {jupiterMoonIds.filter(id => inspected !== bodyPreset(id)).map(id => (
+                <ObjectPopover key={id} anchor={jupiterMoonMarkers[id]} name={jupiterMoonRecord(id).name}
+                  kind="Jupiter moon" color={galileanMoons[id].color} onView={() => jumpToBody(id)} onMission={() => selectMission(id)} />
+              ))}
               {planetIds
                 .filter((id) => inspected !== bodyPreset(id))
                 .map((id) => (
@@ -1201,6 +1283,8 @@ function App() {
                             : extraTelescope ? telescopes[extraTelescope].name + " telescope"
                             : isMarsMoonId(viewedId)
                               ? marsMoons[viewedId].name + " (Mars moon)"
+                              : isJupiterMoonId(viewedId)
+                              ? jupiterMoonRecord(viewedId).name + " (Jupiter moon)"
                               : viewedPlanet
                               ? bodyView +
                                 " (" +
@@ -1247,6 +1331,7 @@ function App() {
           )}
           {replayLinkMessage && <p className="frame-note" role="status">{replayLinkMessage}</p>}
           {marsFlight && <p className="frame-note">{marsFlight.flight.label} / Archived Mars-centered track</p>}
+          {jupiterFlight && <p className="frame-note">{jupiterFlight.flight.label} / Archived Jupiter-centered track</p>}
           {!replayLinkMessage && lunarHistory && (
             <p className="frame-note">{historyViewLabel(lunarHistory)}</p>
           )}
@@ -1598,6 +1683,7 @@ function App() {
                 onMarsFocus={focusMarsSite}
                 onInnerPlanetSite={focusInnerPlanetSite}
                 onMarsFlight={startMarsFlight}
+                onJupiterFlight={startJupiterFlight}
                 onEarthPhoto={startEarthPhoto}
                 onMoonPhoto={startMoonPhoto}
                 lunarHistory={lunarHistory}
@@ -1605,6 +1691,7 @@ function App() {
                 lunarPlaying={playing}
                 onToggleLunarPlayback={toggleLunarPlayback}
                 selectedLunarMission={selectedLunarMission}
+                date={sceneDate}
                 onSelectLunarMission={mission => {
                   searchFlight.current?.abort();
                   setSelectedLunarMission(mission);
@@ -1670,7 +1757,7 @@ function App() {
                       <span>
                         <strong>{bodyName(body)}</strong>
                         <small>
-                          {body === "sun" ? "Our Star" : body === "moon" ? "Earth's moon" : "Mars moon"}
+                          {body === "sun" ? "Our Star" : body === "moon" ? "Earth's moon" : isJupiterMoonId(body) ? "Jupiter moon" : "Mars moon"}
                         </small>
                       </span>
                     </button>
