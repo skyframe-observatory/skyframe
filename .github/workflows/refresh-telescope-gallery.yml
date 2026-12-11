@@ -1,0 +1,90 @@
+name: Review new Roman and Webb images
+
+on:
+  schedule:
+    - cron: "23 14 1 * *"
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: Days of releases to check
+        type: number
+        default: 45
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telescope-gallery-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Choose a review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch=$(gh pr list --state open --base "$BASE_BRANCH" --limit 100 --json headRefName,isCrossRepository \
+          --jq '[.[] | select(.isCrossRepository == false and (.headRefName | test("^automation/telescope-gallery-[0-9]+$")))] | first | .headRefName // empty')
+          if [[ -n "$branch" ]]; then
+            git fetch origin "$branch"
+            git switch -c "$branch" FETCH_HEAD
+            git merge --no-edit "origin/$BASE_BRANCH"
+          else
+            branch="automation/telescope-gallery-$GITHUB_RUN_ID"
+            git switch -c "$branch"
+          fi
+          echo "GALLERY_BRANCH=$branch" >> "$GITHUB_ENV"
+
+      - name: Check releases and prepare the report
+        id: catalog
+        env:
+          LOOKBACK_DAYS: ${{ inputs.lookback_days || 45 }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gallery-venv"
+          "$RUNNER_TEMP/gallery-venv/bin/python" -m pip install "Pillow==13.0.0"
+          "$RUNNER_TEMP/gallery-venv/bin/python" scripts/refresh-telescope-gallery.py \
+          --lookback-days "$LOOKBACK_DAYS" --report "$RUNNER_TEMP/gallery-report.md"
+          git add -- src/telescopes/telescope-observations.json public/telescopes
+          if ! git diff --cached --quiet; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js
+        if: steps.catalog.outputs.changed == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Validate the catalog in a production build
+        if: steps.catalog.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build -- --base /skyframe/
+
+      - name: Publish the review branch and pull request
+        if: steps.catalog.outputs.changed == 'true'
+        run: |
+          git commit -m 'Add Roman and Webb gallery releases'
+          git push origin "HEAD:refs/heads/$GALLERY_BRANCH"
+          if gh pr view "$GALLERY_BRANCH" --json state --jq .state | grep -qx OPEN; then
+            gh pr edit "$GALLERY_BRANCH" --body-file "$RUNNER_TEMP/gallery-report.md"
+          else
+            gh pr create --base "$BASE_BRANCH" --head "$GALLERY_BRANCH" \
+          --title 'Review new Roman and Webb gallery images' --body-file "$RUNNER_TEMP/gallery-report.md"
+          fi

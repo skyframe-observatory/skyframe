@@ -1,10 +1,11 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import type { RefObject } from 'react'
-import { BufferGeometry, Line, LineBasicMaterial, LineSegments, PerspectiveCamera, Vector3 } from 'three'
+import { BufferGeometry, LineBasicMaterial, LineSegments, PerspectiveCamera, Vector3 } from 'three'
 import type { ReportSceneLoading } from '../SceneAssetPending'
 import type { Mesh } from 'three'
 import MarsMoonModel from './MarsMoonModel'
+import { orbitLine } from '../orbitLine'
 import SceneMarker from '../SceneMarker'
 import { marsMoonOffset, marsMoonIds, marsMoonRadius, marsMoons, marsSurfacePoint } from './marsSystem'
 import type { MarsMoonId, MarsSite } from './marsSystem'
@@ -74,9 +75,8 @@ function RoverLocator({ site, system }: { site: MarsSite; system: SolarSystemSta
 function MoonPaths() {
   const lines = useMemo(() => marsMoonIds.map(id => {
     const span = marsMoons[id].periodDays * 86_400_000
-    const points = Array.from({ length: 97 }, (_, index) => marsMoonOffset(id, new Date(Date.UTC(2000, 0, 1, 12) + span * index / 96)))
-    return new Line(new BufferGeometry().setFromPoints(points),
-      new LineBasicMaterial({ color: marsMoons[id].color, transparent: true, opacity: 0.48, depthWrite: false }))
+    const points = Array.from({ length: 721 }, (_, index) => marsMoonOffset(id, new Date(Date.UTC(2000, 0, 1, 12) + span * index / 720)))
+    return orbitLine(points, marsMoons[id].color, { opacity: 0.48, fadeNear: 0.05 })
   }), [])
   useEffect(() => () => {
     for (const line of lines) {

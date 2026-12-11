@@ -162,7 +162,7 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       const { id, label } = view
       if (id === 'earth') {
         const point = skyCoordinates(system.sun.clone().applyQuaternion(system.earthRotation.clone().invert()))
-        return { title: 'Earth', metrics: [
+        return { title: 'Earth (Terra)', metrics: [
           { label: 'Sun directly overhead', value: geographic(point.dec, point.ra) },
           diameter(EARTH_RADIUS_KM),
           gravity(earthGravity),

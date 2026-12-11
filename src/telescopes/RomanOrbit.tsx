@@ -1,14 +1,19 @@
-import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
-import { BufferGeometry, Line, LineDashedMaterial, Vector3 } from 'three'
+import { Vector3 } from 'three'
+import { orbitLine } from '../scene/orbitLine'
+import { interpolateTrajectory } from './trajectory'
 import { romanOrbitSamples } from './observation'
 import { sceneColors } from '../scene/sceneColors'
 import { frameBodies, geocentricScenePosition } from '../scene/skyGeometry'
 import SceneMarker from '../scene/SceneMarker'
 import { romanLength } from './RomanModel'
 
-const path = romanOrbitSamples.map(([, x, y, z]) => geocentricScenePosition([x, y, z]))
+const path = romanOrbitSamples.flatMap((row, index) => {
+  const next = romanOrbitSamples[index + 1]
+  return next ? Array.from({ length: 8 }, (_, part) => geocentricScenePosition(interpolateTrajectory(row, next, part / 8)))
+    : [geocentricScenePosition(row.slice(1, 4))]
+})
 const overviewPoints = [new Vector3(), ...path]
 
 export function romanOverview(aspect: number, fov: number, position: Vector3 | null) {
@@ -28,13 +33,9 @@ export default function RomanOrbit({ position, showPath, marker, modelReady, wid
   wideLocator: boolean
   marker: RefObject<HTMLDivElement | null>
 }) {
-  const line = useMemo(() => {
-    const geometry = new BufferGeometry().setFromPoints(path)
-    const material = new LineDashedMaterial({ color: sceneColors.roman, dashSize: 3.2, gapSize: 1.4, transparent: true, opacity: 0.56, depthWrite: false, toneMapped: false })
-    const result = new Line(geometry, material)
-    result.computeLineDistances()
-    return result
-  }, [])
+  const line = useMemo(() => orbitLine(path, sceneColors.roman, {
+    opacity: 0.56, fadeNear: 0.075, dash: { size: 3.2, gap: 1.4 },
+  }), [])
   const worldPosition = useMemo(() => position ? geocentricScenePosition(position) : null, [position])
 
   useEffect(() => () => {
@@ -42,9 +43,5 @@ export default function RomanOrbit({ position, showPath, marker, modelReady, wid
     line.material.dispose()
   }, [line])
 
-  useFrame(({ camera }) => {
-    line.visible = showPath && (!worldPosition || camera.position.distanceTo(worldPosition) > 0.08)
-  })
-
-  return <><primitive object={line} /><SceneMarker position={worldPosition} anchor={marker} maxDistance={wideLocator ? Infinity : 1400} fadeWorldSize={modelReady ? romanLength : 0} /></>
+  return <><primitive object={line} visible={showPath && worldPosition !== null} /><SceneMarker position={worldPosition} anchor={marker} maxDistance={wideLocator ? Infinity : 1400} fadeWorldSize={modelReady ? romanLength : 0} /></>
 }

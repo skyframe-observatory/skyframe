@@ -74,8 +74,6 @@ def refresh_telescope(name, now, check):
     stop = start + timedelta(days=days)
     result = fetch_horizons(target, step, start, stop)
     samples = parse_vectors(result, target, seconds, min_range, max_range, now, previous[-1][0])
-    if name == 'roman':
-        samples = [row[:4] for row in samples]
     if not check and samples != previous:
         data[key] = samples
         temporary = path.with_suffix('.tmp')

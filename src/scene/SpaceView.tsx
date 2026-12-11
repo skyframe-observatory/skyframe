@@ -562,14 +562,14 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       )}
       {marsFlight && <MarsFlightOverlay replay={marsFlight} center={bodies.planets.mars.position} />}
       {lunarHistory && <LunarHistoryOverlay view={lunarHistory} system={bodies} />}
-      {showNaturalPaths && <NaturalOrbits date={date} sun={bodies.sun} />}
+      {showNaturalPaths && <NaturalOrbits date={date} system={bodies} />}
       <SceneMarker position={earthCenter} anchor={bodyMarkers.earth} minDistance={12} />
       <SceneMarker position={bodies.moon} anchor={bodyMarkers.moon} maxDistance={moonMission ? Infinity : 950} fadeWorldSize={moonRadius * 2} />
       <SceneMarker position={bodies.sun} anchor={bodyMarkers.sun} fadeWorldSize={sunRadius * 2} />
       {!observation && !observer && <RomanOrbit position={currentRoman} showPath={showRomanPath && !lunarHistory}
         marker={romanMarker} modelReady={romanModelReady} wideLocator={moonMission} />}
       {!observation && !observer && additionalTelescopes.map(id => (
-        <TelescopeOrbit key={id} id={id} position={otherTelescopes[id]} date={telescopeNow} sun={bodies.sun}
+        <TelescopeOrbit key={id} id={id} position={otherTelescopes[id]} date={telescopeNow}
           showPath={showRomanPath && !lunarHistory} issOrbit={issOrbit} modelReady={modelReady[id]} marker={telescopeMarkers[id]} />
       ))}
       {trackedTelescope && telescopeModel && <Suspense key={trackedTelescope} fallback={<SceneAssetPending asset={trackedTelescope} report={reportSceneLoading} />}>

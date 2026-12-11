@@ -89,7 +89,7 @@ const bodyPreset = (body: BodyId): CameraPreset =>
   (isPlanetId(body) || isMarsMoonId(body)) ? `planet-${body}` : nearBodyPresets[body];
 
 const cameraShortcuts = [
-  { id: "earth", label: "Earth", color: sceneColors.earth },
+  { id: "earth", label: bodyName("earth"), color: sceneColors.earth },
   ...telescopeIds.map(id => ({ id: `inspect-${id}` as const, telescope: id, label: telescopes[id].name, color: sceneColors[id] })),
 ] as const;
 
@@ -144,6 +144,7 @@ function App() {
   const [stage, setStage] = useState<Stage>("earth");
   const [replayLinkMessage, setReplayLinkMessage] = useState<string>();
   const previousShareHash = useRef<string | null>(null);
+  const missionsDrawer = useRef<HTMLElement>(null);
   const [missionsOpen, setMissionsOpen] = useBooleanPreference("missions-open");
   const [showViewHelp, setShowViewHelp] = useState(true);
   const [showViewLabel, setShowViewLabel] = useState(true);
@@ -441,6 +442,12 @@ function App() {
     }
   }, [stage, bodyMission, missionsOpen, searchedPhoto]);
 
+  useEffect(() => {
+    if (missionsOpen) return;
+    missionsDrawer.current?.querySelectorAll<HTMLDetailsElement>("details.mission-group[open], details.mission-entry[open]")
+      .forEach((group) => { group.open = false; });
+  }, [missionsOpen]);
+
   const startReplay = (item: Observation, linkedVisit: number | null = null, immediate = false) => {
     setEarthPhoto(null);
     setSelectedTelescope(item.telescope);
@@ -520,7 +527,7 @@ function App() {
 
   const startMarsFlight = (flight: MarsFlight) => {
     choosePreset("planet-mars");
-    setMarsFlight({ flight, elapsed: 0, follow: false });
+    setMarsFlight({ flight, elapsed: 0, follow: true });
     setMarsPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setCommand({ action: "planet-mars", marsTrack: flight.id });
   };
@@ -758,8 +765,13 @@ function App() {
         {marsFlight && (
           <MarsFlightControls replay={marsFlight} playing={marsFlightPlaying} speed={marsSpeed}
             onPlay={() => {
-              if (marsFlight.elapsed >= marsEnd) seekMarsFlight(0);
-              setMarsPlaying(!marsFlightPlaying);
+              if (marsFlightPlaying) {
+                setMarsPlaying(false);
+                return;
+              }
+              setMarsFlight({ ...marsFlight, elapsed: marsFlight.elapsed >= marsEnd ? 0 : marsFlight.elapsed, follow: true });
+              if (!marsFlight.follow) setCommand({ action: "planet-mars", marsTrack: marsFlight.flight.id });
+              setMarsPlaying(true);
             }}
             onSeek={seekMarsFlight} onSpeed={setMarsSpeed}
             onToggleView={() => {
@@ -975,7 +987,7 @@ function App() {
               {inspected !== "earth" && (
                 <ObjectPopover
                   anchor={earthMarker}
-                  name="Earth"
+                  name={bodyName("earth")}
                   kind="Planet"
                   color={sceneColors.earth}
                   onView={() => jumpToBody("earth")}
@@ -1079,7 +1091,7 @@ function App() {
                                   ? bodyName("moon")
                                   : bodyView === "Sun"
                                     ? bodyName("sun")
-                                    : "Earth (planet)"}
+                                    : bodyName("earth")}
               </button>
               {preset === "wide" && trackRoman && (
                 <small>Scroll in to inspect the telescope</small>
@@ -1243,7 +1255,7 @@ function App() {
                         aria-pressed={active}
                         disabled={!viewAvailable && !replay}
                         style={{ color: view.color }}
-                        onClick={() => {
+                                      onClick={() => {
                           if (view.id === "earth" || active) selectMission("earth");
                           else if ("telescope" in view) selectTelescopeMission(view.telescope);
                         }}
@@ -1381,6 +1393,7 @@ function App() {
           Missions
         </button>
         <aside
+          ref={missionsDrawer}
           id="missions-drawer"
           className="panel"
           aria-label="Missions"
@@ -1531,7 +1544,7 @@ function App() {
                     {selectedTelescope === "roman" ? "3D model / NASA Goddard Conceptual Image Lab" : "3D model / NASA"}
                   </a>
                 </small>
-                {selectedTelescope === "webb" && <p className="muted">The orbit path rotates with the Earth-Sun line to show Webb's motion around L2.</p>}
+                {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
                 <p className="muted">{stationGallery ? "Astronaut photographs" : "Selected observations"}</p>
                 <div className="featured-list">
                   {stationGallery && issPhotos.slice(0, telescopePhotoLimit).map(photo => (

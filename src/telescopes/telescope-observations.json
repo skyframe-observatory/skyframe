@@ -123,6 +123,252 @@
     }
   },
   {
+    "id": "heic2505d",
+    "telescope": "hubble",
+    "name": "NGC 2899",
+    "window": "2025-01-08 UTC (archive reference observation)",
+    "program": "17855",
+    "description": "A hot stellar remnant sculpts a tilted shell of glowing gas.",
+    "source": "https://esahubble.org/images/heic2505d/",
+    "wcs": {
+      "dimension": [
+        3900.0,
+        3894.0
+      ],
+      "pixel": [
+        1950.0,
+        1947.0
+      ],
+      "sky": [
+        141.7660630277589,
+        -56.10445339809278
+      ],
+      "cd": [
+        -1.0978779208118919e-05,
+        7.677110290554541e-07,
+        7.677110290554541e-07,
+        1.0978779208118919e-05
+      ]
+    },
+    "filters": "F438W, F502N, F555W, F656N, F658N, F814W",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, STScI",
+    "reference": {
+      "id": "hst_17855_01_wfc3_uvis_f814w_ifie01",
+      "start": "2025-01-08T06:27:26.079Z",
+      "position": [
+        -1708.1579611,
+        5982.681918,
+        2914.8483138
+      ]
+    }
+  },
+  {
+    "id": "heic2505f",
+    "telescope": "hubble",
+    "name": "Rosette Nebula",
+    "window": "2024-12-27 UTC (archive reference observation)",
+    "program": "17856",
+    "description": "Dark dust and gas form ridges in this small part of a large stellar nursery.",
+    "source": "https://esahubble.org/images/heic2505f/",
+    "wcs": {
+      "dimension": [
+        4073.0,
+        3994.0
+      ],
+      "pixel": [
+        2036.5,
+        1997.0
+      ],
+      "sky": [
+        97.67478599116951,
+        4.997852362295214
+      ],
+      "cd": [
+        1.0322894911956133e-05,
+        -3.970858976848107e-06,
+        -3.970858976848107e-06,
+        -1.0322894911956133e-05
+      ]
+    },
+    "filters": "B V I O III H-alpha N II",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, STScI",
+    "reference": {
+      "id": "ifif01010",
+      "start": "2024-12-27T07:22:04.987Z",
+      "position": [
+        5320.9849145,
+        2893.4373138,
+        -3262.4150931
+      ]
+    }
+  },
+  {
+    "id": "heic2505i",
+    "telescope": "hubble",
+    "name": "Barred spiral NGC 5335",
+    "window": "2025-03-11 UTC (archive reference observation)",
+    "program": "17883",
+    "description": "Patchy arms wrap around a central bar of stars.",
+    "source": "https://esahubble.org/images/heic2505i/",
+    "wcs": {
+      "dimension": [
+        4076.0,
+        4040.0
+      ],
+      "pixel": [
+        2038.0,
+        2020.0
+      ],
+      "sky": [
+        208.23574845673417,
+        2.8124206044889295
+      ],
+      "cd": [
+        -9.704992904747578e-06,
+        5.199410695681691e-06,
+        5.199410695681691e-06,
+        9.704992904747578e-06
+      ]
+    },
+    "filters": "g r I",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, STScI",
+    "reference": {
+      "id": "ifiw02010",
+      "start": "2025-03-11T20:49:00.223Z",
+      "position": [
+        -4756.1130819,
+        4654.8079415,
+        1701.1190094
+      ]
+    }
+  },
+  {
+    "id": "heic2007a",
+    "telescope": "hubble",
+    "name": "Cosmic Reef",
+    "window": "January-February 2020 UTC",
+    "program": "15986",
+    "description": "Two neighboring nebulae shine in the Large Magellanic Cloud.",
+    "source": "https://esahubble.org/images/heic2007a/",
+    "wcs": {
+      "dimension": [
+        17043.0,
+        11710.0
+      ],
+      "pixel": [
+        8521.5,
+        5855.0
+      ],
+      "sky": [
+        83.0972941061,
+        -67.7011740592
+      ],
+      "cd": [
+        -1.0158693524233352e-05,
+        -4.518693440272009e-06,
+        -4.518693440272009e-06,
+        1.0158693524233352e-05
+      ]
+    },
+    "filters": "g H-alpha + NII OIII I",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, and STScI",
+    "reference": {
+      "id": "hst_15986_02_wfc3_uvis_f475w_ie6d02",
+      "start": "2020-01-01T03:56:45.501Z",
+      "position": [
+        -6850.8293077,
+        -551.7111364,
+        -772.2454226
+      ]
+    }
+  },
+  {
+    "id": "heic2002a",
+    "telescope": "hubble",
+    "name": "Rubin's Galaxy",
+    "window": "December 2017-January 2019 UTC",
+    "program": "15107",
+    "description": "An immense spiral galaxy seen behind stars in the Milky Way.",
+    "source": "https://esahubble.org/images/heic2002a/",
+    "wcs": {
+      "dimension": [
+        9917.0,
+        7438.0
+      ],
+      "pixel": [
+        4800.48309043,
+        3051.286797
+      ],
+      "sky": [
+        58.2637925076,
+        35.5894030075
+      ],
+      "cd": [
+        -5.94958e-06,
+        -5.8448e-06,
+        -5.8448e-06,
+        5.94958e-06
+      ]
+    },
+    "filters": "F435W, F606W, F814W",
+    "instrument": "WFC3/UVIS",
+    "credit": "NASA, ESA, and B. Holwerda (University of Louisville).",
+    "reference": {
+      "id": "hst_15107_06_wfc3_uvis_f814w_idne06",
+      "start": "2018-09-26T20:16:12.179Z",
+      "position": [
+        5341.9099383,
+        -4187.8070877,
+        1303.9711835
+      ]
+    }
+  },
+  {
+    "id": "heic2201a",
+    "telescope": "hubble",
+    "name": "Arp 143",
+    "window": "April 19 and November 20, 2020 UTC (published exposure dates)",
+    "program": "15446",
+    "description": "A galaxy collision produced a triangle of intense star formation.",
+    "source": "https://esahubble.org/images/heic2201a/",
+    "wcs": {
+      "dimension": [
+        3963.0,
+        2642.0
+      ],
+      "pixel": [
+        1981.5,
+        1321.0
+      ],
+      "sky": [
+        116.7277136666801,
+        39.02327966581685
+      ],
+      "cd": [
+        5.25727e-06,
+        -1.28729e-05,
+        -1.28729e-05,
+        -5.25727e-06
+      ]
+    },
+    "filters": "H-alpha + N II I V g",
+    "instrument": "ACS/WFC and WFC3/UVIS",
+    "credit": "NASA, ESA, STScI, and J. Dalcanton (Center for Computational Astrophysics/Flatiron Inst., UWashington)",
+    "reference": {
+      "id": "hst_15446_24_acs_wfc_f606w_jdrz24",
+      "start": "2020-04-19T23:14:49.704Z",
+      "position": [
+        5232.7262797,
+        3688.8733875,
+        2606.0246635
+      ]
+    }
+  },
+  {
     "id": "weic2205a",
     "telescope": "webb",
     "name": "Cosmic Cliffs",
@@ -243,6 +489,334 @@
         -964943.4801001577
       ],
       "id": "jw02727-o002_t062_nircam_clear-f090w"
+    }
+  },
+  {
+    "id": "weic2513a",
+    "telescope": "webb",
+    "name": "Cat's Paw Nebula",
+    "window": "2024-09-06 UTC (archive reference observation)",
+    "program": "6778",
+    "description": "Infrared light picks out young stars inside dense clouds in NGC 6334.",
+    "source": "https://esawebb.org/images/weic2513a/",
+    "wcs": {
+      "dimension": [
+        11055.0,
+        12138.0
+      ],
+      "pixel": [
+        5527.5,
+        6069.0
+      ],
+      "sky": [
+        260.17505351023584,
+        -35.8271563243862
+      ],
+      "cd": [
+        7.682905353502352e-07,
+        8.642597814572918e-06,
+        8.642597814572918e-06,
+        -7.682905353502352e-07
+      ]
+    },
+    "filters": "F187N (archive reference band)",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI",
+    "reference": {
+      "id": "jw06778-o001_t001_nircam_clear-f187n",
+      "start": "2024-09-06T00:15:30.889Z",
+      "position": [
+        1025016.8257255,
+        -816842.5790983,
+        -146762.272521
+      ]
+    }
+  },
+  {
+    "id": "weic2518a",
+    "telescope": "webb",
+    "name": "Pismis 24",
+    "window": "2024-09-06 UTC (archive reference observation)",
+    "program": "6783",
+    "description": "Massive young stars illuminate a dusty ridge in the Lobster Nebula.",
+    "source": "https://esawebb.org/images/weic2518a/",
+    "wcs": {
+      "dimension": [
+        8088.0,
+        11164.0
+      ],
+      "pixel": [
+        4044.0,
+        5582.0
+      ],
+      "sky": [
+        261.1849832584061,
+        -34.19331673533009
+      ],
+      "cd": [
+        8.691010027653831e-06,
+        -4.0377686453223446e-07,
+        -4.0377686453223446e-07,
+        -8.691010027653831e-06
+      ]
+    },
+    "filters": "F187N (archive reference band)",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, and STScI, A. Pagan (STScI)",
+    "reference": {
+      "id": "jw06783-o001_t001_nircam_clear-f187n",
+      "start": "2024-09-06T06:41:00.338Z",
+      "position": [
+        1029597.2804669,
+        -808353.1456366,
+        -140089.8205106
+      ]
+    }
+  },
+  {
+    "id": "weic2605c",
+    "telescope": "webb",
+    "name": "Exposed Cranium Nebula (NIRCam)",
+    "window": "2025-03-30 UTC (archive reference observation)",
+    "program": "9224",
+    "description": "Near-infrared light shows a dark central lane against a field of stars.",
+    "source": "https://esawebb.org/images/weic2605c/",
+    "wcs": {
+      "dimension": [
+        4330.0,
+        4537.0
+      ],
+      "pixel": [
+        2165.0,
+        2268.5
+      ],
+      "sky": [
+        142.1720092926519,
+        -49.61068318515649
+      ],
+      "cd": [
+        -4.730399295568927e-06,
+        7.163140516125474e-06,
+        7.163140516125474e-06,
+        4.730399295568927e-06
+      ]
+    },
+    "filters": "F150W, F187N, F444W, F470N",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI, Image Processing: Joseph DePasquale (STScI) ",
+    "reference": {
+      "id": "jw09224-o002_t001_nircam_f444w-f470n",
+      "start": "2025-03-30T10:26:10.365Z",
+      "position": [
+        -1109737.8579386,
+        -571296.5299064,
+        58374.2898303
+      ]
+    }
+  },
+  {
+    "id": "weic2605e",
+    "telescope": "webb",
+    "name": "Exposed Cranium Nebula (MIRI)",
+    "window": "2025-03-31 UTC (archive reference observation)",
+    "program": "9224",
+    "description": "The mid-infrared view brings out dust around the dying star.",
+    "source": "https://esawebb.org/images/weic2605e/",
+    "wcs": {
+      "dimension": [
+        4330.0,
+        4537.0
+      ],
+      "pixel": [
+        2165.0,
+        2268.5
+      ],
+      "sky": [
+        142.1720092926519,
+        -49.61068318515649
+      ],
+      "cd": [
+        -4.730399295568927e-06,
+        7.163140516125474e-06,
+        7.163140516125474e-06,
+        4.730399295568927e-06
+      ]
+    },
+    "filters": "F1000W (archive reference band)",
+    "instrument": "MIRI",
+    "credit": "NASA, ESA, CSA, STScI, Image Processing: Joseph DePasquale (STScI)",
+    "reference": {
+      "id": "jw09224-o001_t001_miri_f1000w",
+      "start": "2025-03-31T15:55:46.186Z",
+      "position": [
+        -1095379.5472138,
+        -620022.8104659,
+        31416.5072292
+      ]
+    }
+  },
+  {
+    "id": "weic2425a",
+    "telescope": "webb",
+    "name": "NGC 602",
+    "window": "2023-07-20 UTC (archive reference observation)",
+    "program": "2662",
+    "description": "Young stars illuminate ridges of gas and dust in the Small Magellanic Cloud.",
+    "source": "https://esawebb.org/images/weic2425a/",
+    "wcs": {
+      "dimension": [
+        8588.0,
+        5617.0
+      ],
+      "pixel": [
+        4294.0,
+        2808.5
+      ],
+      "sky": [
+        22.34834476369059,
+        -73.56099405883175
+      ],
+      "cd": [
+        -8.503526428945964e-06,
+        1.3072986347714898e-06,
+        1.3072986347714898e-06,
+        8.503526428945964e-06
+      ]
+    },
+    "filters": "F770W (archive reference band)",
+    "instrument": "NIRCam + MIRI",
+    "credit": "ESA/Webb, NASA & CSA, P. Zeidler, E. Sabbi, A. Nota, M. Zamani (ESA/Webb)",
+    "reference": {
+      "id": "jw02662-o004_t001_miri_f770w",
+      "start": "2023-07-20T08:28:16.463Z",
+      "position": [
+        325168.8377773,
+        -1349905.3423432,
+        -1028347.3309859
+      ]
+    }
+  },
+  {
+    "id": "weic2508a",
+    "telescope": "webb",
+    "name": "NGC 1514",
+    "window": "2023-09-27 UTC (archive reference observation)",
+    "program": "1238",
+    "description": "Mid-infrared observations resolve the nebula's rings into clumps and strands.",
+    "source": "https://esawebb.org/images/weic2508a/",
+    "wcs": {
+      "dimension": [
+        2315.0,
+        2278.0
+      ],
+      "pixel": [
+        1157.5,
+        1139.0
+      ],
+      "sky": [
+        62.320426176785126,
+        30.775958630513195
+      ],
+      "cd": [
+        -3.04629401152613e-05,
+        -4.71591228981097e-06,
+        -4.71591228981097e-06,
+        3.04629401152613e-05
+      ]
+    },
+    "filters": "F770W (archive reference band)",
+    "instrument": "MIRI",
+    "credit": "NASA, ESA, CSA, STScI, Michael Ressler (NASA-JPL), Dave Jones (IAC)",
+    "reference": {
+      "id": "jw01238-o014_t012_miri_f770w",
+      "start": "2023-09-27T15:22:06.168Z",
+      "position": [
+        1192829.1358062,
+        -123239.7364593,
+        304330.5274857
+      ]
+    }
+  },
+  {
+    "id": "weic2415a",
+    "telescope": "webb",
+    "name": "Serpens Nebula",
+    "window": "2023-04-26 UTC (archive reference observation)",
+    "program": "1611",
+    "description": "Jets from several young stars line up in one small part of the nebula.",
+    "source": "https://esawebb.org/images/weic2415a/",
+    "wcs": {
+      "dimension": [
+        12682.0,
+        8036.0
+      ],
+      "pixel": [
+        6341.0,
+        4018.0
+      ],
+      "sky": [
+        277.4825102378985,
+        1.2429662429067692
+      ],
+      "cd": [
+        2.80970907076202e-06,
+        -8.187831485816368e-06,
+        -8.187831485816368e-06,
+        -2.80970907076202e-06
+      ]
+    },
+    "filters": "F360M (archive reference band)",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI, K. Pontoppidan (NASA’s Jet Propulsion Laboratory), J. Green (Space Telescope Science Institute)",
+    "reference": {
+      "id": "jw01611-o002_t004_nircam_clear-f360m",
+      "start": "2023-04-26T08:38:32.530Z",
+      "position": [
+        -653811.744336,
+        -1206368.5874079,
+        -302563.6184423
+      ]
+    }
+  },
+  {
+    "id": "weic2601a",
+    "telescope": "webb",
+    "name": "Helix Nebula",
+    "window": "2024-10-24 UTC (archive reference observation)",
+    "program": "6557",
+    "description": "Comet-like knots line the expanding shell of gas around a white dwarf.",
+    "source": "https://esawebb.org/images/weic2601a/",
+    "wcs": {
+      "dimension": [
+        11124.0,
+        8064.0
+      ],
+      "pixel": [
+        5562.0,
+        4032.0
+      ],
+      "sky": [
+        337.35165899539334,
+        -20.87201690322269
+      ],
+      "cd": [
+        -3.8654593692770755e-06,
+        7.800586574250889e-06,
+        7.800586574250889e-06,
+        3.8654593692770755e-06
+      ]
+    },
+    "filters": "F115W, F187N, F212N, F356W, F444W, F470N",
+    "instrument": "NIRCam",
+    "credit": "NASA, ESA, CSA, STScI, A. Pagan (STScI)",
+    "reference": {
+      "id": "jw06557-o001_t001_nircam_clear-f187n",
+      "start": "2024-10-24T07:08:54.721Z",
+      "position": [
+        704879.5698957,
+        1099578.5424361,
+        617737.1259575
+      ]
     }
   },
   {

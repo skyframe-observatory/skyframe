@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { useThree } from '@react-three/fiber'
-import { BufferGeometry, Line, LineBasicMaterial, Quaternion, Vector3 } from 'three'
+import { BufferGeometry, Quaternion, Vector3 } from 'three'
+import { orbitLine } from '../../scene/orbitLine'
 import { departurePoint, historyEpoch, orbitPoints, siteDirection, trackRotation, spacecraftPosition, seekPlayback, playbackElapsed, illustrativeMilestone, milestoneOrbit } from './LunarHistory'
 import type { LunarHistory, PlayableHistory } from './LunarHistory'
 import { EARTH_RADIUS_KM } from '../../scene/skyGeometry'
@@ -10,10 +11,9 @@ import type { SolarSystemState } from '../../scene/bodies/solarSystem'
 const color = '#8ef3d9'
 
 function HistoryLines({ paths }: { paths: Vector3[][] }) {
-  const lines = useMemo(() => paths.map(points => new Line(
-    new BufferGeometry().setFromPoints(points),
-    new LineBasicMaterial({ color, toneMapped: false }),
-  )), [paths])
+  const lines = useMemo(() => paths.map(points =>
+    orbitLine(points, color, { opacity: 1, fadeNear: 0.018 }),
+  ), [paths])
   useEffect(() => () => lines.forEach(line => {
     line.geometry.dispose()
     line.material.dispose()

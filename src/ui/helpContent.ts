@@ -59,7 +59,7 @@ export const guide = [
   {
     title: 'Understand the orbits and image sources',
     paragraphs: [
-      'Orbit paths turns on telescope paths or planet and Moon paths. The colored names in Missions match the viewer’s object colors. Roman’s present position uses the available trajectory samples, so its listed position can be predicted or outside the available coverage.',
+      'Orbit paths turns on telescope paths or planet and Moon paths. The colored names in Missions match the viewer’s object colors. Spacecraft paths and markers use the same cached trajectory data. Predictions can change as the source is updated. Phobos and Deimos use approximate orbits.',
       'The star background uses NASA’s registered all-sky map. Globe textures and planetary photos show imagery from specific observations or historical composites. The current scene time controls the simulation. Image captions and release links identify the original data.',
     ],
   },

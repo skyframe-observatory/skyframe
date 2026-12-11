@@ -1,3 +1,4 @@
+import { interpolateTrajectory, orbitSampleIndex } from './trajectory'
 import data from './roman-data.json'
 import extraObservations from './telescope-observations.json'
 import type { ImageWcs } from '../scene/skyGeometry'
@@ -72,12 +73,12 @@ export const currentCoverage = coverageDate.formatRange(
 export function currentRomanPosition(time: number) {
   const rows = data.current
   if (time < rows[0][0] || time > rows[rows.length - 1][0]) return null
-  const index = rows.findIndex(row => row[0] >= time)
-  if (index === 0) return rows[0].slice(1)
+  const index = orbitSampleIndex(rows, time)
+  if (index === 0 || rows[index][0] === time) return rows[index].slice(1, 4)
   const a = rows[index - 1]
   const b = rows[index]
   const weight = (time - a[0]) / (b[0] - a[0])
-  return a.slice(1).map((value, axis) => value + (b[axis + 1] - value) * weight)
+  return interpolateTrajectory(a, b, weight)
 }
 
 export function formatVisit(visit: { start: string }) {

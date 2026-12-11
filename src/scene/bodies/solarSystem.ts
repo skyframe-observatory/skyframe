@@ -25,14 +25,19 @@ function planetRecord<T>(entry: (id: PlanetId) => T): Record<PlanetId, T> {
 
 export function sampleNaturalOrbits(utcDay: number) {
   const day = 86_400_000
-  const start = utcDay * day
+  const sample = (start: number, step: number, count: number, position: (date: Date) => Vector3) => ({
+    start, step,
+    points: Array.from({ length: count }, (_, index) => position(new Date(start + index * step))),
+  })
+  const anchor = utcDay * day
   return {
-    earth: Array.from({ length: 185 }, (_, i) => positionFromAu(HelioVector(Body.Earth, new Date(start + i * 2 * day)))),
-    moon: Array.from({ length: 113 }, (_, i) => positionFromAu(GeoMoon(new Date(start + i * day / 4)))),
-    planets: planetRecord(id => Array.from({ length: 257 }, (_, i) => {
-      const date = new Date(start + (i / 256 - 0.5) * planets[id].period * day)
-      return positionFromAu(HelioVector(planets[id].body, date))
-    })),
+    earth: sample(anchor - 184 * day, day, 369, date => positionFromAu(HelioVector(Body.Earth, date))),
+    moon: sample(anchor - 14 * day, day / 12, 337, date => positionFromAu(GeoMoon(date))),
+    planets: planetRecord(id => {
+      const period = planets[id].period * day
+      return sample(anchor - period / 2, period / 512, 513,
+        date => positionFromAu(HelioVector(planets[id].body, date)))
+    }),
   }
 }
 

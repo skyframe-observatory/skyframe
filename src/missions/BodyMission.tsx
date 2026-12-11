@@ -24,7 +24,7 @@ export type EarthPhoto = (typeof photos.earth)[number] & { iss?: import("../tele
 export type MoonPhoto = (typeof photos.moon)[number];
 type Photo = EarthPhoto | (typeof photos.sun)[number] | MoonPhoto;
 
-const bodyNames = { earth: "Earth", moon: "Moon (Luna)", sun: "Sun (Sol)" } as const;
+const bodyNames = { earth: "Earth (Terra)", moon: "Moon (Luna)", sun: "Sun (Sol)" } as const;
 export function bodyName(id: BodyId) {
   return isPlanetId(id) ? planets[id].name : isMarsMoonId(id) ? marsMoons[id].name : bodyNames[id];
 }

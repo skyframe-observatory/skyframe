@@ -1,41 +1,53 @@
-import { useEffect, useMemo } from 'react'
-import { BufferGeometry, Line, LineBasicMaterial } from 'three'
-import type { Vector3 } from 'three'
+import { useEffect, useLayoutEffect, useMemo } from 'react'
+import { DynamicDrawUsage } from 'three'
+import type { BufferAttribute, Vector3 } from 'three'
 import { sampleNaturalOrbits } from './solarSystem'
+import type { SolarSystemState } from './solarSystem'
 import { sceneColors } from '../sceneColors'
+import { orbitLine } from '../orbitLine'
 import { planetIds, planets } from './planets'
 
-function path(points: Vector3[], color: string) {
-  const geometry = new BufferGeometry().setFromPoints(points)
-  const material = new LineBasicMaterial({ color, transparent: true, opacity: 0.48, depthWrite: false, toneMapped: false })
-  return new Line(geometry, material)
+type OrbitSamples = ReturnType<typeof sampleNaturalOrbits>['earth']
+
+function NaturalPath({ samples, position, epoch, color, fadeNear }: {
+  samples: OrbitSamples; position: Vector3; epoch: number; color: string; fadeNear: number
+}) {
+  const { line, attribute } = useMemo(() => {
+    // One extra vertex lets the path pass through the exact position at the scene epoch.
+    const anchor = samples.points[Math.floor(samples.points.length / 2)]
+    const points = samples.points.map(point => point.clone().sub(anchor))
+    points.push(points[points.length - 1])
+    const line = orbitLine(points, color, { opacity: 0.48, fadeNear })
+    const attribute = line.geometry.getAttribute('position') as BufferAttribute
+    attribute.setUsage(DynamicDrawUsage)
+    line.position.copy(anchor)
+    return { line, attribute }
+  }, [samples, color, fadeNear])
+  useEffect(() => () => { line.geometry.dispose(); line.material.dispose() }, [line])
+  useLayoutEffect(() => {
+    const { points, start, step } = samples
+    const insert = Math.min(points.length, Math.max(0, Math.floor((epoch - start) / step) + 1))
+    for (let i = 0; i <= points.length; i++) {
+      const point = i === insert ? position : points[i < insert ? i : i - 1]
+      attribute.setXYZ(i, point.x - line.position.x, point.y - line.position.y, point.z - line.position.z)
+    }
+    attribute.needsUpdate = true
+  }, [attribute, epoch, line, position, samples])
+  return <primitive object={line} />
 }
 
-export default function NaturalOrbits({ date, sun }: { date: Date; sun: Vector3 }) {
-  const day = Math.floor(date.getTime() / 86_400_000)
-  const { earth, moon, others } = useMemo(() => {
-    const samples = sampleNaturalOrbits(day)
-    return {
-      earth: path(samples.earth, sceneColors.earth),
-      moon: path(samples.moon, sceneColors.moon),
-      others: planetIds.map(id => path(samples.planets[id], planets[id].color)),
-    }
-  }, [day])
-
-  useEffect(() => () => {
-    for (const line of [earth, moon, ...others]) {
-      line.geometry.dispose()
-      line.material.dispose()
-    }
-  }, [earth, moon, others])
-
+export default function NaturalOrbits({ date, system }: { date: Date; system: SolarSystemState }) {
+  const epoch = date.getTime()
+  const day = Math.floor(epoch / 86_400_000)
+  const samples = useMemo(() => sampleNaturalOrbits(day), [day])
   return (
     <>
-      <group position={sun}>
-        <primitive object={earth} />
-        {others.map((line, index) => <primitive key={planetIds[index]} object={line} />)}
+      <group position={system.sun}>
+        <NaturalPath samples={samples.earth} epoch={epoch} position={system.sun.clone().negate()} color={sceneColors.earth} fadeNear={2} />
+        {planetIds.map(id => <NaturalPath key={id} samples={samples.planets[id]} epoch={epoch}
+          position={system.planets[id].position.clone().sub(system.sun)} color={planets[id].color} fadeNear={8} />)}
       </group>
-      <primitive object={moon} />
+      <NaturalPath samples={samples.moon} position={system.moon} epoch={epoch} color={sceneColors.moon} fadeNear={0.5} />
     </>
   )
 }

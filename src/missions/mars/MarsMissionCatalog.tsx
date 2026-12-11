@@ -41,7 +41,7 @@ export default function MarsMissionCatalog({ onFocus, onFlight, initialSelection
     <>
       <h2 className="mission-subheading">Mars missions</h2>
       {(['Surface', 'Orbit and flyby'] as const).map(kind => (
-        <details key={kind} className="mission-group" data-tone={kind === 'Surface' ? 'warm' : 'cool'} open={kind === 'Surface' || selectedMission?.kind === kind}>
+        <details key={kind} className="mission-group" data-tone={kind === 'Surface' ? 'warm' : 'cool'} open={selectedMission?.kind === kind || undefined}>
           <summary>{kind} missions</summary>
           <div className="mission-group-list">
           {marsMissions.filter(mission => mission.kind === kind).map(mission => {
