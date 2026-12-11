@@ -582,6 +582,90 @@
   ],
   "jupiter": [
     {
+      "id": "jupiter-polar-storms",
+      "title": "North polar storms up close",
+      "mission": "Juno / JunoCam",
+      "alt": "A sequence of Juno views growing from a thin crescent to a close look at swirling storms around Jupiter's north pole.",
+      "caption": "During the 65th close flyby on Sept. 20, 2024, JunoCam recorded this series as the spacecraft approached Jupiter and passed over the north polar region. At closest approach it was about 6,800 miles (11,000 kilometers) above the cloud tops, at 82 degrees north.",
+      "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS. Processing by Brian Swift (CC BY).",
+      "source": "https://science.nasa.gov/photojournal/nasas-juno-mission-captures-close-ups-of-polar-storms-on-jupiter/",
+      "capture": {
+        "date": "2024-09-20",
+        "instrument": "JunoCam",
+        "region": "North polar region, 82 degrees north",
+        "detail": "About 6,800 miles (11,000 kilometers) above the cloud tops at closest approach"
+      }
+    },
+    {
+      "id": "jupiter-flyby-62",
+      "title": "62nd flyby",
+      "mission": "Juno / JunoCam",
+      "alt": "A crescent of Jupiter with a broad orange-brown belt above pale, finely folded clouds.",
+      "caption": "JunoCam recorded this crescent during the 62nd close flyby on June 13, 2024.",
+      "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS. Processing by Jackie Branc (CC BY).",
+      "source": "https://science.nasa.gov/photojournal/junocam-captures-jupiter-on-62nd-flyby/",
+      "capture": {
+        "date": "2024-06-13",
+        "instrument": "JunoCam",
+        "region": "Crescent of Jupiter",
+        "detail": "62nd close flyby"
+      }
+    },
+    {
+      "id": "jupiter-chaotic-clouds",
+      "title": "Chaotic northern clouds",
+      "mission": "Juno / JunoCam",
+      "alt": "Swirling white and blue storms fill Jupiter's curved northern limb above a darker band.",
+      "caption": "On May 12, 2024, during the 61st close flyby, JunoCam looked at chaotic clouds and cyclones in a folded filamentary region. There, the jets that make Jupiter's bands break down, and the cloud patterns can change in a few days. The spacecraft was about 18,000 miles (29,000 kilometers) above the cloud tops, near 68 degrees north.",
+      "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS. Processing by Gary Eason (CC BY).",
+      "source": "https://science.nasa.gov/photojournal/nasas-juno-mission-captures-the-colorful-and-chaotic-clouds-of-jupiter/",
+      "capture": {
+        "date": "2024-05-12",
+        "instrument": "JunoCam",
+        "region": "Northern hemisphere, about 68 degrees north",
+        "detail": "About 18,000 miles (29,000 kilometers) above the cloud tops"
+      }
+    },
+    {
+      "id": "jupiter-webb-auroras",
+      "title": "Auroras and hazes",
+      "mission": "James Webb Space Telescope / NIRCam",
+      "alt": "Jupiter in infrared color, with bright auroras at both poles and the Great Red Spot glowing white.",
+      "caption": "A Near-Infrared Camera composite maps three infrared filters into visible colors: 3.6 micrometers to red, 2.12 micrometers to green, and 1.5 micrometers to blue. Auroras extend above both poles, hazes swirl around them, and light from a deeper cloud deck is shown in blue. The Great Red Spot looks white because those clouds reflect a lot of sunlight.",
+      "credit": "NASA, ESA, Jupiter ERS Team. Image processing by Judy Schmidt.",
+      "source": "https://esawebb.org/images/jupiter-auroras1/"
+    },
+    {
+      "id": "jupiter-grs-close",
+      "title": "Great Red Spot up close",
+      "mission": "Juno / JunoCam",
+      "alt": "A close enhanced-color view of the Great Red Spot, filling the frame with its spiral clouds.",
+      "caption": "JunoCam took this view on July 10, 2017, during the seventh close flyby, from about 6,130 miles (9,866 kilometers) above the cloud tops.",
+      "credit": "Enhanced image by Kevin M. Gill (CC BY), from NASA/JPL-Caltech/SwRI/MSSS.",
+      "source": "https://science.nasa.gov/photojournal/jupiters-great-red-spot-revealed/",
+      "capture": {
+        "date": "2017-07-10",
+        "instrument": "JunoCam",
+        "region": "Great Red Spot",
+        "detail": "About 6,130 miles (9,866 kilometers) above the cloud tops"
+      }
+    },
+    {
+      "id": "jupiter-pearls",
+      "title": "Crescent and the string of pearls",
+      "mission": "Juno / JunoCam",
+      "alt": "A crescent of Jupiter with the Great Red Spot and a line of white oval storms along the sunlit edge.",
+      "caption": "Juno's third close flyby on Dec. 11, 2016, from about 285,100 miles (458,800 kilometers), shows the Great Red Spot, the white oval storms called the string of pearls, and the reddish storm Oval BA below the spot.",
+      "credit": "Enhanced image by Roman Tkachenko (CC BY), from NASA/JPL-Caltech/SwRI/MSSS.",
+      "source": "https://science.nasa.gov/photojournal/crescent-jupiter-with-the-great-red-spot/",
+      "capture": {
+        "date": "2016-12-11",
+        "instrument": "JunoCam",
+        "region": "Great Red Spot, string of pearls, and Oval BA",
+        "detail": "About 285,100 miles (458,800 kilometers) from Jupiter"
+      }
+    },
+    {
       "id": "jupiter-red-spot",
       "title": "The Great Red Spot",
       "mission": "Juno / JunoCam",

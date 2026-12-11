@@ -9,12 +9,12 @@ import MissionMilestoneCatalog from "./MissionMilestoneCatalog";
 import type { InnerPlanetId, InnerPlanetSite } from "./innerPlanetMissions";
 import { marsPhoto } from "./mars/marsMissions";
 import JupiterMissionCatalog from "./jupiter/JupiterMissionCatalog";
-import JupiterMoonCatalog from "./jupiter/JupiterMoonCatalog";
+import JupiterMoonCatalog, { AllJupiterMoonsToggle } from "./jupiter/JupiterMoonCatalog";
 import { galileanMoonImages, jupiterElementsSource, jupiterPhysicalSource } from "./jupiter/jupiterMissions";
 import { galileanMoons, isJupiterMoonId, jupiterMoonEscape, jupiterMoonGravity, jupiterMoonOffset, jupiterMoonOrbitSpeed, jupiterMoonRange, jupiterMoonRecord } from "../scene/bodies/jupiterSystem";
 import { EARTH_RADIUS_KM } from "../scene/skyGeometry";
 import type { JupiterMoonId } from "../scene/bodies/jupiterSystem";
-import { isMarsMoonId, marsMoonIds, marsMoons } from "../scene/bodies/marsSystem";
+import { isMarsMoonId, marsMoonEscape, marsMoonGravity, marsMoonIds, marsMoonOffset, marsMoonOrbitSpeed, marsMoonRange, marsMoons } from "../scene/bodies/marsSystem";
 import type { MarsMoonId } from "../scene/bodies/marsSystem";
 import type { JupiterFlight } from "./jupiter/jupiterTracks";
 import type { MarsFlight } from "./mars/marsTracks";
@@ -38,6 +38,8 @@ export type MoonPhoto = (typeof photos.moon)[number];
 type Photo = EarthPhoto | (typeof photos.sun)[number] | MoonPhoto;
 
 const bodyNames = { earth: "Earth (Terra)", moon: "Moon (Luna)", sun: "Sun (Sol)" } as const;
+const marsOrbitDistance = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const marsSurfaceGravity = new Intl.NumberFormat("en-US", { minimumFractionDigits: 5, maximumFractionDigits: 5 });
 export function bodyName(id: BodyId) {
   return isPlanetId(id) ? planets[id].name : isMarsMoonId(id) ? marsMoons[id].name : isJupiterMoonId(id) ? jupiterMoonRecord(id).name : bodyNames[id];
 }
@@ -63,9 +65,9 @@ function FactValue({ label, value, alternate }: {
   );
 }
 
-function DistanceFact({ label, kilometers }: { label: string; kilometers: number }) {
+function DistanceFact({ label, kilometers, fractionDigits }: { label: string; kilometers: number; fractionDigits?: number }) {
   const format = new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: Number.isInteger(kilometers) ? 0 : 1,
+    maximumFractionDigits: fractionDigits ?? (Number.isInteger(kilometers) ? 0 : 1),
   });
   return (
     <FactValue
@@ -233,6 +235,8 @@ export default function BodyMission({
   onInnerPlanetSite,
   onMarsFlight,
   onJupiterFlight,
+  showAllJupiterMoons,
+  onToggleAllJupiterMoons,
   onEarthPhoto,
   onMoonPhoto,
   lunarHistory,
@@ -253,6 +257,8 @@ export default function BodyMission({
   onInnerPlanetSite: (body: InnerPlanetId, site: InnerPlanetSite) => void;
   onMarsFlight: (flight: MarsFlight) => void;
   onJupiterFlight: (flight: JupiterFlight) => void;
+  showAllJupiterMoons: boolean;
+  onToggleAllJupiterMoons: () => void;
   onEarthPhoto: (photo: EarthPhoto) => void;
   onMoonPhoto: (photo: MoonPhoto) => void;
   lunarHistory: LunarHistory | null;
@@ -303,6 +309,7 @@ export default function BodyMission({
         <p>{profile.summary}</p>
         <p>{profile.visits}</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
+        <AllJupiterMoonsToggle pressed={showAllJupiterMoons} onToggle={onToggleAllJupiterMoons} />
         <details open>
           <summary>Facts</summary>
           <dl>
@@ -340,18 +347,56 @@ export default function BodyMission({
   if (isMarsMoonId(body)) {
     const moon = marsMoons[body];
     const source = "https://science.nasa.gov/photojournal/" + moon.article + "/";
+    const hours = (moon.periodDays * 24).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const days = moon.periodDays.toLocaleString("en-US", { maximumFractionDigits: 3 });
+    const surfaceGravity = marsMoonGravity(moon);
+    const escape = marsMoonEscape(moon);
+    const orbitSpeed = marsMoonOrbitSpeed(moon);
+    const range = marsMoonRange(moon);
+    const viewedKm = marsMoonOffset(body, date).length() * EARTH_RADIUS_KM;
+    const gravity = new Intl.NumberFormat("en-US", { minimumFractionDigits: 5, maximumFractionDigits: 5 });
+    const compared = new Intl.NumberFormat("en-US", { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+    const speed = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const escapeSpeed = new Intl.NumberFormat("en-US", { minimumFractionDigits: 5, maximumFractionDigits: 5 });
+    const density = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 4 });
     return (
       <>
         {moonNavigation}
         <p className="eyebrow">Mars moon</p>
         <h1 ref={heading} tabIndex={-1} style={{ color: moon.color }}>{moon.name}</h1>
-        <p>Orbits Mars in about {moon.hours} hours. The scene uses an approximate position from JPL mean orbital elements.</p>
+        <p>{moon.summary}</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
-        <p>Mean orbital radius <DistanceFact label="Mean orbital radius" kilometers={moon.orbitKm} /></p>
+        <details open>
+          <summary>Facts</summary>
+          <dl>
+            <div><dt>Mean radius</dt><dd><DistanceFact label="Mean radius" kilometers={moon.radiusKm} fractionDigits={2} /></dd></div>
+            <div><dt>Surface gravity</dt><dd><FactValue label="Surface gravity" value={gravity.format(surfaceGravity) + " m/s²"} alternate={compared.format(surfaceGravity / 9.8) + "× Earth"} /></dd></div>
+            <div><dt>Mean density</dt><dd><FactValue label="Mean density" value={density.format(moon.densityGcm3) + " g/cm³"} alternate={density.format(moon.densityGcm3) + "× water"} /></dd></div>
+            <div><dt>Escape speed</dt><dd><FactValue label="Escape speed" value={escapeSpeed.format(escape) + " km/s"} alternate={speed.format(escape * 3600 / 1.609344) + " mph"} /></dd></div>
+            <div><dt>Distance in this view</dt><dd><DistanceFact label="Distance in this view" kilometers={viewedKm} /></dd></div>
+            <div><dt>Closest to Mars</dt><dd><DistanceFact label="Closest to Mars" kilometers={range.closestKm} /></dd></div>
+            <div><dt>Mean distance from Mars</dt><dd><DistanceFact label="Mean distance from Mars" kilometers={moon.orbitKm} /></dd></div>
+            <div><dt>Farthest from Mars</dt><dd><DistanceFact label="Farthest from Mars" kilometers={range.farthestKm} /></dd></div>
+            <div><dt>Orbital period</dt><dd><FactValue label="Orbital period" value={days + " days"} alternate={hours + " hours"} /></dd></div>
+            <div><dt>Mean orbital speed</dt><dd><FactValue label="Mean orbital speed" value={speed.format(orbitSpeed) + " km/s"} alternate={speed.format(orbitSpeed * 3600 / 1.609344) + " mph"} /></dd></div>
+            <div><dt>Eccentricity</dt><dd>{moon.eccentricity}</dd></div>
+            <div><dt>Inclination</dt><dd>{moon.inclination}° to the local Laplace plane</dd></div>
+          </dl>
+          <p className="muted">Closest and farthest use the mean orbit and eccentricity. Surface gravity and escape speed use the JPL GM and mean radius. Mean orbital speed treats the path as a circle. Distance in this view follows the clock from approximate JPL mean elements at the 2000-01-01.5 TDB epoch. It is not a Horizons ephemeris.</p>
+          <p className="sources">
+            <a href={moon.source}>NASA moon page</a>
+            <a href={"https://science.nasa.gov/resource/" + body + "-mars-moon-3d-model/"}>NASA 3D model</a>
+            <a href="https://ssd.jpl.nasa.gov/sats/elem/">JPL orbital elements</a>
+            <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL physical parameters</a>
+          </p>
+        </details>
         <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
         <MissionImage src={marsPhoto(body)} title={moon.name + " from Mars orbit"} alt={moon.name}
-          caption="NASA/JPL-Caltech/University of Arizona" />
-        <p className="sources"><a href={source}>HiRISE image source</a><a href={"https://science.nasa.gov/resource/" + body + "-mars-moon-3d-model/"}>NASA/JPL-Caltech 3D model</a><a href="https://ssd.jpl.nasa.gov/sats/elem/">JPL orbital elements</a></p>
+          caption={<>
+            <p>{moon.name} from Mars orbit</p>
+            <span>NASA/JPL-Caltech/University of Arizona </span>
+            <a href={source}>Official image source</a>
+          </>} />
       </>
     );
   }
@@ -410,7 +455,7 @@ export default function BodyMission({
             {marsMoonIds.map(id => (
               <button key={id} type="button" className="mission" style={{ color: marsMoons[id].color }} onClick={() => onSelectBody(id)}>
                 <span className="mission-dot" aria-hidden="true" />
-                <span><strong>{marsMoons[id].name}</strong><small>Natural satellite</small></span>
+                <span><strong>{marsMoons[id].name}</strong><small>Mars moon · {marsOrbitDistance.format(marsMoons[id].orbitKm)} km from Mars · {marsSurfaceGravity.format(marsMoonGravity(marsMoons[id]))} m/s²</small></span>
               </button>
             ))}
             <MarsMissionCatalog onFocus={onMarsFocus} onFlight={onMarsFlight} initialSelection={initialPhotoId} />
@@ -421,7 +466,7 @@ export default function BodyMission({
         )}
         {body === "jupiter" && (
           <>
-            <JupiterMoonCatalog onSelect={onSelectBody} />
+            <JupiterMoonCatalog onSelect={onSelectBody} showAllMoons={showAllJupiterMoons} onToggleAllMoons={onToggleAllJupiterMoons} />
             <JupiterMissionCatalog initialSelection={initialPhotoId} onFlight={onJupiterFlight} />
           </>
         )}

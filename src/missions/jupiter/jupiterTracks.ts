@@ -3,6 +3,18 @@ import { EARTH_RADIUS_KM, geocentricScenePosition } from '../../scene/skyGeometr
 import archive from './jupiter-tracks.json'
 
 export type JupiterTrackId = keyof typeof archive
+
+// Longest dimension of the NASA VTAD model, in meters, used to frame the real-size craft.
+const probeMeters = { juno: 20, voyager: 17, cassini: 18, 'new-horizons': 3.5 } as const
+
+export function probeModelFile(id: JupiterTrackId) {
+  return id.startsWith('voyager') ? 'voyager' : id
+}
+
+export function probeSceneLength(id: JupiterTrackId) {
+  const meters = id.startsWith('voyager') ? probeMeters.voyager : probeMeters[id as keyof typeof probeMeters]
+  return meters * 0.001 / EARTH_RADIUS_KM
+}
 export type JupiterFlight = { id: JupiterTrackId; name: string; label: string; kind: 'orbit' | 'flyby' }
 export type JupiterReplay = { flight: JupiterFlight; elapsed: number; follow: boolean }
 export const trackFor = (id: JupiterTrackId) => archive[id]

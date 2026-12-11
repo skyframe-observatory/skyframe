@@ -74,6 +74,7 @@ function MissionEntry({ mission, moon, open, onFlight }: {
             </button>
             <p className="muted">{trackDate.format(track.start)} UTC / {archivedSpan(flight.id)} of archived positions</p>
             <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Jupiter-centered</small></p>
+            <p><a href={'https://science.nasa.gov/resource/' + (flight.id.startsWith('voyager') ? 'voyager' : flight.id) + '-3d-model/'}>NASA 3D model</a></p>
           </div>
         )}
         {images.map(image => <FlybyImage key={image.id} image={image} />)}

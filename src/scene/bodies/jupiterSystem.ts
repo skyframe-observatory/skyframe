@@ -92,20 +92,36 @@ export function jupiterMoonRange(moon: Pick<JupiterMoonRecord, 'orbitKm' | 'ecce
   }
 }
 
-// JPL JUP365 mean elements, projected in each moon's local Laplace plane.
+export const otherJupiterMoons = jupiterMoonCatalog.filter(moon => moon.group !== 'galilean')
+
+export const innerMoonColor = '#f0a36a'
+export const outerMoonColor = '#a8b8ee'
+
+export function jupiterOtherMoonColor(moon: JupiterMoonRecord) {
+  return moon.group === 'inner' ? innerMoonColor : outerMoonColor
+}
+
+// Irregular-moon elements in the JPL table are referred to the ecliptic of J2000.
+const eclipticPole: [number, number] = [270, 66.56]
+
+// JPL JUP365 mean elements. Regular moons use their Laplace pole. Irregular moons use the ecliptic.
 // The approximation uses a fixed node and apsis and is intended for scene context.
-export function jupiterMoonOffset(id: JupiterMoonId, date: Date) {
-  const moon = jupiterMoonRecord(id)
+export function jupiterMoonSceneOffset(moon: JupiterMoonRecord, date: Date) {
   const days = (date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86_400_000
   const mean = MathUtils.degToRad(MathUtils.euclideanModulo(moon.mean + days / moon.periodDays * 360, 360))
   const anomaly = mean + moon.eccentricity * Math.sin(mean)
   const x = moon.orbitKm * (Math.cos(anomaly) - moon.eccentricity)
   const y = moon.orbitKm * Math.sqrt(1 - moon.eccentricity ** 2) * Math.sin(anomaly)
-  const pole = skyDirection(moon.pole![0], moon.pole![1])
-  const node = skyDirection(moon.pole![0] + 90, 0).applyAxisAngle(pole, MathUtils.degToRad(moon.node))
+  const [ra, dec] = moon.pole ?? eclipticPole
+  const pole = skyDirection(ra, dec)
+  const node = skyDirection(ra + 90, 0).applyAxisAngle(pole, MathUtils.degToRad(moon.node))
   const orbitPole = pole.clone().applyAxisAngle(node, MathUtils.degToRad(moon.inclination))
   const periapsis = node.applyAxisAngle(orbitPole, MathUtils.degToRad(moon.periapsis))
   return periapsis.clone().multiplyScalar(x).addScaledVector(orbitPole.cross(periapsis), y).divideScalar(EARTH_RADIUS_KM)
+}
+
+export function jupiterMoonOffset(id: JupiterMoonId, date: Date) {
+  return jupiterMoonSceneOffset(jupiterMoonRecord(id), date)
 }
 
 export function jupiterFrameDistance() {

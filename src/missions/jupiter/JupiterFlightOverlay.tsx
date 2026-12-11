@@ -1,15 +1,16 @@
-import { useEffect, useMemo } from 'react'
-import { useThree } from '@react-three/fiber'
-import { BufferGeometry, Quaternion, Vector3 } from 'three'
+import { Suspense, useEffect, useMemo } from 'react'
+import { useLoader, useThree } from '@react-three/fiber'
+import { Box3, BufferGeometry, Mesh, Quaternion, Vector3 } from 'three'
+import type { Material } from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { EARTH_RADIUS_KM } from '../../scene/skyGeometry'
 import { orbitLine } from '../../scene/orbitLine'
-import { jupiterTrackPosition, trackFor } from './jupiterTracks'
-import type { JupiterReplay } from './jupiterTracks'
+import { jupiterTrackPosition, probeModelFile, probeSceneLength, trackFor } from './jupiterTracks'
+import type { JupiterReplay, JupiterTrackId } from './jupiterTracks'
 
-const modelSize = 0.008
-
-function ProbeHalo({ point }: { point: Vector3 }) {
+function ProbeHalo({ point, modelSize }: { point: Vector3; modelSize: number }) {
   const height = useThree(state => state.size.height)
-  const uniforms = useMemo(() => ({ viewportHeight: { value: height }, modelSize: { value: modelSize } }), [height])
+  const uniforms = useMemo(() => ({ viewportHeight: { value: height }, modelSize: { value: modelSize } }), [height, modelSize])
   const geometry = useMemo(() => new BufferGeometry().setFromPoints([new Vector3()]), [])
   useEffect(() => () => geometry.dispose(), [geometry])
   return (
@@ -43,7 +44,7 @@ function ProbeHalo({ point }: { point: Vector3 }) {
   )
 }
 
-function probeAttitude(id: JupiterReplay['flight']['id'], elapsed: number) {
+function probeAttitude(id: JupiterTrackId, elapsed: number) {
   const track = trackFor(id)
   const step = Math.max(track.stepMs / 4, 1000)
   const ahead = jupiterTrackPosition(id, elapsed + step)
@@ -52,6 +53,41 @@ function probeAttitude(id: JupiterReplay['flight']['id'], elapsed: number) {
   const attitude = new Quaternion()
   if (heading.lengthSq() > 0) attitude.setFromUnitVectors(new Vector3(0, 1, 0), heading.normalize())
   return attitude
+}
+
+function isPlaceholderCube(mesh: Mesh) {
+  if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
+  const size = mesh.geometry.boundingBox?.getSize(new Vector3())
+  return !!size && Math.abs(size.x - 1) < 0.02 && Math.abs(size.y - 1) < 0.02 && Math.abs(size.z - 1) < 0.02
+}
+
+function ProbeModel({ id }: { id: JupiterTrackId }) {
+  const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'jupiter/probes/' + probeModelFile(id) + '.glb')
+  const model = useMemo(() => {
+    const copy = scene.clone(true)
+    const scale = 0.001 / EARTH_RADIUS_KM
+    copy.traverse(object => {
+      if (!(object instanceof Mesh)) return
+      if (isPlaceholderCube(object)) {
+        const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
+        materials.forEach(material => { material.visible = false })
+        return
+      }
+      const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
+      for (const material of materials) {
+        material.onBeforeCompile = shader => {
+          shader.vertexShader = shader.vertexShader.replace('#include <logdepthbuf_vertex>',
+            '#include <logdepthbuf_vertex>\n#ifdef USE_LOGARITHMIC_DEPTH_BUFFER\n vFragDepth = 1.0 + gl_Position.w * 400.0;\n#endif')
+        }
+      }
+    })
+    const bounds = new Box3().setFromObject(copy)
+    const center = bounds.getCenter(new Vector3())
+    copy.position.copy(center).multiplyScalar(-scale)
+    copy.scale.setScalar(scale)
+    return copy
+  }, [scene])
+  return <primitive object={model} />
 }
 
 export default function JupiterFlightOverlay({ replay, center }: { replay: JupiterReplay; center: Vector3 }) {
@@ -73,24 +109,11 @@ export default function JupiterFlightOverlay({ replay, center }: { replay: Jupit
     <group position={center}>
       <primitive object={line} />
       <group position={position} quaternion={attitude}>
-        <mesh>
-          <boxGeometry args={[0.0022, 0.0034, 0.0022]} />
-          <meshStandardMaterial color="#d5d8df" metalness={0.35} roughness={0.45} />
-        </mesh>
-        <mesh position={[0, 0.0026, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.0024, 0.0024, 0.00025, 24]} />
-          <meshStandardMaterial color="#c6b48a" metalness={0.55} roughness={0.35} />
-        </mesh>
-        <mesh position={[0.0042, 0, 0]}>
-          <boxGeometry args={[0.0052, 0.0016, 0.00012]} />
-          <meshStandardMaterial color="#2f4f86" metalness={0.2} roughness={0.4} />
-        </mesh>
-        <mesh position={[-0.0042, 0, 0]}>
-          <boxGeometry args={[0.0052, 0.0016, 0.00012]} />
-          <meshStandardMaterial color="#2f4f86" metalness={0.2} roughness={0.4} />
-        </mesh>
+        <Suspense fallback={null}>
+          <ProbeModel id={flight.id} />
+        </Suspense>
       </group>
-      <ProbeHalo point={position} />
+      <ProbeHalo point={position} modelSize={probeSceneLength(flight.id)} />
     </group>
   )
 }

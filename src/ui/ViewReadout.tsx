@@ -11,7 +11,7 @@ import type { TelescopeId } from '../telescopes/observation'
 import { KM_PER_AU } from 'astronomy-engine'
 import { isJupiterMoonId, jupiterMoonGravity, jupiterMoonRecord } from '../scene/bodies/jupiterSystem'
 import type { JupiterMoonId } from '../scene/bodies/jupiterSystem'
-import { isMarsMoonId, marsMoons } from '../scene/bodies/marsSystem'
+import { isMarsMoonId, marsMoonGravity, marsMoons } from '../scene/bodies/marsSystem'
 import type { MarsMoonId } from '../scene/bodies/marsSystem'
 import { isPlanetId, planets } from '../scene/bodies/planets'
 import type { PlanetId } from '../scene/bodies/planets'
@@ -31,6 +31,7 @@ type CurrentView =
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'system' }
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
+  | { kind: 'voyager'; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'roadster-launch'; progress: number }
   | { kind: 'mars-flight'; replay: MarsReplay }
   | { kind: 'jupiter-flight'; replay: JupiterReplay }
@@ -91,12 +92,15 @@ const earthGravity = 9.80 // NASA/JPL planetary physical parameters, m/s\u00b2
 const moonGravity = 1.62 // https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
 const sunGravity = 274.0 // https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
 
-function gravity(acceleration: number, label = 'Surface gravity', fractionDigits = 2): Metric {
-  const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: fractionDigits })
+function gravity(acceleration: number, label = 'Surface gravity', fractionDigits = 2, detailDigits = fractionDigits): Metric {
+  const format = (digits: number) => new Intl.NumberFormat('en-US', {
+    maximumFractionDigits: digits,
+    minimumFractionDigits: digits >= 5 ? digits : 0,
+  })
   return {
     label,
-    value: format.format(acceleration) + ' m/s²',
-    detail: format.format(acceleration / earthGravity) + '× Earth gravity',
+    value: format(fractionDigits).format(acceleration) + ' m/s²',
+    detail: format(detailDigits).format(acceleration / earthGravity) + '× Earth gravity',
   }
 }
 
@@ -149,6 +153,18 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         { label: 'Flight phase', value: earthLaunchPhase(view.progress) },
         { label: 'Illustrated altitude', value: distanceUnits(Math.max(0, earthLaunchPosition(view.progress).length() - 1) * EARTH_RADIUS_KM) },
       ] }
+    case 'voyager': {
+      const kilometersPerHour = (view.speed ?? 0) * 3600
+      return { title: view.label, metrics: [
+        { label: 'Trajectory', value: view.position ? 'JPL Horizons sample' : 'Outside sample coverage' },
+        ...(view.position ? [rangeFrom(view.position)] : []),
+        ...(view.speed !== null ? [{
+          label: 'Speed from the Sun',
+          value: decimalNumber.format(view.speed) + ' km/s',
+          detail: wholeNumber.format(kilometersPerHour) + ' km/h · ' + wholeNumber.format(kilometersPerHour / kilometersPerMile) + ' mph',
+        }] : []),
+      ] }
+    }
     case 'roadster':
       return { title: view.label, metrics: [
         { label: 'Trajectory', value: view.position ? 'JPL Horizons prediction' : 'Outside sample coverage' },
@@ -201,11 +217,12 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       }
       if (isMarsMoonId(id)) {
         const moon = marsMoons[id]
+        const position = system.marsMoons[id]
         return { title: moon.name, metrics: [
-          rangeFrom(system.marsMoons[id]),
-          range('Range from Mars', system.marsMoons[id].distanceTo(system.planets.mars.position) * EARTH_RADIUS_KM),
-          diameter(moon.radiusKm),
-          { label: 'Orbital period', value: moon.hours + ' hours' },
+          rangeFrom(position),
+          { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(position)) },
+          { label: 'Mean diameter', value: distanceUnits(2 * moon.radiusKm, true) },
+          gravity(marsMoonGravity(moon), 'Surface gravity', 5, 6),
         ] }
       }
       if (isJupiterMoonId(id)) {
@@ -248,7 +265,6 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
   const mission = lunar || mars || jupiter
   const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo'
   const compactReplay = mission || surfacePhoto || view.kind === 'sky' || view.kind === 'roadster-launch'
-  const jupiterMoon = view.kind === 'body' && isJupiterMoonId(view.id)
   const missionFromEarth = mars ? marsFromEarth : jupiter ? jupiterFromEarth : lunarFromEarth
   const { title, metrics } = makeReadout(view, system, fromSun, missionFromEarth)
   const nextOrigin = mission ? (missionFromEarth ? (mars ? 'Mars' : jupiter ? 'Jupiter' : 'Moon') : 'Earth') : (fromSun ? 'Earth' : 'Sun')
@@ -260,7 +276,7 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
     else setFromSun(value => !value)
   }
   return (
-    <div className={'view-readout' + (compactReplay ? ' view-readout--replay' : '') + (surfacePhoto ? ' view-readout--surface-photo' : '') + (jupiterMoon ? ' view-readout--jupiter-moon' : '')} role="group" aria-label="Current view information">
+    <div className={'view-readout' + (compactReplay ? ' view-readout--replay' : '') + (surfacePhoto ? ' view-readout--surface-photo' : '')} data-tour="readout" role="group" aria-label="Current view information">
       {!compactReplay && <strong>{title}</strong>}
       <dl>{metrics.map(({ label, value, detail, switchable }, index) => (
         <div key={switchable ? 'range' : label} className={compactReplay && switchable ? 'replay-range' : undefined}>

@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { bodyName } from '../missions/BodyMission'
 import { roadsterName } from '../scene/bodies/roadsterTrajectory'
+import { voyagerCraft, voyagerIds } from '../scene/bodies/voyagerTrajectory'
+import type { VoyagerId } from '../scene/bodies/voyagerTrajectory'
 import type { BodyId, EarthPhoto, MoonPhoto } from '../missions/BodyMission'
 import { roboticLunarMissions } from '../missions/lunar/roboticLunarMissions'
 import { apolloMissions, artemisMissions } from '../missions/lunar/lunarMissions'
@@ -25,6 +27,7 @@ import moonGallery from '../missions/moon-selected-photos.json'
 export type SearchTarget =
   | { kind: 'body'; body: BodyId }
   | { kind: 'roadster' }
+  | { kind: 'voyager'; id: VoyagerId }
   | { kind: 'telescope'; telescope: TelescopeId }
   | { kind: 'observation'; observation: Observation }
   | { kind: 'moon-photo'; photo: MoonPhoto }
@@ -42,6 +45,11 @@ const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds, 
 const galleryBodies = ['earth', ...planetIds] as const
 const results: Result[] = [
   { id: 'roadster', title: roadsterName, context: 'Falcon Heavy demonstration flight', keywords: 'Starman SpaceX Elon Musk 2018', target: { kind: 'roadster' } },
+  ...voyagerIds.map(id => ({
+    id, title: voyagerCraft[id].name, context: 'Interstellar spacecraft',
+    keywords: 'NASA JPL deep space probe Grand Tour Pale Blue Dot',
+    target: { kind: 'voyager' as const, id },
+  })),
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
   ...bodies.flatMap(body => missionMilestoneGroups(body).flatMap(group => group.entries.map(mission => {
     const id = missionMilestoneKey(body, group.key, mission.id)
@@ -146,7 +154,7 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
   })
 
   return <>
-    <button type="button" className="quiet scene-search-toggle" aria-label="Search missions and images"
+    <button type="button" className="quiet scene-search-toggle" data-tour="search" aria-label="Search missions and images"
       title="Search missions and images (/)" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={open}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="10.5" cy="10.5" r="5.5" />

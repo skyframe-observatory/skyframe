@@ -3,14 +3,51 @@ import { EARTH_RADIUS_KM, skyDirection } from '../skyGeometry'
 import { planetRadius, planets } from './planets'
 
 export const marsMoons = {
-  phobos: { name: 'Phobos', color: '#e6c2a8', radiusKm: 11.1, orbitKm: 9375, hours: 7.65, periodDays: 0.31891023, eccentricity: 0.015, inclination: 1.1, node: 169.2, periapsis: 216.3, mean: 189.7, pole: [317.7, 52.9], article: 'phobos-from-5800-kilometers-color' },
-  deimos: { name: 'Deimos', color: '#cdbbd7', radiusKm: 6.2, orbitKm: 23457, hours: 30.3, periodDays: 1.2624407, eccentricity: 0.0003, inclination: 1.8, node: 54.3, periapsis: 0, mean: 205, pole: [316.6, 53.5], article: 'martian-moon-deimos-in-high-resolution' },
+  phobos: {
+    name: 'Phobos', color: '#e6c2a8', radiusKm: 11.08, gmKm3s2: 0.0007087, densityGcm3: 1.872,
+    orbitKm: 9375, hours: 7.65, periodDays: 0.31891023, eccentricity: 0.015, inclination: 1.1,
+    node: 169.2, periapsis: 216.3, mean: 189.7, pole: [317.7, 52.9],
+    article: 'phobos-from-5800-kilometers-color',
+    summary: 'The larger of Mars’s two moons. It orbits about three times a day, close enough that some places on Mars cannot always see it. Stickney is its largest crater.',
+    source: 'https://science.nasa.gov/mars/moons/phobos/',
+  },
+  deimos: {
+    name: 'Deimos', color: '#cdbbd7', radiusKm: 6.2, gmKm3s2: 0.0000962, densityGcm3: 1.471,
+    orbitKm: 23457, hours: 30.3, periodDays: 1.2624407, eccentricity: 0.0003, inclination: 1.8,
+    node: 54.3, periapsis: 0, mean: 205, pole: [316.6, 53.5],
+    article: 'martian-moon-deimos-in-high-resolution',
+    summary: 'The smaller of Mars’s two moons, and less irregular than Phobos. Dust partly fills some craters, so parts of the surface look smoother. It orbits Mars about every 30 hours.',
+    source: 'https://science.nasa.gov/mars/moons/deimos/',
+  },
 } as const
 
 export type MarsMoonId = keyof typeof marsMoons
 export const marsMoonIds = Object.keys(marsMoons) as MarsMoonId[]
 export const isMarsMoonId = (id: string): id is MarsMoonId => Object.hasOwn(marsMoons, id)
 export const marsMoonRadius = (id: MarsMoonId) => marsMoons[id].radiusKm / EARTH_RADIUS_KM
+
+// GM / mean-radius², from the JPL satellite physical parameters. km³/s² and km give m/s².
+export function marsMoonGravity(moon: { gmKm3s2: number; radiusKm: number }) {
+  return 1000 * moon.gmKm3s2 / moon.radiusKm ** 2
+}
+
+// Mars system GM from the same JPL physical-parameter table, km³/s².
+const marsGmKm3s2 = 42828.37362
+
+export function marsMoonEscape(moon: { gmKm3s2: number; radiusKm: number }) {
+  return Math.sqrt(2 * moon.gmKm3s2 / moon.radiusKm)
+}
+
+export function marsMoonOrbitSpeed(moon: { orbitKm: number }) {
+  return Math.sqrt(marsGmKm3s2 / moon.orbitKm)
+}
+
+export function marsMoonRange(moon: { orbitKm: number; eccentricity: number }) {
+  return {
+    closestKm: moon.orbitKm * (1 - moon.eccentricity),
+    farthestKm: moon.orbitKm * (1 + moon.eccentricity),
+  }
+}
 
 // JPL MAR099 mean elements, projected in each moon's local Laplace plane.
 // The approximation uses a fixed node and apsis and is intended for scene context.

@@ -76,14 +76,6 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 .range-origin:hover { color: var(--accent); }
 .view-readout dd { text-align: start; font: 0.76rem ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 .view-readout dd small { display: block; margin-top: 0.2rem; font-size: 0.68rem; }
-.topbar--jupiter-moon .clock { margin-left: 0; }
-.view-readout--jupiter-moon {
-  flex: 1;
-  justify-content: center;
-}
-.view-readout--jupiter-moon dl { justify-content: center; }
-.view-readout--jupiter-moon dl div,
-.view-readout--jupiter-moon :is(dt, dd, .range-origin) { text-align: center; }
 @media (max-width: 1250px) {
   .topbar { flex-wrap: wrap; }
   .view-readout {
@@ -399,6 +391,38 @@ dd { margin: 0; text-align: right; }
   z-index: 2;
   transform: translate(-11px, -50%);
 }
+.voyager-photo {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+}
+.voyager-photo[hidden] { display: none; }
+.voyager-photo button {
+  display: grid;
+  gap: 0.18rem;
+  width: 5.5rem;
+  padding: 0.22rem;
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  background: #0e1525ee;
+  color: inherit;
+  text-align: left;
+}
+.voyager-photo img { width: 100%; height: 3.15rem; object-fit: cover; border-radius: 0.2rem; }
+.voyager-photo small { font: 0.62rem ui-monospace, monospace; line-height: 1.25; }
+.voyager-photo-dot {
+  display: none;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.voyager-photo[data-detail="far"] button { width: auto; padding: 0; border: 0; background: transparent; }
+.voyager-photo[data-detail="far"] img,
+.voyager-photo[data-detail="far"] small { display: none; }
+.voyager-photo[data-detail="far"] .voyager-photo-dot { display: block; }
+.voyager-photo[data-selected="true"] button { outline: 1px solid var(--accent); }
 .object-anchor[hidden], .object-popover[hidden] { display: none; }
 .object-anchor:hover, .object-anchor:focus-within { z-index: 4; }
 .object-trigger {
@@ -410,6 +434,23 @@ dd { margin: 0; text-align: right; }
   color: inherit;
   font: 0.76rem ui-monospace, monospace;
   padding: 0;
+  transform-origin: 11px 50%;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+.object-anchor:is(:hover, :focus-within) .object-trigger {
+  transform: scale(1.16);
+  filter: brightness(1.55);
+}
+.object-dot::before { transition: box-shadow 180ms ease; }
+.object-anchor:is(:hover, :focus-within) .object-dot::before {
+  box-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+}
+.object-anchor--locator .object-dot { transition: box-shadow 180ms ease; }
+.object-anchor--locator:is(:hover, :focus-within) .object-dot {
+  box-shadow: 0 0 12px #fff, 0 0 22px #eeeeff, inset 0 0 7px #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .object-trigger, .object-dot, .object-dot::before { transition: none; }
 }
 .object-dot {
   display: grid;
@@ -459,6 +500,20 @@ dd { margin: 0; text-align: right; }
 .mission-menu .mission:last-child { margin-bottom: 0.55rem; }
 .mission-subheading { margin: 1.2rem 0 0.65rem; font-size: 1.04rem; }
 .featured[aria-pressed="true"] { border-color: var(--accent); }
+.moon-hover-name {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(12px, -50%);
+  font: 0.76rem ui-monospace, monospace;
+  background: #101729ed;
+  border: 1px solid currentColor;
+  padding: 0.18rem 0.4rem;
+  white-space: nowrap;
+}
+.moon-hover-name[hidden] { display: none; }
+.all-moons-toggle { margin: 0.35rem 0; }
+.all-moons-toggle[aria-pressed="true"] { color: #e7c4a2; border-color: #e7c4a2; background: #2a241c; }
 .view-options { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; }
 .camera-shortcuts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--control-gap); }
 .view-options :is(button, select, .orbit-dropdown > summary) {
@@ -532,6 +587,7 @@ dd { margin: 0; text-align: right; }
 .help-dialog::backdrop { background: #050914c9; }
 .help-header, .help-pages { padding: 0.85rem clamp(0.9rem, 3vw, 1.5rem); border-bottom: 1px solid var(--border); }
 .help-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.help-header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
 .help-header h2 { margin: 0; font-size: 1.3rem; }
 .help-pages { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .help-pages [aria-pressed="true"] { border-color: var(--accent); background: #253251; }
@@ -553,6 +609,40 @@ dd { margin: 0; text-align: right; }
 .help-definitions dt { color: var(--accent); font-weight: 600; }
 .help-definitions dd { text-align: start; }
 .help-definitions small { display: block; margin-top: 0.25rem; }
+
+.tour { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.tour-shade { position: absolute; background: #050914c4; pointer-events: auto; }
+.tour-frame {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  outline: 1px solid #cdbbff88;
+}
+.tour-corner { position: absolute; width: 0.7rem; height: 0.7rem; color: var(--accent); }
+.tour-corner-nw { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+.tour-corner-ne { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
+.tour-corner-sw { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+.tour-corner-se { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+.tour-card {
+  position: fixed;
+  z-index: 2;
+  pointer-events: auto;
+  width: min(22rem, calc(100vw - 1.5rem));
+  padding: 0.9rem 1rem 0.85rem;
+  background: #0e1525;
+  border: 1px solid #8195be80;
+  box-shadow: 0 1rem 2.4rem #05091488;
+}
+.tour-card h2 { margin: 0.2rem 0 0; font-size: 1.05rem; }
+.tour-card h2:focus { outline: none; }
+.tour-kicker { margin: 0; color: var(--muted); font: 0.72rem ui-monospace, monospace; letter-spacing: 0.04em; }
+.tour-card p { margin: 0.55rem 0 0; color: #c4cfe3; font-size: 0.9rem; }
+.tour-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.9rem; }
+.tour-nav { display: flex; gap: 0.4rem; }
+.tour-next { border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .tour-frame, .tour-card { transition: none; }
+}
 
 .mission-group {
   --mission-group-accent: #b8bded;

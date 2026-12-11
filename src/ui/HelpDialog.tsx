@@ -8,7 +8,7 @@ const pages = [
   { id: 'glossary', label: 'Abbreviations' },
 ] as const
 
-export default function HelpDialog() {
+export default function HelpDialog({ onStartTutorial }: { onStartTutorial: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const content = useRef<HTMLDivElement>(null)
   const [page, setPage] = useState<typeof pages[number]['id']>('about')
@@ -20,12 +20,18 @@ export default function HelpDialog() {
 
   return (
     <>
-      <button type="button" className="quiet help-toggle" aria-haspopup="dialog" aria-controls="skyframe-help"
+      <button type="button" className="quiet help-toggle" data-tour="help" aria-haspopup="dialog" aria-controls="skyframe-help"
         onClick={() => dialog.current?.showModal()}>Help</button>
       <dialog ref={dialog} id="skyframe-help" className="help-dialog" aria-labelledby="skyframe-help-title">
         <header className="help-header">
           <h2 id="skyframe-help-title">SkyFrame Observatory Help</h2>
-          <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
+          <div className="help-header-actions">
+            <button type="button" className="quiet" onClick={() => {
+              dialog.current?.close()
+              onStartTutorial()
+            }}>Start tutorial</button>
+            <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
+          </div>
         </header>
         <nav className="help-pages" aria-label="Help sections">
           {pages.map(item => (

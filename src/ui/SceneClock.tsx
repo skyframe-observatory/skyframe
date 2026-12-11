@@ -6,8 +6,8 @@ import type { SearchTarget } from './SceneSearch'
 
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
-export default function SceneClock({ date, replay, reference, onSearch, onNow }: {
-  date: Date; replay: boolean; reference: boolean; onNow: () => void; onSearch: (target: SearchTarget) => void
+export default function SceneClock({ date, replay, reference, showDate = false, onSearch, onNow, onStartTutorial }: {
+  date: Date; replay: boolean; reference: boolean; showDate?: boolean; onNow: () => void; onSearch: (target: SearchTarget) => void; onStartTutorial: () => void
 }) {
   const [local, setLocal] = useBooleanPreference('local-time')
   const timeZone = local ? localZone : 'UTC'
@@ -43,16 +43,17 @@ export default function SceneClock({ date, replay, reference, onSearch, onNow }:
 
   return (
     <div className="clock">
-      {!replay && <><SceneSearch onSelect={onSearch} /><HelpDialog /></>}
+      {!replay && <><SceneSearch onSelect={onSearch} /><HelpDialog onStartTutorial={onStartTutorial} /></>}
       {replay ? <span className="mode replay">{reference ? 'Replay reference' : 'Replay'}</span>
-        : <button type="button" className="mode quiet" onClick={onNow} title="Go to Earth">Now</button>}
-      <time dateTime={date.toISOString()}>
-        {replay && <span>{dateFormatter.format(date)}</span>}
+        : <button type="button" className="mode quiet" data-tour="now" onClick={onNow} title="Go to Earth">Now</button>}
+      <time dateTime={date.toISOString()} data-tour="clock">
+        {(replay || showDate) && <span>{dateFormatter.format(date)}</span>}
         <span>{timestamp}</span>
         <small>{twelveHourFormatter.format(date)}</small>
       </time>
       <button type="button" className="quiet clock-zone" data-local={local}
         title={switchLabel + ' (' + (local ? localZone : 'UTC') + ')'}
+        data-tour="clock"
         aria-label={zoneLabel + '. ' + switchLabel}
         onClick={() => setLocal(value => !value)}>
         {zoneLabel}
