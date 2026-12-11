@@ -1,6 +1,7 @@
 """Refresh the static Mars rover surface tracks from NASA/JPL MMGIS."""
 
 import json
+import math
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -20,9 +21,12 @@ def point(coordinates):
 
 def snapshot(key, photo_sols):
     waypoints = {}
+    total_distance = {}
     for feature in features(key, "waypoints"):
-        sol = int(feature["properties"]["sol"])
+        properties = feature["properties"]
+        sol = int(properties["sol"])
         waypoints[sol] = point(feature["geometry"]["coordinates"])
+        total_distance[sol] = properties.get("dist_total_m")
 
     route = []
     for feature in features(key, "traverse"):
@@ -37,6 +41,9 @@ def snapshot(key, photo_sols):
     if len(route) < 100 or len(waypoints) < 100:
         raise ValueError(f"{key} route or waypoint feed is incomplete")
     latest = max(waypoints)
+    distance = total_distance[latest]
+    if not isinstance(distance, (int, float)) or not math.isfinite(distance) or distance <= 0:
+        raise ValueError(f"{key} latest waypoint has no valid cumulative distance")
     photo_sites = {}
     for sol in photo_sols:
         nearest = min(waypoints, key=lambda day: (abs(day - sol), day))
@@ -45,6 +52,7 @@ def snapshot(key, photo_sols):
     return {
         "latestSol": latest,
         "latestSite": waypoints[latest],
+        "distanceMeters": round(distance),
         "photoSites": photo_sites,
         "route": route,
     }

@@ -8,6 +8,8 @@ Explore the two moons, orbiting instruments, landing sites, rover tracks, and fl
 - The Mars mission catalog includes landing markers and selected images. Curiosity and Perseverance use dated NASA/JPL MMGIS snapshots for their latest published waypoints and simplified traverses. Weekly Pages refreshes attempt to update both snapshots.
 - Selected rover photos can jump to an archived waypoint from the same or a nearby sol, labeled with the waypoint sol. Camera poses, terrain-level photo footprints, and orbital image replays still need source data.
 
+- The Mars catalog includes 10 historical JPL Horizons tracks for selected orbiters, gravity assists, and rover approach windows. Each track records its solution, UTC coverage, Mars-centered ICRF frame, and uniform sample cadence. The replay clock and marker follow the archived window.
+
 ## Plan
 
 - **Moons.** Add Phobos and Deimos as selectable bodies with separate ephemerides and sources. Link applicable spacecraft encounters and plan a JAXA MMX mission entry.

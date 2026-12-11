@@ -291,6 +291,7 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 .muted, small, figcaption, dt { color: var(--muted); }
 .eyebrow { color: var(--accent); font: 0.78rem ui-monospace, monospace; letter-spacing: 0.07em; text-transform: uppercase; }
 .back { margin-bottom: 1.2rem; }
+.moon-mission-back { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .mission, .featured { display: flex; text-align: left; width: 100%; background: #141e34; border: 1px solid var(--border); overflow: hidden; }
 .mission { padding: 1rem; align-items: flex-start; gap: 0.8rem; line-height: 1.25; }
 .mission > span:last-child { min-width: 0; }
@@ -567,6 +568,19 @@ dd { margin: 0; text-align: right; }
 .mission-entry[open] > summary { border-bottom: 1px solid var(--border); }
 .mission-entry .mission-dot { color: var(--mission-group-accent); }
 .mission-entry-body { padding: 0 0.65rem 0.2rem; }
+.mission-facts-title { margin: 0.95rem 0 0.45rem; font-size: 0.8rem; color: var(--mission-group-accent); }
+.mission-facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 0.95rem;
+  padding: 0.6rem 0.7rem;
+  border-inline-start: 2px solid var(--mission-group-accent);
+  background: #151f32;
+}
+.mission-facts > div { display: block; }
+.mission-facts dt { font-size: 0.75rem; }
+.mission-facts dd { margin: 0.15rem 0 0; font-size: 0.82rem; }
+.mission-facts dd small { margin-inline-start: 0.45rem; }
 .lunar-mission-detail { margin-block: 1rem; }
 .lunar-mission-detail h3 { margin: 1rem 0 0.45rem; font-size: 0.95rem; }
 .lunar-actions, .lunar-orbit-list { display: flex; gap: calc(0.45rem + 6px); flex-wrap: wrap; }
@@ -637,6 +651,15 @@ dd { margin: 0; text-align: right; }
   flex: 0 0 auto;
 }
 .lunar-transport :is(button, select) { padding-inline: 0.45rem; font-size: 0.78rem; }
+.topbar-mars-replay .view-readout--replay { flex: 1 1 24rem; min-inline-size: min(100%, 21rem); }
+.topbar-mars-replay .view-readout--replay dl {
+  grid-template-columns: minmax(0, 1fr) min(57%, 14rem);
+  column-gap: 0.75rem;
+}
+.mars-transport .mars-replay-view { inline-size: 6rem; }
+@media (max-width: 850px) {
+  .mars-transport { flex: 0 1 auto; flex-wrap: wrap; }
+}
 .lunar-transport select { border: 1px solid var(--border); background: #111a2c; color: inherit; }
 .playback-icon { display: block; width: 1rem; height: 1rem; flex-shrink: 0; }
 .quiet.playback-square {
@@ -651,7 +674,7 @@ dd { margin: 0; text-align: right; }
 .orbit-playback strong { display: flex; gap: 0.35rem; align-items: center; }
 @media (max-width: 1360px) {
   .topbar-replay { flex-wrap: wrap; }
-  .topbar-replay .view-readout {
+  .topbar-replay:not(.topbar-mars-replay) .view-readout {
     order: 1;
     flex-basis: 100%;
     padding: 0.5rem 0 0;

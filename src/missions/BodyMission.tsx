@@ -8,6 +8,7 @@ import MarsMissionCatalog from "./mars/MarsMissionCatalog";
 import { marsPhoto } from "./mars/marsMissions";
 import { isMarsMoonId, marsMoonIds, marsMoons } from "../scene/bodies/marsSystem";
 import type { MarsMoonId } from "../scene/bodies/marsSystem";
+import type { MarsFlight } from "./mars/marsTracks";
 import type { MarsOverlay } from "../scene/bodies/MarsObjects";
 import { isPlanetId, planetFactsSource, planets } from "../scene/bodies/planets";
 import type { PlanetId } from "../scene/bodies/planets";
@@ -204,6 +205,7 @@ export default function BodyMission({
   onInspect,
   onSelectBody,
   onMarsFocus,
+  onMarsFlight,
   onEarthPhoto,
   onMoonPhoto,
   lunarHistory,
@@ -220,6 +222,7 @@ export default function BodyMission({
   onInspect: () => void;
   onSelectBody: (body: BodyId) => void;
   onMarsFocus: (overlay: MarsOverlay) => void;
+  onMarsFlight: (flight: MarsFlight) => void;
   onEarthPhoto: (photo: EarthPhoto) => void;
   onMoonPhoto: (photo: MoonPhoto) => void;
   lunarHistory: LunarHistory | null;
@@ -241,12 +244,19 @@ export default function BodyMission({
   useLayoutEffect(() => {
     linkedPhoto.current?.scrollIntoView({ block: "nearest" });
   }, [initialPhotoId]);
+  const parent = body === "moon" ? "earth" : isMarsMoonId(body) ? "mars" : null;
+  const moonNavigation = parent && (
+    <nav className="moon-mission-back back" aria-label="Moon mission navigation">
+      <button type="button" className="quiet" onClick={() => onSelectBody(parent)}>Back to {bodyName(parent)}</button>
+      <button type="button" className="quiet" onClick={onBack}>Back to missions</button>
+    </nav>
+  );
   if (isMarsMoonId(body)) {
     const moon = marsMoons[body];
     const source = "https://science.nasa.gov/photojournal/" + moon.article + "/";
     return (
       <>
-        <button type="button" className="quiet back" onClick={() => onSelectBody("mars")}>Back to Mars</button>
+        {moonNavigation}
         <p className="eyebrow">Mars moon</p>
         <h1 ref={heading} tabIndex={-1} style={{ color: moon.color }}>{moon.name}</h1>
         <p>Orbits Mars in about {moon.hours} hours. The scene uses an approximate position from JPL mean orbital elements.</p>
@@ -316,7 +326,7 @@ export default function BodyMission({
                 <span><strong>{marsMoons[id].name}</strong><small>Natural satellite</small></span>
               </button>
             ))}
-            <MarsMissionCatalog onFocus={onMarsFocus} initialSelection={initialPhotoId} />
+            <MarsMissionCatalog onFocus={onMarsFocus} onFlight={onMarsFlight} initialSelection={initialPhotoId} />
           </>
         )}
         <PlanetCloseups body={body} initialPhotoId={initialPhotoId} />
@@ -366,9 +376,11 @@ export default function BodyMission({
   const gallery = body === "moon" ? moonGallery : [];
   return (
     <>
-      <button className="quiet back" onClick={onBack}>
-        All missions
-      </button>
+      {moonNavigation ?? (
+        <button className="quiet back" onClick={onBack}>
+          All missions
+        </button>
+      )}
       <p className="eyebrow">{mission.kind}</p>
       <h1 ref={heading} tabIndex={-1} style={{ color: sceneColors[body] }}>
         {bodyNames[body]}

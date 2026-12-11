@@ -1,3 +1,5 @@
+import { marsTrackPosition } from '../missions/mars/marsTracks'
+import type { MarsReplay } from '../missions/mars/marsTracks'
 import useBooleanPreference from '../hooks/useBooleanPreference'
 import type { Vector3 } from 'three'
 import type { EarthPhoto, MoonPhoto } from '../missions/BodyMission'
@@ -23,6 +25,7 @@ type CurrentView =
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'system' }
+  | { kind: 'mars-flight'; replay: MarsReplay }
   | { kind: 'lunar-history'; history: LunarHistory }
 
 type Metric = { label: string; value: string; detail?: string; switchable?: boolean }
@@ -88,7 +91,7 @@ function gravity(acceleration: number, label = 'Surface gravity'): Metric {
   }
 }
 
-function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boolean, lunarFromEarth: boolean): Readout {
+function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boolean, missionFromEarth: boolean): Readout {
   const origin = fromSun ? 'Sun' : 'Earth'
   const rangeFrom = (position: Vector3, prefix = 'Range', suffix = ''): Metric => {
     const distance = fromSun ? position.distanceTo(system.sun) : position.length()
@@ -96,6 +99,17 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
   }
 
   switch (view.kind) {
+    case 'mars-flight': {
+      const { flight, elapsed } = view.replay
+      const offset = marsTrackPosition(flight.id, elapsed)
+      const center = missionFromEarth ? 'Earth' : 'Mars'
+      const distance = missionFromEarth ? offset.add(system.planets.mars.position).length() : offset.length()
+      const phase = flight.kind === 'orbit' ? 'Archived orbit' : flight.kind === 'flyby' ? 'Archived flyby' : 'Archived approach'
+      return { title: flight.name, metrics: [
+        { label: 'View', value: phase },
+        { ...range('Range from ' + center + (missionFromEarth ? '' : ' center'), distance * EARTH_RADIUS_KM), switchable: true },
+      ] }
+    }
     case 'lunar-history': {
       const { history } = view
       const phase = { label: 'View', value: historyViewLabel(history) }
@@ -104,8 +118,8 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       if (!position) return { title: history.mission.name, metrics: [phase] }
 
       const craft = history.kind === 'track' ? 'Orion' : 'Spacecraft'
-      const origin = lunarFromEarth ? 'Earth' : 'Moon'
-      const distance = lunarFromEarth ? position.length() : position.distanceTo(system.moon)
+      const origin = missionFromEarth ? 'Earth' : 'Moon'
+      const distance = missionFromEarth ? position.length() : position.distanceTo(system.moon)
       return { title: history.mission.name, metrics: [
         phase,
         { ...range(craft + ' range from ' + origin, distance * EARTH_RADIUS_KM), switchable: true },
@@ -186,13 +200,18 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
 export default function ViewReadout({ view, system }: { view: CurrentView; system: SolarSystemState }) {
   const [fromSun, setFromSun] = useBooleanPreference('range-from-sun')
   const [lunarFromEarth, setLunarFromEarth] = useBooleanPreference('lunar-range-from-earth')
+  const [marsFromEarth, setMarsFromEarth] = useBooleanPreference('mars-range-from-earth')
   const lunar = view.kind === 'lunar-history'
-  const compactReplay = lunar || view.kind === 'sky'
-  const { title, metrics } = makeReadout(view, system, fromSun, lunarFromEarth)
-  const nextOrigin = lunar ? (lunarFromEarth ? 'Moon' : 'Earth') : (fromSun ? 'Earth' : 'Sun')
+  const mars = view.kind === 'mars-flight'
+  const mission = lunar || mars
+  const compactReplay = mission || view.kind === 'sky'
+  const missionFromEarth = mars ? marsFromEarth : lunarFromEarth
+  const { title, metrics } = makeReadout(view, system, fromSun, missionFromEarth)
+  const nextOrigin = mission ? (missionFromEarth ? (mars ? 'Mars' : 'Moon') : 'Earth') : (fromSun ? 'Earth' : 'Sun')
   const switchLabel = 'Switch to range from ' + nextOrigin
   const toggleOrigin = () => {
-    if (lunar) setLunarFromEarth(value => !value)
+    if (mars) setMarsFromEarth(value => !value)
+    else if (lunar) setLunarFromEarth(value => !value)
     else setFromSun(value => !value)
   }
   return (
@@ -201,13 +220,13 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
       <dl>{metrics.map(({ label, value, detail, switchable }) => (
         <div key={switchable ? 'range' : label} className={compactReplay && switchable ? 'replay-range' : undefined}>
           {compactReplay && !switchable && <strong title={title}>{title}</strong>}
-          <dt className={lunar && !switchable ? 'replay-phase-label' : undefined}>{switchable ? (
+          <dt className={mission && !switchable ? 'replay-phase-label' : undefined}>{switchable ? (
             <button type="button" className="range-origin" title={switchLabel}
               aria-label={label + '. ' + switchLabel} onClick={toggleOrigin}>
               {label}<span aria-hidden="true">{" \u2194"}</span>
             </button>
           ) : label}</dt>
-          <dd title={lunar && switchable ? [value, detail].filter(Boolean).join(' / ') : undefined}>
+          <dd title={mission && switchable ? [value, detail].filter(Boolean).join(' / ') : undefined}>
             {value}{detail && <small>{detail}</small>}
           </dd>
         </div>

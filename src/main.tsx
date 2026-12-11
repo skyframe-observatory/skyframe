@@ -34,6 +34,9 @@ import type { BodyId, EarthPhoto, MoonPhoto } from "./missions/BodyMission";
 import { isMarsMoonId, marsMoonIds, marsMoons } from "./scene/bodies/marsSystem";
 import type { MarsMoonId } from "./scene/bodies/marsSystem";
 import type { SceneAsset } from "./scene/SceneAssetPending";
+import MarsFlightControls from "./missions/mars/MarsFlightControls";
+import { trackDuration, trackFor } from "./missions/mars/marsTracks";
+import type { MarsFlight, MarsReplay } from "./missions/mars/marsTracks";
 import type { MarsOverlay } from "./scene/bodies/MarsObjects";
 import { isPlanetId, planetIds, planetOrder, planets } from "./scene/bodies/planets";
 import type { PlanetId } from "./scene/bodies/planets";
@@ -144,6 +147,25 @@ function App() {
   const [missionsOpen, setMissionsOpen] = useBooleanPreference("missions-open");
   const [showViewHelp, setShowViewHelp] = useState(true);
   const [showViewLabel, setShowViewLabel] = useState(true);
+  const [marsFlight, setMarsFlight] = useState<MarsReplay | null>(null);
+  const [marsPlaying, setMarsPlaying] = useState(false);
+  const [marsSpeed, setMarsSpeed] = useState(1);
+  const marsFlightId = marsFlight?.flight.id;
+  const marsEnd = marsFlightId ? trackDuration(marsFlightId) : 0;
+  const marsFlightPlaying = marsPlaying && Boolean(marsFlight && marsFlight.elapsed < marsEnd);
+  useEffect(() => {
+    if (!marsFlightPlaying || !marsFlightId) return;
+    let previous = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const advance = (now - previous) * marsEnd * marsSpeed / 60000;
+      previous = now;
+      setMarsFlight(current => current?.flight.id === marsFlightId
+        ? { ...current, elapsed: Math.min(marsEnd, current.elapsed + advance) }
+        : current);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [marsFlightPlaying, marsFlightId, marsEnd, marsSpeed]);
   const [marsOverlay, setMarsOverlay] = useState<MarsOverlay | null>(null);
   const [bodyMission, setBodyMission] = useState<BodyId | null>(null);
   const [searchedPhoto, setSearchedPhoto] = useState<{ id: string; selection: number } | null>(null);
@@ -271,7 +293,8 @@ function App() {
         ? moonPhoto.date
         : originVisit.start;
   const replayDate = useMemo(() => new Date(replayStamp), [replayStamp]);
-  const missionEpoch = lunarHistory ? historyEpoch(lunarHistory) : null;
+  const missionEpoch = lunarHistory ? historyEpoch(lunarHistory)
+    : marsFlight ? trackFor(marsFlight.flight.id).start + marsFlight.elapsed : null;
   const missionDate = useMemo(
     () => (missionEpoch === null ? null : new Date(missionEpoch)),
     [missionEpoch],
@@ -305,8 +328,8 @@ function App() {
   }, [stage, selectedTelescope, preset, hasIssPosition]);
   const featuredCoverage = selectedTelescope === "roman" ? currentCoverage : telescopeCoverage(selectedTelescope, issOrbit);
   const scale = useMemo(
-    () => replay || lunarHistory ? null : overviewScale(preset, bodies, currentPosition),
-    [replay, lunarHistory, preset, bodies, currentPosition],
+    () => replay || lunarHistory || marsFlightId ? null : overviewScale(preset, bodies, currentPosition),
+    [replay, lunarHistory, marsFlightId, preset, bodies, currentPosition],
   );
   const viewedId = preset.startsWith("planet-") ? preset.slice(7) : "";
   const marsActive = !replay && !lunarHistory && (viewedId === "mars" || isMarsMoonId(viewedId));
@@ -324,6 +347,7 @@ function App() {
     (preset === "wide" || preset === "inspect-roman") &&
     currentPosition !== null;
   const viewFocus = (() => {
+    if (marsFlight) return { kind: "mars-flight", replay: marsFlight } as const;
     if (lunarHistory)
       return { kind: "lunar-history", history: lunarHistory } as const;
     if (lunarReplay && moonPhoto)
@@ -390,6 +414,8 @@ function App() {
 
   const changeStage = (next: Stage) => {
     searchFlight.current?.abort();
+    setMarsFlight(null);
+    setMarsPlaying(false);
     setLunarPlaying(false);
     setLunarHistory(null);
     setIssImageOpen(false);
@@ -445,6 +471,8 @@ function App() {
     const next =
       requested === "inspect-roman" && !currentPosition ? "wide" : requested;
     setMarsOverlay(null);
+    setMarsFlight(null);
+    setMarsPlaying(false);
     setPreset(next);
     setInspected(closest ? next : null);
     setCommand({ action: next === "earth" ? "reset" : next, closest });
@@ -490,6 +518,18 @@ function App() {
     choosePreset(bodyPreset(body));
   };
 
+  const startMarsFlight = (flight: MarsFlight) => {
+    choosePreset("planet-mars");
+    setMarsFlight({ flight, elapsed: 0, follow: false });
+    setMarsPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setCommand({ action: "planet-mars", marsTrack: flight.id });
+  };
+
+  const seekMarsFlight = (elapsed: number) => {
+    setMarsPlaying(false);
+    setMarsFlight(current => current ? { ...current, elapsed: Math.max(0, Math.min(marsEnd, elapsed)) } : current);
+  };
+
   const focusMarsSite = (overlay: MarsOverlay) => {
     choosePreset("planet-mars");
     setMarsOverlay(overlay);
@@ -507,6 +547,11 @@ function App() {
   };
 
   const openCurrentViewMission = () => {
+    if (viewFocus.kind === "mars-flight") {
+      openBodyMission("mars");
+      setSearchedPhoto({ id: viewFocus.replay.flight.name, selection: ++searchSelection.current });
+      return;
+    }
     if (viewFocus.kind === "lunar-history") {
       openBodyMission("moon");
       return;
@@ -529,6 +574,8 @@ function App() {
 
   const showLunarHistory = (view: LunarHistory, refit = true, play = false) => {
     searchFlight.current?.abort();
+    setMarsFlight(null);
+    setMarsPlaying(false);
     setLunarPlaying(play);
     setLunarHistory(view);
     if (refit) {
@@ -680,7 +727,7 @@ function App() {
         caption="NASA/JSC Crew Earth Observations"
         onClose={() => setIssImageOpen(false)}
       />}
-      <header className={replay || lunarHistory ? "topbar topbar-replay" : "topbar"}>
+      <header className={marsFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory ? "topbar topbar-replay" : "topbar"}>
         <span className="brand">
           <button type="button" className="brand-mark" aria-label="Animate the SkyFrame logo" onClick={event => {
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -701,13 +748,25 @@ function App() {
           onSearch={openSearchResult}
           onNow={() => selectMission("earth")}
           date={sceneDate}
-          replay={replay || lunarHistory !== null}
+          replay={replay || lunarHistory !== null || marsFlight !== null}
           reference={
             lunarHistory
               ? lunarHistory.kind !== "track"
               : replay && !surfaceReplay && !activeVisit
           }
         />
+        {marsFlight && (
+          <MarsFlightControls replay={marsFlight} playing={marsFlightPlaying} speed={marsSpeed}
+            onPlay={() => {
+              if (marsFlight.elapsed >= marsEnd) seekMarsFlight(0);
+              setMarsPlaying(!marsFlightPlaying);
+            }}
+            onSeek={seekMarsFlight} onSpeed={setMarsSpeed}
+            onToggleView={() => {
+              setMarsFlight({ ...marsFlight, follow: !marsFlight.follow });
+              setCommand({ action: "planet-mars", marsTrack: marsFlight.flight.id });
+            }} />
+        )}
         {playable && (
           <div className="lunar-transport" role="group" aria-label="Lunar replay controls">
             <button type="button" className="quiet playback-square" aria-label="Back 10 replay steps"
@@ -768,10 +827,14 @@ function App() {
           </button>
         )}
         {shareHash && !slewing && <ShareReplay hash={shareHash} />}
-        {(replay || lunarHistory) && (
+        {(replay || lunarHistory || marsFlight) && (
           <button
             className="quiet replay-return"
             onClick={() => {
+              if (marsFlight) {
+                choosePreset("planet-mars");
+                return;
+              }
               if (!lunarHistory) setBodyMission(null);
               changeStage("earth");
             }}
@@ -855,6 +918,7 @@ function App() {
               lunarHistory={lunarHistory}
               moonMission={bodyMission === "moon"}
               marsActive={marsActive}
+              marsFlight={marsFlight}
               reportSceneLoading={reportSceneLoading}
               flashlight={flashlight}
               marsOverlay={!replay && !lunarHistory && preset === "planet-mars" ? marsOverlay : null}
@@ -1048,6 +1112,7 @@ function App() {
             </button>
           )}
           {replayLinkMessage && <p className="frame-note" role="status">{replayLinkMessage}</p>}
+          {marsFlight && <p className="frame-note">{marsFlight.flight.label} / Archived Mars-centered track</p>}
           {!replayLinkMessage && lunarHistory && (
             <p className="frame-note">{historyViewLabel(lunarHistory)}</p>
           )}
@@ -1360,6 +1425,7 @@ function App() {
                 onInspect={() => choosePreset(bodyPreset(bodyMission), true)}
                 onSelectBody={selectMission}
                 onMarsFocus={focusMarsSite}
+                onMarsFlight={startMarsFlight}
                 onEarthPhoto={startEarthPhoto}
                 onMoonPhoto={startMoonPhoto}
                 lunarHistory={lunarHistory}

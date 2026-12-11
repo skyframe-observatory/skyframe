@@ -1,4 +1,3 @@
-1. Add in a "Flashlight" button "F" on keyboard to activate, allows for a light to be projected from the camera onto whatever object we are looking at so that we dont have to just rely on the Sun as a light source for viewing things.
 2. Optimize using Claude to optimize the entire repo, make things load fast and just organization in general.
 3. I want Mars missions to have some cool details / facts, like distance rovers traveled for 1 and just generate ideas for others to go over.
 4. Do all planets Moons with info and stats about all of them (have plan files for all these).
