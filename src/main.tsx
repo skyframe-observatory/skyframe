@@ -91,8 +91,8 @@ const cameraShortcuts = [
 ] as const;
 
 const sunMoonViews = [
-  { id: "inspect-sun", body: "sun", label: "Sun", color: sceneColors.sun },
-  { id: "inspect-moon", body: "moon", label: "Moon", color: sceneColors.moon },
+  { id: "inspect-sun", body: "sun", label: bodyName("sun"), color: sceneColors.sun },
+  { id: "inspect-moon", body: "moon", label: bodyName("moon"), color: sceneColors.moon },
   ...marsMoonIds.map(body => ({ id: `planet-${body}` as const, body, label: marsMoons[body].name, color: marsMoons[body].color })),
 ] as const;
 
@@ -187,6 +187,19 @@ function App() {
   const [command, setCommand] = useState<CameraCommand | null>(null);
   const [inspected, setInspected] = useState<CameraPreset | null>(null);
   const [viewAvailable, setViewAvailable] = useState(true);
+  const [flashlight, setFlashlight] = useState(false);
+  useEffect(() => {
+    if (!viewAvailable) return;
+    const onFlashlightKey = (event: globalThis.KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.key.toLowerCase() !== "f") return;
+      if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest("input, select, textarea, dialog"))) return;
+      if (document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      setFlashlight(enabled => !enabled);
+    };
+    window.addEventListener("keydown", onFlashlightKey);
+    return () => window.removeEventListener("keydown", onFlashlightKey);
+  }, [viewAvailable]);
   const [sceneLoading, setSceneLoading] = useState<Partial<Record<SceneAsset, number>>>({});
   const reportSceneLoading = useCallback((asset: SceneAsset, loading: boolean) => {
     setSceneLoading(current => ({ ...current, [asset]: Math.max(0, (current[asset] ?? 0) + (loading ? 1 : -1)) }));
@@ -843,6 +856,7 @@ function App() {
               moonMission={bodyMission === "moon"}
               marsActive={marsActive}
               reportSceneLoading={reportSceneLoading}
+              flashlight={flashlight}
               marsOverlay={!replay && !lunarHistory && preset === "planet-mars" ? marsOverlay : null}
               overviewScale={scale}
               overviewAnchor={overviewAnchor}
@@ -907,7 +921,7 @@ function App() {
               {inspected !== "inspect-moon" && (
                 <ObjectPopover
                   anchor={moonMarker}
-                  name="Moon"
+                  name={bodyName("moon")}
                   kind="Natural satellite"
                   color={sceneColors.moon}
                   onView={() => jumpToBody("moon")}
@@ -917,7 +931,7 @@ function App() {
               {inspected !== "inspect-sun" && (
                 <ObjectPopover
                   anchor={sunMarker}
-                  name="Sun"
+                  name={bodyName("sun")}
                   kind="Our Star"
                   color={sceneColors.sun}
                   onView={() => jumpToBody("sun")}
@@ -998,9 +1012,9 @@ function App() {
                               : preset === "system"
                                 ? "Solar system"
                                 : bodyView === "Moon"
-                                  ? "Moon (natural satellite)"
+                                  ? bodyName("moon")
                                   : bodyView === "Sun"
-                                    ? "Sun (our star)"
+                                    ? bodyName("sun")
                                     : "Earth (planet)"}
               </button>
               {preset === "wide" && trackRoman && (
@@ -1076,7 +1090,7 @@ function App() {
               <div
                 className="view-buttons"
                 role="group"
-                aria-label="Zoom controls"
+                aria-label="View controls"
               >
                 <button
                   onClick={() => setCommand({ action: "zoom-out" })}
@@ -1089,6 +1103,9 @@ function App() {
                   aria-label="Zoom in"
                   className="zoom-in"
                 />
+                <button type="button" className="quiet flashlight-toggle" aria-pressed={flashlight}
+                  aria-keyshortcuts="F" title="Toggle flashlight (F)" disabled={!viewAvailable}
+                  onClick={() => setFlashlight(enabled => !enabled)}>Flashlight</button>
               </div>
             </div>
             <div className="view-options">

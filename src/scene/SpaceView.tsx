@@ -22,6 +22,7 @@ import { OverviewScaleLine } from './OverviewScale'
 import type { overviewScale } from './OverviewScale'
 import RomanModel, { romanCloseDistance, romanMinDistance } from '../telescopes/RomanModel'
 import SolarBodies from './bodies/SolarBodies'
+import CameraFlashlight, { FlashlightContext } from './CameraFlashlight'
 import SceneAssetPending from './SceneAssetPending'
 import type { ReportSceneLoading } from './SceneAssetPending'
 import MarsObjects from './bodies/MarsObjects'
@@ -71,6 +72,7 @@ type Props = {
   marsOverlay: MarsOverlay | null
   marsActive: boolean
   reportSceneLoading: ReportSceneLoading
+  flashlight: boolean
   marsMoonMarkers: MarsMoonMarkers
   overviewScale: ReturnType<typeof overviewScale>
   overviewAnchor: RefObject<HTMLDivElement | null>
@@ -482,7 +484,9 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, reportSceneLoading, marsMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, reportSceneLoading, flashlight, marsMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+  const flashlightUniform = useMemo(() => ({ value: 0 }), [])
+  useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
   const [hubbleModelReady, setHubbleModelReady] = useState(false)
   const [webbModelReady, setWebbModelReady] = useState(false)
@@ -523,6 +527,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       onCreated={({ gl }) => gl.domElement.setAttribute('aria-hidden', 'true')}
       fallback={<p className="canvas-fallback">3D is unavailable. You can still explore the observation.</p>}
     >
+      <FlashlightContext.Provider value={flashlightUniform}>
       <color attach="background" args={['#070b15']} />
       <Suspense fallback={null}><MilkyWay /></Suspense>
       <SolarBodies system={bodies} reportSceneLoading={reportSceneLoading} />
@@ -561,6 +566,8 @@ export default function SpaceView({ observation, observationPosition, otherTeles
         <IssPhotoFrame capture={issCapture} observer={epic} target={issTarget} onFrame={onFrame} />
       </Suspense>}
       <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} initialFov={lunar?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} lunarHistory={lunarHistory} slewing={slewing} command={command} onArrive={onArrive} />
+      {flashlight && <CameraFlashlight />}
+      </FlashlightContext.Provider>
     </Canvas>
   )
 }

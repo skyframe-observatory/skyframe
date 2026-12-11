@@ -166,7 +166,7 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       }
       const planet = isPlanetId(id) ? planets[id] : null
       const position = id === 'moon' || id === 'sun' ? system[id] : system.planets[id].position
-      const name = planet?.name ?? (id === 'moon' ? 'Moon' : 'Sun')
+      const name = planet?.name ?? (id === 'moon' ? 'Moon (Luna)' : 'Sun (Sol)')
       const size = id === 'moon'
         ? { label: 'Mean diameter', value: distanceUnits(moonRadius * EARTH_RADIUS_KM * 2) }
         : diameter(planet?.km ?? sunRadius * EARTH_RADIUS_KM)

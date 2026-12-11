@@ -1,3 +1,4 @@
+import { flashlightFragment, flashlightPosition, flashlightVertex, useFlashlight } from '../CameraFlashlight'
 import { useLoader } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
@@ -21,6 +22,7 @@ function PlanetSurface({ id, light, detailed = false }: { id: PlanetId; light: V
 function SurfaceMaterial({ map, light, relief }: { map: Texture; light: Vector3; relief?: Texture }) {
   map.colorSpace = SRGBColorSpace
   map.wrapS = RepeatWrapping
+  const flashlightEnabled = useFlashlight()
   const sunlight = useMemo(() => ({ value: new Vector3() }), [])
   sunlight.value.copy(light)
   const material = useMemo(() => {
@@ -28,9 +30,10 @@ function SurfaceMaterial({ map, light, relief }: { map: Texture; light: Vector3;
     result.customProgramCacheKey = () => relief ? 'planet-mola-relief' : 'planet-smooth'
     result.onBeforeCompile = shader => {
       shader.uniforms.planetSunlight = sunlight
+      shader.uniforms.flashlightEnabled = flashlightEnabled
       if (relief) shader.uniforms.planetRelief = { value: relief }
-      shader.vertexShader = 'varying vec3 planetNormal;\n' + shader.vertexShader.replace(
-        '#include <begin_vertex>', '#include <begin_vertex>\nplanetNormal = normal;',
+      shader.vertexShader = flashlightVertex + 'varying vec3 planetNormal;\n' + shader.vertexShader.replace(
+        '#include <begin_vertex>', '#include <begin_vertex>\nplanetNormal = normal;\n' + flashlightPosition,
       )
       const reliefNormal = relief ? `
         vec3 east = normalize(vec3(surfaceNormal.z, 0.0, -surfaceNormal.x) + vec3(0.00001, 0.0, 0.0));
@@ -38,18 +41,19 @@ function SurfaceMaterial({ map, light, relief }: { map: Texture; light: Vector3;
         vec3 localRelief = texture2D(planetRelief, vMapUv).rgb * 2.0 - 1.0;
         surfaceNormal = normalize(surfaceNormal * localRelief.z + east * localRelief.x + north * localRelief.y);
       ` : ''
-      shader.fragmentShader = 'varying vec3 planetNormal;\nuniform vec3 planetSunlight;\n' +
+      shader.fragmentShader = flashlightFragment + 'varying vec3 planetNormal;\nuniform vec3 planetSunlight;\n' +
         (relief ? 'uniform sampler2D planetRelief;\n' : '') + shader.fragmentShader.replace(
           '#include <map_fragment>',
           `#include <map_fragment>
           vec3 surfaceNormal = normalize(planetNormal);
           ${reliefNormal}
           float daylight = max(dot(surfaceNormal, planetSunlight), 0.0);
-          diffuseColor.rgb *= 0.035 + 0.965 * pow(daylight, 0.65);`,
+          float beam = flashlightBeam(dot(surfaceNormal, normalize(flashlightLocal)));
+          diffuseColor.rgb *= 0.035 + 0.965 * max(beam, pow(daylight, 0.65));`,
         )
     }
     return result
-  }, [map, relief, sunlight])
+  }, [map, relief, sunlight, flashlightEnabled])
   useEffect(() => () => material.dispose(), [material])
   return <primitive object={material} attach="material" />
 }

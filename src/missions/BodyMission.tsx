@@ -23,7 +23,7 @@ export type EarthPhoto = (typeof photos.earth)[number] & { iss?: import("../tele
 export type MoonPhoto = (typeof photos.moon)[number];
 type Photo = EarthPhoto | (typeof photos.sun)[number] | MoonPhoto;
 
-const bodyNames = { earth: "Earth", moon: "Moon", sun: "Sun" } as const;
+const bodyNames = { earth: "Earth", moon: "Moon (Luna)", sun: "Sun (Sol)" } as const;
 export function bodyName(id: BodyId) {
   return isPlanetId(id) ? planets[id].name : isMarsMoonId(id) ? marsMoons[id].name : bodyNames[id];
 }
@@ -400,7 +400,7 @@ export default function BodyMission({
           <h2 className="mission-subheading">Moons</h2>
           <button type="button" className="mission" style={{ color: sceneColors.moon }} onClick={() => onSelectBody("moon")}>
             <span className="mission-dot" aria-hidden="true" />
-            <span><strong>Moon</strong><small>Natural satellite</small></span>
+            <span><strong>{bodyName("moon")}</strong><small>Natural satellite</small></span>
           </button>
         </>
       )}
