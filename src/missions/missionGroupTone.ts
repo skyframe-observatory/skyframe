@@ -1,4 +1,4 @@
-export type MissionGroupTone = 'surface' | 'flown' | 'upcoming' | 'spacex' | 'attempt' | 'artemis'
+export type MissionGroupTone = 'surface' | 'flown' | 'upcoming' | 'spacex' | 'attempt' | 'artemis' | 'observation'
 
 // The same kind of list uses the same color on every planet, moon, and the Sun.
 const toneByGroup: Record<string, MissionGroupTone> = {
@@ -7,6 +7,9 @@ const toneByGroup: Record<string, MissionGroupTone> = {
   Apollo: 'surface',
   'Orbit and flyby': 'flown',
   'En route': 'upcoming',
+  Planned: 'upcoming',
+  Observatories: 'observation',
+  Concepts: 'attempt',
   'Robotic missions': 'flown',
   history: 'flown',
   upcoming: 'upcoming',

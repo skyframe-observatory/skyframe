@@ -1,6 +1,7 @@
 import { Body, GeoMoon, HelioVector, KM_PER_AU, MakeTime, RotateVector, RotationAxis, Rotation_EQD_EQJ, SiderealTime, Vector } from 'astronomy-engine'
 import { Matrix4, MathUtils, Quaternion, Vector3 } from 'three'
 import { jupiterMoonIds, jupiterMoonOffset } from './jupiterSystem'
+import { saturnMoonIds, saturnMoonOffset } from './saturnSystem'
 import { marsMoonOffset } from './marsSystem'
 import { planetIds, planets } from './planets'
 import type { PlanetId } from './planets'
@@ -72,6 +73,7 @@ export function solarSystemAt(date: Date) {
       phobos: marsMoonOffset('phobos', date).add(planetStates.mars.position),
       deimos: marsMoonOffset('deimos', date).add(planetStates.mars.position),
     },
+    saturnMoons: Object.fromEntries(saturnMoonIds.map(id => [id, saturnMoonOffset(id, date).add(planetStates.saturn.position)])) as Record<typeof saturnMoonIds[number], Vector3>,
     jupiterMoons: Object.fromEntries(jupiterMoonIds.map(id => [id, jupiterMoonOffset(id, date).add(planetStates.jupiter.position)])) as Record<typeof jupiterMoonIds[number], Vector3>,
   }
 }

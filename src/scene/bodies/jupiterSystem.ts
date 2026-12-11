@@ -106,10 +106,15 @@ const eclipticPole: [number, number] = [270, 66.56]
 
 // JPL JUP365 mean elements. Regular moons use their Laplace pole. Irregular moons use the ecliptic.
 // The approximation uses a fixed node and apsis and is intended for scene context.
-export function jupiterMoonSceneOffset(moon: JupiterMoonRecord, date: Date) {
-  const days = (date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86_400_000
+export function jupiterMoonSceneOffset(moon: JupiterMoonRecord, date: Date, epoch = Date.UTC(2000, 0, 1, 12), solveKepler = false) {
+  const days = (date.getTime() - epoch) / 86_400_000
   const mean = MathUtils.degToRad(MathUtils.euclideanModulo(moon.mean + days / moon.periodDays * 360, 360))
-  const anomaly = mean + moon.eccentricity * Math.sin(mean)
+  let anomaly = mean + moon.eccentricity * Math.sin(mean)
+  if (solveKepler) {
+    for (let iteration = 0; iteration < 8; iteration++) {
+      anomaly -= (anomaly - moon.eccentricity * Math.sin(anomaly) - mean) / (1 - moon.eccentricity * Math.cos(anomaly))
+    }
+  }
   const x = moon.orbitKm * (Math.cos(anomaly) - moon.eccentricity)
   const y = moon.orbitKm * Math.sqrt(1 - moon.eccentricity ** 2) * Math.sin(anomaly)
   const [ra, dec] = moon.pole ?? eclipticPole

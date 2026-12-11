@@ -654,6 +654,7 @@ dd { margin: 0; text-align: right; }
 .mission-group[data-tone="upcoming"] { --mission-group-accent: #8ee0c2; }
 .mission-group[data-tone="spacex"] { --mission-group-accent: #ff9aab; }
 .mission-group[data-tone="attempt"] { --mission-group-accent: #d7b4ff; }
+.mission-group[data-tone="observation"] { --mission-group-accent: #9ddce9; }
 .mission-group[data-tone="artemis"] { --mission-group-accent: #ee8ad4; }
 .mission-group > summary {
   padding: 0.65rem 0.75rem;
@@ -999,4 +1000,14 @@ dd { margin: 0; text-align: right; }
   border-color: #ff6377;
   color: #ffc3cc;
   background: #361d2c;
+}
+
+.saturn-encounter-photo {
+  margin: 0.75rem 0 0.9rem;
+}
+
+.saturn-encounter-photo figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
 }

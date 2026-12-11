@@ -1,4 +1,4 @@
-import type { JupiterFlight } from './jupiterTracks'
+import type { GiantPlanetFlight } from '../giantPlanetTracks'
 
 const exploration = 'https://science.nasa.gov/jupiter/exploration/'
 const juno = 'https://science.nasa.gov/mission/juno/'
@@ -28,7 +28,7 @@ export type JupiterMission = {
   source: string
   facts: { label: string; value: string; source?: string }[]
   images?: JupiterMissionImage[]
-  flight?: Omit<JupiterFlight, 'name'>
+  flight?: Omit<GiantPlanetFlight, 'name'>
 }
 
 export const jupiterMissions: JupiterMission[] = [

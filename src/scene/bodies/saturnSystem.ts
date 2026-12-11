@@ -1,0 +1,62 @@
+﻿import { MathUtils, Matrix4, Quaternion, Vector3 } from 'three'
+import { EARTH_RADIUS_KM, skyDirection } from '../skyGeometry'
+import { jupiterMoonSceneOffset } from './jupiterSystem'
+import type { JupiterMoonRecord } from './jupiterSystem'
+import type { SolarSystemState } from './solarSystem'
+import catalog from './saturn-moons.json'
+
+export const saturnMoonProfiles = {
+  titan: { color: '#e5ad65', summary: 'A nitrogen-rich atmosphere hides lakes and seas of liquid methane and ethane. Huygens landed here in 2005, and NASA plans to explore the surface with Dragonfly.' },
+  enceladus: { color: '#b8e6f6', summary: 'Jets of water vapor and ice escape through fractures near the south pole. Cassini sampled the plumes, which come from a global ocean below the ice.' },
+  mimas: { color: '#cbbec0', summary: 'The impact crater Herschel spans nearly a third of this icy moon. Analysis of Cassini observations points to a young subsurface ocean.' },
+  tethys: { color: '#d6d1c5', summary: 'The giant Odysseus crater and the long Ithaca Chasma canyon stand out on this mostly icy moon.' },
+  dione: { color: '#c0c7df', summary: 'Cassini resolved the bright, wispy markings on Dione into steep ice cliffs.' },
+  rhea: { color: '#e0d3b9', summary: 'Saturn’s second-largest moon has an old, heavily cratered surface and a very thin oxygen and carbon dioxide atmosphere.' },
+  iapetus: { color: '#a99785', summary: 'Iapetus has a bright side, a dark leading side, and a tall ridge that follows much of its equator.' },
+  hyperion: { color: '#ceaa91', summary: 'This low-density moon has deep, sponge-like craters and tumbles chaotically as it orbits Saturn.' },
+  phoebe: { color: '#9dacc7', summary: 'This dark, cratered moon follows a distant retrograde orbit. Cassini flew past it before entering Saturn orbit.' },
+} as const
+
+export type SaturnMoonId = keyof typeof saturnMoonProfiles
+export const saturnMoonIds = Object.keys(saturnMoonProfiles) as SaturnMoonId[]
+export const isSaturnMoonId = (id: string): id is SaturnMoonId => Object.hasOwn(saturnMoonProfiles, id)
+
+export type SaturnMoonRecord = JupiterMoonRecord & { epochMs: number }
+export const saturnMoonCatalog = catalog as SaturnMoonRecord[]
+const byId = new Map(saturnMoonCatalog.map(moon => [moon.id, moon]))
+export const saturnMoonRecord = (id: SaturnMoonId) => byId.get(id)!
+export const saturnMoonRadius = (id: SaturnMoonId) => saturnMoonRecord(id).radiusKm! / EARTH_RADIUS_KM
+export const otherSaturnMoons = saturnMoonCatalog.filter(moon => !isSaturnMoonId(moon.id))
+
+export const saturnMoonSceneOffset = (moon: JupiterMoonRecord, date: Date) =>
+  jupiterMoonSceneOffset(moon, date, (moon as SaturnMoonRecord).epochMs, true)
+export const saturnMoonOffset = (id: SaturnMoonId, date: Date) => saturnMoonSceneOffset(saturnMoonRecord(id), date)
+export const saturnFrameDistance = () => saturnMoonRecord('iapetus').orbitKm / EARTH_RADIUS_KM / Math.tan(MathUtils.degToRad(19.5)) * 1.15
+
+export const saturnOtherMoonColor = (moon: JupiterMoonRecord) =>
+  moon.group === 'inner' ? '#f0a36a' : moon.inclination > 90 ? '#cf9cb7' : '#a8b8ee'
+
+export const saturnMoonSource = (id: SaturnMoonId) => 'https://science.nasa.gov/saturn/moons/' + id + '/'
+export const saturnMoonModelSource = (id: SaturnMoonId) => id === 'phoebe'
+  ? 'https://pds.nasa.gov/ds-view/pds/viewBundle.jsp?identifier=urn%3Anasa%3Apds%3Asatellite-phoebe.cassini.shape-models-maps&version=1.0'
+  : 'https://science.nasa.gov/resource/' + id + '-3d-model/'
+
+export const huygensLanding = {
+  name: 'Huygens landing site', latitude: -10.25, longitudeWest: 192.32,
+  source: 'https://science.nasa.gov/mission/cassini-huygens/',
+}
+
+export function saturnMoonRotation(id: SaturnMoonId, system: SolarSystemState) {
+  const [ra, dec] = saturnMoonRecord(id).pole ?? [40.589, 83.537]
+  const x = system.planets.saturn.position.clone().sub(system.saturnMoons[id]).normalize()
+  const z = x.clone().cross(skyDirection(ra, dec)).normalize()
+  const y = z.clone().cross(x)
+  return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x, y, z))
+}
+
+export function huygensSiteOffset(system: SolarSystemState) {
+  const latitude = MathUtils.degToRad(huygensLanding.latitude)
+  const longitude = MathUtils.degToRad(huygensLanding.longitudeWest)
+  return new Vector3(Math.cos(latitude) * Math.cos(longitude), Math.sin(latitude), Math.cos(latitude) * Math.sin(longitude))
+    .multiplyScalar(saturnMoonRadius('titan')).applyQuaternion(saturnMoonRotation('titan', system))
+}

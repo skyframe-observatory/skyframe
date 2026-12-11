@@ -9,7 +9,7 @@ import { orbitLine } from '../orbitLine'
 import SceneMarker from '../SceneMarker'
 import { skyDirection } from '../skyGeometry'
 import { galileanMoons, jupiterMoonIds, jupiterMoonOffset, jupiterMoonRadius, jupiterMoonRecord, jupiterMoonSceneOffset, jupiterOtherMoonColor, otherJupiterMoons } from './jupiterSystem'
-import type { JupiterMoonId } from './jupiterSystem'
+import type { JupiterMoonId, JupiterMoonRecord } from './jupiterSystem'
 import type { SolarSystemState } from './solarSystem'
 
 export type JupiterMoonMarkers = Record<JupiterMoonId, RefObject<HTMLDivElement | null>>
@@ -45,7 +45,7 @@ export default function JupiterObjects({ system, markers, showOrbits, showAllMoo
         )
       })}
       {(showOrbits || showAllMoons) && <group position={jupiter}><MoonPaths /></group>}
-      {showAllMoons && <group position={jupiter}><OtherMoons date={date} /></group>}
+      {showAllMoons && <group position={jupiter}><OtherMoons date={date} moons={otherJupiterMoons} offset={jupiterMoonSceneOffset} colorFor={jupiterOtherMoonColor} /></group>}
     </>
   )
 }
@@ -65,26 +65,31 @@ function MoonPaths() {
   return lines.map((line, index) => <primitive key={jupiterMoonIds[index]} object={line} />)
 }
 
-function OtherMoons({ date }: { date: Date }) {
-  const lines = useMemo(() => otherJupiterMoons.map(moon => {
+export function OtherMoons({ date, moons, offset, colorFor }: {
+  date: Date
+  moons: JupiterMoonRecord[]
+  offset: (moon: JupiterMoonRecord, date: Date) => Vector3
+  colorFor: (moon: JupiterMoonRecord) => string
+}) {
+  const lines = useMemo(() => moons.map(moon => {
     const span = moon.periodDays * 86_400_000
-    const points = Array.from({ length: 181 }, (_, index) => jupiterMoonSceneOffset(moon, new Date(Date.UTC(2000, 0, 1, 12) + span * index / 180)))
-    const line = orbitLine(points, jupiterOtherMoonColor(moon), { opacity: moon.group === 'inner' ? 0.32 : 0, fadeNear: 0.2 })
+    const points = Array.from({ length: 181 }, (_, index) => offset(moon, new Date(Date.UTC(2000, 0, 1, 12) + span * index / 180)))
+    const line = orbitLine(points, colorFor(moon), { opacity: moon.group === 'inner' ? 0.32 : 0, fadeNear: 0.2 })
     return line
-  }), [])
-  const outerLines = useMemo(() => lines.filter((_, index) => otherJupiterMoons[index].group !== 'inner'), [lines])
+  }), [moons, offset, colorFor])
+  const outerLines = useMemo(() => lines.filter((_, index) => moons[index].group !== 'inner'), [lines, moons])
   const points = useMemo(() => {
     const geometry = new BufferGeometry()
-    const positions = new Float32Array(otherJupiterMoons.length * 3)
-    const colors = new Float32Array(otherJupiterMoons.length * 3)
-    otherJupiterMoons.forEach((moon, index) => {
-      const color = new Color(jupiterOtherMoonColor(moon))
+    const positions = new Float32Array(moons.length * 3)
+    const colors = new Float32Array(moons.length * 3)
+    moons.forEach((moon, index) => {
+      const color = new Color(colorFor(moon))
       colors.set([color.r, color.g, color.b], index * 3)
     })
     geometry.setAttribute('position', new BufferAttribute(positions, 3))
     geometry.setAttribute('color', new BufferAttribute(colors, 3))
     return geometry
-  }, [])
+  }, [moons, colorFor])
   const material = useMemo(() => {
     const canvas = document.createElement('canvas')
     canvas.width = 64
@@ -104,13 +109,13 @@ function OtherMoons({ date }: { date: Date }) {
   }, [])
   useLayoutEffect(() => {
     const position = points.getAttribute('position')
-    otherJupiterMoons.forEach((moon, index) => {
-      const offset = jupiterMoonSceneOffset(moon, date)
-      position.setXYZ(index, offset.x, offset.y, offset.z)
+    moons.forEach((moon, index) => {
+      const point = offset(moon, date)
+      position.setXYZ(index, point.x, point.y, point.z)
     })
     position.needsUpdate = true
     points.computeBoundingSphere()
-  }, [date, points])
+  }, [date, points, moons, offset])
   useEffect(() => () => {
     for (const line of lines) {
       line.geometry.dispose()
@@ -123,14 +128,14 @@ function OtherMoons({ date }: { date: Date }) {
   return (
     <>
       <OuterSwarmFade lines={outerLines} />
-      {lines.map((line, index) => <primitive key={otherJupiterMoons[index].id} object={line} />)}
+      {lines.map((line, index) => <primitive key={moons[index].id} object={line} />)}
       <points geometry={points} material={material} renderOrder={2} />
-      <MoonHover lines={lines} places={points} />
+      <MoonHover lines={lines} places={points} moons={moons} colorFor={colorFor} />
     </>
   )
 }
 
-function MoonHover({ lines, places }: { lines: Line[], places: BufferGeometry }) {
+function MoonHover({ lines, places, moons, colorFor }: { lines: Line[], places: BufferGeometry, moons: JupiterMoonRecord[], colorFor: (moon: JupiterMoonRecord) => string }) {
   const { camera, gl } = useThree()
   const scratch = useMemo(() => new Vector3(), [])
   useEffect(() => {
@@ -157,7 +162,7 @@ function MoonHover({ lines, places }: { lines: Line[], places: BufferGeometry })
       let hitX = 0
       let hitY = 0
       const dots = places.getAttribute('position')
-      for (let index = 0; index < otherJupiterMoons.length; index++) {
+      for (let index = 0; index < moons.length; index++) {
         scratch.set(dots.getX(index), dots.getY(index), dots.getZ(index)).applyMatrix4(matrix).project(camera)
         if (scratch.z < -1 || scratch.z > 1) continue
         const x = (scratch.x * 0.5 + 0.5) * rect.width
@@ -165,8 +170,8 @@ function MoonHover({ lines, places }: { lines: Line[], places: BufferGeometry })
         const dist = (x - px) ** 2 + (y - py) ** 2
         if (dist < best) {
           best = dist
-          name = otherJupiterMoons[index].name
-          color = jupiterOtherMoonColor(otherJupiterMoons[index])
+          name = moons[index].name
+          color = colorFor(moons[index])
           hitX = x
           hitY = y
         }
@@ -194,8 +199,8 @@ function MoonHover({ lines, places }: { lines: Line[], places: BufferGeometry })
               const dist = (cx - px) ** 2 + (cy - py) ** 2
               if (dist < best) {
                 best = dist
-                name = otherJupiterMoons[index].name
-                color = jupiterOtherMoonColor(otherJupiterMoons[index])
+                name = moons[index].name
+                color = colorFor(moons[index])
                 hitX = cx
                 hitY = cy
               }
@@ -220,7 +225,7 @@ function MoonHover({ lines, places }: { lines: Line[], places: BufferGeometry })
       canvas.removeEventListener('pointerleave', hide)
       label.remove()
     }
-  }, [camera, gl, lines, places, scratch])
+  }, [camera, gl, lines, places, scratch, moons, colorFor])
   return null
 }
 

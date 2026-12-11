@@ -2,8 +2,8 @@ import MissionImage from '../MissionImage'
 import { missionGroupTone } from '../missionGroupTone'
 import { jupiterMissions } from './jupiterMissions'
 import type { JupiterMission, JupiterMissionImage } from './jupiterMissions'
-import { trackDuration, trackFor } from './jupiterTracks'
-import type { JupiterFlight } from './jupiterTracks'
+import { trackDuration, trackFor } from '../giantPlanetTracks'
+import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { JupiterMoonId } from '../../scene/bodies/jupiterSystem'
 
 const kinds = ['Orbit and flyby', 'En route'] as const
@@ -12,7 +12,7 @@ const trackDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hourCycle: 'h23',
 })
 
-function archivedSpan(id: JupiterFlight['id']) {
+function archivedSpan(id: GiantPlanetFlight['id']) {
   const hours = trackDuration(id) / 3_600_000
   return hours >= 48 ? (hours / 24).toFixed(1) + ' days' : Math.round(hours) + ' hours'
 }
@@ -20,7 +20,7 @@ function archivedSpan(id: JupiterFlight['id']) {
 export default function JupiterMissionCatalog({ initialSelection, moon, onFlight }: {
   initialSelection?: string
   moon?: JupiterMoonId
-  onFlight: (flight: JupiterFlight) => void
+  onFlight: (flight: GiantPlanetFlight) => void
 }) {
   return (
     <>
@@ -49,7 +49,7 @@ function MissionEntry({ mission, moon, open, onFlight }: {
   mission: JupiterMission
   moon?: JupiterMoonId
   open?: boolean
-  onFlight: (flight: JupiterFlight) => void
+  onFlight: (flight: GiantPlanetFlight) => void
 }) {
   const images = missionImages(mission, moon)
   const flight = mission.flight

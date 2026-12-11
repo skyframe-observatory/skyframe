@@ -770,6 +770,144 @@
   ],
   "saturn": [
     {
+      "id": "saturn-webb-hubble",
+      "title": "Saturn in infrared and visible light",
+      "mission": "Webb / Hubble",
+      "alt": "Two portraits compare Webb’s orange infrared Saturn with Hubble’s pale visible-light Saturn.",
+      "caption": "Webb’s November 29, 2024 image and Hubble’s August 22, 2024 image sample different layers of Saturn’s atmosphere. The comparison, published in 2026, shows how wavelength changes the appearance of the clouds and icy rings.",
+      "credit": "NASA / ESA / CSA / STScI / Amy Simon / Michael Wong / Joseph DePasquale",
+      "source": "https://science.nasa.gov/asset/webb/saturn-webb-nircam-and-hubble-wfc3-uvis/"
+    },
+    {
+      "id": "saturn-decagon",
+      "title": "Saturn’s south-pole decagon",
+      "mission": "Hubble",
+      "alt": "A pale ten-sided boundary surrounds dark clouds at Saturn’s south pole.",
+      "caption": "Hubble tracked a changing, ten-sided atmospheric wave around Saturn’s south pole. The discovery was announced in 2026.",
+      "credit": "NASA / ESA / STScI",
+      "source": "https://science.nasa.gov/asset/hubble/decagon-on-saturns-south-pole-color/"
+    },
+    {
+      "id": "saturn-rose",
+      "title": "The rose at Saturn’s north pole",
+      "mission": "Cassini",
+      "alt": "A red false-color vortex curls inside green clouds at the north pole.",
+      "caption": "Cassini’s false-color close-up shows the north polar vortex inside Saturn’s larger hexagonal jet stream. Fine cloud structures curl around its central eye.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/the-rose/",
+      "capture": {
+        "date": "2012-11-27",
+        "instrument": "Imaging Science Subsystem",
+        "region": "North polar vortex"
+      }
+    },
+    {
+      "id": "saturn-webb-rings",
+      "title": "Webb’s first infrared Saturn portrait",
+      "mission": "James Webb",
+      "alt": "Glowing icy rings surround a dim Saturn, with small moons nearby.",
+      "caption": "Methane absorbs the near-infrared light used for this portrait, darkening Saturn’s globe while its icy rings stay bright.",
+      "credit": "NASA / ESA / CSA / STScI / Matthew Tiscareno / Matthew Hedman / Maryame El Moutamid / Mark Showalter / Leigh Fletcher / Heidi Hammel / Joseph DePasquale",
+      "source": "https://science.nasa.gov/asset/webb/saturn-nircam/",
+      "capture": {
+        "date": "2023-06-25",
+        "instrument": "NIRCam",
+        "region": "Saturn and the main rings"
+      }
+    },
+    {
+      "id": "saturn-storm-tail",
+      "title": "A storm catches its own tail",
+      "mission": "Cassini",
+      "alt": "A long white storm band wraps around Saturn’s northern hemisphere.",
+      "caption": "A giant storm that began in 2010 produced winds and clouds that circled Saturn. By February 2011, the storm’s tail had wrapped around the planet and reached its head.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/catching-its-tail/",
+      "capture": {
+        "date": "2011-02-25",
+        "instrument": "Imaging Science Subsystem",
+        "region": "Northern midlatitudes"
+      }
+    },
+    {
+      "id": "saturn-daphnis-shadows",
+      "title": "Daphnis casts jagged ring shadows",
+      "mission": "Cassini",
+      "alt": "A tiny bright moon and waves of ring material cast long shadows across Saturn’s A ring.",
+      "caption": "Daphnis raises waves in the edges of the Keeler Gap. With the Sun low over the rings near equinox, the raised material cast long, jagged shadows.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/resource/jagged-shadows/"
+    },
+    {
+      "id": "saturn-equinox",
+      "title": "Saturn at equinox",
+      "mission": "Cassini",
+      "alt": "Faint rings cross a half-lit Saturn when sunlight strikes the ring plane almost edge-on.",
+      "caption": "Cassini assembled 75 exposures into this mosaic a day and a half after equinox. The shallow lighting made raised ring features easier to see.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/the-rite-of-spring/",
+      "capture": {
+        "date": "2009-08-12",
+        "instrument": "Imaging Science Subsystem",
+        "region": "Saturn and the main rings"
+      }
+    },
+    {
+      "id": "saturn-south-vortex",
+      "title": "Inside Saturn’s south-pole storm",
+      "mission": "Cassini",
+      "alt": "A dark circular eye sits inside swirling clouds at Saturn’s south pole.",
+      "caption": "Cloud walls cast shadows into the eye of Saturn’s south-polar vortex. The shadows let scientists estimate the relative heights of the clouds.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/resource/looking-saturn-in-the-eye/"
+    },
+    {
+      "id": "saturn-auroras",
+      "title": "Hubble’s ultraviolet Saturn aurora",
+      "mission": "Hubble",
+      "alt": "A bright blue aurora arcs around the pole of a visible-light Saturn.",
+      "caption": "The composite places Hubble’s ultraviolet observations of the aurora over a visible-light portrait of Saturn. The glow marks where charged particles interact with the upper atmosphere.",
+      "credit": "NASA / ESA / STScI",
+      "source": "https://science.nasa.gov/asset/webb/saturn-and-its-aurora-hubble/"
+    },
+    {
+      "id": "saturn-before-plunge",
+      "title": "Saturn before Cassini’s plunge",
+      "mission": "Cassini",
+      "alt": "Storms and cloud bands sweep across Saturn’s northern hemisphere.",
+      "caption": "One of Cassini’s last pictures of Saturn, taken two days before the spacecraft entered the planet’s atmosphere.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/saturn-before-the-plunge/",
+      "capture": {
+        "date": "2017-09-13",
+        "instrument": "Imaging Science Subsystem",
+        "region": "Northern hemisphere"
+      }
+    },
+    {
+      "id": "saturn-farewell",
+      "title": "Cassini’s farewell mosaic",
+      "mission": "Cassini",
+      "alt": "Saturn and its broad rings fill a full-system portrait with small moons around the rings.",
+      "caption": "Cassini gathered the frames for its final full mosaic of Saturn and its rings on September 13, 2017, as it prepared for the end of the mission.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/a-farewell-to-saturn/",
+      "capture": {
+        "date": "2017-09-13",
+        "instrument": "Imaging Science Subsystem",
+        "region": "Saturn, rings, and nearby moons"
+      }
+    },
+    {
+      "id": "saturn-year-four",
+      "title": "Saturn’s shifting ring shadows",
+      "mission": "Cassini",
+      "alt": "Saturn’s illuminated rings cast a broad striped shadow across its cloud bands.",
+      "caption": "The Sun’s changing angle as Saturn approached equinox shifted the ring shadows and changed the lighting across its atmosphere.",
+      "credit": "NASA / JPL-Caltech / Space Science Institute",
+      "source": "https://science.nasa.gov/resource/saturn-four-years-on/"
+    },
+    {
       "id": "saturn-rings",
       "title": "Scanning the rings",
       "mission": "Cassini",

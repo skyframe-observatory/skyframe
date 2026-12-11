@@ -16,7 +16,7 @@ function orbitFact(moon: JupiterMoonRecord) {
   return 'Mean orbit ' + distance.format(moon.orbitKm) + ' km from Jupiter · ' + period + ' · eccentricity ' + precise.format(moon.eccentricity) + ' · inclination ' + precise.format(moon.inclination) + '° (' + direction + ').' + radius
 }
 
-export function AllJupiterMoonsToggle({ pressed, onToggle }: { pressed: boolean; onToggle: () => void }) {
+export function AllMoonsToggle({ pressed, onToggle }: { pressed: boolean; onToggle: () => void }) {
   return (
     <button type="button" className="quiet all-moons-toggle" aria-pressed={pressed} onClick={onToggle}>
       All moons
@@ -40,7 +40,7 @@ export default function JupiterMoonCatalog({ onSelect, showAllMoons, onToggleAll
     <>
       <h2 className="mission-subheading">Moons</h2>
       <p className="muted">Io, Europa, Ganymede, and Callisto are in the scene. Their places use JPL mean elements and are approximate.</p>
-      <AllJupiterMoonsToggle pressed={showAllMoons} onToggle={onToggleAllMoons} />
+      <AllMoonsToggle pressed={showAllMoons} onToggle={onToggleAllMoons} />
       <p className="muted">All moons draws a path for every Jupiter moon, using the same JPL list. The inner four share one warm color close to Jupiter. The other moons share one pale color, and those paths appear as you zoom out. The lines stay light, and the brighter dot is where that moon is now. Hover a moon or its path to see its name. This stays on while you view a Galilean moon and turns off when you leave Jupiter.</p>
       {jupiterMoonIds.map(id => (
         <button key={id} type="button" className="mission" style={{ color: galileanMoons[id].color }} onClick={() => onSelect(id)}>

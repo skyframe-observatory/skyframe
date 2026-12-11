@@ -10,8 +10,8 @@ import { jupiterMoonRadius } from './jupiterSystem'
 import type { JupiterMoonId } from './jupiterSystem'
 import { galileanMoons } from './jupiterSystem'
 
-function MoonSurface({ id, sunlight }: { id: JupiterMoonId; sunlight: Vector3 }) {
-  const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'jupiter/' + id + '.glb')
+function MoonSurface({ file, radius, sunlight }: { file: string; radius: number; sunlight: Vector3 }) {
+  const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + file)
   const flashlightEnabled = useFlashlight()
   const light = useMemo(() => ({ value: new Vector3() }), [])
   light.value.copy(sunlight)
@@ -20,7 +20,7 @@ function MoonSurface({ id, sunlight }: { id: JupiterMoonId; sunlight: Vector3 })
     const bounds = new Box3().setFromObject(copy)
     const size = bounds.getSize(new Vector3())
     const center = bounds.getCenter(new Vector3())
-    const scale = (jupiterMoonRadius(id) * 2) / Math.max(size.x, size.y, size.z)
+    const scale = (radius * 2) / Math.max(size.x, size.y, size.z)
     const materials: MeshBasicMaterial[] = []
     copy.traverse(object => {
       if (!(object instanceof Mesh) || !(object.material instanceof MeshStandardMaterial)) return
@@ -42,7 +42,7 @@ function MoonSurface({ id, sunlight }: { id: JupiterMoonId; sunlight: Vector3 })
     copy.position.copy(center).multiplyScalar(-scale)
     copy.scale.setScalar(scale)
     return { model: copy, materials }
-  }, [scene, id, light, flashlightEnabled])
+  }, [scene, radius, light, flashlightEnabled])
   useEffect(() => () => materials.forEach(material => material.dispose()), [materials])
   return <primitive object={model} />
 }
@@ -55,18 +55,26 @@ export default function JupiterMoonModel({ id, position, sun, active, reportScen
   reportSceneLoading: ReportSceneLoading
   rotation: Quaternion
 }) {
+  return <MoonModel id={id} file={'jupiter/' + id + '.glb'} radius={jupiterMoonRadius(id)} color={galileanMoons[id].color}
+    position={position} sun={sun} active={active} reportSceneLoading={reportSceneLoading} rotation={rotation} />
+}
+
+export function MoonModel({ id, file, radius, color, position, sun, active, reportSceneLoading, rotation }: {
+  id: Parameters<ReportSceneLoading>[0]; file: string; radius: number; color: string; position: Vector3; sun: Vector3;
+  active: boolean; reportSceneLoading: ReportSceneLoading; rotation: Quaternion
+}) {
   const sunlight = sun.clone().sub(position).normalize().applyQuaternion(rotation.clone().invert())
   const fallback = (
     <mesh>
-      <sphereGeometry args={[jupiterMoonRadius(id), 24, 16]} />
-      <meshBasicMaterial color={galileanMoons[id].color} />
+      <sphereGeometry args={[radius, 24, 16]} />
+      <meshBasicMaterial color={color} />
     </mesh>
   )
   return (
     <group position={position} quaternion={rotation}>
       {active ? (
         <Suspense fallback={<>{fallback}<SceneAssetPending asset={id} report={reportSceneLoading} /></>}>
-          <MoonSurface id={id} sunlight={sunlight} />
+          <MoonSurface file={file} radius={radius} sunlight={sunlight} />
         </Suspense>
       ) : fallback}
     </group>

@@ -1,5 +1,7 @@
-import { jupiterTrackPosition } from '../missions/jupiter/jupiterTracks'
-import type { JupiterReplay } from '../missions/jupiter/jupiterTracks'
+import { isSaturnMoonId, saturnMoonRecord } from '../scene/bodies/saturnSystem'
+import type { SaturnMoonId } from '../scene/bodies/saturnSystem'
+import { encounterCenter, encounterCenterName, encounterPosition, encounterTrackPosition } from '../missions/giantPlanetTracks'
+import type { GiantPlanetReplay } from '../missions/giantPlanetTracks'
 import { marsTrackPosition } from '../missions/mars/marsTracks'
 import type { MarsReplay } from '../missions/mars/marsTracks'
 import { earthLaunchPhase, earthLaunchPosition } from '../scene/bodies/earthLaunchPath'
@@ -24,7 +26,7 @@ import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
 type Equatorial = { ra: number; dec: number }
 type CurrentView =
-  | { kind: 'body'; id: PlanetId | MarsMoonId | JupiterMoonId | 'earth' | 'sun' | 'moon'; label?: string }
+  | { kind: 'body'; id: PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | 'earth' | 'sun' | 'moon'; label?: string }
   | { kind: 'telescope'; position: number[] | null; label: string; telescope: TelescopeId }
   | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId }
   | { kind: 'earth-photo'; photo: EarthPhoto }
@@ -34,7 +36,7 @@ type CurrentView =
   | { kind: 'voyager'; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'roadster-launch'; progress: number }
   | { kind: 'mars-flight'; replay: MarsReplay }
-  | { kind: 'jupiter-flight'; replay: JupiterReplay }
+  | { kind: 'giant-planet-flight'; replay: GiantPlanetReplay }
   | { kind: 'lunar-history'; history: LunarHistory }
 
 type Metric = { label: string; value: string; detail?: string; switchable?: boolean }
@@ -112,13 +114,13 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
   }
 
   switch (view.kind) {
-    case 'jupiter-flight': {
+    case 'giant-planet-flight': {
       const { flight, elapsed } = view.replay
-      const offset = jupiterTrackPosition(flight.id, elapsed)
-      const center = missionFromEarth ? 'Earth' : 'Jupiter'
-      const distance = missionFromEarth ? offset.clone().add(system.planets.jupiter.position).length() : offset.length()
+      const offset = encounterTrackPosition(flight.id, elapsed)
+      const center = missionFromEarth ? 'Earth' : encounterCenterName(flight.id)
+      const distance = missionFromEarth ? offset.clone().add(encounterPosition(flight.id, system)).length() : offset.length()
       return { title: flight.name, metrics: [
-        { label: 'View', value: flight.kind === 'orbit' ? 'Archived orbit' : 'Archived flyby' },
+        { label: 'View', value: flight.kind === 'descent' ? 'Archived descent' : flight.kind === 'orbit' ? 'Archived orbit' : 'Archived flyby' },
         { ...range('Range from ' + center + (missionFromEarth ? '' : ' center'), distance * EARTH_RADIUS_KM), switchable: true },
       ] }
     }
@@ -225,6 +227,16 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
           gravity(marsMoonGravity(moon), 'Surface gravity', 5, 6),
         ] }
       }
+      if (isSaturnMoonId(id)) {
+        const moon = saturnMoonRecord(id)
+        const position = system.saturnMoons[id]
+        return { title: moon.name, metrics: [
+          rangeFrom(position),
+          { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(position)) },
+          diameter(moon.radiusKm!),
+          gravity(jupiterMoonGravity(moon)!, 'Surface gravity', 3),
+        ] }
+      }
       if (isJupiterMoonId(id)) {
         const moon = jupiterMoonRecord(id)
         const position = system.jupiterMoons[id]
@@ -259,19 +271,22 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
   const [lunarFromEarth, setLunarFromEarth] = useBooleanPreference('lunar-range-from-earth')
   const [marsFromEarth, setMarsFromEarth] = useBooleanPreference('mars-range-from-earth')
   const [jupiterFromEarth, setJupiterFromEarth] = useBooleanPreference('jupiter-range-from-earth')
+  const [saturnFromEarth, setSaturnFromEarth] = useBooleanPreference('saturn-range-from-earth')
   const lunar = view.kind === 'lunar-history'
   const mars = view.kind === 'mars-flight'
-  const jupiter = view.kind === 'jupiter-flight'
-  const mission = lunar || mars || jupiter
+  const giantPlanet = view.kind === 'giant-planet-flight'
+  const saturn = giantPlanet && encounterCenter(view.replay.flight.id) !== 'jupiter'
+  const mission = lunar || mars || giantPlanet
   const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo'
   const compactReplay = mission || surfacePhoto || view.kind === 'sky' || view.kind === 'roadster-launch'
-  const missionFromEarth = mars ? marsFromEarth : jupiter ? jupiterFromEarth : lunarFromEarth
+  const missionFromEarth = mars ? marsFromEarth : saturn ? saturnFromEarth : giantPlanet ? jupiterFromEarth : lunarFromEarth
   const { title, metrics } = makeReadout(view, system, fromSun, missionFromEarth)
-  const nextOrigin = mission ? (missionFromEarth ? (mars ? 'Mars' : jupiter ? 'Jupiter' : 'Moon') : 'Earth') : (fromSun ? 'Earth' : 'Sun')
+  const nextOrigin = mission ? (missionFromEarth ? (mars ? 'Mars' : view.kind === 'giant-planet-flight' ? encounterCenterName(view.replay.flight.id) : 'Moon') : 'Earth') : (fromSun ? 'Earth' : 'Sun')
   const switchLabel = 'Switch to range from ' + nextOrigin
   const toggleOrigin = () => {
     if (mars) setMarsFromEarth(value => !value)
-    else if (jupiter) setJupiterFromEarth(value => !value)
+    else if (saturn) setSaturnFromEarth(value => !value)
+    else if (giantPlanet) setJupiterFromEarth(value => !value)
     else if (lunar) setLunarFromEarth(value => !value)
     else setFromSun(value => !value)
   }
