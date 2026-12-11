@@ -3,13 +3,32 @@ import MissionImage from './MissionImage'
 import closeups from './planet-closeups.json'
 import type { PlanetId } from '../scene/bodies/planets'
 
-export type Closeup = typeof closeups.earth[number]
+export type Closeup = {
+  id: string
+  title: string
+  mission: string
+  alt: string
+  caption: string
+  credit: string
+  source: string
+  capture?: { date: string; instrument: string; region: string; detail?: string }
+}
 export const closeupDirectory = import.meta.env.BASE_URL + 'planet-gallery/'
 
 export function CloseupViewer({ photo, onClose }: { photo: Closeup; onClose: () => void }) {
+  const capture = photo.capture
   return (
     <MissionImage src={closeupDirectory + photo.id + '.webp'} alt={photo.alt} title={photo.title} onClose={onClose}
-      caption={<>{photo.caption} <span>{photo.credit}</span> <a href={photo.source}>Official image source</a></>} />
+      caption={<>
+        <p>{photo.caption}</p>
+        {capture && <dl className="closeup-capture-details">
+          <div><dt>Captured</dt><dd><time dateTime={capture.date}>{capture.date}</time></dd></div>
+          <div><dt>Platform and instrument</dt><dd>{photo.mission} / {capture.instrument}</dd></div>
+          <div><dt>Region</dt><dd>{capture.region}</dd></div>
+          {capture.detail && <div><dt>Observation detail</dt><dd>{capture.detail}</dd></div>}
+        </dl>}
+        <span>{photo.credit} </span><a href={photo.source}>Official image source</a>
+      </>} />
   )
 }
 
@@ -19,20 +38,20 @@ export default function PlanetCloseups({ body, initialPhotoId }: { body: PlanetI
   )
 
   const [visible, setVisible] = useState(6)
-  const photos = closeups[body]
+  const photos: Closeup[] = closeups[body]
 
   return <>
-    <h2 className="mission-subheading">Planet close-ups</h2>
+    <h2 className="mission-subheading">{body === "earth" ? "Earth close-ups and crew photos" : "Planet close-ups"}</h2>
     <div className="featured-list">
       {photos.slice(0, visible).map(photo => (
         <button key={photo.id} type="button" className="featured" aria-haspopup="dialog" onClick={() => setSelected(photo)}>
           <img src={closeupDirectory + photo.id + '-thumb.webp'} alt="" loading="lazy" />
-          <span><strong>{photo.title}</strong><small>{photo.mission}</small></span>
+          <span><strong>{photo.title}</strong><small>{photo.mission}{photo.capture && <> &middot; <time dateTime={photo.capture.date}>{photo.capture.date}</time></>}</small></span>
         </button>
       ))}
     </div>
     {visible < photos.length && (
-      <button type="button" className="quiet gallery-more" onClick={() => setVisible(count => count + 6)}>Load More</button>
+      <button type="button" className="quiet gallery-more" aria-label={body === "earth" ? "Load more Earth close-ups" : undefined} onClick={() => setVisible(count => count + 6)}>Load More</button>
     )}
     {selected && <CloseupViewer photo={selected} onClose={() => setSelected(null)} />}
   </>

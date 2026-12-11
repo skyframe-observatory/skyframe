@@ -1,5 +1,6 @@
 import { marsTrackPosition } from '../missions/mars/marsTracks'
 import type { MarsReplay } from '../missions/mars/marsTracks'
+import { earthLaunchPhase, earthLaunchPosition } from '../scene/bodies/earthLaunchPath'
 import useBooleanPreference from '../hooks/useBooleanPreference'
 import type { Vector3 } from 'three'
 import type { EarthPhoto, MoonPhoto } from '../missions/BodyMission'
@@ -25,6 +26,8 @@ type CurrentView =
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'system' }
+  | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
+  | { kind: 'roadster-launch'; progress: number }
   | { kind: 'mars-flight'; replay: MarsReplay }
   | { kind: 'lunar-history'; history: LunarHistory }
 
@@ -125,6 +128,17 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         { ...range(craft + ' range from ' + origin, distance * EARTH_RADIUS_KM), switchable: true },
       ] }
     }
+    case 'roadster-launch':
+      return { title: 'Falcon Heavy', metrics: [
+        { label: 'Flight phase', value: earthLaunchPhase(view.progress) },
+        { label: 'Illustrated altitude', value: distanceUnits(Math.max(0, earthLaunchPosition(view.progress).length() - 1) * EARTH_RADIUS_KM) },
+      ] }
+    case 'roadster':
+      return { title: view.label, metrics: [
+        { label: 'Trajectory', value: view.position ? 'JPL Horizons prediction' : 'Outside sample coverage' },
+        ...(view.position ? [rangeFrom(view.position)] : []),
+        ...(view.distance !== null ? [{ label: 'Distance traveled', value: distanceUnits(view.distance) }] : []),
+      ] }
     case 'system':
       return { title: 'Solar system', metrics: [{ label: 'Planets', value: '8' }] }
     case 'sky':
@@ -204,7 +218,8 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
   const lunar = view.kind === 'lunar-history'
   const mars = view.kind === 'mars-flight'
   const mission = lunar || mars
-  const compactReplay = mission || view.kind === 'sky'
+  const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo'
+  const compactReplay = mission || surfacePhoto || view.kind === 'sky' || view.kind === 'roadster-launch'
   const missionFromEarth = mars ? marsFromEarth : lunarFromEarth
   const { title, metrics } = makeReadout(view, system, fromSun, missionFromEarth)
   const nextOrigin = mission ? (missionFromEarth ? (mars ? 'Mars' : 'Moon') : 'Earth') : (fromSun ? 'Earth' : 'Sun')
@@ -215,11 +230,11 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
     else setFromSun(value => !value)
   }
   return (
-    <div className={'view-readout' + (compactReplay ? ' view-readout--replay' : '')} role="group" aria-label="Current view information">
+    <div className={'view-readout' + (compactReplay ? ' view-readout--replay' : '') + (surfacePhoto ? ' view-readout--surface-photo' : '')} role="group" aria-label="Current view information">
       {!compactReplay && <strong>{title}</strong>}
-      <dl>{metrics.map(({ label, value, detail, switchable }) => (
+      <dl>{metrics.map(({ label, value, detail, switchable }, index) => (
         <div key={switchable ? 'range' : label} className={compactReplay && switchable ? 'replay-range' : undefined}>
-          {compactReplay && !switchable && <strong title={title}>{title}</strong>}
+          {compactReplay && index === 0 && <strong title={title}>{title}</strong>}
           <dt className={mission && !switchable ? 'replay-phase-label' : undefined}>{switchable ? (
             <button type="button" className="range-origin" title={switchLabel}
               aria-label={label + '. ' + switchLabel} onClick={toggleOrigin}>

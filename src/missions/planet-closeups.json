@@ -257,6 +257,136 @@
   ],
   "earth": [
     {
+      "id": "earth-shivelyuch",
+      "title": "Clouds around Shivelyuch",
+      "mission": "Landsat 9",
+      "alt": "Clouds surround snow-covered slopes below the volcano summit.",
+      "caption": "The volcano rises high enough that its summit remains visible above the cloud bank.",
+      "credit": "NASA Earth Observatory / Lauren Dauphin / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/shivelyuch-socked-in/",
+      "capture": {
+        "date": "2026-11-08",
+        "instrument": "OLI-2",
+        "region": "Kamchatka Peninsula, Russia",
+        "detail": "Summit elevation: 3,283 m"
+      }
+    },
+    {
+      "id": "earth-a81",
+      "title": "Iceberg A-81 near South Georgia",
+      "mission": "Terra",
+      "alt": "An iceberg drifts just offshore of South Georgia.",
+      "caption": "A-81 slowed near the edge of the island's shallow underwater shelf.",
+      "credit": "NASA Earth Observatory / Michala Garrison",
+      "source": "https://science.nasa.gov/earth/earth-observatory/a-81-reaches-south-georgia/",
+      "capture": {
+        "date": "2026-10-20",
+        "instrument": "MODIS",
+        "region": "South Georgia, South Atlantic"
+      }
+    },
+    {
+      "id": "earth-atacama-snow",
+      "title": "Snow on the Chajnantor Plateau",
+      "mission": "Landsat 9",
+      "alt": "Bright snow blankets a plateau ringed with volcanic peaks.",
+      "caption": "The snow covers the high desert around the ALMA telescope array in northern Chile.",
+      "credit": "NASA Earth Observatory / Lauren Dauphin / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/rare-widespread-snow-in-the-atacama-desert/",
+      "capture": {
+        "date": "2026-08-14",
+        "instrument": "OLI-2",
+        "region": "Atacama Desert, Chile"
+      }
+    },
+    {
+      "id": "earth-svalbard",
+      "title": "Svalbard from Landsat 9",
+      "mission": "Landsat 9",
+      "alt": "Steep mountains and glaciers line the fjords of Svalbard.",
+      "caption": "The Ny-Alesund observatory sits on the west coast of Spitsbergen and uses laser ranging to measure satellite orbits.",
+      "credit": "NASA Earth Observatory / Lauren Dauphin / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/laser-focus-at-the-top-of-the-world/",
+      "capture": {
+        "date": "2026-07-30",
+        "instrument": "OLI-2",
+        "region": "Spitsbergen, Svalbard"
+      }
+    },
+    {
+      "id": "earth-dukono",
+      "title": "Ash plume from Mount Dukono",
+      "mission": "Landsat 9",
+      "alt": "A pale volcanic plume streams from the volcano over Halmahera.",
+      "caption": "The satellite captured an ash-rich plume from one of Indonesia's active volcanoes.",
+      "credit": "NASA Earth Observatory / Lauren Dauphin / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/ever-restless-mount-dukono-erupts/",
+      "capture": {
+        "date": "2026-05-13",
+        "instrument": "OLI-2",
+        "region": "Halmahera, Indonesia"
+      }
+    },
+    {
+      "id": "earth-artemis-earthrise",
+      "title": "Earthrise from Artemis II",
+      "mission": "Artemis II",
+      "alt": "A crescent Earth hangs just above the lunar horizon.",
+      "caption": "Orion's crew photographed Earth reappearing above the Moon during the lunar flyby. NASA rotated the published image for viewing.",
+      "credit": "NASA / Artemis II crew",
+      "source": "https://images.nasa.gov/details/art002e009280b",
+      "capture": {
+        "date": "2026-04-06",
+        "instrument": "Crew camera",
+        "region": "Above the lunar far side",
+        "detail": "400 mm focal length"
+      }
+    },
+    {
+      "id": "earth-artemis-moonlit",
+      "title": "Moonlit Earth from Orion",
+      "mission": "Artemis II",
+      "alt": "The dark Earth is faintly lit, with city lights and a bright sliver around the limb.",
+      "caption": "The Artemis II crew photographed Earth after Orion's burn toward the Moon. Moonlight made some of the night-side surface visible.",
+      "credit": "NASA / Artemis II crew",
+      "source": "https://science.nasa.gov/earth/earth-observatory/a-moonlit-earth-as-seen-from-artemis-ii/",
+      "capture": {
+        "date": "2026-04-02",
+        "instrument": "Crew camera",
+        "region": "Orion after translunar injection",
+        "detail": "ISO 51,200"
+      }
+    },
+    {
+      "id": "earth-harmattan",
+      "title": "Harmattan dust over the Atlantic",
+      "mission": "NOAA-21",
+      "alt": "Dust sweeps southwest across northwestern Africa and out over the Atlantic.",
+      "caption": "NOAA-21 captured the dust plume in the afternoon, about four hours after a Terra satellite observation showed it farther inland.",
+      "credit": "NASA Earth Observatory / Lauren Dauphin",
+      "source": "https://science.nasa.gov/earth/earth-observatory/march-of-the-harmattan/",
+      "capture": {
+        "date": "2026-03-30",
+        "instrument": "VIIRS",
+        "region": "Northwestern Africa and eastern Atlantic",
+        "detail": "About 14:00 UTC"
+      }
+    },
+    {
+      "id": "earth-greenland-melt",
+      "title": "Late-summer melt on Greenland",
+      "mission": "Landsat 9",
+      "alt": "Dark ice and meltwater mark part of the Greenland Ice Sheet.",
+      "caption": "The late-August observation shows exposed ice before fresh snowfall brightened the surface in September.",
+      "credit": "NASA Earth Observatory / Wanmei Liang / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/greenland-ice-sheet-gets-a-refresh-154793/",
+      "capture": {
+        "date": "2025-08-21",
+        "instrument": "OLI-2",
+        "region": "Greenland Ice Sheet"
+      }
+    },
+    {
       "id": "earth-richat",
       "title": "Eye of the Sahara",
       "mission": "Landsat 8 and 9",

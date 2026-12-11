@@ -42,6 +42,10 @@ import { isPlanetId, planetIds, planetOrder, planets } from "./scene/bodies/plan
 import type { PlanetId } from "./scene/bodies/planets";
 import type { PlanetMarkers } from "./scene/bodies/PlanetBodies";
 import ObjectPopover from "./ui/ObjectPopover";
+import { roadsterColor, roadsterDistanceTraveled, roadsterName, roadsterOffset } from "./scene/bodies/roadsterTrajectory";
+import RoadsterMission from "./scene/bodies/RoadsterMission";
+import { earthLaunchDuration, earthLaunchPhase, earthLaunchTime } from "./scene/bodies/earthLaunchPath";
+import type { EarthLaunchReplay } from "./scene/bodies/earthLaunchPath";
 import { imageCenter, skyCoordinates } from "./scene/skyGeometry";
 import { solarSystemAt } from "./scene/bodies/solarSystem";
 import ViewReadout from "./ui/ViewReadout";
@@ -49,6 +53,7 @@ import SceneClock from "./ui/SceneClock";
 import MissionImage from "./missions/MissionImage";
 import { replayHash, resolveReplayLink } from "./missions/replayLinks";
 import ShareReplay from "./ui/ShareReplay";
+import UpcomingPanel from "./ui/UpcomingPanel";
 import useBooleanPreference from "./hooks/useBooleanPreference";
 import type { SearchTarget } from "./ui/SceneSearch";
 import PlaybackIcon from "./ui/PlaybackIcon";
@@ -81,6 +86,9 @@ type CameraPreset =
   | "inspect-moon"
   | "inspect-sun"
   | "system"
+  | "inspect-roadster"
+  | "roadster-orbit"
+  | "roadster-earth-launch"
   | `planet-${PlanetId | MarsMoonId}`;
 
 const nearBodyPresets = {
@@ -107,6 +115,7 @@ const overviewViews = [
   { id: "solar", label: "Earth & Sun" },
   { id: "moon", label: "Earth & Moon" },
   { id: "wide", label: "Roman orbit" },
+  { id: "roadster-orbit", label: "Roadster orbit" },
 ] as const;
 
 class ViewBoundary extends Component<
@@ -209,6 +218,23 @@ function App() {
     }, 40);
     return () => window.clearInterval(timer);
   }, [playing, lunarSpeed, playbackKind]);
+  const [earthLaunch, setEarthLaunch] = useState<EarthLaunchReplay | null>(null);
+  const [earthLaunchPlaying, setEarthLaunchPlaying] = useState(false);
+  useEffect(() => {
+    if (!earthLaunchPlaying) return;
+    let previous = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const step = Math.min(now - previous, 100) / earthLaunchDuration;
+      previous = now;
+      setEarthLaunch(replay => replay && { ...replay, progress: Math.min(1, replay.progress + step) });
+    }, 33);
+    return () => window.clearInterval(timer);
+  }, [earthLaunchPlaying]);
+  useEffect(() => {
+    if (earthLaunch?.progress === 1) setEarthLaunchPlaying(false);
+  }, [earthLaunch?.progress]);
+
   const [time, setTime] = useState(() => new Date());
   const [preset, setPreset] = useState<CameraPreset>("earth");
   const [command, setCommand] = useState<CameraCommand | null>(null);
@@ -234,8 +260,10 @@ function App() {
   const [selectedTelescope, setSelectedTelescope] = useState<TelescopeId>("roman");
   const [observation, setObservation] = useState<Observation>(observations[0]);
   const [showRomanPath, setShowRomanPath] = useState(true);
+  const [showRoadsterPath, setShowRoadsterPath] = useState(false);
   const [showNaturalPaths, setShowNaturalPaths] = useState(false);
   const romanMarker = useRef<HTMLDivElement>(null);
+  const roadsterMarker = useRef<HTMLDivElement>(null);
   const hubbleMarker = useRef<HTMLDivElement>(null);
   const webbMarker = useRef<HTMLDivElement>(null);
   const issMarker = useRef<HTMLDivElement>(null);
@@ -259,6 +287,12 @@ function App() {
   const overviewAnchor = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const missionsToggle = useRef<HTMLButtonElement>(null);
+  const upcomingToggle = useRef<HTMLButtonElement>(null);
+  const [upcomingOpen, setUpcomingOpen] = useState(false);
+  const showMissions = () => {
+    setUpcomingOpen(false);
+    setMissionsOpen(true);
+  };
   const technical = useRef<HTMLDetailsElement>(null);
   const focusNext = useRef(false);
   const earthReplay = stage === "epic-flight" || stage === "epic";
@@ -299,13 +333,17 @@ function App() {
         : originVisit.start;
   const replayDate = useMemo(() => new Date(replayStamp), [replayStamp]);
   const missionEpoch = lunarHistory ? historyEpoch(lunarHistory)
-    : marsFlight ? trackFor(marsFlight.flight.id).start + marsFlight.elapsed : null;
+    : marsFlight ? trackFor(marsFlight.flight.id).start + marsFlight.elapsed
+    : earthLaunch ? earthLaunchTime(earthLaunch.progress) : null;
   const missionDate = useMemo(
     () => (missionEpoch === null ? null : new Date(missionEpoch)),
     [missionEpoch],
   );
   const sceneDate = missionDate ?? (replay ? replayDate : time);
   const bodies = useMemo(() => solarSystemAt(sceneDate), [sceneDate]);
+  const roadsterPosition = useMemo(() => roadsterOffset(sceneDate.getTime())?.add(bodies.sun) ?? null, [sceneDate, bodies.sun]);
+  const roadsterView = preset === "inspect-roadster" || preset === "roadster-orbit" || earthLaunch !== null;
+  const roadsterDistance = roadsterView ? roadsterDistanceTraveled(sceneDate.getTime()) : null;
   const currentPosition = useMemo(
     () => (replay ? null : currentRomanPosition(time.getTime())),
     [replay, time],
@@ -340,6 +378,7 @@ function App() {
   const marsActive = !replay && !lunarHistory && (viewedId === "mars" || isMarsMoonId(viewedId));
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
   const bodyView =
+    (roadsterView ? roadsterName : undefined) ??
     (preset === "planet-mars" ? marsOverlay?.name : undefined) ?? viewedPlanet?.name ?? (isMarsMoonId(viewedId) ? marsMoons[viewedId].name : undefined) ??
     (preset === "inspect-moon"
       ? "Moon"
@@ -371,6 +410,8 @@ function App() {
     if (extraTelescope) return {
       kind: "telescope", position: otherTelescopes[extraTelescope], telescope: extraTelescope, label: telescopes[extraTelescope].name,
     } as const;
+    if (earthLaunch) return { kind: "roadster-launch", progress: earthLaunch.progress } as const;
+    if (roadsterView) return { kind: "roadster", position: roadsterPosition, distance: roadsterDistance, label: roadsterName } as const;
     if (preset === "system") return { kind: "system" } as const;
     if (preset === "wide" || preset === "inspect-roman") {
       return {
@@ -419,6 +460,8 @@ function App() {
 
   const changeStage = (next: Stage) => {
     searchFlight.current?.abort();
+    setEarthLaunch(null);
+    setEarthLaunchPlaying(false);
     setMarsFlight(null);
     setMarsPlaying(false);
     setLunarPlaying(false);
@@ -444,7 +487,7 @@ function App() {
       if (missionsOpen) heading.current?.focus({ preventScroll: Boolean(searchedPhoto) });
       focusNext.current = false;
     }
-  }, [stage, bodyMission, missionsOpen, searchedPhoto]);
+  }, [stage, bodyMission, missionsOpen, searchedPhoto, roadsterView]);
 
   useEffect(() => {
     if (missionsOpen) return;
@@ -473,6 +516,8 @@ function App() {
 
   const choosePreset = (requested: CameraPreset, closest = false) => {
     searchFlight.current?.abort();
+    setEarthLaunch(null);
+    setEarthLaunchPlaying(false);
     if (replay) {
       if (requested === "earth") changeStage("earth");
       return;
@@ -503,7 +548,7 @@ function App() {
       setPreset("earth");
       setCommand({ action: "reset" });
     }
-    setMissionsOpen(true);
+    showMissions();
     focusNext.current = true;
     if (body === bodyMission && stage === "earth") heading.current?.focus({ preventScroll: true });
     setBodyMission(body);
@@ -554,13 +599,28 @@ function App() {
   };
 
   const selectTelescopeMission = (id: TelescopeId, wide = false) => {
-    setMissionsOpen(true);
+    showMissions();
     setSelectedTelescope(id);
     changeStage("telescope");
     const next = wide || (id === "roman" && !telescopePositions[id]) ? "wide"
       : telescopePositions[id] ? `inspect-${id}` as const : "earth";
     setPreset(next);
     setCommand({ action: next === "earth" ? "reset" : next });
+  };
+
+  const selectRoadster = (mode: "inspect-roadster" | "roadster-orbit" | "roadster-earth-launch" = "inspect-roadster") => {
+    changeStage("earth");
+    setBodyMission(null);
+    setSearchedPhoto(null);
+    setSelectedLunarMission(null);
+    showMissions();
+    setPreset(mode);
+    setCommand({ action: mode });
+    if (mode === "roadster-orbit") setShowRoadsterPath(true);
+    if (mode === "roadster-earth-launch") {
+      setEarthLaunch({ progress: 0, follow: true });
+      setEarthLaunchPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
   };
 
   const openCurrentViewMission = () => {
@@ -582,7 +642,7 @@ function App() {
       return;
     }
     focusNext.current = true;
-    setMissionsOpen(true);
+    showMissions();
     if (viewFocus.kind === "telescope") {
       setSelectedTelescope(viewFocus.telescope);
       setStage("telescope");
@@ -622,7 +682,7 @@ function App() {
   const openLinkedReplay = useEffectEvent((hashChanged: boolean) => {
     const { replay: linked, message } = resolveReplayLink(window.location.hash);
     if (linked) {
-      setMissionsOpen(true);
+      showMissions();
       if (linked.kind === "observation") startReplay(linked.observation, linked.visitIndex, true);
       else if (linked.kind === "moon") startMoonPhoto(linked.photo, true);
       else startEarthPhoto(linked.photo, true);
@@ -650,9 +710,10 @@ function App() {
   }, [shareHash]);
 
   const openSearchResult = (target: SearchTarget) => {
-    setMissionsOpen(true);
+    showMissions();
     switch (target.kind) {
       case "body": selectMission(target.body); break;
+      case "roadster": selectRoadster(); break;
       case "telescope": selectTelescopeMission(target.telescope); break;
       case "observation": startReplay(target.observation); break;
       case "earth-photo": startEarthPhoto(target.photo); break;
@@ -661,6 +722,10 @@ function App() {
       case "closeup":
         selectMission(target.kind === "sun-photo" ? "sun" : target.body);
         setSearchedPhoto({ id: target.photoId, selection: ++searchSelection.current });
+        break;
+      case "mission-milestone":
+        selectMission(target.body);
+        setSearchedPhoto({ id: target.missionId, selection: ++searchSelection.current });
         break;
       case "inner-planet-mission": {
         const { body, missionId } = target;
@@ -753,7 +818,7 @@ function App() {
         caption="NASA/JSC Crew Earth Observations"
         onClose={() => setIssImageOpen(false)}
       />}
-      <header className={marsFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory ? "topbar topbar-replay" : "topbar"}>
+      <header className={marsFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory || earthLaunch ? "topbar topbar-replay" : "topbar"}>
         <span className="brand">
           <button type="button" className="brand-mark" aria-label="Animate the SkyFrame logo" onClick={event => {
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -774,13 +839,36 @@ function App() {
           onSearch={openSearchResult}
           onNow={() => selectMission("earth")}
           date={sceneDate}
-          replay={replay || lunarHistory !== null || marsFlight !== null}
+          replay={replay || lunarHistory !== null || marsFlight !== null || earthLaunch !== null}
           reference={
             lunarHistory
               ? lunarHistory.kind !== "track"
               : replay && !surfaceReplay && !activeVisit
           }
         />
+        {earthLaunch && (
+          <div className="lunar-transport" role="group" aria-label="Earth liftoff replay">
+            <button type="button" className="quiet playback-square" title="Restart liftoff" aria-label="Restart liftoff"
+              onClick={() => selectRoadster("roadster-earth-launch")}><PlaybackIcon kind="back" /></button>
+            <button type="button" className="quiet playback-square" aria-label={earthLaunchPlaying ? "Pause liftoff" : "Play liftoff"}
+              onClick={() => {
+                if (earthLaunch.progress === 1) setEarthLaunch({ progress: 0, follow: true });
+                setEarthLaunchPlaying(!earthLaunchPlaying);
+              }}><PlaybackIcon kind={earthLaunchPlaying ? "pause" : "play"} /></button>
+            <button type="button" className="quiet" onClick={() => {
+              setEarthLaunch({ ...earthLaunch, follow: !earthLaunch.follow });
+              setCommand({ action: "roadster-earth-launch" });
+            }}>{earthLaunch.follow ? "Fit path" : "Follow rocket"}</button>
+            <label className="replay-scrubber">
+              <input type="range" min="0" max="1000" step="1" value={Math.round(earthLaunch.progress * 1000)}
+                aria-label="Liftoff replay position" aria-valuetext={earthLaunchPhase(earthLaunch.progress)}
+                onChange={event => {
+                  setEarthLaunchPlaying(false);
+                  setEarthLaunch({ ...earthLaunch, progress: Number(event.currentTarget.value) / 1000 });
+                }} />
+            </label>
+          </div>
+        )}
         {marsFlight && (
           <MarsFlightControls replay={marsFlight} playing={marsFlightPlaying} speed={marsSpeed}
             onPlay={() => {
@@ -847,7 +935,7 @@ function App() {
             {showIssCaptureLocation ? "Return to frame" : "Show capture location"}
           </button>
         )}
-        {replay && !surfaceReplay && (
+        {replay && !(earthReplay && earthPhoto?.iss) && (
           <button type="button" className="quiet replay-frame" disabled={!viewAvailable || slewing}
             onClick={() => {
               setVisitsPlaying(false);
@@ -858,7 +946,7 @@ function App() {
           </button>
         )}
         {shareHash && !slewing && <ShareReplay hash={shareHash} />}
-        {(replay || lunarHistory || marsFlight) && (
+        {(replay || lunarHistory || marsFlight || earthLaunch) && (
           <button
             className="quiet replay-return"
             onClick={() => {
@@ -879,12 +967,13 @@ function App() {
         onKeyDown={(event) => {
           if (
             event.key === "Escape" &&
-            missionsOpen &&
+            (missionsOpen || upcomingOpen) &&
             !event.defaultPrevented
           ) {
             event.preventDefault();
             setMissionsOpen(false);
-            missionsToggle.current?.focus();
+            setUpcomingOpen(false);
+            (upcomingOpen ? upcomingToggle : missionsToggle).current?.focus();
           }
         }}
       >
@@ -937,6 +1026,11 @@ function App() {
               showRomanPath={showRomanPath}
               showNaturalPaths={showNaturalPaths}
               romanMarker={romanMarker}
+              roadsterPosition={roadsterPosition}
+              roadsterMarker={roadsterMarker}
+              showRoadsterPath={showRoadsterPath}
+              inspectRoadster={preset === "inspect-roadster"}
+              earthLaunch={earthLaunch}
               bodyMarkers={{
                 earth: earthMarker,
                 moon: moonMarker,
@@ -1007,6 +1101,8 @@ function App() {
                   kind={id === "iss" ? "Space station" : "Telescope"} color={sceneColors[id]} locator
                   onView={() => selectTelescopeMission(id)} onMission={() => selectTelescopeMission(id)} />
               ))}
+              <ObjectPopover anchor={roadsterMarker} name={roadsterName} kind="Sun-orbiting spacecraft"
+                color={roadsterColor} locator onView={() => selectRoadster()} onMission={() => selectRoadster()} />
               {inspected !== "earth" && (
                 <ObjectPopover
                   anchor={earthMarker}
@@ -1100,6 +1196,7 @@ function App() {
                           ? observationTelescope.name + " viewpoint / ICRS"
                           : trackRoman
                             ? "Roman telescope"
+                            : earthLaunch ? "Falcon Heavy / Earth liftoff"
                             : extraTelescope ? telescopes[extraTelescope].name + " telescope"
                             : isMarsMoonId(viewedId)
                               ? marsMoons[viewedId].name + " (Mars moon)"
@@ -1108,6 +1205,7 @@ function App() {
                                 " (" +
                                 viewedPlanet.kind.toLowerCase() +
                                 ")"
+                              : roadsterView ? roadsterName
                               : preset === "system"
                                 ? "Solar system"
                                 : bodyView === "Moon"
@@ -1227,6 +1325,10 @@ function App() {
                     {showRomanPath && <div className="orbit-legend" aria-label="Telescope path colors">
                       {telescopeIds.map(id => <span key={id} style={{ color: sceneColors[id] }}>{telescopes[id].name}</span>)}
                     </div>}
+                    <label style={{ color: roadsterColor }}>
+                      <input type="checkbox" checked={showRoadsterPath} disabled={!viewAvailable}
+                        onChange={event => setShowRoadsterPath(event.currentTarget.checked)} /> Roadster path
+                    </label>
                     <label style={{ color: sceneColors.earth }}>
                       <input
                         type="checkbox"
@@ -1366,6 +1468,10 @@ function App() {
                           (item) => item.id === event.currentTarget.value,
                         );
                         if (!view) return;
+                        if (view.id === "roadster-orbit") {
+                          selectRoadster(view.id);
+                          return;
+                        }
                         setSelectedLunarMission(null);
                         if (view.id === "wide") {
                           selectTelescopeMission("roman", true);
@@ -1402,19 +1508,36 @@ function App() {
             </div>
           </div>
         </section>
-        <button
-          ref={missionsToggle}
-          className="quiet missions-toggle"
-          type="button"
-          aria-controls="missions-drawer"
-          aria-expanded={missionsOpen}
-          onClick={() => setMissionsOpen((open) => !open)}
-        >
-          <span className="missions-icon" aria-hidden="true">
-            <span />
-          </span>
-          Missions
-        </button>
+        <div className="drawer-toggles">
+          <button
+            ref={missionsToggle}
+            className="quiet missions-toggle"
+            type="button"
+            aria-controls="missions-drawer"
+            aria-expanded={missionsOpen}
+            onClick={() => missionsOpen ? setMissionsOpen(false) : showMissions()}
+          >
+            <span className="missions-icon" aria-hidden="true">
+              <span />
+            </span>
+            Missions
+          </button>
+          <button
+            ref={upcomingToggle}
+            className="quiet missions-toggle"
+            type="button"
+            aria-controls="upcoming-drawer"
+            aria-expanded={upcomingOpen}
+            onClick={() => {
+              setMissionsOpen(false);
+              setUpcomingOpen(open => !open);
+            }}
+          >
+            <span className="missions-icon" aria-hidden="true"><span /></span>
+            Upcoming
+          </button>
+        </div>
+        {upcomingOpen && <UpcomingPanel />}
         <aside
           ref={missionsDrawer}
           id="missions-drawer"
@@ -1451,6 +1574,15 @@ function App() {
                 </h1>
                 <EpicPhoto photo={earthPhoto} />
               </>
+            ) : stage === "earth" && roadsterView ? (
+              <RoadsterMission heading={heading} available={viewAvailable && Boolean(roadsterPosition || earthLaunch)} distance={roadsterDistance}
+                earthLaunch={earthLaunch} launchAvailable={viewAvailable} onEarthLaunch={() => selectRoadster("roadster-earth-launch")}
+                onBackToEarth={() => selectMission("earth")}
+                onBackToMissions={() => {
+                  choosePreset("earth");
+                  openBodyMission(null);
+                }}
+                onInspect={() => selectRoadster()} onOrbit={() => selectRoadster("roadster-orbit")} />
             ) : stage === "earth" && bodyMission ? (
               <BodyMission
                 key={searchedPhoto ? bodyMission + "-" + searchedPhoto.selection : bodyMission}
@@ -1488,6 +1620,13 @@ function App() {
                       <span><strong>{telescopes[id].name}</strong><small>{telescopes[id].fullName}</small></span>
                     </button>
                   ))}
+                </details>
+                <details open className="mission-menu">
+                  <summary>Spacecraft</summary>
+                  <button type="button" className="mission" style={{ color: roadsterColor }} onClick={() => selectRoadster()}>
+                    <span className="mission-dot" aria-hidden="true" />
+                    <span><strong>{roadsterName}</strong><small>Starman / Falcon Heavy</small></span>
+                  </button>
                 </details>
                 <details open className="mission-menu">
                   <summary>Planets &amp; Pluto</summary>

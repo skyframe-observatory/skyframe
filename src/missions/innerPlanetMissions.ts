@@ -1,7 +1,7 @@
 export const innerPlanetIds = ['mercury', 'venus'] as const
 export type InnerPlanetId = typeof innerPlanetIds[number]
 
-const groups = ['Surface and atmosphere', 'Orbit and flyby', 'Mission attempts', 'Upcoming'] as const
+const groups = ['Surface and atmosphere', 'Orbit and flyby', 'Mission attempts'] as const
 export const innerMissionGroups = groups
 type Group = typeof groups[number]
 
@@ -108,9 +108,6 @@ const venus: Mission[] = [
     ['sputnik-7', 'Sputnik 7', 1961, 'An attempted Venus impact mission that did not leave Earth orbit.'],
   ] as const).map(([id, name, year, description]) =>
     venusMission(id, name, year, 'Mission attempts', id === 'mariner-1' ? 'NASA' : id === 'unitec-1' ? 'Japan' : 'USSR', description, venusChronology)),
-  { id: 'davinci', name: 'DAVINCI', year: null, group: 'Upcoming', agency: 'NASA', description: 'A planned mission to sample the atmosphere during descent and image terrain below the clouds.', source: nasa + 'davinci/' },
-  { id: 'veritas', name: 'VERITAS', year: null, group: 'Upcoming', agency: 'NASA', description: 'A planned orbiter to map Venus with radar and study its geology and surface composition.', source: nasa + 'veritas/' },
-  { id: 'envision', name: 'EnVision', year: null, group: 'Upcoming', agency: 'ESA / NASA', description: 'A planned orbiter to study how the interior, surface, and atmosphere evolved together.', source: 'https://www.esa.int/Science_Exploration/Space_Science/Envision' },
 ]
 
 export const innerPlanetMissions: Record<InnerPlanetId, Mission[]> = { mercury, venus }

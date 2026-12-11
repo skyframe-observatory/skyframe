@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { bodyName } from '../missions/BodyMission'
+import { roadsterName } from '../scene/bodies/roadsterTrajectory'
 import type { BodyId, EarthPhoto, MoonPhoto } from '../missions/BodyMission'
 import { apolloMissions, artemisMissions } from '../missions/lunar/lunarMissions'
 import type { LunarMission } from '../missions/lunar/lunarMissions'
@@ -13,12 +14,14 @@ import { planetIds } from '../scene/bodies/planets'
 import type { PlanetId } from '../scene/bodies/planets'
 import { innerMissionKey, innerPlanetIds, innerPlanetMissions } from '../missions/innerPlanetMissions'
 import type { InnerPlanetId } from '../missions/innerPlanetMissions'
+import { missionMilestoneGroups, missionMilestoneKey } from '../missions/MissionMilestoneCatalog'
 import closeups from '../missions/planet-closeups.json'
 import photos from '../missions/solar-photos.json'
 import moonGallery from '../missions/moon-selected-photos.json'
 
 export type SearchTarget =
   | { kind: 'body'; body: BodyId }
+  | { kind: 'roadster' }
   | { kind: 'telescope'; telescope: TelescopeId }
   | { kind: 'observation'; observation: Observation }
   | { kind: 'moon-photo'; photo: MoonPhoto }
@@ -28,13 +31,23 @@ export type SearchTarget =
   | { kind: 'mars-mission'; mission: MarsMission; photo?: MarsPicture }
   | { kind: 'lunar-mission'; mission: LunarMission }
   | { kind: 'inner-planet-mission'; body: InnerPlanetId; missionId: string }
+  | { kind: 'mission-milestone'; body: BodyId; missionId: string }
 
 type Result = { id: string; title: string; context: string; keywords?: string; target: SearchTarget }
 
 const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds]
 const galleryBodies = ['earth', ...planetIds] as const
 const results: Result[] = [
+  { id: 'roadster', title: roadsterName, context: 'Falcon Heavy demonstration flight', keywords: 'Starman SpaceX Elon Musk 2018', target: { kind: 'roadster' } },
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
+  ...bodies.flatMap(body => missionMilestoneGroups(body).flatMap(group => group.entries.map(mission => {
+    const id = missionMilestoneKey(body, group.key, mission.id)
+    return {
+      id, title: mission.name, context: bodyName(body) + ' / ' + group.title,
+      keywords: mission.agency + ' ' + mission.milestone + ' ' + mission.description,
+      target: { kind: 'mission-milestone' as const, body, missionId: id },
+    }
+  }))),
   ...innerPlanetIds.flatMap(body => innerPlanetMissions[body].map(mission => {
     const id = innerMissionKey(body, mission.id)
     return {
@@ -44,7 +57,7 @@ const results: Result[] = [
     }
   })),
   ...marsMissions.flatMap((mission): Result[] => [
-    { id: 'mars-mission-' + mission.name, title: mission.name, context: 'Mars mission', keywords: mission.agency + ' ' + (mission.landing?.name ?? ''), target: { kind: 'mars-mission', mission } },
+    { id: 'mars-mission-' + mission.name, title: mission.name, context: 'Mars mission', keywords: mission.agency + ' ' + mission.description + ' ' + (mission.landing?.name ?? ''), target: { kind: 'mars-mission', mission } },
     ...(mission.pictures ?? []).map(photo => ({
       id: 'mars-photo-' + photo.id, title: photo.title, context: 'Mars / ' + mission.name,
       target: { kind: 'mars-mission' as const, mission, photo },
@@ -69,7 +82,7 @@ const results: Result[] = [
   })),
   ...photos.moon.map(photo => ({ id: photo.file, title: photo.title, context: 'Moon photo replay', keywords: photo.alt, target: { kind: 'moon-photo' as const, photo } })),
   ...issPhotos.map(photo => ({ id: photo.file, title: photo.title, context: 'ISS photo replay', keywords: photo.alt + ' ' + photo.file + ' International Space Station', target: { kind: 'earth-photo' as const, photo } })),
-  ...photos.earth.map(photo => ({ id: photo.file, title: photo.title, context: 'Earth photo replay', keywords: 'DSCOVR EPIC ' + photo.alt, target: { kind: 'earth-photo' as const, photo } })),
+  ...photos.earth.map(photo => ({ id: photo.file, title: photo.title, context: 'Earth photo replay', keywords: 'DSCOVR EPIC ' + photo.alt + ' ' + photo.date + ' ' + photo.epic.archiveId, target: { kind: 'earth-photo' as const, photo } })),
   ...photos.sun.map(photo => ({ id: photo.file, title: photo.title, context: 'Sun photo', keywords: photo.alt + ' ' + photo.wavelength + ' SDO', target: { kind: 'sun-photo' as const, photoId: photo.file } })),
   ...moonGallery.map(photo => ({
     id: photo.id, title: photo.title, context: 'Moon / ' + photo.mission, keywords: photo.caption,

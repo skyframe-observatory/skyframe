@@ -236,10 +236,14 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 .skip { position: absolute; bottom: 4.5rem; left: 50%; transform: translateX(-50%); }
 .frame-note { position: absolute; bottom: 4rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: 90%; padding: 0.35rem 0.55rem; background: #0b1220e8; color: var(--muted); font-size: 0.8rem; pointer-events: none; }
 .canvas-fallback { position: absolute; top: 45%; left: 1.55rem; max-width: 27rem; color: var(--muted); }
-.missions-toggle {
+.drawer-toggles {
   position: absolute;
   z-index: 9;
   inset: 1.15rem auto auto 1.45rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.missions-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -277,6 +281,22 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
   overscroll-behavior: contain;
   padding: 0.4rem 1.45rem 1rem;
 }
+.upcoming-content h2 { margin: 1rem 0 0.4rem; font-size: 0.95rem; }
+.upcoming-content p { color: var(--muted); font-size: 0.82rem; }
+.upcoming-list { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
+.upcoming-list li {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.65rem 0.75rem;
+  background: #111a2c;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.upcoming-list li > a { width: fit-content; font-weight: 650; }
+.upcoming-list small { color: var(--muted); }
+.upcoming-list time, .upcoming-countdown { font-variant-numeric: tabular-nums; }
+.upcoming-countdown { color: #a9e6ca; }
+.upcoming-sources { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; }
 .panel :where(button:not(:disabled)) {
   box-shadow: 0 0 7px #aebaff24, inset 0 0 4px #aebaff12;
 }
@@ -622,6 +642,14 @@ dd { margin: 0; text-align: right; }
 .view-readout--replay .replay-range small { margin-top: 0.1rem; }
 .view-readout--replay .replay-range dt { line-height: 1.2; }
 .view-readout--replay .replay-range dd { line-height: 1.15; }
+.topbar-replay .view-readout--surface-photo { flex-basis: 30rem; }
+.view-readout--surface-photo dl {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  column-gap: 0.75rem;
+}
+.view-readout--surface-photo dl:has(> div:nth-child(3)) {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 1fr);
+}
 .topbar-replay .clock time {
   inline-size: 13ch;
   white-space: nowrap;
@@ -789,6 +817,17 @@ dd { margin: 0; text-align: right; }
 .replay-photo-viewer h2 { margin: 0; font-size: 1rem; }
 .replay-photo-viewer img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: contain; }
 .replay-photo-viewer footer { color: var(--muted); text-align: center; font-size: 0.8rem; }
+.replay-photo-viewer footer p { margin: 0 0 0.35rem; }
+.closeup-capture-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.4rem;
+  max-width: 58rem;
+  margin: 0.45rem auto;
+  text-align: left;
+}
+.closeup-capture-details div { display: block; padding: 0.35rem 0.5rem; border: 1px solid #28364d; }
+.closeup-capture-details dd { text-align: inherit; }
 
 .clock .scene-search-toggle {
   display: inline-grid;
@@ -821,3 +860,40 @@ dd { margin: 0; text-align: right; }
 .replay-event-source { font-size: 0.76rem; justify-self: start; }
 
 .gallery-more { margin-block: 0.55rem; }
+
+
+.roadster-distance { font-variant-numeric: tabular-nums; }
+.roadster-launch-button { margin-block: 0.65rem; }
+.roadster-launch-dialog {
+  width: min(62rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1rem;
+  color: #e6edfc;
+  background: #101827;
+  border: 1px solid #435674;
+  overflow: auto;
+}
+.roadster-launch-dialog::backdrop { background: #03050aeb; }
+.roadster-launch-dialog header,
+.roadster-launch-transport {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.roadster-launch-dialog header { justify-content: space-between; margin-block-end: 0.65rem; }
+.roadster-launch-dialog h2 { margin: 0; font-size: 1rem; }
+.roadster-launch-screen {
+  height: clamp(15rem, 48vh, 31rem);
+  background: #050b18;
+  border: 1px solid #293a54;
+}
+.roadster-launch-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+.roadster-launch-timeline { margin-block-start: 0.7rem; }
+.roadster-launch-timeline p { margin-block: 0.45rem; }
+.roadster-launch-transport input { flex: 1; min-width: 0; }
+.roadster-launch-chapters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 0.55rem; }
+.roadster-launch-chapters button[aria-pressed="true"] {
+  border-color: #ff6377;
+  color: #ffc3cc;
+  background: #361d2c;
+}

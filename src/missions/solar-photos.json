@@ -1,7 +1,7 @@
 {
   "earth": [
     {
-      "title": "Earth from DSCOVR",
+      "title": "South Pacific from DSCOVR",
       "file": "epic_1b_20261207223150.jpg",
       "date": "2026-12-07T22:27:01Z",
       "position": [
@@ -10,10 +10,58 @@
         -595471.665075
       ],
       "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207223150.jpg",
-      "alt": "A natural-color, full-disk Earth image from DSCOVR."
+      "alt": "A natural-color, full-disk Earth image from DSCOVR.",
+      "epic": {
+        "centroid": [
+          -25.496,
+          -162.605
+        ],
+        "archiveId": "epic_1b_20261207223150"
+      },
+      "thumb": "epic_1b_20261207223150-thumb.webp"
     },
     {
-      "title": "Earth from DSCOVR",
+      "title": "Southeast Pacific",
+      "file": "epic_1b_20261207185545.jpg",
+      "date": "2026-12-07T18:50:51Z",
+      "position": [
+        -400965.895313,
+        -1184651.826179,
+        -594132.940303
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207185545.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. Southeast Pacific.",
+      "epic": {
+        "centroid": [
+          -25.455,
+          -108.655
+        ],
+        "archiveId": "epic_1b_20261207185545"
+      },
+      "thumb": "epic_1b_20261207185545-thumb.webp"
+    },
+    {
+      "title": "South America and the eastern Pacific",
+      "file": "epic_1b_20261207170737.jpg",
+      "date": "2026-12-07T17:02:48Z",
+      "position": [
+        -403567.502001,
+        -1184160.969082,
+        -593459.8125
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207170737.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. South America and the eastern Pacific.",
+      "epic": {
+        "centroid": [
+          -25.444,
+          -81.672
+        ],
+        "archiveId": "epic_1b_20261207170737"
+      },
+      "thumb": "epic_1b_20261207170737-thumb.webp"
+    },
+    {
+      "title": "South America from DSCOVR",
       "file": "epic_1b_20261207151935.jpg",
       "date": "2026-12-07T15:14:46Z",
       "position": [
@@ -22,10 +70,58 @@
         -592784.229167
       ],
       "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207151935.jpg",
-      "alt": "A natural-color, full-disk Earth image from DSCOVR."
+      "alt": "A natural-color, full-disk Earth image from DSCOVR.",
+      "epic": {
+        "centroid": [
+          -25.393,
+          -54.763
+        ],
+        "archiveId": "epic_1b_20261207151935"
+      },
+      "thumb": "epic_1b_20261207151935-thumb.webp"
     },
     {
-      "title": "Earth from DSCOVR",
+      "title": "South Atlantic",
+      "file": "epic_1b_20261207114330.jpg",
+      "date": "2026-12-07T11:38:41Z",
+      "position": [
+        -411358.983658,
+        -1182663.414642,
+        -591425.126041
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207114330.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. South Atlantic.",
+      "epic": {
+        "centroid": [
+          -25.334,
+          -0.791
+        ],
+        "archiveId": "epic_1b_20261207114330"
+      },
+      "thumb": "epic_1b_20261207114330-thumb.webp"
+    },
+    {
+      "title": "Southern Africa",
+      "file": "epic_1b_20261207095527.jpg",
+      "date": "2026-12-07T09:50:39Z",
+      "position": [
+        -413951.774999,
+        -1182155.832457,
+        -590741.793101
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207095527.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. Southern Africa.",
+      "epic": {
+        "centroid": [
+          -25.312,
+          26.147
+        ],
+        "archiveId": "epic_1b_20261207095527"
+      },
+      "thumb": "epic_1b_20261207095527-thumb.webp"
+    },
+    {
+      "title": "Madagascar and the western Indian Ocean",
       "file": "epic_1b_20261207080725.jpg",
       "date": "2026-12-07T08:02:36Z",
       "position": [
@@ -34,7 +130,235 @@
         -590055.767022
       ],
       "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207080725.jpg",
-      "alt": "A natural-color, full-disk Earth image from DSCOVR."
+      "alt": "A natural-color, full-disk Earth image from DSCOVR.",
+      "epic": {
+        "centroid": [
+          -25.247,
+          53.13
+        ],
+        "archiveId": "epic_1b_20261207080725"
+      },
+      "thumb": "epic_1b_20261207080725-thumb.webp"
+    },
+    {
+      "title": "Eastern Indian Ocean and Australia",
+      "file": "epic_1b_20261207043120.jpg",
+      "date": "2026-12-07T04:26:31Z",
+      "position": [
+        -421717.790431,
+        -1180608.011108,
+        -588676.076302
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207043120.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. Eastern Indian Ocean and Australia.",
+      "epic": {
+        "centroid": [
+          -25.181,
+          107.073
+        ],
+        "archiveId": "epic_1b_20261207043120"
+      },
+      "thumb": "epic_1b_20261207043120-thumb.webp"
+    },
+    {
+      "title": "Australia and the South Pacific",
+      "file": "epic_1b_20261207005516.jpg",
+      "date": "2026-12-07T00:50:27Z",
+      "position": [
+        -426883.351741,
+        -1179555.561877,
+        -587286.330911
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/07/jpg/epic_1b_20261207005516.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. Australia and the South Pacific.",
+      "epic": {
+        "centroid": [
+          -25.144,
+          161.023
+        ],
+        "archiveId": "epic_1b_20261207005516"
+      },
+      "thumb": "epic_1b_20261207005516-thumb.webp"
+    },
+    {
+      "title": "South Atlantic and eastern South America",
+      "file": "epic_1b_20261205132211.jpg",
+      "date": "2026-12-05T13:17:22Z",
+      "position": [
+        -477349.794038,
+        -1168303.8125,
+        -573038.166806
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/05/jpg/epic_1b_20261205132211.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. South Atlantic and eastern South America.",
+      "epic": {
+        "centroid": [
+          -24.5,
+          -26.631
+        ],
+        "archiveId": "epic_1b_20261205132211"
+      },
+      "thumb": "epic_1b_20261205132211-thumb.webp"
+    },
+    {
+      "title": "Australia from DSCOVR",
+      "file": "epic_1b_20261205023356.jpg",
+      "date": "2026-12-05T02:29:08Z",
+      "position": [
+        -492477.460937,
+        -1164586.652007,
+        -568526.498469
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/12/05/jpg/epic_1b_20261205023356.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. Australia from DSCOVR.",
+      "epic": {
+        "centroid": [
+          -24.265,
+          135.227
+        ],
+        "archiveId": "epic_1b_20261205023356"
+      },
+      "thumb": "epic_1b_20261205023356-thumb.webp"
+    },
+    {
+      "title": "South America and the Pacific coast",
+      "file": "epic_1b_20261125163011.jpg",
+      "date": "2026-11-25T16:25:23Z",
+      "position": [
+        -781135.325743,
+        -1064635.335417,
+        -461168.845983
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/11/25/jpg/epic_1b_20261125163011.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. South America and the Pacific coast.",
+      "epic": {
+        "centroid": [
+          -19.358,
+          -77.937
+        ],
+        "archiveId": "epic_1b_20261125163011"
+      },
+      "thumb": "epic_1b_20261125163011-thumb.webp"
+    },
+    {
+      "title": "Southern Africa in late November",
+      "file": "epic_1b_20261125091802.jpg",
+      "date": "2026-11-25T09:13:13Z",
+      "position": [
+        -789495.814474,
+        -1061018.072831,
+        -457530.545369
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/11/25/jpg/epic_1b_20261125091802.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. Southern Africa in late November.",
+      "epic": {
+        "centroid": [
+          -19.16,
+          29.971
+        ],
+        "archiveId": "epic_1b_20261125091802"
+      },
+      "thumb": "epic_1b_20261125091802-thumb.webp"
+    },
+    {
+      "title": "The Americas near the September equinox",
+      "file": "epic_1b_20260922164855.jpg",
+      "date": "2026-09-22T16:44:07Z",
+      "position": [
+        -1574785.926248,
+        13766.458192,
+        166945.380989
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/09/22/jpg/epic_1b_20260922164855.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. The Americas near the September equinox.",
+      "epic": {
+        "centroid": [
+          5.889,
+          -73.872
+        ],
+        "archiveId": "epic_1b_20260922164855"
+      },
+      "thumb": "epic_1b_20260922164855-thumb.webp"
+    },
+    {
+      "title": "Southeast Asia near the September equinox",
+      "file": "epic_1b_20260922041237.jpg",
+      "date": "2026-09-22T04:07:49Z",
+      "position": [
+        -1575211.357998,
+        22365.390734,
+        168717.848698
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/09/22/jpg/epic_1b_20260922041237.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. Southeast Asia near the September equinox.",
+      "epic": {
+        "centroid": [
+          5.977,
+          115.4
+        ],
+        "archiveId": "epic_1b_20260922041237"
+      },
+      "thumb": "epic_1b_20260922041237-thumb.webp"
+    },
+    {
+      "title": "The Caribbean near the June solstice",
+      "file": "epic_1b_20260621162100.jpg",
+      "date": "2026-06-21T16:16:11Z",
+      "position": [
+        -31779.295899,
+        1358639.151868,
+        437543.933333
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/06/21/jpg/epic_1b_20260621162100.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. The Caribbean near the June solstice.",
+      "epic": {
+        "centroid": [
+          17.864,
+          -63.281
+        ],
+        "archiveId": "epic_1b_20260621162100"
+      },
+      "thumb": "epic_1b_20260621162100-thumb.webp"
+    },
+    {
+      "title": "East Asia near the June solstice",
+      "file": "epic_1b_20260621042059.jpg",
+      "date": "2026-06-21T04:16:10Z",
+      "position": [
+        -14658.451496,
+        1358412.06746,
+        439516.734375
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/06/21/jpg/epic_1b_20260621042059.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. East Asia near the June solstice.",
+      "epic": {
+        "centroid": [
+          17.952,
+          116.499
+        ],
+        "archiveId": "epic_1b_20260621042059"
+      },
+      "thumb": "epic_1b_20260621042059-thumb.webp"
+    },
+    {
+      "title": "Africa near the March equinox",
+      "file": "epic_1b_20260320111525.jpg",
+      "date": "2026-03-20T11:10:36Z",
+      "position": [
+        1572944.5,
+        -57660.786718,
+        133222.978501
+      ],
+      "source": "https://epic.gsfc.nasa.gov/archive/natural/2026/03/20/jpg/epic_1b_20260320111525.jpg",
+      "alt": "Natural-color full-disk Earth image from DSCOVR. Africa near the March equinox.",
+      "epic": {
+        "centroid": [
+          4.973,
+          11.462
+        ],
+        "archiveId": "epic_1b_20260320111525"
+      },
+      "thumb": "epic_1b_20260320111525-thumb.webp"
     }
   ],
   "sun": [

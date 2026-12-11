@@ -2,10 +2,10 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import photos from "./solar-photos.json";
 import moonGallery from "./moon-selected-photos.json";
-import { formatDistance } from "../telescopes/observation";
 
 import MarsMissionCatalog from "./mars/MarsMissionCatalog";
 import InnerPlanetMissionCatalog from "./InnerPlanetMissionCatalog";
+import MissionMilestoneCatalog from "./MissionMilestoneCatalog";
 import type { InnerPlanetId, InnerPlanetSite } from "./innerPlanetMissions";
 import { marsPhoto } from "./mars/marsMissions";
 import { isMarsMoonId, marsMoonIds, marsMoons } from "../scene/bodies/marsSystem";
@@ -22,7 +22,11 @@ import type { LunarHistory } from "./lunar/LunarHistory";
 import { sceneColors } from "../scene/sceneColors";
 
 export type BodyId = "earth" | "moon" | "sun" | PlanetId | MarsMoonId;
-export type EarthPhoto = (typeof photos.earth)[number] & { iss?: import("../telescopes/issPhotos").IssCapture };
+type EpicArchivePhoto = (typeof photos.earth)[number];
+export type EarthPhoto = Omit<EpicArchivePhoto, "epic"> & {
+  epic?: EpicArchivePhoto["epic"];
+  iss?: import("../telescopes/issPhotos").IssCapture;
+};
 export type MoonPhoto = (typeof photos.moon)[number];
 type Photo = EarthPhoto | (typeof photos.sun)[number] | MoonPhoto;
 
@@ -74,6 +78,9 @@ const missions = {
       ["Equatorial diameter", 12756],
       ["Day", "About 24 hours"],
       ["Year", "About 365.25 days"],
+      ["Ocean coverage", "About 71%"],
+      ["Atmosphere", "About 78% nitrogen, 21% oxygen"],
+      ["Mean distance from Sun", 149597871],
     ],
     factsSource: "https://science.nasa.gov/earth/facts/",
     archive: "https://epic.gsfc.nasa.gov/",
@@ -116,6 +123,9 @@ export function photoTime(date: string) {
 }
 
 export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
+  const centroid = photo.epic?.centroid;
+  const earthCoordinate = (value: number, positive: string, negative: string) =>
+    Math.abs(value).toFixed(2) + "° " + (value < 0 ? negative : positive);
   const credit = photo.iss ? "NASA/JSC Crew Earth Observations" : "NASA EPIC / NOAA DSCOVR";
   return (
     <>
@@ -139,8 +149,14 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
           </div>
           <div>
             <dt>Range from Earth</dt>
-            <dd>{formatDistance(photo.position)}</dd>
+            <dd><DistanceFact label="Range from Earth" kilometers={Math.hypot(...photo.position)} /></dd>
           </div>
+          {photo.epic && centroid && <>
+            <div><dt>Instrument</dt><dd>Earth Polychromatic Imaging Camera (EPIC)</dd></div>
+            <div><dt>Image center</dt><dd>{earthCoordinate(centroid[0], "N", "S")} / {earthCoordinate(centroid[1], "E", "W")}</dd></div>
+            <div><dt>Product</dt><dd>Natural color</dd></div>
+            <div><dt>NASA archive ID</dt><dd>{photo.epic.archiveId}</dd></div>
+          </>}
           {photo.iss && <>
             <div><dt>ISS altitude</dt><dd>{photo.iss.altitude} km</dd></div>
             <div><dt>Point below ISS (lat, lon)</dt><dd>{photo.iss.nadir.join(", ")}°</dd></div>
@@ -266,6 +282,7 @@ export default function BodyMission({
         <p>Orbits Mars in about {moon.hours} hours. The scene uses an approximate position from JPL mean orbital elements.</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
         <p>Mean orbital radius <DistanceFact label="Mean orbital radius" kilometers={moon.orbitKm} /></p>
+        <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
         <MissionImage src={marsPhoto(body)} title={moon.name + " from Mars orbit"} alt={moon.name}
           caption="NASA/JPL-Caltech/University of Arizona" />
         <p className="sources"><a href={source}>HiRISE image source</a><a href={"https://science.nasa.gov/resource/" + body + "-mars-moon-3d-model/"}>NASA/JPL-Caltech 3D model</a><a href="https://ssd.jpl.nasa.gov/sats/elem/">JPL orbital elements</a></p>
@@ -336,6 +353,7 @@ export default function BodyMission({
         {(body === "mercury" || body === "venus") && (
           <InnerPlanetMissionCatalog body={body} initialSelection={initialPhotoId} onViewSite={onInnerPlanetSite} />
         )}
+        <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
         <PlanetCloseups body={body} initialPhotoId={initialPhotoId} />
         <p className="sources">
           {body === "pluto" || body === "uranus" ? (
@@ -430,7 +448,8 @@ export default function BodyMission({
       )}
       {(body !== "moon" || !selectedLunarMission) && (
         <>
-          <h2 className="mission-subheading">Selected photos</h2>
+          <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
+          <h2 className="mission-subheading">{body === "earth" ? "Full-disc Earth replays" : "Selected photos"}</h2>
           <div className="featured-list">
             {bodyPhotos.slice(0, visiblePhotos).map((photo) => (
               <button
@@ -445,7 +464,7 @@ export default function BodyMission({
                       : setSelected(photo)
                 }
               >
-                <img src={asset(photo.file)} alt="" loading="lazy" />
+                <img src={asset("thumb" in photo ? photo.thumb : photo.file)} alt="" loading="lazy" />
                 <span>
                   <strong>{photo.title}</strong>
                   <small>{photoTime(photo.date)}</small>
@@ -464,7 +483,7 @@ export default function BodyMission({
             ))}
           </div>
           {visiblePhotos < bodyPhotos.length + gallery.length && (
-            <button type="button" className="quiet gallery-more" onClick={() => setVisiblePhotos(count => count + 6)}>Load More</button>
+            <button type="button" className="quiet gallery-more" aria-label={body === "earth" ? "Load more Earth replays" : undefined} onClick={() => setVisiblePhotos(count => count + 6)}>Load More</button>
           )}
           {selectedMoonImage && <CloseupViewer photo={selectedMoonImage} onClose={() => setSelectedMoonImage(null)} />}
           {selected && (
