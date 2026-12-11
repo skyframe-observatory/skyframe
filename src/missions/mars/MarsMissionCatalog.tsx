@@ -44,7 +44,7 @@ export default function MarsMissionCatalog({ onFocus, onFlight, initialSelection
         <details key={kind} className="mission-group" data-tone={kind === 'Surface' ? 'warm' : 'cool'} open={selectedMission?.kind === kind || undefined}>
           <summary>{kind} missions</summary>
           <div className="mission-group-list">
-          {marsMissions.filter(mission => mission.kind === kind).map(mission => {
+          {marsMissions.filter(mission => mission.kind === kind).sort((a, b) => b.year - a.year).map(mission => {
             const { landing, survey, flight } = mission
             const track = flight ? trackFor(flight.id) : null
             const facts: MarsFact[] = survey
