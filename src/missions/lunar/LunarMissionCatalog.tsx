@@ -2,9 +2,11 @@ import MissionImage from '../MissionImage'
 import PlaybackIcon from '../../ui/PlaybackIcon'
 import { useEffect, useRef, useState } from 'react'
 import { apolloMissions, artemisMissions, departureSource, earthOrbitSource, landingPhotos, landingSource } from './lunarMissions'
+import { roboticLunarMissions } from './roboticLunarMissions'
 import type { LunarMission } from './lunarMissions'
 import { historyEpoch, loadFlightTrack, playbackDuration, playbackElapsed, seekPlayback } from './LunarHistory'
 import type { FlightTrack, LunarHistory, PlayableHistory } from './LunarHistory'
+import { missionGroupTone } from '../missionGroupTone'
 
 type SetView = (view: LunarHistory, refit?: boolean, play?: boolean) => void
 type Playback = { playing: boolean; onTogglePlayback: () => void }
@@ -86,6 +88,7 @@ function MissionDetails({ mission, history, onView, onBack, playing, onTogglePla
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [])
   const { departure, landing, orbits } = mission
+  const robotic = roboticLunarMissions.includes(mission)
 
   return (
     <section className="lunar-mission-detail" aria-label={mission.name}>
@@ -132,18 +135,18 @@ function MissionDetails({ mission, history, onView, onBack, playing, onTogglePla
       </>}
       {landing && <>
         <h3>{landing.name}</h3>
-        <p className="muted">{coordinate(landing.lat, 'N', 'S')} · {coordinate(landing.lon, 'E', 'W')}<br />{dateLabel(Date.parse(landing.date))}</p>
+        <p className="muted">{coordinate(landing.lat, 'N', 'S')} · {coordinate(landing.lon, 'E', 'W')}<br />{landing.date.length === 10 ? landing.date + ' (date only)' : dateLabel(Date.parse(landing.date))}</p>
         <button type="button" className="quiet lunar-highlight" onClick={() => onView({ kind: 'site', mission, site: landing, epoch: Date.parse(landing.date) })}>Zoom to landing site</button>
-        <figure>
+        {!robotic && <figure>
           <MissionImage src={import.meta.env.BASE_URL + 'lunar-missions/' + mission.id + '-site.webp'}
             alt={'Lunar Reconnaissance Orbiter close-up of ' + landing.name} title={landing.name}
             caption={<a href={landingPhotos}>NASA Lunar Reconnaissance Orbiter imagery</a>} />
           <figcaption>Lunar Reconnaissance Orbiter imagery. <a href={landingPhotos}>NASA landing site imagery</a></figcaption>
-        </figure>
+        </figure>}
       </>}
       {mission.polar && <button type="button" className="quiet" onClick={() => onView({ kind: 'polar', mission, epoch: Date.now() })}>Explore south pole region</button>}
       {mission.image && <figure>
-        <MissionImage src={import.meta.env.BASE_URL + 'lunar-missions/' + mission.image.file + '.webp'}
+        <MissionImage src={import.meta.env.BASE_URL + (mission.image.archive ? 'mission-history/' + mission.image.file : 'lunar-missions/' + mission.image.file + '.webp')}
           alt={mission.image.alt} title={mission.name}
           caption={<>{mission.image.caption} <a href={mission.image.source}>NASA image source</a></>} />
         <figcaption>{mission.image.caption} <a href={mission.image.source}>NASA image source</a></figcaption>
@@ -154,7 +157,7 @@ function MissionDetails({ mission, history, onView, onBack, playing, onTogglePla
         {mission.track && <a href={mission.track.source}>{mission.track.credit}</a>}
         {departure && <a href={departureSource}>NASA departure data</a>}
         {orbits && mission.departure && <a href={earthOrbitSource}>NASA Earth orbit data</a>}
-        {landing && <><a href={landingSource}>NASA landing coordinates</a><a href={landing.photoSource}>Apollo Lunar Surface Journal</a></>}
+        {landing && (robotic ? <a href={landing.photoSource}>Landing coordinates source</a> : <><a href={landingSource}>NASA landing coordinates</a><a href={landing.photoSource}>Apollo Lunar Surface Journal</a></>)}
       </div>
     </section>
   )
@@ -167,7 +170,7 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
   onSelect: (mission: LunarMission | null) => void
 } & Playback) {
   const openedFrom = useRef<HTMLButtonElement | null>(null)
-  const [visible, setVisible] = useState({ Apollo: 8, Artemis: 8 })
+  const [visible, setVisible] = useState({ Apollo: 8, Artemis: 8, 'Robotic missions': 8 })
 
   useEffect(() => {
     if (selected === null) openedFrom.current?.focus()
@@ -177,8 +180,8 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
     <>
       <section className="lunar-catalog" hidden={selected !== null}>
         <h2 className="mission-subheading">Lunar missions</h2>
-        {([{ label: 'Apollo', list: apolloMissions }, { label: 'Artemis', list: artemisMissions }] as const).map(program => (
-          <details key={program.label} className="mission-group" data-tone={program.label === 'Apollo' ? 'warm' : 'cool'}>
+        {([{ label: 'Apollo', list: apolloMissions }, { label: 'Artemis', list: artemisMissions }, { label: 'Robotic missions', list: roboticLunarMissions }] as const).map(program => (
+          <details key={program.label} className="mission-group" data-tone={missionGroupTone(program.label)}>
             <summary>{program.label}</summary>
             <div className="mission-group-list">
             {program.list.slice(0, visible[program.label]).map(mission => (

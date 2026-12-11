@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { apolloMissions } from './lunarMissions'
+import { roboticLunarMissions } from './roboticLunarMissions'
 import type { LunarMission } from './lunarMissions'
 import { siteDirection } from './LunarHistory'
 import { moonRadius } from '../../scene/bodies/solarSystem'
@@ -7,7 +8,7 @@ import type { SolarSystemState } from '../../scene/bodies/solarSystem'
 import { LandingSiteButton, LandingSiteProjection } from '../LandingSites'
 import type { SiteMarkerRefs } from '../LandingSites'
 
-export const lunarLandings = apolloMissions.flatMap(mission =>
+export const lunarLandings = [...apolloMissions, ...roboticLunarMissions].flatMap(mission =>
   mission.landing ? [{ mission, site: mission.landing }] : [],
 )
 

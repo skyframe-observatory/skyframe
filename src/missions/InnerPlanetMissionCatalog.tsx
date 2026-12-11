@@ -4,6 +4,7 @@ import { closeupDirectory } from './PlanetCloseups'
 import closeups from './planet-closeups.json'
 import { innerMissionGroups, innerMissionKey, innerPlanetMissions } from './innerPlanetMissions'
 import type { InnerPlanetId, InnerPlanetSite } from './innerPlanetMissions'
+import { missionGroupTone } from './missionGroupTone'
 
 export default function InnerPlanetMissionCatalog({ body, initialSelection, onViewSite }: {
   body: InnerPlanetId
@@ -25,7 +26,7 @@ export default function InnerPlanetMissionCatalog({ body, initialSelection, onVi
         .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
       if (entries.length === 0) return null
 
-      return <details key={group} className="mission-group" data-tone={group === 'Surface and atmosphere' ? 'warm' : 'cool'}
+      return <details key={group} className="mission-group" data-tone={missionGroupTone(group)}
         open={selected?.group === group || undefined}>
         <summary>{group === 'Mission attempts' ? group : group + ' missions'}</summary>
         <div className="mission-group-list">

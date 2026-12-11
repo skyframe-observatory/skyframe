@@ -599,7 +599,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
   useEffect(() => () => geometry?.plane.dispose(), [geometry])
   const origin = useMemo(() => observation ? geocentricScenePosition(observationPosition ?? [0, 0, 0]) : null, [observation, observationPosition])
   const imageFov = observation?.reference && geometry
-    ? Math.max(0.05, MathUtils.radToDeg(Math.max(...geometry.corners.map(corner => geometry.aim.angleTo(corner)))) * 2.5)
+    ? Math.max(0.0002, MathUtils.radToDeg(Math.max(...geometry.corners.map(corner => geometry.aim.angleTo(corner)))) * 2.5)
     : skyFov
   const epic = useMemo(() => earthPhotoPosition ? geocentricScenePosition(earthPhotoPosition) : null, [earthPhotoPosition])
   const lunar = useMemo(() => lunarPhoto ? lunarReplayGeometry(lunarPhoto, bodies) : null, [lunarPhoto, bodies])

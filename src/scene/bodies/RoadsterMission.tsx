@@ -4,6 +4,7 @@ import { earthLaunchPadSource, earthLaunchPhase } from './earthLaunchPath'
 import type { EarthLaunchReplay } from './earthLaunchPath'
 import MissionImage from '../../missions/MissionImage'
 import { roadsterColor, roadsterCoverage, roadsterMissionSource, roadsterName, roadsterOrbitSource } from './roadsterTrajectory'
+import { missionGroupTone } from '../../missions/missionGroupTone'
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 
@@ -43,7 +44,7 @@ export default function RoadsterMission({ heading, available, distance, earthLau
       <strong>{number.format(distance)} km</strong> / {number.format(distance / 1.609344)} mi
     </p>}
     <p className="muted">Estimated path length around the Sun, starting with the first bundled JPL sample after Earth departure. Coverage {roadsterCoverage}.</p>
-    <details className="mission-group" data-tone="warm">
+    <details className="mission-group" data-tone={missionGroupTone('Fun facts')}>
       <summary>Fun facts</summary>
       <div className="mission-entry-body">
         <ul>

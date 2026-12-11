@@ -18,6 +18,7 @@ import {
   currentCoverage,
   currentRomanPosition,
   formatDistance,
+  formatTargetDistance,
   formatVisit,
   observations,
   telescopeIds,
@@ -101,7 +102,7 @@ const bodyPreset = (body: BodyId): CameraPreset =>
 
 const cameraShortcuts = [
   { id: "earth", label: bodyName("earth"), color: sceneColors.earth },
-  ...telescopeIds.map(id => ({ id: `inspect-${id}` as const, telescope: id, label: telescopes[id].name, color: sceneColors[id] })),
+  ...(["roman", "webb", "hubble", "iss"] as const).map(id => ({ id: `inspect-${id}` as const, telescope: id, label: telescopes[id].name, color: sceneColors[id] })),
 ] as const;
 
 const sunMoonViews = [
@@ -357,7 +358,7 @@ function App() {
   const telescopePositions = { roman: currentPosition, ...otherTelescopes };
   const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
-  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 6, hubble: 6, webb: 6, iss: 6 });
+  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 7, hubble: 6, webb: 6, iss: 6 });
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
@@ -1264,7 +1265,9 @@ function App() {
             <p className="frame-note">
               {activeVisit
                 ? "Marker shows the visit pointing center"
-                : "Release image aligned from embedded sky coordinates"}
+                : observation.approximateFrame
+                  ? "Approximate field centered on the published star position"
+                  : "Release image aligned from embedded sky coordinates"}
             </p>
           )}
           <div className="view-footer">
@@ -1613,8 +1616,8 @@ function App() {
                   Missions
                 </h1>
                 <details open className="mission-menu">
-                  <summary>Telescopes &amp; ISS</summary>
-                  {telescopeIds.map(id => (
+                  <summary>Telescopes</summary>
+                  {(["roman", "webb", "hubble"] as const).map(id => (
                     <button key={id} className="mission" style={{ color: sceneColors[id] }} onClick={() => selectTelescopeMission(id)}>
                       <span className="mission-dot" aria-hidden="true" />
                       <span><strong>{telescopes[id].name}</strong><small>{telescopes[id].fullName}</small></span>
@@ -1623,6 +1626,10 @@ function App() {
                 </details>
                 <details open className="mission-menu">
                   <summary>Spacecraft</summary>
+                  <button type="button" className="mission" style={{ color: sceneColors.iss }} onClick={() => selectTelescopeMission("iss")}>
+                    <span className="mission-dot" aria-hidden="true" />
+                    <span><strong>{telescopes.iss.name}</strong><small>{telescopes.iss.fullName}</small></span>
+                  </button>
                   <button type="button" className="mission" style={{ color: roadsterColor }} onClick={() => selectRoadster()}>
                     <span className="mission-dot" aria-hidden="true" />
                     <span><strong>{roadsterName}</strong><small>Starman / Falcon Heavy</small></span>
@@ -1750,6 +1757,13 @@ function App() {
                 <h1 ref={heading} tabIndex={-1}>
                   {observation.name}
                 </h1>
+                {(observation.distanceLy || observation.variedDistance) && (
+                  <p className="target-distance">
+                    {observation.distanceLy
+                      ? formatTargetDistance(observation.distanceLy) + " from Earth"
+                      : "Objects in this field are at many distances from Earth."}
+                  </p>
+                )}
                 <p>{observation.description}</p>
                 <figure>
                   <MissionImage src={observation.image} title={observation.name}
@@ -1841,8 +1855,20 @@ function App() {
                   <summary>Technical details</summary>
                   {observation.reference && <p className="muted">{observation.detectorPreview
                     ? "This is a single-detector archive preview. The camera starts at the spacecraft position for that exposure."
-                    : "The replay uses a matching archive observation and the JPL spacecraft position at that time. A composite can combine data collected at several times."}</p>}
+                    : observation.approximateFrame
+                      ? "This still has no calibrated footprint. The frame uses the published star position and the coronagraph's narrow field stop. The camera uses a JPL position during the published observing window."
+                      : "The replay uses a matching archive observation and the JPL spacecraft position at that time. A composite can combine data collected at several times."}</p>}
                   <dl>
+                    {(observation.distanceLy || observation.variedDistance) && (
+                      <div>
+                        <dt>Distance from Earth</dt>
+                        <dd>
+                          {observation.distanceLy
+                            ? formatTargetDistance(observation.distanceLy)
+                            : "Many distances"}
+                        </dd>
+                      </div>
+                    )}
                     <div>
                       <dt>Observing window</dt>
                       <dd>{observation.window}</dd>
@@ -1852,6 +1878,7 @@ function App() {
                       <dd>
                         {activeVisit
                           ? "Selected visit start"
+                          : observation.approximateFrame ? "Sampled during the published window"
                           : observation.reference ? "Reference exposure start" : "First listed visit start"}
                         <br />
                         {formatVisit(originVisit)}
@@ -1883,7 +1910,7 @@ function App() {
                     </div>
                     {(activeVisit || observation.reference) && (
                       <div>
-                        <dt>Archive ID</dt>
+                        <dt>{observation.approximateFrame ? "Release media ID" : "Archive ID"}</dt>
                         <dd>{activeVisit?.id ?? observation.reference?.id}</dd>
                       </div>
                     )}

@@ -1,0 +1,80 @@
+name: Review upcoming missions
+
+on:
+  schedule:
+    - cron: "17 15 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upcoming-mission-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Choose a review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch=$(gh pr list --state open --base "$BASE_BRANCH" --limit 100 --json headRefName,isCrossRepository \
+          --jq '[.[] | select(.isCrossRepository == false and (.headRefName | test("^automation/upcoming-missions-[0-9]+$")))] | first | .headRefName // empty')
+          if [[ -n "$branch" ]]; then
+            git fetch origin "$branch"
+            git switch -c "$branch" FETCH_HEAD
+            git merge --no-edit "origin/$BASE_BRANCH"
+          else
+            branch="automation/upcoming-missions-$GITHUB_RUN_ID"
+            git switch -c "$branch"
+          fi
+          echo "UPCOMING_BRANCH=$branch" >> "$GITHUB_ENV"
+
+      - name: Check launch schedules and prepare the report
+        id: catalog
+        run: |
+          python3 scripts/refresh-upcoming.py --report "$RUNNER_TEMP/upcoming-report.md"
+          git add -- src/missions/upcomingMissions.ts
+          if ! git diff --cached --quiet; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js
+        if: steps.catalog.outputs.changed == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Validate the catalog in a production build
+        if: steps.catalog.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build -- --base /skyframe/
+
+      - name: Publish the review branch and pull request
+        if: steps.catalog.outputs.changed == 'true'
+        run: |
+          git commit -m 'Update the upcoming mission list'
+          git push origin "HEAD:refs/heads/$UPCOMING_BRANCH"
+          if gh pr view "$UPCOMING_BRANCH" --json state --jq .state | grep -qx OPEN; then
+            gh pr edit "$UPCOMING_BRANCH" --body-file "$RUNNER_TEMP/upcoming-report.md"
+          else
+            gh pr create --base "$BASE_BRANCH" --head "$UPCOMING_BRANCH" \
+          --title 'Review upcoming missions' --body-file "$RUNNER_TEMP/upcoming-report.md"
+          fi

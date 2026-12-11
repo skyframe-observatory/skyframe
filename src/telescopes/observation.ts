@@ -23,6 +23,9 @@ export type Observation = {
   filters: string; instrument: string; color?: string; credit: string;
   reference?: { start: string; position: number[]; id: string };
   detectorPreview?: boolean;
+  approximateFrame?: boolean;
+  distanceLy?: number;
+  variedDistance?: boolean;
 }
 
 const archive = 'https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets'
@@ -35,12 +38,14 @@ const romanObservations = [
     image: asset('fornax-a.jpg'), source: 'https://science.nasa.gov/asset/roman/fornax-a/',
     wcs: data.wcs.fornax, visits: data.visits.fornax, filters: 'F062, F146, F158, F213',
     color: 'F062 blue · F158 green · F213 red · F146 luminance',
+    distanceLy: 60_000_000,
   },
   {
     id: 'carina', name: 'Carina Nebula Complex', window: 'October 23, 2026 UTC', program: '1059 · CAR-169.1',
     description: 'This mosaic takes in three regions of a stellar nursery, including Gum 31, where young stars have carved a bubble in the surrounding gas.',
     image: asset('carina.jpg'), source: 'https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164',
     wcs: data.wcs.carina, visits: data.visits.carina, filters: 'F062, F087, F106, F129, F146, F158, F184, F213 (observing program)',
+    distanceLy: 7600,
   },
   {
     id: 'lmc', name: 'Large Magellanic Cloud', window: 'November 9–10, 2026 UTC', program: '1006 · CAR-138',
@@ -48,6 +53,7 @@ const romanObservations = [
     image: asset('lmc.jpg'), source: 'https://science.nasa.gov/asset/roman/large-magellanic-cloud/',
     wcs: data.wcs.lmc, visits: data.visits.lmc, filters: 'F062, F087, F106, F146, F158, F184, F213',
     color: 'F062 blue · F087 + F106 cyan · F146 + F158 green · F184 orange · F213 red',
+    distanceLy: 163_000,
   },
 ].map(observation => ({
   ...observation, telescope: 'roman' as const, instrument: 'Wide Field Instrument',
@@ -83,6 +89,13 @@ export function currentRomanPosition(time: number) {
 
 export function formatVisit(visit: { start: string }) {
   return visit.start.slice(0, 19).replace('T', ' ') + ' UTC'
+}
+
+export function formatTargetDistance(lightYears: number) {
+  const compact = (value: number) => (Math.round(value * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 })
+  if (lightYears >= 1_000_000_000) return compact(lightYears / 1_000_000_000) + ' billion light-years'
+  if (lightYears >= 1_000_000) return compact(lightYears / 1_000_000) + ' million light-years'
+  return Math.round(lightYears).toLocaleString('en-US') + ' light-years'
 }
 
 export function formatDistance(km: number[]) {

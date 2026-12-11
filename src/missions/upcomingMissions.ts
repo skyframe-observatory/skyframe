@@ -7,6 +7,9 @@ export type MissionMilestone = {
   milestone: string
   description: string
   source: string
+  /** Last day this launch target stays in Upcoming, as YYYY-MM-DD. */
+  until?: string
+  image?: { file: string; title: string; credit: string; source: string }
   marsImage?: { id: string; title: string; alt: string; credit: string }
 }
 
@@ -17,6 +20,12 @@ const mmx = {
   agency: 'JAXA',
   milestone: 'En route · Mars arrival targeted for FY 2027',
   source: mmxSource,
+}
+
+export function milestoneIsCurrent(mission: { id?: string; until?: string }, now = Date.now()) {
+  if (!mission.until) return true
+  const end = Date.parse(mission.until + 'T23:59:59.999Z')
+  return Number.isFinite(end) && end >= now
 }
 
 export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
@@ -32,6 +41,7 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
     {
       id: 'venus-orbiter', name: 'Venus Orbiter Mission (VOM)', agency: 'ISRO',
       milestone: 'In development · March 2028 launch target',
+      until: '2028-03-31',
       description: 'India’s Venus orbiter will study the planet’s surface, atmosphere, and interaction with the Sun.',
       source: 'https://www.isro.gov.in/UnionCabinetApprovesIndiasMission.html',
     },
@@ -50,6 +60,7 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
     {
       id: 'envision', name: 'Envision', agency: 'ESA / NASA',
       milestone: 'In development · November 2031 launch target',
+      until: '2031-11-30',
       description: 'An orbiter will investigate how Venus’s interior, surface, and atmosphere evolved together.',
       source: 'https://www.esa.int/missions/about-us/directorates/science/envision',
     },
@@ -65,18 +76,21 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
     {
       id: 'rosalind-franklin', name: 'ExoMars Rosalind Franklin', agency: 'ESA / NASA',
       milestone: 'In development · 2028 launch target',
+      until: '2028-12-31',
       description: 'The rover is planned to arrive at Oxia Planum in 2030 and drill below the surface to look for preserved signs of past life.',
       source: 'https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/mars/exomars/rosalind-franklin-rover',
     },
     {
       id: 'tianwen-3', name: 'Tianwen-3', agency: 'CNSA',
       milestone: 'In development · Launch targeted around 2028',
+      until: '2028-12-31',
       description: 'China’s planned Mars sample-return mission will collect surface material and bring it back to Earth for laboratory analysis.',
       source: 'https://www.cnsa.gov.cn/english/n6465645/n6465648/c10652198/part/10652214.pdf',
     },
     {
       id: 'skyfall', name: 'SkyFall', agency: 'NASA',
       milestone: 'Mission concept · Late 2028 launch target',
+      until: '2028-12-31',
       description: 'NASA’s concept would deliver a fleet of small helicopters to Mars to scout terrain and collect local measurements.',
       source: 'https://science.nasa.gov/mission/skyfall/',
     },
@@ -103,6 +117,7 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
     {
       id: 'viper', name: 'VIPER', agency: 'NASA / Blue Origin',
       milestone: 'Planned · Late 2027 delivery target',
+      until: '2027-12-31',
       description: 'A rover will survey potential water ice and other volatiles in the south polar region after delivery aboard a Blue Moon lander.',
       source: 'https://www.nasa.gov/news-release/nasa-selects-blue-origin-to-deliver-viper-rover-to-moons-south-pole/',
     },
@@ -121,6 +136,7 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
     {
       id: 'change-8', name: 'Chang’e 8', agency: 'CNSA',
       milestone: 'In development · Launch targeted around 2029',
+      until: '2029-12-31',
       description: 'China plans a south-polar landing to test technologies that use local lunar resources.',
       source: 'https://www.cnsa.gov.cn/n6758823/n6758838/c10663391/content.html',
     },
@@ -147,24 +163,28 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
     {
       id: 'muse', name: 'Multi-slit Solar Explorer (MUSE)', agency: 'NASA',
       milestone: 'In development · 2027 launch target',
+      until: '2027-12-31',
       description: 'High-resolution observations will follow the heating of the solar corona and the development of eruptions.',
       source: 'https://science.nasa.gov/mission/muse/',
     },
     {
       id: 'solar-c', name: 'SOLAR-C', agency: 'JAXA',
       milestone: 'In development · FY 2028 launch target',
+      until: '2029-03-31',
       description: 'An extreme-ultraviolet spectrograph will study how energy moves through the Sun’s atmosphere.',
       source: 'https://www.isas.jaxa.jp/missions/spacecraft/developing/solar-c.html',
     },
     {
       id: 'helioswarm', name: 'HelioSwarm', agency: 'NASA',
       milestone: 'In development · 2029 launch target',
+      until: '2029-12-31',
       description: 'Nine spacecraft will measure solar wind turbulence at multiple distances and scales.',
       source: 'https://science.nasa.gov/mission/helioswarm/',
     },
     {
       id: 'vigil', name: 'Vigil', agency: 'ESA',
       milestone: 'Planned · 2031 launch target',
+      until: '2031-12-31',
       description: 'From the Sun–Earth L5 region, Vigil will view the Sun from the side and improve warnings of approaching space weather.',
       source: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/vigil/vigil-mission-overview',
     },

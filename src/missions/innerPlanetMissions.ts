@@ -100,6 +100,7 @@ const venus: Mission[] = [
     ['cosmos-27', 'Cosmos 27', 1964, 'An attempted Venus mission that remained in Earth orbit.'],
     ['venera-1964b', 'Venera 1964B', 1964, 'An attempted Venus flyby lost in a launch failure.'],
     ['venera-1964a', 'Venera 1964A', 1964, 'An attempted Venus flyby lost in a launch failure.'],
+    ['cosmos-21', 'Cosmos 21', 1963, 'A spacecraft sometimes identified as a Venera test flight. Its exact objective is uncertain.'],
     ['sputnik-21', 'Sputnik 21', 1962, 'An attempted Venus flyby that did not depart Earth orbit.'],
     ['sputnik-20', 'Sputnik 20', 1962, 'An attempted Venus lander that did not depart Earth orbit.'],
     ['sputnik-19', 'Sputnik 19', 1962, 'An attempted Venus flyby that did not depart Earth orbit.'],

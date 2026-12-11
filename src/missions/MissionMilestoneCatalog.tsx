@@ -2,15 +2,19 @@ import { useEffect, useRef } from 'react'
 import type { BodyId } from './BodyMission'
 import MissionImage from './MissionImage'
 import { marsPhoto } from './mars/marsMissions'
-import { upcomingMissions } from './upcomingMissions'
+import { milestoneIsCurrent, upcomingMissions } from './upcomingMissions'
+import { historicalMissionGroups } from './historicalMissionGroups'
 import { spaceXMissions } from './spaceXMissions'
+import { missionGroupTone } from './missionGroupTone'
 
 export function missionMilestoneGroups(body: BodyId) {
+  const historical = historicalMissionGroups[body]
   return [
+    ...(historical ? [{ ...historical, key: 'history' }] : []),
     {
       title: body === 'mercury' ? 'Upcoming mission milestones' : 'Upcoming missions',
       key: 'upcoming',
-      entries: upcomingMissions[body] ?? [],
+      entries: (upcomingMissions[body] ?? []).filter(mission => milestoneIsCurrent(mission)),
     },
     { title: 'SpaceX missions and launches', key: 'spacex', entries: spaceXMissions[body] ?? [] },
   ].filter(group => group.entries.length > 0)
@@ -29,7 +33,7 @@ export default function MissionMilestoneCatalog({ body, initialSelection }: { bo
 
   return missionMilestoneGroups(body).map(group => {
     const selected = group.entries.find(mission => missionMilestoneKey(body, group.key, mission.id) === initialSelection)
-    return <details key={group.key} className="mission-group" data-tone="cool" open={selected ? true : undefined}>
+    return <details key={group.key} className="mission-group" data-tone={missionGroupTone(group.key)} open={selected ? true : undefined}>
       <summary>{group.title}</summary>
       <div className="mission-group-list">
         {group.entries.map(mission => (
@@ -38,6 +42,11 @@ export default function MissionMilestoneCatalog({ body, initialSelection }: { bo
             <div className="mission-entry-body">
               <p className="muted">{mission.milestone}</p>
               <p>{mission.description}</p>
+              {mission.image && (
+                <MissionImage src={import.meta.env.BASE_URL + 'mission-history/' + mission.image.file}
+                  title={mission.image.title} alt={mission.image.title}
+                  caption={<>{mission.image.credit} · <a href={mission.image.source}>Image source</a></>} />
+              )}
               {mission.marsImage && (
                 <MissionImage src={marsPhoto(mission.marsImage.id)} title={mission.marsImage.title}
                   alt={mission.marsImage.alt} caption={mission.marsImage.credit} />

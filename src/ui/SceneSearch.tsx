@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { bodyName } from '../missions/BodyMission'
 import { roadsterName } from '../scene/bodies/roadsterTrajectory'
 import type { BodyId, EarthPhoto, MoonPhoto } from '../missions/BodyMission'
+import { roboticLunarMissions } from '../missions/lunar/roboticLunarMissions'
 import { apolloMissions, artemisMissions } from '../missions/lunar/lunarMissions'
 import type { LunarMission } from '../missions/lunar/lunarMissions'
 import { issPhotos } from '../telescopes/issPhotos'
@@ -68,7 +69,7 @@ const results: Result[] = [
     keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'iss' ? 'ISS' : 'RST',
     target: { kind: 'telescope' as const, telescope },
   })),
-  ...[...apolloMissions, ...artemisMissions].flatMap((mission): Result[] => {
+  ...[...apolloMissions, ...artemisMissions, ...roboticLunarMissions].flatMap((mission): Result[] => {
     const target = { kind: 'lunar-mission' as const, mission }
     return [
       { id: mission.id, title: mission.name, context: 'Moon mission', keywords: mission.id + ' ' + mission.status + ' ' + mission.description, target },

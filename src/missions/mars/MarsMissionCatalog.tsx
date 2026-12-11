@@ -6,6 +6,7 @@ import type { MarsFlight } from './marsTracks'
 import type { MarsFact } from './marsMissions'
 import type { MarsOverlay } from '../../scene/bodies/MarsObjects'
 import type { MarsSite } from '../../scene/bodies/marsSystem'
+import { missionGroupTone } from '../missionGroupTone'
 
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
@@ -41,7 +42,7 @@ export default function MarsMissionCatalog({ onFocus, onFlight, initialSelection
     <>
       <h2 className="mission-subheading">Mars missions</h2>
       {(['Surface', 'Orbit and flyby'] as const).map(kind => (
-        <details key={kind} className="mission-group" data-tone={kind === 'Surface' ? 'warm' : 'cool'} open={selectedMission?.kind === kind || undefined}>
+        <details key={kind} className="mission-group" data-tone={missionGroupTone(kind)} open={selectedMission?.kind === kind || undefined}>
           <summary>{kind} missions</summary>
           <div className="mission-group-list">
           {marsMissions.filter(mission => mission.kind === kind).sort((a, b) => b.year - a.year).map(mission => {
@@ -91,7 +92,7 @@ export default function MarsMissionCatalog({ onFocus, onFlight, initialSelection
                   const waypoint = photo.sol !== undefined ? survey?.photoSites[photo.sol] : undefined
                   return (
                     <figure key={photo.id} ref={initialSelection === photo.id ? selectedPhoto : undefined}>
-                      <MissionImage src={marsPhoto(photo.id)} alt={photo.title} title={photo.title} caption={photo.credit} />
+                      <MissionImage src={photo.archiveFile ? import.meta.env.BASE_URL + 'mission-history/' + photo.archiveFile : marsPhoto(photo.id)} alt={photo.title} title={photo.title} caption={photo.credit} />
                       <figcaption>{photo.sol !== undefined && ('Sol ' + photo.sol + ' / ')}{photo.credit} / <a href={photo.article}>Image source</a></figcaption>
                       {waypoint && <button type="button" className="quiet mars-waypoint-button" onClick={() => onFocus({ name: mission.name + ' waypoint / Sol ' + waypoint.sol, site: waypoint.site, route: survey?.route, showLocator: true })}>
                         {waypoint.sol === photo.sol ? 'View same-sol waypoint' : 'View nearby waypoint / Sol ' + waypoint.sol}

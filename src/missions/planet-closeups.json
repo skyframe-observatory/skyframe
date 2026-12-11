@@ -441,6 +441,143 @@
       "caption": "HiRISE caught falling material forming a cloud below a north-polar cliff on May 29, 2019.",
       "credit": "NASA/JPL-Caltech/University of Arizona",
       "source": "https://science.nasa.gov/resource/hirise-catches-an-avalanche-on-mars/"
+    },
+    {
+      "id": "mars-coral-rock",
+      "title": "Paposo",
+      "mission": "Curiosity / MAHLI",
+      "alt": "A branching, wind-worn rock on sandy ground, photographed from a few centimeters away.",
+      "caption": "Curiosity's MAHLI camera, on the end of the rover's arm, photographed the wind-eroded rock nicknamed Paposo on July 24, 2025 (sol 4,608), from about 5 centimeters away.",
+      "credit": "NASA / JPL-Caltech / MSSS",
+      "source": "https://science.nasa.gov/photojournal/curiosity-views-a-martian-rock-shaped-like-coral/"
+    },
+    {
+      "id": "mars-boxwork",
+      "title": "Boxwork ridge",
+      "mission": "Curiosity / Mastcam",
+      "alt": "A low fractured ridge of rock, with Curiosity's arm in the foreground.",
+      "caption": "Mastcam recorded this low ridge on May 16, 2025 (sol 4,541). The view is stitched from 15 images, with color adjusted to match lighting as the human eye would see it. Scientists think ancient groundwater hardened the edges of ridges like this one.",
+      "credit": "NASA / JPL-Caltech / MSSS",
+      "source": "https://science.nasa.gov/photojournal/curiosity-views-a-fractured-boxwork-pattern-up-close/"
+    },
+    {
+      "id": "mars-leopard-spots",
+      "title": "Leopard spots on Cheyava Falls",
+      "mission": "Perseverance",
+      "alt": "Pale veins and spotted bands cross a rock face.",
+      "caption": "WATSON photographed the rock nicknamed Cheyava Falls on July 18, 2024 (sol 1,212). Large white calcium sulfate veins run the length of the rock, with reddish bands between them.",
+      "credit": "NASA / JPL-Caltech / MSSS",
+      "source": "https://science.nasa.gov/photojournal/perseverance-finds-a-rock-with-leopard-spots/",
+      "capture": {
+        "date": "2024-07-18",
+        "instrument": "WATSON",
+        "region": "Bright Angel, Jezero Crater",
+        "detail": "Sol 1,212"
+      }
+    },
+    {
+      "id": "mars-dust-devil-selfie",
+      "title": "Dust devil photobomb",
+      "mission": "Perseverance / WATSON",
+      "alt": "Perseverance on rocky ground, with a dust devil in the distance to the left.",
+      "caption": "Perseverance assembled this selfie from 59 WATSON images on May 10, 2025 (sol 1,500). A dust devil about 5 kilometers away spins to the left of the rover. The dark hole in the rock in front is the borehole for the sample nicknamed Bell Island.",
+      "credit": "NASA / JPL-Caltech / MSSS",
+      "source": "https://science.nasa.gov/photojournal/dust-devil-photobombs-perseverances-selfie/"
+    },
+    {
+      "id": "mars-falbreen",
+      "title": "Falbreen panorama",
+      "mission": "Perseverance",
+      "alt": "A wide enhanced-color view of cracked bedrock, the rover, and a clear sky.",
+      "caption": "Mastcam-Z recorded this 360-degree view of the area nicknamed Falbreen on May 26, 2025 (sol 1,516). Ninety-six frames were stitched together, and the color was processed to increase contrast.",
+      "credit": "NASA / JPL-Caltech / ASU / MSSS",
+      "source": "https://science.nasa.gov/photojournal/nasas-perseverance-rover-at-falbreen/",
+      "capture": {
+        "date": "2025-05-26",
+        "instrument": "Mastcam-Z",
+        "region": "Falbreen",
+        "detail": "96 frames stitched into a 360-degree view; sol 1,516"
+      }
+    },
+    {
+      "id": "mars-frosty-dunes",
+      "title": "Frosty dunes",
+      "mission": "Mars Reconnaissance Orbiter",
+      "alt": "Dark dunes surrounded by pale frost.",
+      "caption": "HiRISE photographed these dunes in Mars's northern hemisphere on September 8, 2022. The images help track frost that settles on the dunes and then disappears as spring warms.",
+      "credit": "NASA / JPL-Caltech / University of Arizona",
+      "source": "https://science.nasa.gov/photojournal/mros-hirise-views-frosty-martian-dunes/",
+      "capture": {
+        "date": "2022-09-08",
+        "instrument": "HiRISE",
+        "region": "Northern hemisphere"
+      }
+    },
+    {
+      "id": "mars-dao-ice",
+      "title": "Dusty ice in Dao Vallis",
+      "mission": "Mars Reconnaissance Orbiter / HiRISE",
+      "alt": "A bright streak of ice in a dark gully.",
+      "caption": "The bright material in this Dao Vallis gully is believed to be dusty water ice. Dust in the ice can warm in sunlight and melt pockets beneath the surface, as dust does on glaciers on Earth.",
+      "credit": "NASA / JPL-Caltech / University of Arizona",
+      "source": "https://science.nasa.gov/photojournal/dusty-water-ice-in-mars-dao-vallis/"
+    },
+    {
+      "id": "mars-candor-dunes",
+      "title": "Dunes on Candor Mensa",
+      "mission": "Mars Reconnaissance Orbiter",
+      "alt": "Layered canyon rock with a band of dunes climbing a slope.",
+      "caption": "Candor Mensa is a plateau in Valles Marineris. Its layered deposits are interpreted as sedimentary rock cemented by sulfates, and modern dunes are climbing the slopes.",
+      "credit": "NASA / JPL-Caltech / University of Arizona",
+      "source": "https://hirise.lpl.arizona.edu/ESP_093578_1745",
+      "capture": {
+        "date": "2026-07-13",
+        "instrument": "HiRISE",
+        "region": "Candor Mensa, Valles Marineris",
+        "detail": "53.0 cm/pixel from 265.0 km; ESP_093578_1745"
+      }
+    },
+    {
+      "id": "mars-valles-landslides",
+      "title": "Landslides in Coprates Chasma",
+      "mission": "Mars Reconnaissance Orbiter",
+      "alt": "Lobe-shaped landslide deposits on a canyon floor.",
+      "caption": "These lobe-shaped deposits in Coprates Chasma formed when rock on steep slopes collapsed and flowed downhill.",
+      "credit": "NASA / JPL-Caltech / University of Arizona",
+      "source": "https://hirise.lpl.arizona.edu/ESP_089701_1660",
+      "capture": {
+        "date": "2025-09-14",
+        "instrument": "HiRISE",
+        "region": "Coprates Chasma, Valles Marineris",
+        "detail": "52.4 cm/pixel from 261.9 km; ESP_089701_1660"
+      }
+    },
+    {
+      "id": "mars-blueberries",
+      "title": "Blueberries in the Berry Bowl",
+      "mission": "Opportunity / Microscopic Imager",
+      "alt": "Round spherules scattered across a fine-grained rock surface.",
+      "caption": "Opportunity's microscopic imager shows the area nicknamed Berry Bowl. The team was measuring the composition of the spherules they call blueberries.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/finding-the-blueberry-muffin-recipe/"
+    },
+    {
+      "id": "mars-valles",
+      "title": "Valles Marineris",
+      "mission": "Viking Orbiter",
+      "alt": "A vast canyon system cutting across orange terrain.",
+      "caption": "Viking shows the full canyon, from the Noctis Labyrinthus graben in the west to chaotic terrain in the east.",
+      "credit": "NASA / JPL / USGS",
+      "source": "https://science.nasa.gov/photojournal/valles-marineris/"
+    },
+    {
+      "id": "mars-viking-first",
+      "title": "First photograph from the surface",
+      "mission": "Viking 1",
+      "alt": "Rocks and soil beside the lander, in the first picture taken on Mars.",
+      "caption": "Viking 1 took this picture minutes after landing on July 20, 1976. The center of the frame is about 1.4 meters from camera 2.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
     }
   ],
   "jupiter": [

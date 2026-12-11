@@ -16,7 +16,7 @@ export type LunarMission = {
   polar?: boolean
   returnBurn?: string
   timelineSource?: string
-  image?: { file: string; alt: string; caption: string; source: string }
+  image?: { file: string; alt: string; caption: string; source: string; archive?: boolean }
 }
 
 const history = 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/'

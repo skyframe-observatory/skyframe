@@ -28,7 +28,7 @@ export type MarsMission = {
   pictures?: MarsPicture[]
 }
 
-export type MarsPicture = { id: string; title: string; credit: string; article: string; sol?: number }
+export type MarsPicture = { id: string; title: string; credit: string; article: string; sol?: number; archiveFile?: string }
 
 function picture(id: string, title: string, path: string, credit = 'NASA/JPL-Caltech', sol?: number): MarsPicture {
   return { id, title, credit, article: 'https://science.nasa.gov/' + path + '/', sol }
@@ -58,6 +58,24 @@ const tianwenFacts = 'https://www.cnsa.gov.cn/english/n6465652/n6465653/c6840321
 const pathfinderFacts = 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/'
 
 export const marsMissions: MarsMission[] = [
+  { name: 'Beagle 2', kind: 'Surface', agency: 'United Kingdom / ESA', year: 2003,
+    source: 'https://www.jpl.nasa.gov/news/lost-2003-mars-lander-found-by-mars-reconnaissance-orbiter/',
+    description: 'Landed in Isidis Planitia but never established contact. MRO images revealed the lander and evidence of partial deployment.',
+    facts: [], landing: { name: 'Isidis Planitia', site: [90.43, 11.53] },
+    pictures: [{ id: 'beagle-2', title: 'Beagle 2 spotted by HiRISE', credit: 'NASA/JPL-Caltech/University of Arizona', article: 'https://www.jpl.nasa.gov/news/lost-2003-mars-lander-found-by-mars-reconnaissance-orbiter/', archiveFile: 'beagle-2.jpg' }] },
+  { name: 'Mars 3', kind: 'Surface', agency: 'USSR', year: 1971,
+    source: 'https://www.jpl.nasa.gov/news/nasa-mars-orbiter-images-may-show-1971-soviet-lander/',
+    description: 'Its orbiter returned data from Mars. The lander made the first soft landing on Mars and stopped transmitting shortly afterward. The hardware shown here is a candidate identification.',
+    facts: [], pictures: [{ id: 'mars-3', title: 'Possible Mars 3 landing hardware from orbit', credit: 'NASA/JPL-Caltech/University of Arizona', article: 'https://www.jpl.nasa.gov/news/nasa-mars-orbiter-images-may-show-1971-soviet-lander/', archiveFile: 'mars-3.jpg' }] },
+  { name: 'Mars 2', kind: 'Orbit and flyby', agency: 'USSR', year: 1971, source: 'https://nssdc.gsfc.nasa.gov/planetary/chronology_mars.html',
+    description: 'The orbiter reached Mars and returned scientific data. Its lander struck the surface during descent.',
+    facts: [] },
+  { name: 'Mariner 7', kind: 'Orbit and flyby', agency: 'NASA', year: 1969, source: 'https://nssdc.gsfc.nasa.gov/planetary/mars/mariner.html',
+    description: 'Flew past Mars with cameras and instruments that observed the surface, atmosphere and south polar cap.',
+    facts: [], pictures: [{ ...picture('mariner-7', 'Mars on approach from Mariner 7', 'resource/mars-full-disk-approach-view-from-mariner-7'), archiveFile: 'mariner-7.jpg' }] },
+  { name: 'Mariner 6', kind: 'Orbit and flyby', agency: 'NASA', year: 1969, source: 'https://science.nasa.gov/mission/mariner-6/',
+    description: 'Photographed the equatorial and southern regions during the first of two 1969 Mariner flybys.',
+    facts: [], pictures: [{ ...picture('mariner-6', 'Mariner 6 and 7 frames plotted across Mars', 'resource/mariner-6-and-7-images-plotted-on-global-view-of-mars'), archiveFile: 'mariner-6.jpg' }] },
   { name: 'Perseverance', flight: { id: 'perseverance-arrival', kind: 'approach', label: 'Mars 2020 final approach' }, facts: [{ label: 'Autonomous driving', value: 'AutoNav accounted for more than 90% of its driving when NASA reported the off-world distance record in October 2026.', source: 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/' }], kind: 'Surface', agency: 'NASA', year: 2021, source: nasa + 'mars-2020-perseverance/location-map/', description: 'Explores Jezero Crater and collects samples of rock and sediment.', landing: { name: 'Octavia E. Butler Landing', site: [77.4509, 18.4446] }, survey: normalizeSurvey(perseverance), pictures: [
     picture('westernmost', 'Westernmost selfie', 'photojournal/nasas-perseverance-rover-snaps-westernmost-selfie', 'NASA/JPL-Caltech/MSSS', 1797),
     picture('crocodile', 'Crocodile Bridge panorama', 'photojournal/nasas-perseverance-mars-rover-surveys-crocodile-bridge', 'NASA/JPL-Caltech/ASU/MSSS', 1717),
