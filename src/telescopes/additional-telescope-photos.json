@@ -1,0 +1,213 @@
+[
+  {
+    "id": "chandra-crab",
+    "telescope": "chandra",
+    "title": "Crab Nebula",
+    "target": "crab",
+    "caption": "X-ray rings and jets trace energetic particles flowing from the central pulsar.",
+    "source": "https://www.chandra.harvard.edu/photo/2024/25th/more.html#1-crabx",
+    "credit": "NASA / CXC / SAO",
+    "band": "X-ray",
+    "date": "2024-07-22",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-casa",
+    "telescope": "chandra",
+    "title": "Cassiopeia A",
+    "target": "casa",
+    "caption": "X-rays reveal hot, shocked debris from the exploding star.",
+    "source": "https://www.chandra.harvard.edu/photo/2024/25th/more.html#13-casax",
+    "credit": "NASA / CXC / SAO",
+    "band": "X-ray",
+    "date": "2024-07-22",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-m16",
+    "telescope": "chandra",
+    "title": "Pillars of Creation",
+    "target": "pillars",
+    "caption": "Chandra picks out high-energy sources in the Eagle Nebula, including young stars.",
+    "source": "https://www.chandra.harvard.edu/photo/2024/25th/more.html#6-m16x",
+    "credit": "NASA / CXC / SAO",
+    "band": "X-ray",
+    "date": "2024-07-22",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-orion",
+    "telescope": "chandra",
+    "title": "Orion Nebula",
+    "target": "orion",
+    "caption": "X-ray points mark active young stars across this stellar nursery.",
+    "source": "https://www.chandra.harvard.edu/photo/2024/25th/more.html#2-orionx",
+    "credit": "NASA / CXC / SAO",
+    "band": "X-ray",
+    "date": "2024-07-22",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-catspaw",
+    "telescope": "chandra",
+    "title": "Cat’s Paw Nebula",
+    "target": "catspaw",
+    "caption": "Young stars stand out in X-rays amid the surrounding star-forming clouds.",
+    "source": "https://www.chandra.harvard.edu/photo/2024/25th/more.html",
+    "credit": "NASA / CXC / SAO",
+    "band": "X-ray",
+    "date": "2024-07-22",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-eyes",
+    "telescope": "chandra",
+    "title": "The Eyes Galaxies",
+    "caption": "X-rays trace hot gas and energetic sources in this pair of galaxies.",
+    "source": "https://www.chandra.harvard.edu/photo/2024/25th/more.html",
+    "credit": "NASA / CXC / SAO",
+    "band": "X-ray",
+    "date": "2024-07-22",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-gcenter",
+    "telescope": "chandra",
+    "title": "Milky Way center",
+    "caption": "The central region shows diffuse hot gas and many compact X-ray sources.",
+    "source": "https://www.chandra.harvard.edu/photo/2024/25th/more.html",
+    "credit": "NASA / CXC / SAO",
+    "band": "X-ray",
+    "date": "2024-07-22",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-batshadow",
+    "telescope": "chandra",
+    "title": "Bat Shadow",
+    "caption": "In X-rays the young stellar sources stand out against their surroundings.",
+    "source": "https://www.chandra.harvard.edu/photo/2024/25th/more.html",
+    "credit": "NASA / CXC / SAO",
+    "band": "X-ray",
+    "date": "2024-07-22",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "euclid-horsehead",
+    "telescope": "euclid",
+    "title": "Horsehead Nebula",
+    "target": "horsehead",
+    "caption": "A wide visible and near-infrared view places the Horsehead’s silhouette inside the Orion molecular cloud.",
+    "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_view_of_the_Horsehead_Nebula",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "euclid-perseus",
+    "telescope": "euclid",
+    "title": "Perseus Cluster",
+    "caption": "Euclid’s wide field captures cluster members and many fainter galaxies behind them.",
+    "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_view_of_the_Perseus_cluster_of_galaxies",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "euclid-ic342",
+    "telescope": "euclid",
+    "title": "Hidden Galaxy (IC 342)",
+    "caption": "Near-infrared light reveals a spiral galaxy partly obscured by dust in the Milky Way.",
+    "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_view_of_spiral_galaxy_IC_342",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "euclid-ngc6822",
+    "telescope": "euclid",
+    "title": "Barnard’s Galaxy (NGC 6822)",
+    "caption": "A nearby dwarf galaxy resolves into a rich field of stars.",
+    "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_view_of_irregular_galaxy_NGC_6822",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "euclid-ngc6397",
+    "telescope": "euclid",
+    "title": "Globular cluster NGC 6397",
+    "caption": "Euclid fits the dense cluster and surrounding stars in a single wide field.",
+    "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_s_view_of_globular_cluster_NGC_6397",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "euclid-abell2390",
+    "telescope": "euclid",
+    "title": "Abell 2390",
+    "caption": "The gravity of the foreground galaxy cluster stretches background galaxies into arcs.",
+    "source": "https://www.esa.int/ESA_Multimedia/Images/2024/05/Euclid_s_new_image_of_galaxy_cluster_Abell_2390",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "euclid-ngc6744",
+    "telescope": "euclid",
+    "title": "Spiral galaxy NGC 6744",
+    "caption": "A wide field captures the barred spiral’s dust lanes and star-forming regions.",
+    "source": "https://www.esa.int/media/euclid-s-new-image-of-spiral-galaxy-ngc-6744-en-378167",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "tess-first-light",
+    "telescope": "tess",
+    "title": "TESS first light",
+    "caption": "The four cameras’ combined test exposure spans a broad strip of the southern sky, including the Magellanic Clouds.",
+    "source": "https://science.nasa.gov/missions/tess/first-light-tess-shares-first-science-image-in-hunt-to-find-new-worlds/",
+    "credit": "NASA / MIT / TESS",
+    "band": "Observation"
+  },
+  {
+    "id": "tess-south",
+    "telescope": "tess",
+    "title": "Southern-sky panorama",
+    "caption": "A mosaic combines many TESS sectors from its first year of observing the southern sky.",
+    "source": "https://svs.gsfc.nasa.gov/13285/",
+    "credit": "NASA / MIT / TESS and Ethan Kruse (USRA)",
+    "band": "Mosaic"
+  },
+  {
+    "id": "tess-comet",
+    "telescope": "tess",
+    "title": "TESS catches Comet C/2018 N1",
+    "caption": "A sequence of test exposures shows the comet moving against a background of stars.",
+    "source": "https://science.nasa.gov/svs/nasas-planet-hunting-tess-catches-a-comet-before-starting-science-2/",
+    "credit": "NASA / MIT / TESS",
+    "band": "Observation"
+  },
+  {
+    "id": "tess-toi700",
+    "telescope": "tess",
+    "title": "TOI 700 planetary system",
+    "caption": "An illustration of the planetary system discovered by watching its host star dim during transits.",
+    "source": "https://science.nasa.gov/photojournal/toi-700-artists-illustration/",
+    "credit": "NASA / Goddard Space Flight Center",
+    "band": "Artist’s illustration"
+  },
+  {
+    "id": "tess-2022",
+    "telescope": "tess",
+    "title": "Sky survey through 2022",
+    "caption": "This survey product illustrates how TESS revisits large areas of sky across its observing cycles.",
+    "source": "https://science.nasa.gov/svs/tess-2022-sky-views/",
+    "credit": "NASA / MIT / TESS",
+    "band": "Survey visualization"
+  },
+  {
+    "id": "tess-northern-mosaic",
+    "telescope": "tess",
+    "title": "Northern sky mosaic",
+    "band": "TESS broadband",
+    "caption": "TESS stitched together its northern survey sectors into a panorama. Repeated coverage near the center gives the mission a longer record of stellar brightness.",
+    "source": "https://svs.gsfc.nasa.gov/13710/",
+    "credit": "NASA / MIT / TESS and Ethan Kruse (USRA)"
+  }
+]

@@ -5,6 +5,7 @@ import {
   MathUtils, Object3D, PerspectiveCamera, Quaternion, RepeatWrapping, SRGBColorSpace, Spherical, TextureLoader, Vector3,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { sceneColors } from './sceneColors'
 import type { RefObject } from 'react'
 import RomanOrbit, { romanOverview } from '../telescopes/RomanOrbit'
 import LunarFootprint, { lunarReplayGeometry } from '../missions/lunar/LunarFootprint'
@@ -80,7 +81,7 @@ import type { LunarHistory } from '../missions/lunar/LunarHistory'
 import { au, moonRadius, sunRadius } from './bodies/solarSystem'
 import type { SolarSystemState } from './bodies/solarSystem'
 
-export type ViewAction = 'left' | 'right' | 'up' | 'down' | 'zoom-in' | 'zoom-out' | 'reset' | 'lunar-history' | 'wide' | 'moon' | 'solar' | 'inspect-roman' | 'inspect-hubble' | 'inspect-webb' | 'inspect-iss' | 'inspect-roadster' | 'roadster-orbit' | 'roadster-earth-launch' | 'inspect-voyager-1' | 'inspect-voyager-2' | 'voyager-1-path' | 'voyager-2-path' | 'inspect-moon' | 'inspect-sun' | 'system' | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`
+export type ViewAction = 'left' | 'right' | 'up' | 'down' | 'zoom-in' | 'zoom-out' | 'reset' | 'lunar-history' | 'wide' | 'moon' | 'solar' | 'inspect-roman' | `inspect-${AdditionalTelescope}` | 'inspect-roadster' | 'roadster-orbit' | 'roadster-earth-launch' | 'inspect-voyager-1' | 'inspect-voyager-2' | 'voyager-1-path' | 'voyager-2-path' | 'inspect-moon' | 'inspect-sun' | 'system' | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`
 export type CameraCommand = { action: ViewAction; frameRings?: boolean; closest?: boolean; marsSite?: MarsSite; huygensSite?: boolean; showTraverse?: boolean; marsTrack?: MarsTrackId; giantPlanetTrack?: GiantPlanetTrackId; voyagerPhoto?: string; innerPlanetSite?: { body: InnerPlanetId; coordinates: InnerPlanetSite['coordinates'] } }
 
 type Props = {
@@ -746,11 +747,11 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   useEffect(() => () => geometry.dispose(), [geometry])
   return <>
     <lineSegments geometry={geometry}>
-      <lineBasicMaterial color="#c8f7d5" transparent opacity={0.85} />
+      <lineBasicMaterial color={sceneColors.iss} transparent opacity={0.85} />
     </lineSegments>
     <mesh position={observer}>
       <sphereGeometry args={[0.0025, 12, 12]} />
-      <meshBasicMaterial color="#9ee5af" />
+      <meshBasicMaterial color={sceneColors.iss} />
     </mesh>
     <mesh position={target}>
       <sphereGeometry args={[0.0025, 12, 12]} />
@@ -763,16 +764,14 @@ export default function SpaceView({ observation, observationPosition, otherTeles
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
-  const [hubbleModelReady, setHubbleModelReady] = useState(false)
-  const [webbModelReady, setWebbModelReady] = useState(false)
-  const [issModelReady, setIssModelReady] = useState(false)
-  const modelReady = { hubble: hubbleModelReady, webb: webbModelReady, iss: issModelReady }
-  const setModelReady = { hubble: setHubbleModelReady, webb: setWebbModelReady, iss: setIssModelReady }
-  const other = useMemo(() => ({
-    hubble: otherTelescopes.hubble ? geocentricScenePosition(otherTelescopes.hubble) : null,
-    webb: otherTelescopes.webb ? geocentricScenePosition(otherTelescopes.webb) : null,
-    iss: otherTelescopes.iss ? geocentricScenePosition(otherTelescopes.iss) : null,
-  }), [otherTelescopes])
+  const [modelReady, updateModelReady] = useState<Partial<Record<AdditionalTelescope, boolean>>>({})
+  const setModelReady = useMemo(() => Object.fromEntries(additionalTelescopes.map(id => [
+    id, (ready: boolean) => updateModelReady(previous => previous[id] === ready ? previous : { ...previous, [id]: ready }),
+  ])) as Record<AdditionalTelescope, (ready: boolean) => void>, [])
+  const other = useMemo(() => Object.fromEntries(additionalTelescopes.map(id => {
+    const position = otherTelescopes[id]
+    return [id, position ? geocentricScenePosition(position) : null]
+  })) as Record<AdditionalTelescope, Vector3 | null>, [otherTelescopes])
   const telescopeModel = trackedTelescope ? other[trackedTelescope] : null
   const roman = useMemo(() => currentRoman ? geocentricScenePosition(currentRoman) : null, [currentRoman])
   const geometry = useMemo(() => observation ? imagePlane(observation.wcs, 30) : null, [observation])
@@ -843,7 +842,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
         marker={romanMarker} modelReady={romanModelReady} wideLocator={moonMission} />}
       {!observation && !observer && additionalTelescopes.map(id => (
         <TelescopeOrbit key={id} id={id} position={otherTelescopes[id]} date={telescopeNow}
-          showPath={showRomanPath && !lunarHistory} issOrbit={issOrbit} modelReady={modelReady[id]} marker={telescopeMarkers[id]} />
+          showPath={showRomanPath && !lunarHistory} issOrbit={issOrbit} modelReady={Boolean(modelReady[id])} marker={telescopeMarkers[id]} />
       ))}
       {trackedTelescope && telescopeModel && <Suspense key={trackedTelescope} fallback={<SceneAssetPending asset={trackedTelescope} report={reportSceneLoading} />}>
         <RomanModel key={trackedTelescope} id={trackedTelescope} position={telescopeModel} onReady={setModelReady[trackedTelescope]} />
@@ -859,7 +858,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       {issCapture && epic && issTarget && !slewing && !captureLocation && <Suspense fallback={null}>
         <IssPhotoFrame capture={issCapture} observer={epic} target={issTarget} onFrame={onFrame} />
       </Suspense>}
-      <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} roadsterPosition={roadsterPosition} voyagerPositions={voyagerPositions} earthLaunch={earthLaunch} fitTelescopeFrame={Boolean(observation?.reference && (observation.telescope === 'hubble' || observation.telescope === 'webb'))} initialFov={lunar?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} lunarHistory={lunarHistory} marsFlight={marsFlight} giantPlanetFlight={giantPlanetFlight} slewing={slewing} command={command} onArrive={onArrive} />
+      <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} roadsterPosition={roadsterPosition} voyagerPositions={voyagerPositions} earthLaunch={earthLaunch} fitTelescopeFrame={Boolean(observation?.reference && observation.telescope !== 'roman')} initialFov={lunar?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} lunarHistory={lunarHistory} marsFlight={marsFlight} giantPlanetFlight={giantPlanetFlight} slewing={slewing} command={command} onArrive={onArrive} />
       {flashlight && <CameraFlashlight />}
       </FlashlightContext.Provider>
     </Canvas>

@@ -11,7 +11,8 @@ import tracks from './telescope-ephemerides.json'
 import type { IssOrbit } from './useIssOrbit'
 
 export type AdditionalTelescope = Exclude<TelescopeId, 'roman'>
-export const additionalTelescopes = ['hubble', 'webb', 'iss'] as const
+export const additionalTelescopes = ['hubble', 'webb', 'chandra', 'euclid', 'tess', 'iss'] as const
+const tessOrbitPeriodMs = 13.7 * 86_400_000
 
 export function telescopePosition(id: AdditionalTelescope, epoch: number, issOrbit: IssOrbit | null = null) {
   const samples = id === 'iss' ? issOrbit : tracks[id]
@@ -43,15 +44,18 @@ function TelescopePath({ id, samples, epoch }: {
     })
     return orbitLine(points, sceneColors[id], {
       opacity: 0.75, fadeNear: 0.075,
-      dash: id === 'webb' ? { size: 2, gap: 0.8 } : { size: 0.065, gap: 0.03 },
+      dash: id === 'tess' ? undefined : id === 'webb' || id === 'euclid' ? { size: 2, gap: 0.8 } : { size: 0.065, gap: 0.03 },
     })
   }, [id, samples, subdivisions])
 
   useLayoutEffect(() => {
-    if (id === 'webb') return
-    const halfWindow = 53 * 60_000
-    const start = Math.max(0, orbitSampleIndex(samples, epoch - halfWindow) - 1)
-    const end = Math.min(samples.length - 1, orbitSampleIndex(samples, epoch + halfWindow))
+    if (id !== 'hubble' && id !== 'iss' && id !== 'tess') return
+    const window = id === 'tess' ? tessOrbitPeriodMs : 106 * 60_000
+    const first = id === 'tess'
+      ? Math.max(samples[0][0], Math.min(epoch - window / 2, samples.at(-1)![0] - window))
+      : epoch - window / 2
+    const start = Math.max(0, orbitSampleIndex(samples, first) - 1)
+    const end = Math.min(samples.length - 1, orbitSampleIndex(samples, first + window))
     line.geometry.setDrawRange(start * subdivisions, (end - start) * subdivisions + 1)
   }, [epoch, id, line, samples, subdivisions])
   useEffect(() => () => { line.geometry.dispose(); line.material.dispose() }, [line])

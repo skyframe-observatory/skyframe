@@ -933,6 +933,20 @@ dd { margin: 0; text-align: right; }
 .closeup-capture-details div { display: block; padding: 0.35rem 0.5rem; border: 1px solid #28364d; }
 .closeup-capture-details dd { text-align: inherit; }
 
+.telescope-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block: 0.45rem;
+}
+.replay-photo-viewer .telescope-switcher { justify-content: center; }
+.telescope-mission-switcher { margin-block-start: 1.25rem; }
+.telescope-switcher button { border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.telescope-switcher [aria-pressed="true"] {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 16%, #111a2a);
+}
+
 .clock .scene-search-toggle {
   display: inline-grid;
   place-items: center;

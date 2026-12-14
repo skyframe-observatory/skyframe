@@ -4,6 +4,9 @@ export const sceneColors = {
   sun: '#ffdfaa',
   roman: '#cfafff',
   hubble: '#7fe3f1',
-  iss: '#9ee5af',
+  chandra: '#f19cdd',
+  euclid: '#b7e864',
+  tess: '#ff807d',
+  iss: '#a5b3c0',
   webb: '#ffc27c',
 } as const

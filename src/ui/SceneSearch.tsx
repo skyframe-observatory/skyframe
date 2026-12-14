@@ -8,6 +8,8 @@ import { roboticLunarMissions } from '../missions/lunar/roboticLunarMissions'
 import { apolloMissions, artemisMissions } from '../missions/lunar/lunarMissions'
 import type { LunarMission } from '../missions/lunar/lunarMissions'
 import { issPhotos } from '../telescopes/issPhotos'
+import { telescopeGalleryImages } from '../telescopes/telescopeGallery'
+import type { TelescopeImage } from '../telescopes/telescopeGallery'
 import { observations, telescopeIds, telescopes } from '../telescopes/observation'
 import type { Observation, TelescopeId } from '../telescopes/observation'
 import { marsMissions } from '../missions/mars/marsMissions'
@@ -38,6 +40,7 @@ export type SearchTarget =
   | { kind: 'voyager'; id: VoyagerId }
   | { kind: 'telescope'; telescope: TelescopeId }
   | { kind: 'observation'; observation: Observation }
+  | { kind: 'telescope-image'; photo: TelescopeImage }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'sun-photo'; photoId: string }
@@ -109,7 +112,7 @@ const results: Result[] = [
   ]),
   ...telescopeIds.map(telescope => ({
     id: telescope, title: telescopes[telescope].fullName, context: telescope === 'iss' ? 'Space station mission' : 'Telescope mission',
-    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'iss' ? 'ISS' : 'RST',
+    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'roman' ? 'RST' : telescopes[telescope].name,
     target: { kind: 'telescope' as const, telescope },
   })),
   ...[...apolloMissions, ...artemisMissions, ...roboticLunarMissions].flatMap((mission): Result[] => {
@@ -120,6 +123,10 @@ const results: Result[] = [
       ...(mission.landing ? [{ id: mission.id + '-site', title: mission.landing.name, context: mission.name + ' landing site image', keywords: 'Moon LRO', target }] : []),
     ]
   }),
+  ...telescopeGalleryImages.map(photo => ({
+    id: photo.id, title: photo.title, context: telescopes[photo.telescope].name + ' image', keywords: photo.caption + ' ' + photo.band,
+    target: { kind: 'telescope-image' as const, photo },
+  })),
   ...observations.map(observation => ({
     id: observation.id, title: observation.name, context: telescopes[observation.telescope].name + ' observation', keywords: observation.description,
     target: { kind: 'observation' as const, observation },

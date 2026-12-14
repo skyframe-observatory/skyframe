@@ -65,6 +65,9 @@ import type { VoyagerId } from "./scene/bodies/voyagerTrajectory";
 import { earthLaunchDuration, earthLaunchPhase, earthLaunchTime } from "./scene/bodies/earthLaunchPath";
 import type { EarthLaunchReplay } from "./scene/bodies/earthLaunchPath";
 import { imageCenter, imageFieldArcminutes, skyCoordinates } from "./scene/skyGeometry";
+import { TelescopeGalleryFacts, TelescopeImageViewer } from "./telescopes/TelescopeGalleryPanel";
+import { hasTelescopeGallery, observationComparisonImages, telescopeGalleryImages } from "./telescopes/telescopeGallery";
+import type { TelescopeImage } from "./telescopes/telescopeGallery";
 import TelescopeFlightHistory from "./telescopes/TelescopeFlightHistory";
 import { solarSystemAt } from "./scene/bodies/solarSystem";
 import ViewReadout from "./ui/ViewReadout";
@@ -128,8 +131,15 @@ const bodyPreset = (body: BodyId): CameraPreset =>
 
 const cameraShortcuts = [
   { id: "earth", label: bodyName("earth"), color: sceneColors.earth },
-  ...(["roman", "webb", "hubble", "iss"] as const).map(id => ({ id: `inspect-${id}` as const, telescope: id, label: telescopes[id].name, color: sceneColors[id] })),
+  { id: "inspect-iss", label: telescopes.iss.name, color: sceneColors.iss },
 ] as const;
+const telescopeOptions = telescopeIds.filter(id => id !== "iss");
+const telescopeModelCredits: Partial<Record<TelescopeId, string>> = {
+  roman: "3D model / NASA Goddard Conceptual Image Lab",
+  chandra: "3D model / NASA, Chandra X-ray Center and Smithsonian",
+  euclid: "3D model / European Space Agency SciFleet",
+  tess: "3D model / NASA Goddard parts assembled for this viewer",
+};
 
 const sunMoonViews = [
   { id: "inspect-moon", body: "moon", label: bodyName("moon"), color: sceneColors.moon },
@@ -316,6 +326,7 @@ function App() {
   const reportSceneLoading = useCallback((asset: SceneAsset, loading: boolean) => {
     setSceneLoading(current => ({ ...current, [asset]: Math.max(0, (current[asset] ?? 0) + (loading ? 1 : -1)) }));
   }, []);
+  const [telescopeImage, setTelescopeImage] = useState<TelescopeImage | null>(null);
   const [selectedTelescope, setSelectedTelescope] = useState<TelescopeId>("roman");
   const [observation, setObservation] = useState<Observation>(observations[0]);
   const [showRomanPath, setShowRomanPath] = useState(true);
@@ -331,10 +342,7 @@ function App() {
     "voyager-2": createRef<HTMLDivElement>(),
   }).current;
   const voyagerPhotoAnchors = useRef(Object.fromEntries(voyagerPhotos.map(photo => [photo.id, createRef<HTMLDivElement>()]))).current;
-  const hubbleMarker = useRef<HTMLDivElement>(null);
-  const webbMarker = useRef<HTMLDivElement>(null);
-  const issMarker = useRef<HTMLDivElement>(null);
-  const telescopeMarkers = useMemo(() => ({ hubble: hubbleMarker, webb: webbMarker, iss: issMarker }), []);
+  const [telescopeMarkers] = useState(() => Object.fromEntries(additionalTelescopes.map(id => [id, createRef<HTMLDivElement>()])) as Record<typeof additionalTelescopes[number], ReturnType<typeof createRef<HTMLDivElement>>>);
   const earthMarker = useRef<HTMLDivElement>(null);
   const moonMarker = useRef<HTMLDivElement>(null);
   const sunMarker = useRef<HTMLDivElement>(null);
@@ -481,19 +489,18 @@ function App() {
     [replay, time],
   );
   const { samples: issOrbit, failed: issOrbitFailed } = useIssOrbit(!replay);
-  const otherTelescopes = useMemo(() => ({
-    hubble: telescopePosition("hubble", time.getTime()),
-    webb: telescopePosition("webb", time.getTime()),
-    iss: telescopePosition("iss", time.getTime(), issOrbit),
-  }), [time, issOrbit]);
+  const otherTelescopes = useMemo(() => Object.fromEntries(additionalTelescopes.map(id =>
+    [id, telescopePosition(id, time.getTime(), issOrbit)])) as Record<typeof additionalTelescopes[number], number[] | null>, [time, issOrbit]);
   const telescopePositions = { roman: currentPosition, ...otherTelescopes };
   const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
-  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 7, hubble: 6, webb: 6, iss: 6 });
+  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 7, hubble: 6, webb: 6, chandra: 6, euclid: 6, tess: 6, iss: 6 });
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
-  const gallerySize = stationGallery ? issPhotos.length : telescopePhotos.length;
+  const releasePhotos = telescopeGalleryImages.filter(photo => photo.telescope === selectedTelescope);
+  const gallerySize = stationGallery ? issPhotos.length : telescopePhotos.length + releasePhotos.length;
+  const comparisonImages = observationComparisonImages(observation.id);
   const featuredPosition = telescopePositions[selectedTelescope];
   const hasIssPosition = otherTelescopes.iss !== null;
   useEffect(() => {
@@ -626,6 +633,7 @@ function App() {
   }, []);
 
   const changeStage = (next: Stage) => {
+    setTelescopeImage(null);
     searchFlight.current?.abort();
     setEarthLaunch(null);
     setEarthLaunchPlaying(false);
@@ -957,6 +965,10 @@ function App() {
       case "roadster": selectRoadster(); break;
       case "voyager": selectVoyager(target.id); break;
       case "telescope": selectTelescopeMission(target.telescope); break;
+      case "telescope-image":
+        selectTelescopeMission(target.photo.telescope);
+        setTelescopeImage(target.photo);
+        break;
       case "observation": startReplay(target.observation); break;
       case "earth-photo": startEarthPhoto(target.photo); break;
       case "moon-photo": startMoonPhoto(target.photo); break;
@@ -1060,6 +1072,8 @@ function App() {
           onClose={closeTutorial}
         />
       )}
+      {telescopeImage && <TelescopeImageViewer photo={telescopeImage} onSelect={setTelescopeImage}
+        onClose={() => setTelescopeImage(null)} onReplay={startReplay} />}
       {issImageOpen && earthPhoto?.iss && <MissionImage
         src={import.meta.env.BASE_URL + earthPhoto.file}
         alt={earthPhoto.alt}
@@ -1718,9 +1732,9 @@ function App() {
                         aria-pressed={active}
                         disabled={!viewAvailable && !replay}
                         style={{ color: view.color }}
-                                      onClick={() => {
+                        onClick={() => {
                           if (view.id === "earth" || active) selectMission("earth");
-                          else if ("telescope" in view) selectTelescopeMission(view.telescope);
+                          else selectTelescopeMission("iss");
                         }}
                       >
                         {view.label}
@@ -1729,6 +1743,19 @@ function App() {
                   })}
                 {!replay && (
                   <>
+                    <select
+                      aria-label="Telescopes"
+                      className="camera-select quiet"
+                      value={telescopeOptions.find(id => preset === `inspect-${id}`) ?? ""}
+                      disabled={!viewAvailable}
+                      onChange={event => {
+                        const id = telescopeOptions.find(id => id === event.currentTarget.value);
+                        if (id) selectTelescopeMission(id);
+                      }}
+                    >
+                      <option value="" disabled hidden>Telescopes</option>
+                      {telescopeOptions.map(id => <option key={id} value={id} style={{ color: sceneColors[id] }}>{telescopes[id].name}</option>)}
+                    </select>
                     <select
                       aria-label="Planets and Pluto"
                       data-tour="menus"
@@ -1996,7 +2023,7 @@ function App() {
                 </h1>
                 <details open className="mission-menu">
                   <summary>Telescopes</summary>
-                  {(["roman", "webb", "hubble"] as const).map(id => (
+                  {telescopeIds.filter(id => id !== "iss").map(id => (
                     <button key={id} className="mission" style={{ color: sceneColors[id] }} onClick={() => selectTelescopeMission(id)}>
                       <span className="mission-dot" aria-hidden="true" />
                       <span><strong>{telescopes[id].name}</strong><small>{telescopes[id].fullName}</small></span>
@@ -2096,11 +2123,21 @@ function App() {
                 </button>
                 <small className="model-credit">
                   <a href={featuredTelescope.modelSource}>
-                    {selectedTelescope === "roman" ? "3D model / NASA Goddard Conceptual Image Lab" : "3D model / NASA"}
+                    {telescopeModelCredits[selectedTelescope] ?? "3D model / NASA"}
                   </a>
                 </small>
+                {!stationGallery && (
+                  <nav className="telescope-switcher telescope-mission-switcher" aria-label="Switch telescope mission">
+                    {telescopeOptions.map(id => (
+                      <button key={id} type="button" className="quiet" aria-pressed={id === selectedTelescope}
+                        style={{ color: sceneColors[id] }}
+                        onClick={() => selectTelescopeMission(id)}>{telescopes[id].name}</button>
+                    ))}
+                  </nav>
+                )}
+                {hasTelescopeGallery(selectedTelescope) && <TelescopeGalleryFacts telescope={selectedTelescope} />}
                 {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
-                {selectedTelescope !== "iss" && <TelescopeFlightHistory key={selectedTelescope} telescope={selectedTelescope} />}
+                {(selectedTelescope === "roman" || selectedTelescope === "hubble" || selectedTelescope === "webb") && <TelescopeFlightHistory key={selectedTelescope} telescope={selectedTelescope} />}
                 <p className="muted">{stationGallery ? "Astronaut photographs" : "Selected observations"}</p>
                 <div className="featured-list">
                   {stationGallery && issPhotos.slice(0, telescopePhotoLimit).map(photo => (
@@ -2123,6 +2160,13 @@ function App() {
                         )}
                         <small>Replay observation →</small>
                       </span>
+                    </button>
+                  ))}
+                  {releasePhotos.slice(0, Math.max(0, telescopePhotoLimit - telescopePhotos.length)).map(photo => (
+                    <button key={photo.id} type="button" className="featured" aria-haspopup="dialog"
+                      onClick={() => setTelescopeImage(photo)}>
+                      <img src={photo.thumb} alt="" loading="lazy" />
+                      <span><strong>{photo.title}</strong><small>{photo.band}</small></span>
                     </button>
                   ))}
                 </div>
@@ -2160,6 +2204,12 @@ function App() {
                     caption={observation.credit} />
                   <figcaption>{observation.credit}</figcaption>
                 </figure>
+                {comparisonImages.length > 1 && (
+                  <button type="button" className="quiet" aria-haspopup="dialog"
+                    onClick={() => setTelescopeImage(comparisonImages.find(photo => photo.id === observation.id) ?? comparisonImages[0])}>
+                    Compare telescope views
+                  </button>
+                )}
                 {observation.visits.length > 1 && (
                   <fieldset
                     className="visit-picker"
@@ -2247,6 +2297,7 @@ function App() {
                     : observation.approximateFrame
                       ? "This still has no calibrated footprint. The frame uses the published star position and the coronagraph's narrow field stop. The camera uses a JPL position during the published observing window."
                       : "The replay uses a matching archive observation and the JPL spacecraft position at that time. A composite can combine data collected at several times."}</p>}
+                  {observation.linearizedFrame && <p className="muted">The sky frame uses the calibrated pointing and linear pixel scale. The footprint is approximate near the edges where optical distortion is strongest.</p>}
                   <dl>
                     {(observation.distanceLy || observation.variedDistance) && (
                       <div>

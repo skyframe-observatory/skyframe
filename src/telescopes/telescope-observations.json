@@ -3322,5 +3322,93 @@
         670432.6282056
       ]
     }
+  },
+  {
+    "id": "tess-sector-1-ccd-3",
+    "telescope": "tess",
+    "name": "Sector 1, Camera 1 CCD 3",
+    "window": "July 31, 2018, 15:07 to 15:37 UTC",
+    "program": "Prime mission · Sector 1",
+    "description": "A calibrated 30-minute full-frame exposure from the first southern survey sector. The detector records a wide field of stars whose changing brightness helps reveal transiting planets.",
+    "source": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018212145942-s0001-1-3-0120-s_ffic.fits",
+    "wcs": {
+      "dimension": [
+        2136,
+        2078
+      ],
+      "pixel": [
+        1045.0,
+        1001.0
+      ],
+      "sky": [
+        328.74185941367784,
+        -24.923618665048988
+      ],
+      "cd": [
+        -0.005315618597309,
+        0.002210432581269,
+        -0.002075480979489,
+        -0.00526287784530005
+      ]
+    },
+    "instrument": "Camera 1 · CCD 3",
+    "filters": "TESS broadband (600–1000 nm)",
+    "credit": "NASA / MIT / TESS Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "variedDistance": true,
+    "reference": {
+      "id": "tess2018212145942-s0001-1-3-0120-s_ffic",
+      "start": "2018-07-31T15:07:39.080Z",
+      "position": [
+        -82196.6812605,
+        377479.7009689,
+        20643.4837225
+      ]
+    }
+  },
+  {
+    "id": "tess-sector-1-ccd-1",
+    "telescope": "tess",
+    "name": "Sector 1, Camera 1 CCD 1",
+    "window": "August 04, 2018, 09:37 to 10:07 UTC",
+    "program": "Prime mission · Sector 1",
+    "description": "A calibrated 30-minute full-frame exposure from the first southern survey sector. The detector records a wide field of stars whose changing brightness helps reveal transiting planets.",
+    "source": "https://mast.stsci.edu/api/v0.1/Download/file/?uri=mast:TESS/product/tess2018216092942-s0001-1-1-0120-s_ffic.fits",
+    "wcs": {
+      "dimension": [
+        2136,
+        2078
+      ],
+      "pixel": [
+        1045.0,
+        1001.0
+      ],
+      "sky": [
+        319.4034068062604,
+        -41.28179352391034
+      ],
+      "cd": [
+        0.00548140549872916,
+        -0.0017286074109,
+        0.001590226775968,
+        0.00543874444540214
+      ]
+    },
+    "instrument": "Camera 1 · CCD 1",
+    "filters": "TESS broadband (600–1000 nm)",
+    "credit": "NASA / MIT / TESS Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "variedDistance": true,
+    "reference": {
+      "id": "tess2018216092942-s0001-1-1-0120-s_ffic",
+      "start": "2018-08-04T09:37:18.888Z",
+      "position": [
+        -220754.6968233,
+        243826.8606,
+        -88789.9191108
+      ]
+    }
   }
 ]

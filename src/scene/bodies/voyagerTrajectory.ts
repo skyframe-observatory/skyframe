@@ -25,7 +25,7 @@ export const voyagerCraft = {
   },
   'voyager-2': {
     name: 'Voyager 2',
-    color: '#7dcec4',
+    color: '#f4edda',
     horizons: -32,
     launched: 'August 20, 1977',
     model: 'https://science.nasa.gov/resource/voyager-3d-model/',

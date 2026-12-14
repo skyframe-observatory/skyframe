@@ -3,7 +3,7 @@ import data from './roman-data.json'
 import extraObservations from './telescope-observations.json'
 import type { ImageWcs } from '../scene/skyGeometry'
 
-export const telescopeIds = ['roman', 'hubble', 'webb', 'iss'] as const
+export const telescopeIds = ['roman', 'hubble', 'webb', 'chandra', 'euclid', 'tess', 'iss'] as const
 export type TelescopeId = typeof telescopeIds[number]
 export const telescopes = {
   roman: { name: 'Roman', fullName: 'Nancy Grace Roman Space Telescope', lengthKm: 0.0127,
@@ -12,6 +12,12 @@ export const telescopes = {
     modelSource: 'https://science.nasa.gov/3d-resources/hubble-space-telescope-a/' },
   webb: { name: 'Webb', fullName: 'James Webb Space Telescope', lengthKm: 0.0212,
     modelSource: 'https://science.nasa.gov/3d-resources/james-webb-space-telescope-b/' },
+  chandra: { name: 'Chandra', fullName: 'Chandra X-ray Observatory', lengthKm: 0.0138,
+    modelSource: 'https://www.si.edu/object/3d/chandra-x-ray-observatory%3A571330ee-71f5-4f81-b09e-ebb1ff0236d0' },
+  euclid: { name: 'Euclid', fullName: 'Euclid Space Telescope', lengthKm: 0.0047,
+    modelSource: 'https://scifleet.esa.int/model-downloads' },
+  tess: { name: 'TESS', fullName: 'Transiting Exoplanet Survey Satellite', lengthKm: 0.0039,
+    modelSource: 'https://asd.gsfc.nasa.gov/archive/tess/3d_model.html' },
   iss: { name: 'ISS', fullName: 'International Space Station', lengthKm: 0.109,
     modelSource: 'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/' },
 } as const
@@ -23,6 +29,7 @@ export type Observation = {
   filters: string; instrument: string; color?: string; credit: string;
   reference?: { start: string; position: number[]; id: string };
   detectorPreview?: boolean;
+  linearizedFrame?: boolean;
   approximateFrame?: boolean;
   distanceLy?: number;
   variedDistance?: boolean;
