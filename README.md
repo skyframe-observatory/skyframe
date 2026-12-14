@@ -58,4 +58,4 @@ Run it on demand from **Actions ? Review new Roman and Webb images ? Run workflo
 
 Run `python scripts/refresh-trajectories.py --check` to validate all four feeds locally without saving files.
 
-See the [project roadmap](plan-files/00-start-here.md) and the [release checklist](plan-files/08-release-and-expansion.md) for the planning history and release checks.
+See the [project backlog](plan-files/BACKLOG.md) for open work and release checks.

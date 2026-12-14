@@ -12,7 +12,6 @@ import type { IssOrbit } from './useIssOrbit'
 
 export type AdditionalTelescope = Exclude<TelescopeId, 'roman'>
 export const additionalTelescopes = ['hubble', 'webb', 'chandra', 'euclid', 'tess', 'iss'] as const
-const tessOrbitPeriodMs = 13.7 * 86_400_000
 
 export function telescopePosition(id: AdditionalTelescope, epoch: number, issOrbit: IssOrbit | null = null) {
   const samples = id === 'iss' ? issOrbit : tracks[id]
@@ -35,6 +34,7 @@ function TelescopePath({ id, samples, epoch }: {
   id: AdditionalTelescope; samples: readonly number[][]; epoch: number
 }) {
   const subdivisions = id === 'webb' ? 4 : id === 'iss' ? 24 : 12
+  const orbitPeriod = id === 'chandra' ? 63.5 * 3_600_000 : id === 'tess' ? 13.7 * 86_400_000 : null
   const line = useMemo(() => {
     const points = samples.flatMap((a, index) => {
       const b = samples[index + 1]
@@ -44,20 +44,20 @@ function TelescopePath({ id, samples, epoch }: {
     })
     return orbitLine(points, sceneColors[id], {
       opacity: 0.75, fadeNear: 0.075,
-      dash: id === 'tess' ? undefined : id === 'webb' || id === 'euclid' ? { size: 2, gap: 0.8 } : { size: 0.065, gap: 0.03 },
+      dash: orbitPeriod ? undefined : id === 'webb' || id === 'euclid' ? { size: 2, gap: 0.8 } : { size: 0.065, gap: 0.03 },
     })
-  }, [id, samples, subdivisions])
+  }, [id, orbitPeriod, samples, subdivisions])
 
   useLayoutEffect(() => {
-    if (id !== 'hubble' && id !== 'iss' && id !== 'tess') return
-    const window = id === 'tess' ? tessOrbitPeriodMs : 106 * 60_000
-    const first = id === 'tess'
+    if (!orbitPeriod && id !== 'hubble' && id !== 'iss') return
+    const window = orbitPeriod ?? 106 * 60_000
+    const first = orbitPeriod
       ? Math.max(samples[0][0], Math.min(epoch - window / 2, samples.at(-1)![0] - window))
       : epoch - window / 2
     const start = Math.max(0, orbitSampleIndex(samples, first) - 1)
     const end = Math.min(samples.length - 1, orbitSampleIndex(samples, first + window))
     line.geometry.setDrawRange(start * subdivisions, (end - start) * subdivisions + 1)
-  }, [epoch, id, line, samples, subdivisions])
+  }, [epoch, id, line, orbitPeriod, samples, subdivisions])
   useEffect(() => () => { line.geometry.dispose(); line.material.dispose() }, [line])
   return <primitive object={line} />
 }
