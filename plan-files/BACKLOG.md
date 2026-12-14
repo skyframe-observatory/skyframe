@@ -40,6 +40,10 @@
 
 - [ ] Consider a toggleable Science Fiction section in Missions for clearly labeled fictional locations or phenomena, such as a cinematic wormhole (interstellar, i think it was out by Saturn as an example of this idea).
 
+## Upcoming Tab
+
+- [ ] When I click on the Upcoming tab, and I want to view a Rocket Launch, it should take me directly to the source so I can view the rocket launch, or at least take me to NASA / SpaceX YouTube or wherever they livestream the launches, keep the API in there for the source but maybe a smaller button, and make the main link on a launch bring you to where they will be livestreaming the launch
+
 ## Reference archives
 
 - [MAST](https://archive.stsci.edu/datadownloads.html), [Roman commissioning datasets](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets), and [Roman First Images](https://science.nasa.gov/mission/roman-space-telescope/first-images/)
