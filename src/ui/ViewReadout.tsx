@@ -126,7 +126,7 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       const center = missionFromEarth ? 'Earth' : encounterCenterName(flight.id)
       const distance = missionFromEarth ? offset.clone().add(encounterPosition(flight.id, system)).length() : offset.length()
       return { title: flight.name, metrics: [
-        { label: 'View', value: flight.kind === 'descent' ? 'Archived descent' : flight.kind === 'orbit' ? 'Archived orbit' : 'Archived flyby' },
+        { label: 'View', value: view.replay.follow ? 'Follow probe' : 'Path' },
         { ...range('Range from ' + center + (missionFromEarth ? '' : ' center'), distance * EARTH_RADIUS_KM), switchable: true },
       ] }
     }
@@ -135,9 +135,8 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       const offset = marsTrackPosition(flight.id, elapsed)
       const center = missionFromEarth ? 'Earth' : 'Mars'
       const distance = missionFromEarth ? offset.add(system.planets.mars.position).length() : offset.length()
-      const phase = flight.kind === 'orbit' ? 'Archived orbit' : flight.kind === 'flyby' ? 'Archived flyby' : 'Archived approach'
       return { title: flight.name, metrics: [
-        { label: 'View', value: phase },
+        { label: 'View', value: view.replay.follow ? 'Follow probe' : 'Path' },
         { ...range('Range from ' + center + (missionFromEarth ? '' : ' center'), distance * EARTH_RADIUS_KM), switchable: true },
       ] }
     }

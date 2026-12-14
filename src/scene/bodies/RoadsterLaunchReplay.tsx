@@ -1,7 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { DoubleSide, MathUtils } from 'three'
-import PlaybackIcon from '../../ui/PlaybackIcon'
+import LaunchReplayDialog from './LaunchReplayDialog'
 import StarmanVehicle from './StarmanVehicle'
 import { roadsterMissionSource } from './roadsterTrajectory'
 
@@ -96,105 +95,13 @@ function FlightReconstruction({ position }: { position: number }) {
   </>
 }
 
-type Clip = keyof typeof clips
-
 export default function RoadsterLaunchReplay({ onOrbit, orbitAvailable }: { onOrbit: () => void; orbitAvailable: boolean }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const titleId = useId()
-  const [open, setOpen] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const [position, setPosition] = useState(0)
-  const playhead = useRef(0)
-  const [clip, setClip] = useState<Clip | null>(null)
-  const phase = phases.reduce((current, next) => next.at <= position ? next : current, phases[0] as typeof phases[number])
-  const phaseIndex = phases.indexOf(phase)
-
-  useEffect(() => {
-    if (!playing) return
-    let frame: number
-    let previous = performance.now()
-    let current = playhead.current
-    const advance = (now: number) => {
-      current = Math.min(duration, current + Math.min(now - previous, 80) / 1000)
-      previous = now
-      playhead.current = current
-      setPosition(current)
-      if (current === duration) setPlaying(false)
-      else frame = requestAnimationFrame(advance)
-    }
-    frame = requestAnimationFrame(advance)
-    return () => cancelAnimationFrame(frame)
-  }, [playing])
-
-  function seek(value: number) {
-    setPlaying(false)
-    setClip(null)
-    playhead.current = value
-    setPosition(value)
-  }
-
-  return <>
-    <button type="button" className="quiet roadster-launch-button" onClick={() => {
-      playhead.current = 0
-      setPosition(0)
-      setClip(null)
-      setOpen(true)
-      setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      dialog.current?.showModal()
-    }}>Replay Falcon Heavy launch</button>
-    <dialog ref={dialog} className="roadster-launch-dialog" aria-labelledby={titleId}
-      onClose={() => { setOpen(false); setPlaying(false); setClip(null) }}
-      onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }}>
-      {open && <>
-        <header>
-          <h2 id={titleId}>Falcon Heavy demonstration flight</h2>
-          <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
-        </header>
-        <div className="roadster-launch-screen">
-          {clip ? <iframe src={'https://www.youtube-nocookie.com/embed/' + clips[clip].id}
-            title={clips[clip].title} allow="encrypted-media; picture-in-picture; fullscreen"
-            referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
-            : <Canvas camera={{ position: [85, 45, 137], fov: 36 }} dpr={[1, 1.35]}
-              fallback={<p>3D is unavailable. The flight timeline and original footage are below.</p>}>
-              <FlightReconstruction position={position} />
-            </Canvas>}
-        </div>
-        <div className="roadster-launch-timeline">
-          <div className="roadster-launch-transport" role="group" aria-label="Flight replay controls">
-            <button type="button" className="quiet playback-square" title="Previous phase" aria-label="Previous phase" disabled={phaseIndex === 0}
-              onClick={() => seek(phases[phaseIndex - 1].at)}><PlaybackIcon kind="back" /></button>
-            <button type="button" className="quiet playback-square" aria-label={playing ? 'Pause launch replay' : 'Play launch replay'}
-              onClick={() => {
-                setClip(null)
-                if (position >= duration) {
-                  playhead.current = 0
-                  setPosition(0)
-                }
-                setPlaying(value => !value)
-              }}><PlaybackIcon kind={playing ? 'pause' : 'play'} /></button>
-            <button type="button" className="quiet playback-square" title="Next phase" aria-label="Next phase" disabled={phaseIndex === phases.length - 1}
-              onClick={() => seek(phases[phaseIndex + 1].at)}><PlaybackIcon kind="forward" /></button>
-            <input type="range" min={0} max={duration} step={0.1} value={position} aria-label="Launch replay progress"
-              aria-valuetext={phase.title} onChange={event => seek(Number(event.currentTarget.value))} />
-          </div>
-          <nav className="roadster-launch-chapters" aria-label="Flight phases">
-            {phases.map(item => <button key={item.at} type="button" className="quiet" aria-pressed={phase === item}
-              onClick={() => seek(item.at)}>{item.title}</button>)}
-          </nav>
-          <p className="muted">{phase.time} · {clip ? 'Original SpaceX footage' : 'Illustrated replay · time compressed'}</p>
-          <p>{phase.text}</p>
-          <div className="roadster-launch-chapters">
-            {Object.entries(clips).map(([key, media]) => <button key={key} type="button" className="quiet"
-              aria-pressed={clip === key} onClick={() => { setPlaying(false); setClip(key as Clip) }}>{media.title}</button>)}
-            <button type="button" className="quiet" disabled={!orbitAvailable} onClick={() => { dialog.current?.close(); onOrbit() }}>View solar orbit</button>
-          </div>
-          <p className="sources">
-            <a href={roadsterMissionSource}>NASA flight history</a>
-            <a href={pressKit}>SpaceX flight timeline</a>
-            {clip && <a href={'https://www.youtube.com/watch?v=' + clips[clip].id}>Open footage on YouTube</a>}
-          </p>
-        </div>
-      </>}
-    </dialog>
-  </>
+  return <LaunchReplayDialog title="Falcon Heavy demonstration flight" buttonLabel="Replay Falcon Heavy launch"
+    phases={phases} duration={duration} clips={clips}
+    orbit={{ label: 'View solar orbit', onView: onOrbit, available: orbitAvailable }}
+    links={[{ label: 'NASA flight history', href: roadsterMissionSource }, { label: 'SpaceX flight timeline', href: pressKit }]}
+    renderScene={position => <Canvas camera={{ position: [85, 45, 137], fov: 36 }} dpr={[1, 1.35]}
+      fallback={<p>3D is unavailable. The flight timeline and original footage are below.</p>}>
+      <FlightReconstruction position={position} />
+    </Canvas>} />
 }

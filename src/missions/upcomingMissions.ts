@@ -157,7 +157,7 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
     {
       id: 'sunrise', name: 'SunRISE', agency: 'NASA',
       milestone: 'In development · Launch no earlier than mid-2027',
-      description: 'Six small spacecraft will work as a radio telescope to locate emissions associated with solar eruptions.',
+      description: 'Six small spacecraft will work as a radio telescope to locate emissions associated with solar eruptions. NASA plans to launch them together as a Falcon Heavy rideshare.',
       source: 'https://science.nasa.gov/blogs/sunrise/2026/10/06/nasas-sunrise-mission-targets-no-earlier-than-mid-2027-launch/',
     },
     {
@@ -172,7 +172,7 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
       milestone: 'In development · FY 2028 launch target',
       until: '2029-03-31',
       description: 'An extreme-ultraviolet spectrograph will study how energy moves through the Sun’s atmosphere.',
-      source: 'https://www.isas.jaxa.jp/missions/spacecraft/developing/solar-c.html',
+      source: 'https://www.isas.jaxa.jp/en/missions/spacecraft/developing/solar-c.html',
     },
     {
       id: 'helioswarm', name: 'HelioSwarm', agency: 'NASA',

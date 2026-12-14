@@ -64,7 +64,8 @@ import { voyagerCraft, voyagerIds, voyagerOffset, voyagerPhotos, voyagerSpeed } 
 import type { VoyagerId } from "./scene/bodies/voyagerTrajectory";
 import { earthLaunchDuration, earthLaunchPhase, earthLaunchTime } from "./scene/bodies/earthLaunchPath";
 import type { EarthLaunchReplay } from "./scene/bodies/earthLaunchPath";
-import { imageCenter, skyCoordinates } from "./scene/skyGeometry";
+import { imageCenter, imageFieldArcminutes, skyCoordinates } from "./scene/skyGeometry";
+import TelescopeFlightHistory from "./telescopes/TelescopeFlightHistory";
 import { solarSystemAt } from "./scene/bodies/solarSystem";
 import ViewReadout from "./ui/ViewReadout";
 import SceneClock from "./ui/SceneClock";
@@ -790,7 +791,7 @@ function App() {
   const startGiantPlanetFlight = (flight: GiantPlanetFlight) => {
     const action = encounterAction(flight.id);
     choosePreset(action);
-    setGiantPlanetFlight({ flight, elapsed: 0, follow: false });
+    setGiantPlanetFlight({ flight, elapsed: 0, follow: true });
     setGiantPlanetPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setCommand({ action, giantPlanetTrack: flight.id });
   };
@@ -1126,7 +1127,9 @@ function App() {
                 setGiantPlanetPlaying(false);
                 return;
               }
-              setGiantPlanetFlight({ ...giantPlanetFlight, elapsed: giantPlanetFlight.elapsed >= giantPlanetEnd ? 0 : giantPlanetFlight.elapsed, follow: giantPlanetFlight.follow });
+              if (giantPlanetFlight.elapsed >= giantPlanetEnd) {
+                setGiantPlanetFlight({ ...giantPlanetFlight, elapsed: 0, follow: true });
+              }
               setCommand({ action: encounterAction(giantPlanetFlight.flight.id), giantPlanetTrack: giantPlanetFlight.flight.id });
               setGiantPlanetPlaying(true);
             }}
@@ -1452,7 +1455,8 @@ function App() {
               ))}
               {plutoMoonIds.filter(id => inspected !== bodyPreset(id)).map(id => (
                 <ObjectPopover key={id} anchor={plutoMoonMarkers[id]} name={plutoMoonRecord(id).name}
-                  kind="Pluto moon" color={plutoMoonProfiles[id].color} onView={() => jumpToBody(id)} onMission={() => selectMission(id)} />
+                  kind="Pluto moon" color={plutoMoonProfiles[id].color} openMissionOnClick
+                  onView={() => jumpToBody(id)} onMission={() => selectMission(id)} />
               ))}
               {jupiterMoonIds.filter(id => inspected !== bodyPreset(id)).map(id => (
                 <ObjectPopover key={id} anchor={jupiterMoonMarkers[id]} name={jupiterMoonRecord(id).name}
@@ -2096,6 +2100,7 @@ function App() {
                   </a>
                 </small>
                 {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
+                {selectedTelescope !== "iss" && <TelescopeFlightHistory key={selectedTelescope} telescope={selectedTelescope} />}
                 <p className="muted">{stationGallery ? "Astronaut photographs" : "Selected observations"}</p>
                 <div className="featured-list">
                   {stationGallery && issPhotos.slice(0, telescopePhotoLimit).map(photo => (
@@ -2113,6 +2118,9 @@ function App() {
                       <img src={item.thumb ?? item.image} alt="" loading="lazy" />
                       <span>
                         <strong>{item.name}</strong>
+                        {(item.telescope === "webb" || item.telescope === "hubble") && item.reference && (
+                          <small>{item.instrument} · {formatVisit(item.reference)}</small>
+                        )}
                         <small>Replay observation →</small>
                       </span>
                     </button>
@@ -2285,6 +2293,12 @@ function App() {
                       <dt>Instrument</dt>
                       <dd>{observation.instrument}</dd>
                     </div>
+                    {(observation.telescope === "webb" || observation.telescope === "hubble") && (
+                      <div>
+                        <dt>Image field of view</dt>
+                        <dd>{imageFieldArcminutes(observation.wcs).map(value => value.toFixed(2)).join(" × ")} arcmin</dd>
+                      </div>
+                    )}
                     <div>
                       <dt>Program</dt>
                       <dd>{observation.program}</dd>

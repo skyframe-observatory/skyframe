@@ -6,6 +6,7 @@ import { milestoneIsCurrent, upcomingMissions } from './upcomingMissions'
 import { historicalMissionGroups } from './historicalMissionGroups'
 import { spaceXMissions } from './spaceXMissions'
 import { missionGroupTone } from './missionGroupTone'
+import solarPhotos from './solar-photos.json'
 
 export function missionMilestoneGroups(body: BodyId) {
   const historical = historicalMissionGroups[body]
@@ -51,6 +52,17 @@ export default function MissionMilestoneCatalog({ body, initialSelection }: { bo
                 <MissionImage src={marsPhoto(mission.marsImage.id)} title={mission.marsImage.title}
                   alt={mission.marsImage.alt} caption={mission.marsImage.credit} />
               )}
+              {body === 'sun' && solarPhotos.sun.filter(photo => photo.missionId === mission.id).map(photo => (
+                <figure className="encounter-photo" key={photo.file}>
+                  <MissionImage src={import.meta.env.BASE_URL + photo.file} title={photo.title} alt={photo.alt}
+                    caption={<>
+                      <p>{photo.caption}</p>
+                      <span>{photo.credit} · </span><a href={photo.source}>Official image</a>
+                      {photo.licence && <p>{photo.licence} · Resized for this gallery</p>}
+                    </>} />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
               <p><a href={mission.source}>Mission source</a> <small className="muted">&middot; {mission.agency}</small></p>
             </div>
           </details>

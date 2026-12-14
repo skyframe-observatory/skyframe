@@ -153,7 +153,7 @@ type Props = {
 }
 type CaptureLocation = { observer: Vector3; target: Vector3 }
 
-type CameraProps = Pick<Props, 'slewing' | 'command' | 'onArrive' | 'roadsterPosition' | 'earthLaunch' | 'voyagerPositions'> & { origin: Vector3 | null; aim: Vector3 | null; bodies: SolarSystemState; roman: Vector3 | null; other: Record<AdditionalTelescope, Vector3 | null>; initialFov: number; orbitRadius: number; lunarHistory: LunarHistory | null; marsFlight: MarsReplay | null; giantPlanetFlight: GiantPlanetReplay | null; captureLocation: CaptureLocation | null }
+type CameraProps = Pick<Props, 'slewing' | 'command' | 'onArrive' | 'roadsterPosition' | 'earthLaunch' | 'voyagerPositions'> & { origin: Vector3 | null; aim: Vector3 | null; bodies: SolarSystemState; roman: Vector3 | null; other: Record<AdditionalTelescope, Vector3 | null>; initialFov: number; fitTelescopeFrame: boolean; orbitRadius: number; lunarHistory: LunarHistory | null; marsFlight: MarsReplay | null; giantPlanetFlight: GiantPlanetReplay | null; captureLocation: CaptureLocation | null }
 
 const earthCenter = new Vector3()
 
@@ -178,8 +178,12 @@ const earthDragSpeed = 0.24
 const replayDragSpeed = (fov: number) => -fov / 420
 const duration = 1.95
 
-function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyagerPositions, earthLaunch, initialFov, orbitRadius, lunarHistory, marsFlight, giantPlanetFlight, captureLocation, slewing, command, onArrive }: CameraProps) {
-  const { camera, gl } = useThree()
+function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyagerPositions, earthLaunch, initialFov: frameFov, fitTelescopeFrame, orbitRadius, lunarHistory, marsFlight, giantPlanetFlight, captureLocation, slewing, command, onArrive }: CameraProps) {
+  const { camera, gl, size } = useThree()
+  const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 1
+  const initialFov = fitTelescopeFrame && aspect < 1
+    ? MathUtils.radToDeg(2 * Math.atan(Math.tan(MathUtils.degToRad(frameFov / 2)) / aspect))
+    : frameFov
   const view = camera as PerspectiveCamera
   const controls = useMemo(() => new OrbitControls(view), [view])
   const elapsed = useRef(0)
@@ -855,7 +859,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       {issCapture && epic && issTarget && !slewing && !captureLocation && <Suspense fallback={null}>
         <IssPhotoFrame capture={issCapture} observer={epic} target={issTarget} onFrame={onFrame} />
       </Suspense>}
-      <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} roadsterPosition={roadsterPosition} voyagerPositions={voyagerPositions} earthLaunch={earthLaunch} initialFov={lunar?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} lunarHistory={lunarHistory} marsFlight={marsFlight} giantPlanetFlight={giantPlanetFlight} slewing={slewing} command={command} onArrive={onArrive} />
+      <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} roadsterPosition={roadsterPosition} voyagerPositions={voyagerPositions} earthLaunch={earthLaunch} fitTelescopeFrame={Boolean(observation?.reference && (observation.telescope === 'hubble' || observation.telescope === 'webb'))} initialFov={lunar?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} lunarHistory={lunarHistory} marsFlight={marsFlight} giantPlanetFlight={giantPlanetFlight} slewing={slewing} command={command} onArrive={onArrive} />
       {flashlight && <CameraFlashlight />}
       </FlashlightContext.Provider>
     </Canvas>

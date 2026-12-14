@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { RefObject } from "react";
 import photos from "./solar-photos.json";
 import moonGallery from "./moon-selected-photos.json";
@@ -58,7 +58,8 @@ export type EarthPhoto = Omit<EpicArchivePhoto, "epic"> & {
   iss?: import("../telescopes/issPhotos").IssCapture;
 };
 export type MoonPhoto = (typeof photos.moon)[number];
-type Photo = EarthPhoto | (typeof photos.sun)[number] | MoonPhoto;
+type SunPhoto = (typeof photos.sun)[number];
+type Photo = EarthPhoto | SunPhoto | MoonPhoto;
 
 const bodyNames = { earth: "Earth (Terra)", moon: "Moon (Luna)", sun: "Sun (Sol)" } as const;
 const marsOrbitDistance = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
@@ -137,7 +138,12 @@ const missions = {
       "The Sun is a rotating star. Its equator spins faster than its poles.",
     facts: [
       ["Mean radius", 695700],
+      ["Star type", "G2 V main-sequence star"],
+      ["Age", "About 4.6 billion years"],
+      ["Visible surface temperature", "About 5,500 °C / 10,000 °F"],
+      ["Core temperature", "About 15 million °C / 27 million °F"],
       ["Rotation at equator", "About 25 Earth days"],
+      ["Rotation at poles", "About 36 Earth days"],
       ["Light travel time to Earth", "About 8 minutes"],
     ],
     factsSource: "https://science.nasa.gov/sun/facts/",
@@ -151,7 +157,7 @@ function asset(file: string) {
 }
 
 export function photoTime(date: string) {
-  return date.slice(0, 19).replace("T", " ") + " UTC";
+  return date.includes("T") ? date.slice(0, 19).replace("T", " ") + " UTC" : date;
 }
 
 export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
@@ -311,17 +317,13 @@ export default function BodyMission({
   onSelectLunarMission: (mission: LunarMission | null) => void;
   date: Date;
 }) {
-  const [selected, setSelected] = useState<Photo | null>(() =>
+  const [selectedSunPhoto, setSelectedSunPhoto] = useState<SunPhoto | null>(() =>
     body === "sun" ? photos.sun.find(photo => photo.file === initialPhotoId) ?? null : null,
   );
   const [selectedMoonImage, setSelectedMoonImage] = useState(() =>
     body === "moon" ? moonGallery.find(photo => photo.id === initialPhotoId) ?? null : null,
   );
   const [visiblePhotos, setVisiblePhotos] = useState(6);
-  const linkedPhoto = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    linkedPhoto.current?.scrollIntoView({ block: "nearest" });
-  }, [initialPhotoId]);
   const parent = body === "moon" ? "earth" : isMarsMoonId(body) ? "mars" : isJupiterMoonId(body) ? "jupiter" : isSaturnMoonId(body) ? "saturn" : isUranusMoonId(body) ? "uranus" : isNeptuneMoonId(body) ? "neptune" : isPlutoMoonId(body) ? "pluto" : null;
   const ringSystem = isRingPlanet(body) ? body : parent && isRingPlanet(parent) ? parent : null;
   const ringToggle = ringSystem && (
@@ -759,25 +761,27 @@ export default function BodyMission({
       {(body !== "moon" || !selectedLunarMission) && (
         <>
           <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
-          <h2 className="mission-subheading">{body === "earth" ? "Full-disc Earth replays" : "Selected photos"}</h2>
+          <h2 className="mission-subheading">{body === "earth" ? "Full-disc Earth replays" : body === "sun" ? "Solar image gallery" : "Selected photos"}</h2>
           <div className="featured-list">
             {bodyPhotos.slice(0, visiblePhotos).map((photo) => (
               <button
                 key={photo.file}
                 className="featured"
-                aria-pressed={selected === photo || undefined}
+                type="button"
+                aria-haspopup={body === "sun" ? "dialog" : undefined}
                 onClick={() =>
                   "position" in photo
                     ? onEarthPhoto(photo)
                     : "footprints" in photo
                       ? onMoonPhoto(photo)
-                      : setSelected(photo)
+                      : setSelectedSunPhoto(photo)
                 }
               >
-                <img src={asset("thumb" in photo ? photo.thumb : photo.file)} alt="" loading="lazy" />
+                <img src={asset("thumb" in photo ? photo.thumb ?? photo.file : photo.file)} alt="" loading="lazy" />
                 <span>
                   <strong>{photo.title}</strong>
-                  <small>{photoTime(photo.date)}</small>
+                  {"mission" in photo && photo.mission && <small>{photo.mission}</small>}
+                  {photo.date && <small>{photoTime(photo.date)}</small>}
                   {("position" in photo || "footprints" in photo) && (
                     <small>Replay spacecraft viewpoint</small>
                   )}
@@ -796,17 +800,23 @@ export default function BodyMission({
             <button type="button" className="quiet gallery-more" aria-label={body === "earth" ? "Load more Earth replays" : undefined} onClick={() => setVisiblePhotos(count => count + 6)}>Load More</button>
           )}
           {selectedMoonImage && <CloseupViewer photo={selectedMoonImage} onClose={() => setSelectedMoonImage(null)} />}
-          {selected && (
-            <figure ref={initialPhotoId === selected.file ? linkedPhoto : undefined}>
-              <MissionImage src={asset(selected.file)} alt={selected.alt} title={selected.title}
-                caption={"credit" in selected ? selected.credit : mission.credit} />
-              <figcaption>
-                {"credit" in selected ? selected.credit : mission.credit}
-                {"wavelength" in selected && " · " + selected.wavelength}
-                {" · "}
-                <a href={selected.source}>Official image</a>
-              </figcaption>
-            </figure>
+          {body === "sun" && selectedSunPhoto && (
+            <MissionImage key={selectedSunPhoto.file} src={asset(selectedSunPhoto.file)} alt={selectedSunPhoto.alt}
+              title={selectedSunPhoto.title} onClose={() => setSelectedSunPhoto(null)}
+              caption={<>
+                <p>{selectedSunPhoto.caption ?? selectedSunPhoto.alt}</p>
+                <dl className="closeup-capture-details">
+                  {selectedSunPhoto.date && <div><dt>Observed</dt><dd><time dateTime={selectedSunPhoto.date}>{photoTime(selectedSunPhoto.date)}</time></dd></div>}
+                  <div><dt>Observatory</dt><dd>{selectedSunPhoto.mission ?? "Solar Dynamics Observatory"}</dd></div>
+                  {(selectedSunPhoto.instrument || !selectedSunPhoto.mission) && (
+                    <div><dt>Instrument</dt><dd>{selectedSunPhoto.instrument || "Atmospheric Imaging Assembly (AIA)"}</dd></div>
+                  )}
+                  {selectedSunPhoto.wavelength && <div><dt>Wavelength</dt><dd>{selectedSunPhoto.wavelength}</dd></div>}
+                </dl>
+                <span>{selectedSunPhoto.credit ?? mission.credit} · </span>
+                <a href={selectedSunPhoto.source}>Official image</a>
+                {selectedSunPhoto.licence && <p>{selectedSunPhoto.licence} · Resized for this gallery</p>}
+              </>} />
           )}
           {body === "earth" && <PlanetCloseups body="earth" initialPhotoId={initialPhotoId} />}
           <p className="sources">

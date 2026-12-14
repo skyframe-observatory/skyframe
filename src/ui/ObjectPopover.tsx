@@ -9,9 +9,10 @@ type Props = {
   onView: () => void
   onMission: () => void
   locator?: boolean
+  openMissionOnClick?: boolean
 }
 
-export default function ObjectPopover({ anchor, name, kind, color, onView, onMission, locator = false }: Props) {
+export default function ObjectPopover({ anchor, name, kind, color, onView, onMission, locator = false, openMissionOnClick = false }: Props) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const trigger = useRef<HTMLButtonElement>(null)
@@ -28,8 +29,8 @@ export default function ObjectPopover({ anchor, name, kind, color, onView, onMis
         trigger.current?.focus()
         setOpen(false)
       }}>
-      <button ref={trigger} className="object-trigger" aria-label={'View ' + name + ', ' + kind}
-        aria-describedby={open ? id : undefined} onClick={() => { setOpen(false); onView() }}>
+      <button ref={trigger} className="object-trigger" aria-label={(openMissionOnClick ? 'Explore ' : 'View ') + name + ', ' + kind}
+        aria-describedby={open ? id : undefined} onClick={() => { setOpen(false); (openMissionOnClick ? onMission : onView)() }}>
         <span className="object-dot" aria-hidden="true" />
         <span className="object-name">{name}</span>
       </button>

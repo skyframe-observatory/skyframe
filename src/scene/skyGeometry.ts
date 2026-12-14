@@ -51,6 +51,13 @@ export function imageCenter(wcs: ImageWcs) {
   return imageProjection(wcs)(0.5, 0.5).normalize()
 }
 
+export function imageFieldArcminutes(wcs: ImageWcs) {
+  const project = imageProjection(wcs)
+  const width = project(0, 0.5).angleTo(project(1, 0.5))
+  const height = project(0.5, 0).angleTo(project(0.5, 1))
+  return [width, height].map(angle => MathUtils.radToDeg(angle) * 60)
+}
+
 export function imagePlane(wcs: ImageWcs, distance: number) {
   const project = imageProjection(wcs)
   const corner = (u: number, v: number) => project(u, v).multiplyScalar(distance)

@@ -1,5 +1,459 @@
 [
   {
+    "id": "heic2608a",
+    "telescope": "hubble",
+    "name": "Trifid Nebula",
+    "program": "18209",
+    "description": "Radiation and winds from newborn stars sculpt the dense clouds of Messier 20.",
+    "source": "https://esahubble.org/images/heic2608a/",
+    "window": "February 20?22, 2026 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "g O III H-alpha S II I",
+    "credit": "NASA, ESA, STScI. Image processing: J. DePasquale (STScI)",
+    "wcs": {
+      "dimension": [
+        4074,
+        3943
+      ],
+      "pixel": [
+        2037,
+        1971.5
+      ],
+      "sky": [
+        270.6193821887952,
+        -23.074174172687133
+      ],
+      "cd": [
+        -0.000007793543965022792,
+        -0.000007771810615965073,
+        -0.000007771810615965073,
+        0.000007793543965022792
+      ]
+    },
+    "reference": {
+      "id": "hst_18209_11_wfc3_uvis_f475w_ifrp11",
+      "start": "2026-02-20T03:12:37.263Z",
+      "position": [
+        -6519.846736423182,
+        -1083.936003351499,
+        1810.43659391363
+      ]
+    },
+    "distanceLy": 5000
+  },
+  {
+    "id": "heic2607a",
+    "telescope": "hubble",
+    "name": "Crab Nebula (2024)",
+    "program": "17500",
+    "description": "Hubble revisited the Crab Nebula to trace the outward motion of its twisted filaments.",
+    "source": "https://esahubble.org/images/heic2607a/",
+    "window": "February?April 2024 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "O III O I S II Strömgren y",
+    "credit": "NASA, ESA, STScI, W. Blair (JHU). Image Processing: J. DePasquale (STScI)",
+    "wcs": {
+      "dimension": [
+        3864,
+        3864
+      ],
+      "pixel": [
+        1932,
+        1932
+      ],
+      "sky": [
+        83.635615730036,
+        22.015225537845847
+      ],
+      "cd": [
+        -0.000027599890648131325,
+        2.890254846508268e-8,
+        2.890254846508268e-8,
+        0.000027599890648131325
+      ]
+    },
+    "reference": {
+      "id": "if8508010",
+      "start": "2024-02-15T09:34:05.987Z",
+      "position": [
+        5690.784014287845,
+        2482.082928449188,
+        -3008.56802582812
+      ]
+    }
+  },
+  {
+    "id": "heic2018b",
+    "telescope": "hubble",
+    "name": "NGC 2525",
+    "program": "15145",
+    "description": "A barred spiral whose supernova helped refine measurements of cosmic expansion.",
+    "source": "https://esahubble.org/images/heic2018b/",
+    "window": "February 2018?February 2019 UTC",
+    "instrument": "WFC3 / UVIS and IR",
+    "filters": "Long Pass H I V",
+    "credit": "ESA/Hubble & NASA, A. Riess and the SH0ES teamAcknowledgment: Mahdi Zamani",
+    "wcs": {
+      "dimension": [
+        3657,
+        3920
+      ],
+      "pixel": [
+        1828.5,
+        1960
+      ],
+      "sky": [
+        121.407285243,
+        -11.4265939516
+      ],
+      "cd": [
+        0.000005043851925762205,
+        0.000009797444113493,
+        0.000009797444113493,
+        -0.000005043851925762205
+      ]
+    },
+    "reference": {
+      "id": "hst_15145_a1_wfc3_uvis_f350lp_idgga1",
+      "start": "2018-02-14T14:04:38.644Z",
+      "position": [
+        4281.062398049114,
+        5202.048864403674,
+        -1563.75014083045
+      ]
+    }
+  },
+  {
+    "id": "heic1501b",
+    "telescope": "hubble",
+    "name": "Pillars of Creation (Hubble infrared)",
+    "program": "13926",
+    "description": "Near-infrared light reveals stars behind the Eagle Nebula?s dense pillars of gas and dust.",
+    "source": "https://esahubble.org/images/heic1501b/",
+    "window": "September 2014 UTC",
+    "instrument": "WFC3/IR",
+    "filters": "F110W, F160W",
+    "credit": "NASA, ESA/Hubble and the Hubble Heritage Team",
+    "wcs": {
+      "dimension": [
+        3249,
+        3045
+      ],
+      "pixel": [
+        1624,
+        1522
+      ],
+      "sky": [
+        274.717058739,
+        -13.8347924699
+      ],
+      "cd": [
+        -0.00001821194376722222,
+        -0.000012780583259066175,
+        -0.000012780583259066175,
+        0.00001821194376722222
+      ]
+    },
+    "reference": {
+      "id": "hst_13926_01_wfc3_ir_f110w_ick901",
+      "start": "2014-09-01T23:52:32.035Z",
+      "position": [
+        -6146.199944655022,
+        -1243.211784639785,
+        -2946.729980998418
+      ]
+    },
+    "distanceLy": 7000
+  },
+  {
+    "id": "webb-centaurus-a-crop-nircam-and-miri-image",
+    "telescope": "webb",
+    "name": "Centaurus A",
+    "program": "12496",
+    "description": "Infrared wavelengths reveal complex dust structures along the center of this nearby active galaxy.",
+    "source": "https://science.nasa.gov/asset/webb/centaurus-a-crop-nircam-and-miri-image/",
+    "window": "January 22?March 16, 2026 UTC",
+    "instrument": "NIRCam and MIRI",
+    "filters": "F090W F187N (Pa-alpha) F200W F277W F335M F444W F560W F770W F1000W",
+    "credit": "NASA, ESA, CSA, STScI; Image Processing: Alyssa Pagan (STScI), Joseph Depasquale (STScI), Macarena Garcia Marin (STScI)",
+    "wcs": {
+      "dimension": [
+        11017,
+        11017
+      ],
+      "pixel": [
+        6648.16,
+        6051.24
+      ],
+      "sky": [
+        201.3533689792,
+        -43.0122585324
+      ],
+      "cd": [
+        -0.0000039048615977518985,
+        0.000007753972814156018,
+        -0.000007757426695585382,
+        -0.000003903123014909165
+      ]
+    },
+    "reference": {
+      "id": "jw12496-o004_t004_nircam_clear-f187n",
+      "start": "2026-02-04T03:59:45.810Z",
+      "position": [
+        -374107.2435723,
+        1379693.9930564,
+        538146.6444276
+      ]
+    }
+  },
+  {
+    "id": "webb-arp-107-nircam-and-miri-image",
+    "telescope": "webb",
+    "name": "Arp 107",
+    "program": "6556",
+    "description": "A bright arc of star formation and a bridge of material reveal an ongoing galaxy encounter.",
+    "source": "https://science.nasa.gov/asset/webb/arp-107-nircam-and-miri-image/",
+    "window": "May 1 and May 14?15, 2024 UTC",
+    "instrument": "NIRCam and MIRI",
+    "filters": "F770W (reference observation)",
+    "credit": "NASA, ESA, CSA, STScI, M. Garcia Marin (STScI) and A. Pagan (STScI)",
+    "wcs": {
+      "dimension": [
+        10427,
+        4161
+      ],
+      "pixel": [
+        5623.86491201646,
+        1931.89732509678
+      ],
+      "sky": [
+        163.06901554479,
+        30.06056750882
+      ],
+      "cd": [
+        -0.00000437373,
+        -0.00000748453,
+        -0.00000748453,
+        0.00000437373
+      ]
+    },
+    "reference": {
+      "id": "jw06556-o002_t001_miri_f770w",
+      "start": "2024-05-01T07:47:19.400Z",
+      "position": [
+        -490849.802912,
+        -1350730.7097811,
+        -523902.9610559
+      ]
+    }
+  },
+  {
+    "id": "webb-ngc-604-nircam-image",
+    "telescope": "webb",
+    "name": "NGC 604 (NIRCam)",
+    "program": "6555",
+    "description": "The young stars of this stellar nursery carve out cavities in the surrounding gas.",
+    "source": "https://science.nasa.gov/asset/webb/ngc-604-nircam-image/",
+    "window": "January 28, 2024 UTC",
+    "instrument": "NIRCam",
+    "filters": "F444W (reference observation)",
+    "credit": "NASA, ESA, CSA, STScI, A. Pagan (STScI)",
+    "wcs": {
+      "dimension": [
+        4159,
+        3374
+      ],
+      "pixel": [
+        4828.52238568223,
+        1528.21767985408
+      ],
+      "sky": [
+        23.62764594593,
+        30.80336755646
+      ],
+      "cd": [
+        -0.00000362338,
+        0.00000787859,
+        0.00000787859,
+        0.00000362338
+      ]
+    },
+    "reference": {
+      "id": "jw06555-o001_t001_nircam_clear-f444w",
+      "start": "2024-01-28T20:55:10.346Z",
+      "position": [
+        -373898.948368,
+        1552908.210023,
+        367411.5527741
+      ]
+    }
+  },
+  {
+    "id": "weic2407e",
+    "telescope": "webb",
+    "name": "NGC 604 (MIRI)",
+    "program": "6555",
+    "description": "Mid-infrared light traces dust and gas around a young cluster of massive stars.",
+    "source": "https://esawebb.org/images/weic2407e/",
+    "window": "January 26, 2024 UTC",
+    "instrument": "MIRI",
+    "filters": "F770W (reference observation)",
+    "credit": "NASA, ESA, CSA, STScI",
+    "wcs": {
+      "dimension": [
+        3514,
+        2900
+      ],
+      "pixel": [
+        1757,
+        1450
+      ],
+      "sky": [
+        23.64089078962622,
+        30.783631023085647
+      ],
+      "cd": [
+        -0.0000024874291113222947,
+        0.000008322688125631025,
+        0.000008322688125631025,
+        0.0000024874291113222947
+      ]
+    },
+    "reference": {
+      "id": "jw06555-o002_t001_miri_f770w",
+      "start": "2024-01-26T04:28:44.968Z",
+      "position": [
+        -339104.9476565,
+        1579521.786543,
+        351457.0548263
+      ]
+    }
+  },
+  {
+    "id": "webb-cassiopeia-a-nircam-image",
+    "telescope": "webb",
+    "name": "Cassiopeia A (NIRCam)",
+    "program": "1947",
+    "description": "Webb’s near-infrared view resolves knots of material in the expanding supernova remnant.",
+    "source": "https://science.nasa.gov/asset/webb/cassiopeia-a-nircam-image/",
+    "window": "November 5, 2022 UTC",
+    "instrument": "NIRCam",
+    "filters": "F444W (reference observation)",
+    "credit": "NASA, ESA, CSA, D. Milisavljevic(Purdue), A. Pagan (STScI)",
+    "wcs": {
+      "dimension": [
+        11694,
+        13392
+      ],
+      "pixel": [
+        5808.21243906735,
+        6707.21328093398
+      ],
+      "sky": [
+        350.84989417695,
+        58.8150609894
+      ],
+      "cd": [
+        -0.00000771701,
+        0.00000396385,
+        0.00000396385,
+        0.00000771701
+      ]
+    },
+    "reference": {
+      "id": "jw01947-o013_t001_nircam_clear-f444w",
+      "start": "2022-11-05T21:49:17.737Z",
+      "position": [
+        459215.1699805,
+        1193256.401855,
+        658545.4012018
+      ]
+    }
+  },
+  {
+    "id": "weic2305a",
+    "telescope": "webb",
+    "name": "Pandora’s Cluster (Webb)",
+    "program": "2561",
+    "description": "Galaxy clusters bend the light from more distant galaxies and expose galaxies behind them.",
+    "source": "https://esawebb.org/images/weic2305a/",
+    "window": "2022-11-02 UTC (archive reference observation)",
+    "instrument": "NIRCam",
+    "filters": "F115W (reference observation)",
+    "credit": "NASA, ESA, CSA, I. Labbe (Swinburne University of Technology), R. Bezanson (University of Pittsburgh), A. Pagan (STScI)",
+    "wcs": {
+      "dimension": [
+        17644,
+        13422
+      ],
+      "pixel": [
+        8822,
+        6711
+      ],
+      "sky": [
+        3.576176248469481,
+        -30.379029389256004
+      ],
+      "cd": [
+        -0.0000041046953700589634,
+        0.0000037428503133054204,
+        0.0000037428503133054204,
+        0.0000041046953700589634
+      ]
+    },
+    "reference": {
+      "id": "jw02561-o001_t003_nircam_clear-f115w",
+      "start": "2022-11-02T08:27:14.826Z",
+      "position": [
+        554105.9483903,
+        1099596.6313728,
+        668430.607701
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "potm2410a",
+    "telescope": "webb",
+    "name": "The edge of the Phantom Galaxy",
+    "program": "1783",
+    "description": "A near-infrared view picks out resolved stars in the outskirts of the spiral galaxy M74.",
+    "source": "https://esawebb.org/images/potm2410a/",
+    "window": "2022-07-29 UTC (archive reference observation)",
+    "instrument": "NIRCam",
+    "filters": "F200W (reference observation)",
+    "credit": "ESA/Webb, NASA & CSA, A. Adamo (Stockholm University) and the FEAST JWST team",
+    "wcs": {
+      "dimension": [
+        8575,
+        2629
+      ],
+      "pixel": [
+        4287.5,
+        1314.5
+      ],
+      "sky": [
+        24.17411555055336,
+        15.78343966718043
+      ],
+      "cd": [
+        0.0000031051915869181673,
+        -0.000010688139547056061,
+        -0.000010688139547056061,
+        -0.0000031051915869181673
+      ]
+    },
+    "reference": {
+      "id": "jw01783-o004_t008_nircam_clear-f200w",
+      "start": "2022-07-29T05:15:34.528Z",
+      "position": [
+        531804.495011,
+        -1291706.9988128,
+        -995060.8877828
+      ]
+    }
+  },
+  {
     "id": "heic1501a",
     "telescope": "hubble",
     "name": "Pillars of Creation",

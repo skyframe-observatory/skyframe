@@ -105,6 +105,12 @@ export const spaceXMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
   ],
   sun: [
     {
+      id: 'solar-1', name: 'SOLAR-1 (formerly SWFO-L1)', agency: 'NOAA / NASA · Falcon 9 launch by SpaceX',
+      milestone: '2025 · Launch / 2026 · Sun–Earth L1 orbit',
+      description: 'Launched alongside IMAP. It measures the incoming solar wind and uses the CCOR-2 coronagraph to track coronal mass ejections for space-weather forecasting.',
+      source: 'https://science.nasa.gov/mission/solar-1/',
+    },
+    {
       id: 'imap', name: 'IMAP', agency: 'NASA · Falcon 9 launch by SpaceX',
       milestone: 'Launched · September 2025',
       description: 'The Interstellar Mapping and Acceleration Probe samples the solar wind and maps the edge of the Sun’s heliosphere.',
@@ -114,7 +120,7 @@ export const spaceXMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
       id: 'punch', name: 'PUNCH', agency: 'NASA · Falcon 9 launch by SpaceX',
       milestone: 'Launched · March 2025',
       description: 'Four spacecraft image how the outer corona turns into the solar wind. They shared the launch with NASA’s SPHEREx observatory.',
-      source: 'https://science.nasa.gov/svs/nasas-spherex-and-punch-missions-launch-from-vandenberg-space-force-base/',
+      source: 'https://science.nasa.gov/mission/PUNCH/',
     },
     {
       id: 'dscovr', name: 'DSCOVR', agency: 'NOAA / NASA · Falcon 9 launch by SpaceX',
