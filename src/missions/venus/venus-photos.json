@@ -8,9 +8,9 @@
     "caption": "A Magellan radar perspective shows Maat Mons on the horizon. The published viewpoint sits 560 km north of the volcano, looking south.",
     "credit": "NASA / JPL",
     "source": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-maat-mons-2/",
-    "date": "1991-01-01T00:00:00Z",
-    "start": "1991-01-01T00:00:00Z",
-    "end": "1991-01-01T00:00:00Z",
+    "date": "1992-04-22T00:00:00Z",
+    "start": "1992-04-22T00:00:00Z",
+    "end": "1992-04-22T00:00:00Z",
     "target": [0.9, 194.5],
     "observer": [6.2, 194.5, 6091.8],
     "altitude": 40,
@@ -32,7 +32,8 @@
         "url": "https://planetarynames.wr.usgs.gov/Feature/3550"
       }
     ],
-    "notes": "Georeferenced Magellan radar perspective (PIA00254). Target ~0.9°N, 194.5°E; observer on the published northward ground track (~6.2°N, 194.5°E). Photojournal places the render camera 1.7 km above the terrain; that grazing chord dips below Venus’s sphere, so the replay uses 40 km altitude on the same look direction so the framed image sits on a clear sightline. Coverage box follows the imaged plains-to-summit field. Vertical exaggeration in the product is 22.5×."
+    "notes": "Georeferenced Magellan radar perspective (PIA00254). Target ~0.9°N, 194.5°E; observer on the published northward ground track (~6.2°N, 194.5°E). Photojournal places the render camera 1.7 km above the terrain; that grazing chord dips below Venus’s sphere, so the replay uses 40 km altitude on the same look direction so the framed image sits on a clear sightline. Coverage box follows the imaged plains-to-summit field. Vertical exaggeration in the product is 22.5×.",
+    "timing": "April 22, 1992: release-era reference for the rendered radar view"
   },
   {
     "id": "pia00107",
@@ -63,7 +64,8 @@
         "url": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-sapas-mons/"
       }
     ],
-    "notes": "Georeferenced Magellan radar perspective (PIA00107). Target ≈8°N, 188°E; observer on the published NW ground track (~11.53°N, 184.47°E). Photojournal elevation is 4 km above terrain; the replay uses 35 km on that look so the sightline clears Venus’s sphere. Looking southeast toward Sapas Mons. Vertical exaggeration is 10×."
+    "notes": "Georeferenced Magellan radar perspective (PIA00107). Target ≈8°N, 188°E; observer on the published NW ground track (~11.53°N, 184.47°E). Photojournal elevation is 4 km above terrain; the replay uses 35 km on that look so the sightline clears Venus’s sphere. Looking southeast toward Sapas Mons. Vertical exaggeration is 10×.",
+    "timing": "April 22, 1992: release-era reference for the rendered radar view"
   },
   {
     "id": "venus-venera-9",
@@ -98,7 +100,8 @@
         "url": "https://www.lpi.usra.edu/meetings/lpsc2001/pdf/1601.pdf"
       }
     ],
-    "notes": "Framed landing-site view for the Magellan-frame site 31.01°N, 291.64°E (Abdrakhimov / Akim; ~150 km probable error). The panorama was taken from the surface; no published camera azimuth exists, so the replay uses a 15 km northward overlook of the site with a ~10 km coverage box. Frame aspect follows the archival scan (~4:1)."
+    "notes": "Framed landing-site view for the Magellan-frame site 31.01°N, 291.64°E (Abdrakhimov / Akim; ~150 km probable error). The panorama was taken from the surface; no published camera azimuth exists, so the replay uses a 15 km northward overlook of the site with a ~10 km coverage box. Frame aspect follows the archival scan (~4:1).",
+    "timing": "1975-10-22 (landing reference for the surface panorama)"
   },
   {
     "id": "venus-venera-10",
@@ -129,7 +132,8 @@
         "url": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v10_lander_raw.html"
       }
     ],
-    "notes": "Framed landing-site view for Magellan-frame site 15.42°N, 291.51°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival scan."
+    "notes": "Framed landing-site view for Magellan-frame site 15.42°N, 291.51°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival scan.",
+    "timing": "1975-10-25 (landing reference for the surface panorama)"
   },
   {
     "id": "venus-venera-13",
@@ -160,7 +164,8 @@
         "url": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_vg261_262.html"
       }
     ],
-    "notes": "Framed landing-site view for Magellan-frame site 7.55°S, 303.69°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival scan (~4.6:1)."
+    "notes": "Framed landing-site view for Magellan-frame site 7.55°S, 303.69°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival scan (~4.6:1).",
+    "timing": "1982-03-01 (landing reference for the surface panorama)"
   },
   {
     "id": "venus-venera-14",
@@ -191,6 +196,7 @@
         "url": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v14_yg06848.html"
       }
     ],
-    "notes": "Framed landing-site view for Magellan-frame site 13.05°S, 310.19°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival product (~2:1)."
+    "notes": "Framed landing-site view for Magellan-frame site 13.05°S, 310.19°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival product (~2:1).",
+    "timing": "1982-03-05 (landing reference for the surface panorama)"
   }
 ]

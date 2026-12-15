@@ -270,6 +270,8 @@ export default function BodyMission({
   onVenusPhoto,
   onMarsFlight,
   onMarsPhoto,
+  onJupiterPhoto,
+  onGalileoProbeEntry,
   onGiantPlanetFlight,
   ringPlanet,
   onToggleRings,
@@ -308,6 +310,8 @@ export default function BodyMission({
   onVenusPhoto: (photo: import("./venus/venusPhotos").VenusPhoto) => void;
   onMarsFlight: (flight: MarsFlight) => void;
   onMarsPhoto: (photo: import("./mars/marsPhotos").MarsPhoto) => void;
+  onJupiterPhoto: (photo: import("./jupiter/jupiterPhotos").JupiterPhoto) => void;
+  onGalileoProbeEntry: () => void;
   onGiantPlanetFlight: (flight: GiantPlanetFlight) => void;
   ringPlanet: RingPlanet | null;
   onToggleRings: (planet: RingPlanet) => void;
@@ -529,7 +533,7 @@ export default function BodyMission({
             <span>{galileanMoonImages[body].credit} </span>
             <a href={galileanMoonImages[body].source}>Official image source</a>
           </>} />
-        <JupiterMissionCatalog moon={body} onFlight={onGiantPlanetFlight} />
+        <JupiterMissionCatalog moon={body} onFlight={onGiantPlanetFlight} onPhoto={onJupiterPhoto} onEntry={onGalileoProbeEntry} />
       </>
     );
   }
@@ -605,6 +609,7 @@ export default function BodyMission({
           {planet.name}
         </h1>
         <p>{planet.fact}</p>
+        {(body === "mercury" || body === "venus") && <p className="muted">{planet.name} has no natural moons.</p>}
         <button className="quiet" onClick={onInspect}>
           Inspect {planet.name}
         </button>
@@ -688,7 +693,7 @@ export default function BodyMission({
           <>
             <JupiterMoonCatalog onSelect={onSelectBody} showAllMoons={showAllJupiterMoons} onToggleAllMoons={onToggleAllJupiterMoons}
               hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <JupiterMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+            <JupiterMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onJupiterPhoto} onEntry={onGalileoProbeEntry} />
           </>
         )}
         <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />

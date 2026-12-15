@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react'
 import { about, glossary, guide, units } from './helpContent'
+import HelpFormulas from './HelpFormulas'
 
 const pages = [
   { id: 'about', label: 'About' },
   { id: 'guide', label: 'Site guide' },
+  { id: 'formulas', label: 'Formulas' },
   { id: 'units', label: 'Units' },
   { id: 'glossary', label: 'Abbreviations' },
 ] as const
@@ -49,9 +51,12 @@ export default function HelpDialog({ onStartTutorial }: { onStartTutorial: () =>
               <section key={section.title}>
                 <h3>{section.title}</h3>
                 {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                {section.title === 'Understand the orbits and image sources' && (
+                  <p><a href="https://svs.gsfc.nasa.gov/4851/">Sky map credits · NASA Goddard and ESA/Gaia/DPAC</a></p>
+                )}
               </section>
             ))
-          ) : (
+          ) : page === 'formulas' ? <HelpFormulas /> : (
             <>
               <label className="help-search">
                 {page === 'units' ? 'Find a unit' : 'Find a term'}

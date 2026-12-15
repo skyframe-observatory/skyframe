@@ -23,6 +23,14 @@ import { uranusMoonIds } from "../scene/bodies/uranusSystem"
 import { saturnMissions } from '../missions/saturn/saturnMissions'
 import { saturnMoonIds } from '../scene/bodies/saturnSystem'
 import { jupiterMissions } from '../missions/jupiter/jupiterMissions'
+import { jupiterPhotos } from '../missions/jupiter/jupiterPhotos'
+import type { JupiterPhoto } from '../missions/jupiter/jupiterPhotos'
+import { mercuryPhotos } from '../missions/mercury/mercuryPhotos'
+import type { MercuryPhoto } from '../missions/mercury/mercuryPhotos'
+import { venusPhotos } from '../missions/venus/venusPhotos'
+import type { VenusPhoto } from '../missions/venus/venusPhotos'
+import { marsPhotos, marsPhotoById } from '../missions/mars/marsPhotos'
+import type { MarsPhoto } from '../missions/mars/marsPhotos'
 import { jupiterMoonIds } from '../scene/bodies/jupiterSystem'
 import { marsMoonIds } from '../scene/bodies/marsSystem'
 import { planetIds } from '../scene/bodies/planets'
@@ -42,6 +50,10 @@ export type SearchTarget =
   | { kind: 'observation'; observation: Observation }
   | { kind: 'telescope-image'; photo: TelescopeImage }
   | { kind: 'moon-photo'; photo: MoonPhoto }
+  | { kind: 'jupiter-photo'; photo: JupiterPhoto }
+  | { kind: 'mercury-photo'; photo: MercuryPhoto }
+  | { kind: 'venus-photo'; photo: VenusPhoto }
+  | { kind: 'mars-frame'; photo: MarsPhoto }
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'sun-photo'; photoId: string }
   | { kind: 'closeup'; body: PlanetId | 'earth' | 'moon'; photoId: string }
@@ -103,16 +115,28 @@ const results: Result[] = [
     keywords: mission.agency + ' ' + mission.kind + ' ' + mission.description,
     target: { kind: 'mission-milestone' as const, body: 'jupiter' as const, missionId: mission.id },
   })),
+  ...jupiterPhotos.map(photo => ({
+    id: photo.id, title: photo.title, context: photo.mission + ' · Photo replay',
+    keywords: bodyName(photo.body) + ' ' + photo.instrument,
+    target: { kind: 'jupiter-photo' as const, photo },
+  })),
+  ...mercuryPhotos.map(photo => ({
+    id: 'mercury-frame-' + photo.id, title: photo.title, context: 'Mercury · Photo replay',
+    keywords: photo.mission, target: { kind: 'mercury-photo' as const, photo },
+  })),
+  ...venusPhotos.map(photo => ({
+    id: 'venus-frame-' + photo.id, title: photo.title, context: 'Venus · Photo replay',
+    keywords: photo.mission, target: { kind: 'venus-photo' as const, photo },
+  })),
+  ...marsPhotos.map(photo => ({
+    id: 'mars-frame-' + photo.id, title: photo.title, context: 'Mars · Photo replay',
+    keywords: photo.mission, target: { kind: 'mars-frame' as const, photo },
+  })),
   ...marsMissions.flatMap((mission): Result[] => [
     { id: 'mars-mission-' + mission.name, title: mission.name, context: 'Mars mission', keywords: mission.agency + ' ' + mission.description + ' ' + (mission.landing?.name ?? ''), target: { kind: 'mars-mission', mission } },
-    ...(mission.pictures ?? []).map(photo => ({
+    ...(mission.pictures ?? []).filter(photo => !Object.hasOwn(marsPhotoById, photo.id)).map(photo => ({
       id: 'mars-photo-' + photo.id, title: photo.title, context: 'Mars / ' + mission.name,
       target: { kind: 'mars-mission' as const, mission, photo },
-    })),
-    ...(mission.surfacePhotos ?? []).map(photo => ({
-      id: 'mars-frame-' + photo.id, title: photo.title, context: 'Mars framed replay / ' + mission.name,
-      keywords: photo.alt + ' ' + photo.caption + ' ' + photo.mission,
-      target: { kind: 'mars-mission' as const, mission, photo: { id: photo.id, title: photo.title, credit: photo.credit, article: photo.source } },
     })),
   ]),
   ...telescopeIds.map(telescope => ({

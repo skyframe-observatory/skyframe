@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HORIZONS = "https://ssd.jpl.nasa.gov/api/horizons.api"
 # Windows cover the documented encounter, with samples dense enough to draw the bend.
 TRACKS = (
+    ("pioneer-10", -23, "Pioneer 10", "1973-12-03 00:00", "1973-12-06 00:00", "15 min"),
+    ("pioneer-11", -24, "Pioneer 11", "1974-12-01 00:00", "1974-12-04 00:00", "15 min"),
     ("voyager-1", -31, "Voyager 1", "1979-03-03 00:00", "1979-03-07 00:00", "10 min"),
     ("voyager-2", -32, "Voyager 2", "1979-07-07 00:00", "1979-07-11 00:00", "10 min"),
     ("cassini", -82, "Cassini", "2000-12-28 00:00", "2001-01-01 00:00", "30 min"),

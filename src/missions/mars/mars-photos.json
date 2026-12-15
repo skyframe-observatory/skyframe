@@ -8,9 +8,9 @@
     "caption": "Viking 1 took this picture minutes after landing on July 20, 1976. The center of the frame is about 1.4 meters from camera 2.",
     "credit": "NASA / JPL",
     "source": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/",
-    "date": "1976-07-20T11:53:00Z",
-    "start": "1976-07-20T11:53:00Z",
-    "end": "1976-07-20T11:53:00Z",
+    "date": "1976-07-20T11:53:06Z",
+    "start": "1976-07-20T11:53:06Z",
+    "end": "1976-07-20T11:53:06Z",
     "target": [
       22.27,
       312.05
@@ -47,7 +47,8 @@
         "url": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
       }
     ],
-    "notes": "Surface photograph minutes after touchdown at Chryse Planitia (22.27\u00b0N, 47.95\u00b0W). No published camera azimuth; replay uses a short northward overlook so the framed image sits on a clear sightline over the landing site."
+    "notes": "Surface photograph minutes after touchdown at Chryse Planitia (22.27°N, 47.95°W). No published camera azimuth; replay uses a short northward overlook so the framed image sits on a clear sightline over the landing site.",
+    "timing": "July 20, 1976. Replay uses the Viking 1 touchdown time."
   },
   {
     "id": "mars-opportunity-eagle",
@@ -58,9 +59,9 @@
     "caption": "Opportunity surveyed Eagle Crater shortly after landing in Meridiani Planum, finding evidence of past water.",
     "credit": "NASA / JPL / Cornell",
     "source": "https://science.nasa.gov/photojournal/eyeing-eagle-crater/",
-    "date": "2004-01-27T12:00:00Z",
-    "start": "2004-01-27T12:00:00Z",
-    "end": "2004-01-27T12:00:00Z",
+    "date": "2004-02-27T00:00:00Z",
+    "start": "2004-02-27T00:00:00Z",
+    "end": "2004-02-27T00:00:00Z",
     "target": [
       -1.946,
       354.473
@@ -97,7 +98,8 @@
         "url": "https://science.nasa.gov/photojournal/eyeing-eagle-crater/"
       }
     ],
-    "notes": "Framed landing-site overlook for Eagle Crater (\u22121.946\u00b0, 5.527\u00b0W). Surface panorama; camera azimuth not recovered, so the replay uses a short northward overlook."
+    "notes": "Illustrative overlook at Eagle Crater. The panorama combines observations from sols 33, 35, and 36. The scene date approximates sol 33 and the camera azimuth is unverified.",
+    "timing": "Opportunity sols 33, 35, and 36: scene uses an approximate first-sol date"
   },
   {
     "id": "mars-crocodile",
@@ -108,9 +110,9 @@
     "caption": "Perseverance surveyed the area nicknamed Crocodile Bridge with Mastcam-Z near sol 1,717.",
     "credit": "NASA / JPL-Caltech / ASU / MSSS",
     "source": "https://science.nasa.gov/photojournal/nasas-perseverance-mars-rover-surveys-crocodile-bridge/",
-    "date": "2025-12-01T12:00:00Z",
-    "start": "2025-12-01T12:00:00Z",
-    "end": "2025-12-01T12:00:00Z",
+    "date": "2025-12-18T00:00:00Z",
+    "start": "2025-12-18T00:00:00Z",
+    "end": "2025-12-18T00:00:00Z",
     "target": [
       18.4276,
       77.2352
@@ -151,7 +153,8 @@
         "url": "https://science.nasa.gov/mission/mars-2020-perseverance/location-map/"
       }
     ],
-    "notes": "Rover panorama near MMGIS waypoint sol 1710 ([77.235, 18.428]). Approximate northward overlook; Mastcam-Z azimuth not published for this product."
+    "notes": "Approximate overlook near MMGIS waypoint sol 1710. NASA?s panorama combines 971 frames from sol 1717 and nine frames from sol 1754.",
+    "timing": "December 18, 2025 and January 25, 2026: scene uses the first day"
   },
   {
     "id": "mars-dust-devil-selfie",
@@ -162,9 +165,9 @@
     "caption": "Perseverance assembled this selfie from 59 WATSON images on May 10, 2025 (sol 1,500). A dust devil about 5 kilometers away spins to the left of the rover.",
     "credit": "NASA / JPL-Caltech / MSSS",
     "source": "https://science.nasa.gov/photojournal/dust-devil-photobombs-perseverances-selfie/",
-    "date": "2025-05-10T12:00:00Z",
-    "start": "2025-05-10T12:00:00Z",
-    "end": "2025-05-10T12:00:00Z",
+    "date": "2025-05-10T00:00:00Z",
+    "start": "2025-05-10T00:00:00Z",
+    "end": "2025-05-10T00:00:00Z",
     "target": [
       18.4608,
       77.2557
@@ -201,7 +204,8 @@
         "url": "https://science.nasa.gov/photojournal/dust-devil-photobombs-perseverances-selfie/"
       }
     ],
-    "notes": "Ground selfie near MMGIS waypoint sol 1502. Replay uses a short overlook of the published site so the framed image is readable."
+    "notes": "Ground selfie near MMGIS waypoint sol 1502. Replay uses a short overlook of the published site so the framed image is readable.",
+    "timing": "May 10, 2025: time of day unverified"
   },
   {
     "id": "mars-curiosity-mercou",
@@ -212,9 +216,9 @@
     "caption": "Curiosity recorded this selfie at the Mont Mercou outcrop on sol 3,070 while climbing Mount Sharp in Gale Crater.",
     "credit": "NASA / JPL-Caltech / MSSS",
     "source": "https://science.nasa.gov/photojournal/curiositys-selfie-at-mont-mercou/",
-    "date": "2021-03-16T12:00:00Z",
-    "start": "2021-03-16T12:00:00Z",
-    "end": "2021-03-16T12:00:00Z",
+    "date": "2021-03-26T00:00:00Z",
+    "start": "2021-03-26T00:00:00Z",
+    "end": "2021-03-26T00:00:00Z",
     "target": [
       -4.7355,
       137.4125
@@ -251,7 +255,8 @@
         "url": "https://science.nasa.gov/photojournal/curiositys-selfie-at-mont-mercou/"
       }
     ],
-    "notes": "Curiosity selfie near MMGIS waypoint sol 3072 ([137.413, -4.735]). Approximate northward overlook; camera azimuth unpublished."
+    "notes": "Approximate overlook near the MMGIS waypoint for sol 3072. The selfie uses mainly MAHLI frames from sol 3070, combined with Mastcam frames from sol 3060.",
+    "timing": "March 16 and 26, 2021: scene uses the main selfie date"
   },
   {
     "id": "mars-candor-dunes",
@@ -262,9 +267,9 @@
     "caption": "Candor Mensa is a plateau in Valles Marineris. Its layered deposits are interpreted as sedimentary rock cemented by sulfates, and modern dunes are climbing the slopes.",
     "credit": "NASA / JPL-Caltech / University of Arizona",
     "source": "https://hirise.lpl.arizona.edu/ESP_093578_1745",
-    "date": "2026-07-13T00:00:00Z",
-    "start": "2026-07-13T00:00:00Z",
-    "end": "2026-07-13T00:00:00Z",
+    "date": "2026-07-13T23:48:57.590Z",
+    "start": "2026-07-13T23:48:57.590Z",
+    "end": "2026-07-13T23:49:01.776Z",
     "target": [
       -5.529,
       286.337
@@ -299,9 +304,14 @@
       {
         "id": "ESP_093578_1745",
         "url": "https://hirise.lpl.arizona.edu/ESP_093578_1745"
+      },
+      {
+        "id": "ESP_093578_1745 archive label",
+        "url": "https://hirise-pds.lpl.arizona.edu/PDS/RDR/ESP/ORB_093500_093599/ESP_093578_1745/ESP_093578_1745_RED.LBL"
       }
     ],
-    "notes": "Nadir HiRISE frame ESP_093578_1745. Center \u22125.529\u00b0, 286.337\u00b0E; spacecraft altitude 265.0 km; ~53 cm/pixel. Coverage box ~5 km follows the published map-projected strip scale."
+    "notes": "Nadir HiRISE frame ESP_093578_1745. Center −5.529°, 286.337°E; spacecraft altitude 265.0 km; ~53 cm/pixel. Coverage box ~5 km follows the published map-projected strip scale.",
+    "timing": "2026-07-13: 23:48:57.590 to 23:49:01.776 UTC"
   },
   {
     "id": "mars-valles-landslides",
@@ -312,9 +322,9 @@
     "caption": "These lobe-shaped deposits in Coprates Chasma formed when rock on steep slopes collapsed and flowed downhill.",
     "credit": "NASA / JPL-Caltech / University of Arizona",
     "source": "https://hirise.lpl.arizona.edu/ESP_089701_1660",
-    "date": "2025-09-14T00:00:00Z",
-    "start": "2025-09-14T00:00:00Z",
-    "end": "2025-09-14T00:00:00Z",
+    "date": "2025-09-14T20:42:03.121Z",
+    "start": "2025-09-14T20:42:03.121Z",
+    "end": "2025-09-14T20:42:06.441Z",
     "target": [
       -13.74,
       303.373
@@ -349,9 +359,14 @@
       {
         "id": "ESP_089701_1660",
         "url": "https://hirise.lpl.arizona.edu/ESP_089701_1660"
+      },
+      {
+        "id": "ESP_089701_1660 archive label",
+        "url": "https://hirise-pds.lpl.arizona.edu/PDS/RDR/ESP/ORB_089700_089799/ESP_089701_1660/ESP_089701_1660_RED.LBL"
       }
     ],
-    "notes": "Nadir HiRISE frame ESP_089701_1660. Center \u221213.740\u00b0, 303.373\u00b0E; altitude 261.9 km; ~52.4 cm/pixel."
+    "notes": "Nadir HiRISE frame ESP_089701_1660. Center −13.740°, 303.373°E; altitude 261.9 km; ~52.4 cm/pixel.",
+    "timing": "2025-09-14: 20:42:03.121 to 20:42:06.441 UTC"
   },
   {
     "id": "mars-victoria",
@@ -362,9 +377,9 @@
     "caption": "This orbital view shows the layered walls and wind-shaped floor of the crater explored by Opportunity.",
     "credit": "NASA / JPL-Caltech / University of Arizona",
     "source": "https://science.nasa.gov/photojournal/victoria-crater-at-meridiani-planum/",
-    "date": "2006-10-03T00:00:00Z",
-    "start": "2006-10-03T00:00:00Z",
-    "end": "2006-10-03T00:00:00Z",
+    "date": "2006-10-03T12:44:13.425Z",
+    "start": "2006-10-03T12:44:13.425Z",
+    "end": "2006-10-03T12:44:16.011Z",
     "target": [
       -2.05,
       354.47
@@ -403,8 +418,13 @@
       {
         "id": "HiRISE Opportunity context",
         "url": "https://hirise.lpl.arizona.edu/PSP_001414_1780"
+      },
+      {
+        "id": "TRA_000873_1780 archive label",
+        "url": "https://hirise-pds.lpl.arizona.edu/PDS/RDR/TRA/ORB_000800_000899/TRA_000873_1780/TRA_000873_1780_RED.LBL"
       }
     ],
-    "notes": "Orbital framed view centered on Victoria Crater (~2.05\u00b0S, 5.53\u00b0W). Altitude uses a typical MRO science-orbit height (~266 km) consistent with nearby HiRISE Opportunity-site imaging; exact product ID for this gallery crop is the Photojournal release."
+    "notes": "The HiRISE label provides the UTC image start and end. The frame uses the crater center, a nadir look, and a representative MRO altitude. The image size and roll in the scene are illustrative.",
+    "timing": "2006-10-03: 12:44:13.425 to 12:44:16.011 UTC"
   }
 ]

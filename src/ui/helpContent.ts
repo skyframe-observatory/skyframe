@@ -8,7 +8,7 @@ export const about = [
   {
     title: 'About SkyFrame Observatory',
     paragraphs: [
-      'SkyFrame Observatory is an interactive 3D observatory. Explore the solar system as it looks now, then replay selected observations from Roman, Hubble, Webb, and the International Space Station. A replay moves the camera to the recorded or reconstructed spacecraft viewpoint and sets the clock to the capture time or reference observation.',
+      'SkyFrame Observatory is an interactive 3D observatory. Explore the Solar System in the present, then revisit archived views from space telescopes, the ISS, planetary probes, and lunar missions. An observation replay moves the camera to the recorded or reconstructed viewpoint and sets the clock to the capture time or reference observation.',
     ],
   },
   {
@@ -27,6 +27,13 @@ export const about = [
 
 export const guide = [
   {
+    title: 'Find something to explore',
+    paragraphs: [
+      'Open Missions to browse planets, moons, telescopes, spacecraft, and their galleries. Use the magnifying glass or press / to search by object, mission, or image name. Open Upcoming for mission milestones and follow the links for agency updates.',
+      'Choose Start tutorial in Help for a walkthrough of the controls, or use the lower-right menus to jump straight to an object.',
+    ],
+  },
+  {
     title: 'Move around the 3D view',
     paragraphs: [
       'Drag to rotate the view and scroll to zoom. With the 3D view focused, use the arrow keys to rotate, + or − to zoom, and Home to reset. The lower-left buttons also zoom. Click the navigation tip to tuck it into a dot and click the dot to bring it back.',
@@ -41,11 +48,26 @@ export const guide = [
     ],
   },
   {
-    title: 'Replay a Roman observation',
+    title: 'Replay a telescope observation',
     paragraphs: [
       'Open Roman in Missions and choose a featured image. The camera moves to the recorded observation viewpoint. Skip camera move jumps to the result. The white frame marks where the released image belongs on the sky, and you can zoom into it with the wheel or zoom buttons.',
       'Full image shows the published mosaic. If visit choices are available, the slider or list selects a visit and marks its pointing center against the full image. A visit can contain several exposures. Open Technical details for the observing window, instrument, filters, and source links.',
       'During a replay, click the upper-right label to reopen the replay details. Reset image view returns to the starting framing. Return to Now exits the replay and resumes the present-time view.',
+    ],
+  },
+  {
+    title: 'Watch a flyby, landing, or launch',
+    paragraphs: [
+      'Start from a planet or moon’s Missions page. Choose a replay where a track is available. Follow probe keeps the craft in view. Path frames the route, and the timeline and playback controls let you revisit parts of the encounter.',
+      'Look for landing-site markers or select a surface image from its mission. Launch replays show ascent and deployment phases. Check the replay notes to see which parts are reconstructed or illustrative.',
+      'Return to Now exits the replay. A planetary flyby returns to its parent planet. If Share replay is available, it copies a link to the selected observation or visit.',
+    ],
+  },
+  {
+    title: 'Browse, compare, and expand images',
+    paragraphs: [
+      'Release images open a large viewer with captions and credits. Events with timed geometry offer a replay. When Compare telescope views is available, use the colored buttons to switch instruments while keeping the target.',
+      'Roman’s Beta Carinae movie offers the original starlight cancellation animation and a narrated tour with captions. The Sun’s image gallery opens close-ups without moving the 3D camera.',
     ],
   },
   {
@@ -61,6 +83,21 @@ export const guide = [
     paragraphs: [
       'Orbits toggles orbits by category: Telescopes, Spacecraft, and Planets. Main moon orbits appear automatically when viewing a planet, and giant planets include an All moons button in Missions to show the rest. Legend entries use color plus solid, dashed, or dotted line styles so paths stay distinct without relying on color alone. Webb, Roman, and Euclid include a Show Sun–Earth L2 control that draws the live L2 axis and shared halo band. Spacecraft orbits and markers use the same cached trajectory data. Predictions can change as the source is updated. Phobos and Deimos use approximate orbits.',
       'The star background uses NASA’s registered all-sky map. Globe textures and planetary photos show imagery from specific observations or historical composites. The current scene time controls the simulation. Image captions and release links identify the original data.',
+    ],
+  },
+  {
+    title: 'Find model and data credits',
+    paragraphs: [
+      'The upper-right object card points to the sources for the view you are in. Open the object’s Missions page or a replay’s Technical details for additional image, instrument, and trajectory credits.',
+      'While a detailed model loads, a notice appears near the bottom of the view. A spacecraft position may be unavailable outside its published trajectory window. You can still browse its mission and imagery.',
+      'Use the Formulas tab to try a circular-orbit calculation and see how launch burns, orbit transfers, and spacecraft tracking work.',
+    ],
+  },
+  {
+    title: 'Explore moons, rings, and the Sun–Earth L2 region',
+    paragraphs: [
+      'Open a planet to find its moons. All moons adds smaller satellites where available. The Rings button reveals rings on Jupiter, Uranus, and Neptune. Saturn’s rings form part of its normal view.',
+      'On Webb, Roman, or Euclid, Show Sun–Earth L2 adds a guide near the region where those observatories orbit. Zoom out or choose the wider view to see the telescope tracks and how far they sit from Earth.',
     ],
   },
 ]

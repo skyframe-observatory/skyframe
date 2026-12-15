@@ -1,0 +1,57 @@
+[
+  {
+    "id": "juno-grs-pj07",
+    "body": "jupiter",
+    "mission": "Juno",
+    "instrument": "JunoCam",
+    "title": "Great Red Spot in true color",
+    "file": "jupiter/juno-grs-pj07.webp",
+    "alt": "Jupiter?s Great Red Spot surrounded by turbulent white and orange cloud bands",
+    "date": "2017-07-11T02:10:42.279Z",
+    "caption": "JunoCam recorded this view during Juno?s seventh close pass. Swirling cloud bands bend around the Great Red Spot, a giant storm in Jupiter?s southern hemisphere.",
+    "credit": "NASA / JPL-Caltech / SwRI / MSSS / Bj?rn J?nsson",
+    "source": "https://www.nasa.gov/image-article/jupiters-great-red-spot-true-color/",
+    "archive": "https://planetarydata.jpl.nasa.gov/img/data/juno/JNOJNC_0005/DATA/RDR/JUPITER/ORBIT_07/JNCR_2017192_07C00061_V01.LBL",
+    "target": [
+      -22,
+      -52
+    ],
+    "observer": [
+      -32.9754,
+      -60.8089,
+      84211.899
+    ],
+    "footprints": [],
+    "notes": "The clock uses the start of the JunoCam scan. The observer direction comes from the PDS label and the center range from JPL Horizons. The frame aims at the approximate historical storm center on the cloud-top globe. The processed color image has illustrative frame size and roll."
+  },
+  {
+    "id": "galileo-europa-e12",
+    "body": "europa",
+    "mission": "Galileo",
+    "instrument": "Solid State Imaging (SSI)",
+    "title": "Europa ice ridges ? E12 close pass",
+    "file": "jupiter/galileo-europa-e12.webp",
+    "alt": "Narrow ridges and intersecting fractures in Europa?s icy surface",
+    "date": "1997-12-16T12:04:02.131Z",
+    "caption": "This grayscale SSI archive frame shows fine ridges and fractures on Europa during Galileo?s E12 flyby.",
+    "credit": "NASA / JPL ? PDS Ring-Moon Systems Node browse image",
+    "source": "https://opus.pds-rings.seti.org/holdings/previews/GO_0xxx/GO_0020/E12/EUROPA/C0426272378R_full.jpg",
+    "archive": "https://opus.pds-rings.seti.org/holdings/volumes/GO_0xxx/GO_0020/E12/EUROPA/C0426272378R.LBL",
+    "target": [
+      -12.96,
+      125.284
+    ],
+    "observer": [
+      -8.608,
+      142.965,
+      1785.057
+    ],
+    "footprints": [],
+    "moonOffsetKm": [
+      -667644.419897,
+      -84414.961187,
+      -52541.908588
+    ],
+    "notes": "The camera clock, observer direction and range, and image-center intercept come from the SSI archive label. Europa?s center uses the matching Jupiter-centered JPL vector. The white frame uses approximate size and roll on the rendered globe."
+  }
+]

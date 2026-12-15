@@ -16,6 +16,7 @@ import { venusTrackPosition } from '../missions/venus/venusTracks'
 import type { VenusReplay } from '../missions/venus/venusTracks'
 import type { VenusPhoto } from '../missions/venus/venusPhotos'
 import type { MarsPhoto } from '../missions/mars/marsPhotos'
+import type { JupiterPhoto } from '../missions/jupiter/jupiterPhotos'
 import type { MercuryPhoto } from '../missions/mercury/mercuryPhotos'
 import { earthLaunchPhase, earthLaunchPosition } from '../scene/bodies/earthLaunchPath'
 import useBooleanPreference from '../hooks/useBooleanPreference'
@@ -38,18 +39,19 @@ import { departurePoint, historyViewLabel, isPlayable, spacecraftPosition } from
 import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
 type Equatorial = { ra: number; dec: number }
-type CurrentView =
+export type CurrentView =
   | { kind: 'body'; id: PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId | 'earth' | 'sun' | 'moon'; label?: string }
   | { kind: 'telescope'; position: number[] | null; label: string; telescope: TelescopeId }
-  | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId }
+  | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId; source: string }
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'mercury-photo'; photo: MercuryPhoto }
   | { kind: 'venus-photo'; photo: VenusPhoto }
   | { kind: 'mars-photo'; photo: MarsPhoto }
+  | { kind: 'jupiter-photo'; photo: JupiterPhoto }
   | { kind: 'system' }
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
-  | { kind: 'voyager'; position: Vector3 | null; speed: number | null; label: string }
+  | { kind: 'voyager'; id: 'voyager-1' | 'voyager-2'; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'roadster-launch'; progress: number }
   | { kind: 'mars-flight'; replay: MarsReplay }
   | { kind: 'mercury-flight'; replay: MercuryReplay }
@@ -237,6 +239,11 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         { label: 'Photo center', value: geographic(view.photo.target[0], view.photo.target[1]) },
         { label: 'Altitude', value: distanceUnits(view.photo.altitude, true) },
       ] }
+    case 'jupiter-photo':
+      return { title: view.photo.mission + ' viewpoint', metrics: [
+        { label: 'Approximate frame center', value: geographic(view.photo.target[0], view.photo.target[1]) },
+        range('Observer range from center', view.photo.observer[2]),
+      ] }
     case 'earth-photo': {
       const position = geocentricScenePosition(view.photo.position)
       const point = skyCoordinates(position.clone().applyQuaternion(system.earthRotation.clone().invert()))
@@ -273,8 +280,8 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         const moon = marsMoons[id]
         const position = system.marsMoons[id]
         return { title: moon.name, metrics: [
-          rangeFrom(position),
-          { label: 'From Earth (J2000)', value: equatorial(skyCoordinates(position)) },
+          rangeFrom(position, 'Estimated range'),
+          { label: 'Estimated direction from Earth (J2000)', value: equatorial(skyCoordinates(position)) },
           { label: 'Mean diameter', value: distanceUnits(2 * moon.radiusKm, true) },
           gravity(marsMoonGravity(moon), 'Surface gravity', 5, 6),
         ] }
@@ -369,7 +376,7 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
   const [uranusFromEarth, setUranusFromEarth] = useBooleanPreference('uranus-range-from-earth')
   const home = giantPlanet ? encounterPlanet(view.replay.flight.id) : null
   const mission = lunar || mars || mercury || venus || giantPlanet
-  const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo' || view.kind === 'mercury-photo' || view.kind === 'venus-photo' || view.kind === 'mars-photo'
+  const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo' || view.kind === 'mercury-photo' || view.kind === 'venus-photo' || view.kind === 'mars-photo' || view.kind === 'jupiter-photo'
   const compactReplay = mission || surfacePhoto || view.kind === 'sky' || view.kind === 'roadster-launch'
   const missionFromEarth = venus ? venusFromEarth : mercury ? mercuryFromEarth : mars ? marsFromEarth : home === "pluto" ? plutoFromEarth : home === "neptune" ? neptuneFromEarth : home === "uranus" ? uranusFromEarth : home === "saturn" ? saturnFromEarth : giantPlanet ? jupiterFromEarth : lunarFromEarth
   const { title, metrics } = makeReadout(view, system, fromSun, missionFromEarth)

@@ -4,6 +4,7 @@ export type MissionGroupTone = 'surface' | 'flown' | 'upcoming' | 'spacex' | 'at
 const toneByGroup: Record<string, MissionGroupTone> = {
   Surface: 'surface',
   'Surface and atmosphere': 'surface',
+  'Atmospheric entry': 'surface',
   Apollo: 'surface',
   'Orbit and flyby': 'flown',
   'En route': 'upcoming',

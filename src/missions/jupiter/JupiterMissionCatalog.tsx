@@ -6,8 +6,10 @@ import { trackDuration, trackFor } from '../giantPlanetTracks'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { JupiterMoonId } from '../../scene/bodies/jupiterSystem'
 import { giantPlanetFlightLabel } from '../replayLabels'
+import { galileoProbeEntry, jupiterPhotos } from './jupiterPhotos'
+import type { JupiterPhoto } from './jupiterPhotos'
 
-const kinds = ['Orbit and flyby', 'En route'] as const
+const kinds = ['Orbit and flyby', 'Atmospheric entry', 'En route'] as const
 
 const trackDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hourCycle: 'h23',
@@ -18,22 +20,25 @@ function archivedSpan(id: GiantPlanetFlight['id']) {
   return hours >= 48 ? (hours / 24).toFixed(1) + ' days' : Math.round(hours) + ' hours'
 }
 
-export default function JupiterMissionCatalog({ initialSelection, moon, onFlight }: {
+export default function JupiterMissionCatalog({ initialSelection, moon, onFlight, onPhoto, onEntry }: {
   initialSelection?: string
   moon?: JupiterMoonId
   onFlight: (flight: GiantPlanetFlight) => void
+  onPhoto: (photo: JupiterPhoto) => void
+  onEntry: () => void
 }) {
   return (
     <>
       <h2 className="mission-subheading">Jupiter missions</h2>
       {kinds.map(kind => {
-        const entries = jupiterMissions.filter(mission => mission.kind === kind).sort((a, b) => b.year - a.year)
+        const entries = jupiterMissions.filter(mission => mission.kind === kind && (!moon || kind !== 'Atmospheric entry')).sort((a, b) => b.year - a.year)
         if (!entries.length) return null
         return (
           <details key={kind} className="mission-group" data-tone={missionGroupTone(kind)} open={entries.some(mission => mission.id === initialSelection || mission.name === initialSelection || (moon && missionImages(mission, moon).length > 0)) || undefined}>
             <summary>{kind === 'En route' ? 'En route' : kind + ' missions'}</summary>
             <div className="mission-group-list">
-              {entries.map(mission => <MissionEntry key={mission.id} mission={mission} moon={moon} onFlight={onFlight} open={mission.id === initialSelection || mission.name === initialSelection} />)}
+              {entries.map(mission => <MissionEntry key={mission.id} mission={mission} moon={moon} onFlight={onFlight}
+                onPhoto={onPhoto} onEntry={onEntry} open={mission.id === initialSelection || mission.name === initialSelection} />)}
             </div>
           </details>
         )
@@ -46,13 +51,16 @@ function missionImages(mission: JupiterMission, moon?: JupiterMoonId) {
   return (mission.images ?? []).filter(image => !moon || image.moons?.includes(moon))
 }
 
-function MissionEntry({ mission, moon, open, onFlight }: {
+function MissionEntry({ mission, moon, open, onFlight, onPhoto, onEntry }: {
   mission: JupiterMission
   moon?: JupiterMoonId
   open?: boolean
   onFlight: (flight: GiantPlanetFlight) => void
+  onPhoto: (photo: JupiterPhoto) => void
+  onEntry: () => void
 }) {
   const images = missionImages(mission, moon)
+  const photos = jupiterPhotos.filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
   const flight = mission.flight
   const track = flight ? trackFor(flight.id) : null
   return (
@@ -77,9 +85,16 @@ function MissionEntry({ mission, moon, open, onFlight }: {
             </button>
             <p className="muted">{trackDate.format(track.start)} UTC / {archivedSpan(flight.id)} of archived positions</p>
             <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Jupiter-centered</small></p>
-            <p><a href={'https://science.nasa.gov/resource/' + (flight.id.startsWith('voyager') ? 'voyager' : flight.id) + '-3d-model/'}>NASA 3D model</a></p>
+            <p><a href={flight.id.startsWith('pioneer') ? 'https://science.nasa.gov/3d-resources/pioneer/' : 'https://science.nasa.gov/resource/' + (flight.id.startsWith('voyager') ? 'voyager' : flight.id) + '-3d-model/'}>NASA 3D model</a></p>
           </div>
         )}
+        {mission.id === 'galileo-probe' && <p><button type="button" className="quiet" onClick={onEntry}>Show atmospheric entry point</button>
+          {' '}<a href={galileoProbeEntry.source}>NASA entry record</a></p>}
+        {photos.map(photo => <div className="mars-flight-entry" key={photo.id}>
+          <FlybyImage image={photo} />
+          <button type="button" className="quiet" onClick={() => onPhoto(photo)}>Replay {photo.title}</button>
+          <p className="muted">{trackDate.format(new Date(photo.date))} UTC · {photo.instrument}</p>
+        </div>)}
         {images.map(image => <FlybyImage key={image.id} image={image} />)}
         <p><a href={mission.source}>Mission source</a></p>
       </div>

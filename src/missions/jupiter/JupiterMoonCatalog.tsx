@@ -55,6 +55,7 @@ export default function JupiterMoonCatalog({ onSelect, showAllMoons, onToggleAll
 }) {
   const [query, setQuery] = useState('')
   const inner = jupiterMoonCatalog.filter(moon => moon.group === 'inner')
+  const irregularCount = jupiterMoonCatalog.filter(moon => moon.group === 'irregular').length
   const irregular = useMemo(() => {
     const needle = query.trim().toLowerCase()
     return jupiterMoonCatalog.filter(moon => moon.group === 'irregular' && (!needle || moon.name.toLowerCase().includes(needle)))
@@ -63,7 +64,7 @@ export default function JupiterMoonCatalog({ onSelect, showAllMoons, onToggleAll
   return (
     <>
       <h2 className="mission-subheading">Moons</h2>
-      <p className="muted">Io, Europa, Ganymede, and Callisto are in the scene. Their places use JPL mean elements and are approximate.</p>
+      <p className="muted">{jupiterMoonCatalog.length} recognized moons are listed. The scene uses approximate JPL mean elements for their current positions.</p>
       <MoonOrbitControls showAllMoons={showAllMoons} onToggleAllMoons={onToggleAllMoons}
         hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
       <p className="muted">All moons draws a path for every Jupiter moon, using the same JPL list. The inner four share one warm color close to Jupiter. The other moons share one pale color, and those paths appear as you zoom out. The lines stay light, and the brighter dot is where that moon is now. Hover a moon or its path to see its name. This stays on while you view a Galilean moon and turns off when you leave Jupiter.</p>
@@ -86,7 +87,7 @@ export default function JupiterMoonCatalog({ onSelect, showAllMoons, onToggleAll
         <div className="mission-group-list">
           <label className="help-search">
             Moon name
-            <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search 107 moons" />
+            <input value={query} onChange={event => setQuery(event.target.value)} placeholder={'Search ' + irregularCount + ' irregular moons'} />
           </label>
           {irregular.map(moon => (
             <p key={moon.id} style={{ color: outerMoonColor }}><strong>{moon.name}</strong> <span className="muted">{orbitFact(moon)}</span></p>

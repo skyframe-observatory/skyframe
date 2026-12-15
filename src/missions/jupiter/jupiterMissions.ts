@@ -1,8 +1,10 @@
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
+import { galileoProbeEntry } from './jupiterPhotos'
 
 const exploration = 'https://science.nasa.gov/jupiter/exploration/'
 const juno = 'https://science.nasa.gov/mission/juno/'
 const clipper = 'https://science.nasa.gov/mission/europa-clipper/'
+const clipperEarthFlyby = 'https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/'
 const juice = 'https://www.esa.int/missions/about-us/directorates/science/juice'
 const horizons = 'https://science.nasa.gov/mission/new-horizons/'
 const ulysses = 'https://science.nasa.gov/mission/ulysses/'
@@ -23,7 +25,7 @@ export type JupiterMission = {
   name: string
   year: number
   agency: string
-  kind: 'Orbit and flyby' | 'En route'
+  kind: 'Orbit and flyby' | 'Atmospheric entry' | 'En route'
   description: string
   source: string
   facts: { label: string; value: string; source?: string }[]
@@ -34,15 +36,25 @@ export type JupiterMission = {
 export const jupiterMissions: JupiterMission[] = [
   {
     id: 'pioneer-10', name: 'Pioneer 10', year: 1973, agency: 'NASA', kind: 'Orbit and flyby',
+    flight: { id: 'pioneer-10', label: 'December 1973 encounter', kind: 'flyby' },
     description: 'The first spacecraft to visit the outer planets. After Jupiter it continued on a path that leaves the solar system, and it sent its last signal in January 2003.',
     source: exploration,
     facts: [{ label: 'Closest approach', value: 'Dec. 4, 1973', source: exploration }],
+    images: [{ id: 'pioneer-10-jupiter', file: 'jupiter/pioneer-10-jupiter.webp',
+      title: 'Pioneer 10 at Jupiter', alt: 'Jupiter in an early Pioneer 10 mission image',
+      caption: 'Pioneer 10 made the first spacecraft flyby of Jupiter in December 1973.',
+      credit: 'NASA', source: 'https://science.nasa.gov/resource/pioneer-10-at-jupiter/' }],
   },
   {
     id: 'pioneer-11', name: 'Pioneer 11', year: 1974, agency: 'NASA', kind: 'Orbit and flyby',
+    flight: { id: 'pioneer-11', label: 'December 1974 encounter', kind: 'flyby' },
     description: 'Flew even closer to Jupiter than Pioneer 10, then continued to Saturn. It also carries a plaque for any beings that might find it.',
     source: exploration,
     facts: [{ label: 'Jupiter flyby', value: '1974, on the way to Saturn', source: exploration }],
+    images: [{ id: 'pioneer-11-jupiter', file: 'jupiter/pioneer-11-jupiter.webp',
+      title: 'Pioneer 11’s Jupiter', alt: 'Jupiter as imaged by Pioneer 11',
+      caption: 'Pioneer 11’s high-latitude pass revealed Jupiter from a new angle before its flight to Saturn.',
+      credit: 'NASA', source: 'https://science.nasa.gov/resource/pioneer-11s-jupiter/' }],
   },
   {
     id: 'voyager-1', name: 'Voyager 1', year: 1979, agency: 'NASA', kind: 'Orbit and flyby',
@@ -199,6 +211,13 @@ export const jupiterMissions: JupiterMission[] = [
     facts: [{ label: 'Orbit insertion', value: 'July 4, 2016', source: exploration }],
     images: [
       {
+        id: 'juno-southern-bands', file: 'jupiter/juno-southern-bands.webp',
+        title: 'Past the Great Red Spot', alt: 'A wide JunoCam view of Jupiter’s southern bands',
+        caption: 'JunoCam took this view during the seventh close pass on July 11, 2017 UTC as Juno moved south and the Great Red Spot slipped out of view.',
+        credit: 'NASA / JPL-Caltech / SwRI / MSSS / Gerald Eichstädt / Seán Doran',
+        source: 'https://science.nasa.gov/svs/jupiter-a-new-point-of-view-101/',
+      },
+      {
         id: 'jupiter-juno-north', file: 'planet-gallery/jupiter-juno-north.webp',
         title: 'Closing in on the north pole',
         alt: 'Jupiter’s north polar region, mottled with rotating storms.',
@@ -236,6 +255,22 @@ export const jupiterMissions: JupiterMission[] = [
     ],
   },
   {
+    id: 'galileo-probe', name: 'Galileo atmospheric probe', year: 1995, agency: 'NASA', kind: 'Atmospheric entry',
+    description: 'Galileo released the probe in July 1995. The probe entered Jupiter’s atmosphere in December, relaying measurements to the orbiter as it descended.',
+    source: galileoProbeEntry.source,
+    facts: [
+      { label: 'Atmospheric entry', value: 'Dec. 7, 1995 at 22:04:44 UTC', source: galileoProbeEntry.source },
+      { label: 'Documented entry point', value: '6.5° N, 4.4° W', source: galileoProbeEntry.source },
+    ],
+    images: [{
+      id: 'galileo-probe-hubble', file: 'jupiter/galileo-probe-hubble.webp',
+      title: 'Hubble studies the predicted entry site', alt: 'Hubble images of Jupiter and four views of clouds passing the predicted entry point',
+      caption: 'Hubble watched clouds drift across the predicted entry location before the probe arrived. The white dot marks the predicted site in each close-up.',
+      credit: 'Reta Beebe (New Mexico State University) and NASA',
+      source: 'https://science.nasa.gov/asset/hubble/hubble-views-the-galileo-probe-entry-site-on-jupiter/',
+    }],
+  },
+  {
     id: 'juice', name: 'Juice', year: 2023, agency: 'ESA', kind: 'En route',
     description: 'ESA’s Jupiter Icy Moons Explorer is traveling to Jupiter to study Ganymede, Callisto, and Europa.',
     source: juice,
@@ -250,7 +285,20 @@ export const jupiterMissions: JupiterMission[] = [
     source: clipper,
     facts: [
       { label: 'Launch', value: 'Oct. 14, 2024', source: exploration },
+      { label: 'Earth gravity assist', value: 'Dec. 3, 2026', source: clipperEarthFlyby },
       { label: 'Jupiter arrival', value: '2030', source: exploration },
+    ],
+    images: [
+      { id: 'pia26822', file: 'jupiter/clipper-captures-crescent-earth.webp',
+        title: 'Crescent Earth from Europa Clipper', alt: 'A thin, bright crescent Earth against dark space',
+        caption: 'After the December 2026 Earth gravity assist, a star tracker looked back and captured Earth’s sunlit limb.',
+        credit: 'NASA / JPL-Caltech', moons: ['europa'],
+        source: 'https://science.nasa.gov/photojournal/nasas-europa-clipper-captures-crescent-earth/' },
+      { id: 'pia26821', file: 'jupiter/clipper-captures-earth-in-infrared-during-flyby.webp',
+        title: 'Earth in thermal infrared', alt: 'Earth seen by Europa Clipper’s thermal infrared instrument',
+        caption: 'The E-THEMIS instrument observed Earth during the flyby. At Europa, it will measure surface temperatures and look for unusual warm areas.',
+        credit: 'NASA / JPL-Caltech / ASU', moons: ['europa'],
+        source: 'https://science.nasa.gov/photojournal/nasas-europa-clipper-captures-earth-in-infrared-during-flyby/' },
     ],
   },
 ]

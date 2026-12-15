@@ -10,7 +10,7 @@ import { skyDirection } from '../scene/skyGeometry'
 const sites = innerPlanetIds.flatMap(body =>
   innerPlanetMissions[body].flatMap(mission => mission.site ? [{ body, mission, site: mission.site }] : []))
 
-export function innerPlanetSiteOffset(body: InnerPlanetId, site: readonly [longitude: number, latitude: number], system: SolarSystemState) {
+export function innerPlanetSiteOffset(body: InnerPlanetId | 'jupiter', site: readonly [longitude: number, latitude: number], system: SolarSystemState) {
   return skyDirection(...site).multiplyScalar(planetRadius(body)).applyQuaternion(system.planets[body].rotation)
 }
 

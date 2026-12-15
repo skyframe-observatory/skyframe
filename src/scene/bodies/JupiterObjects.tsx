@@ -14,6 +14,15 @@ import type { SolarSystemState } from './solarSystem'
 
 export type JupiterMoonMarkers = Record<JupiterMoonId, RefObject<HTMLDivElement | null>>
 
+export function jupiterMoonRotation(id: JupiterMoonId, system: SolarSystemState) {
+  const pole = jupiterMoonRecord(id).pole!
+  const x = system.planets.jupiter.position.clone().sub(system.jupiterMoons[id]).normalize()
+  const north = skyDirection(pole[0], pole[1])
+  const z = x.clone().cross(north).normalize()
+  const y = z.clone().cross(x)
+  return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x, y, z))
+}
+
 export default function JupiterObjects({ system, markers, showAllMoons, hideMoonOrbits, date, jupiterActive, reportSceneLoading }: {
   system: SolarSystemState
   markers: JupiterMoonMarkers | null
@@ -29,12 +38,7 @@ export default function JupiterObjects({ system, markers, showAllMoons, hideMoon
       {jupiterMoonIds.map(id => {
         const position = system.jupiterMoons[id]
         const radius = jupiterMoonRadius(id)
-        const pole = jupiterMoonRecord(id).pole!
-        const x = jupiter.clone().sub(position).normalize()
-        const north = skyDirection(pole[0], pole[1])
-        const z = x.clone().cross(north).normalize()
-        const y = z.clone().cross(x)
-        const rotation = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x, y, z))
+        const rotation = jupiterMoonRotation(id, system)
         return (
           <group key={id}>
             <JupiterMoonModel id={id} position={position} sun={system.sun} active={jupiterActive}
