@@ -18,7 +18,7 @@ export const neptuneMoonProfiles = {
   },
   triton: {
     color: '#e5c7bb',
-    summary: 'Neptune’s largest moon travels backward around the planet. Voyager 2 found a nitrogen-frosted surface, distinctive cantaloupe terrain, and active dark plumes.',
+    summary: 'Neptune’s largest moon travels backward around the planet. Voyager 2 found nitrogen frost, cantaloupe terrain, and active dark plumes—signs of a young surface that may still hide a subsurface ocean.',
     visits: 'Voyager 2 made its closest Triton pass on August 25, 1989 (archived sample 09:10 UTC). Hubble and Webb continue remote monitoring from Earth orbit. Triton’s orbit is retrograde (inclination 157.3°).',
   },
   nereid: {

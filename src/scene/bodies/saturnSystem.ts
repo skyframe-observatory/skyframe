@@ -8,17 +8,17 @@ import catalog from './saturn-moons.json'
 export const saturnMoonProfiles = {
   titan: {
     color: '#e5ad65',
-    summary: 'A nitrogen-rich atmosphere hides lakes and seas of liquid methane and ethane. Huygens landed here in 2005, and NASA plans to explore the surface with Dragonfly.',
+    summary: 'A nitrogen-rich atmosphere hides lakes and seas of liquid methane and ethane—the only stable surface liquids beyond Earth. Gravity data also point to a deep water–ammonia ocean under the ice. Huygens landed here in 2005; Dragonfly will explore prebiotic chemistry in the 2030s.',
     visits: 'Pioneer 11 and Voyager 1 made distant passes. Cassini mapped lakes and dunes for 13 years, and Huygens landed on January 14, 2005. Dragonfly is planned to explore the surface in the 2030s.',
   },
   enceladus: {
     color: '#b8e6f6',
-    summary: 'Jets of water vapor and ice escape through fractures near the south pole. Cassini sampled the plumes, which come from a global ocean below the ice.',
+    summary: 'Jets of water vapor and ice escape through south-polar fractures from a global ocean. Cassini sampled salts, organics, and silica from the plumes—material that had been in contact with a warm rocky seafloor, making Enceladus a leading ocean world for habitability studies.',
     visits: 'Voyager 2 imaged Enceladus in 1981. Cassini discovered the south-polar plumes, flew through them on October 28, 2015, and made its final close pass in December 2015.',
   },
   mimas: {
     color: '#cbbec0',
-    summary: 'The impact crater Herschel spans nearly a third of this icy moon. Analysis of Cassini observations points to a young subsurface ocean.',
+    summary: 'The impact crater Herschel spans nearly a third of this icy moon. Cassini’s measurements of its wobble point to a surprising young subsurface ocean under the ice.',
     visits: 'Voyager 1 and 2 resolved Herschel crater. Cassini’s February 2010 flyby mapped the surface in detail.',
   },
   tethys: {

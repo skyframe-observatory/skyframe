@@ -13,6 +13,14 @@ export const saturnMissionGroups = {
   Planned: 'Planned missions',
   Concepts: 'Mission concepts',
 } as const
+export type SaturnMissionVideo = {
+  id: string
+  title: string
+  file: string
+  credit: string
+  source: string
+}
+
 export type SaturnMission = {
   group: keyof typeof saturnMissionGroups;
   galleryImage?: string;
@@ -25,6 +33,7 @@ export type SaturnMission = {
   moons: readonly SaturnMoonId[]
   encounters: Encounter[]
   model?: { label: string; url: string }
+  videos?: SaturnMissionVideo[]
 }
 
 const flyby = (id: GiantPlanetTrackId, label: string, source?: string): Encounter => ({ id, label, kind: 'flyby', source })
@@ -91,10 +100,19 @@ export const saturnMissions: SaturnMission[] = [
   },
   {
     id: 'huygens', group: 'Surface and atmosphere', name: 'Huygens', period: '2005', agency: 'ESA / NASA / ASI',
-    description: 'Carried to Saturn by Cassini, the Huygens probe descended by parachute through Titan’s haze on January 14 and returned measurements and images from the surface.',
+    description: 'Carried to Saturn by Cassini, the Huygens probe descended by parachute through Titan’s haze on January 14 and returned measurements and images from the surface—the only landing so far on a moon in the outer solar system.',
     source: 'https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens', moons: ['titan'],
     encounters: [{ id: 'titan-huygens', label: 'Titan atmospheric descent · January 2005', kind: 'descent' }],
     model: { label: 'NASA Cassini–Huygens model', url: 'https://science.nasa.gov/resource/cassini-3d-model/' },
+    videos: [
+      {
+        id: 'titan-touchdown',
+        title: 'Titan Touchdown · Huygens descent',
+        file: 'saturn/media/titan-touchdown.mp4',
+        credit: 'NASA / ESA / University of Arizona / E. Karkoschka',
+        source: 'https://science.nasa.gov/resource/titan-touchdown/',
+      },
+    ],
   },
   {
     id: 'dragonfly', group: 'Planned', name: 'Dragonfly', period: 'NET July 2028', agency: 'NASA / Johns Hopkins APL',

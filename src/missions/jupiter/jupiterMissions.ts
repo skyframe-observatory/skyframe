@@ -272,7 +272,7 @@ export const jupiterMissions: JupiterMission[] = [
   },
   {
     id: 'juice', name: 'Juice', year: 2023, agency: 'ESA', kind: 'En route',
-    description: 'ESA’s Jupiter Icy Moons Explorer is traveling to Jupiter to study Ganymede, Callisto, and Europa.',
+    description: 'ESA’s Jupiter Icy Moons Explorer is traveling to Jupiter to study the icy moons’ oceans and geology, with a focus on Ganymede, Callisto, and Europa.',
     source: juice,
     facts: [
       { label: 'Launch', value: 'April 14, 2023, on an Ariane 5 from Europe’s Spaceport in French Guiana', source: juice },
@@ -281,12 +281,13 @@ export const jupiterMissions: JupiterMission[] = [
   },
   {
     id: 'europa-clipper', name: 'Europa Clipper', year: 2024, agency: 'NASA', kind: 'En route',
-    description: 'Launched on Oct. 14, 2024, and will reach Jupiter in 2030. Dozens of flybys will investigate whether places below Europa’s ice could support life.',
+    description: 'Launched on Oct. 14, 2024, and will reach Jupiter in 2030. Dozens of flybys will measure ice thickness, ocean composition, and geology to ask whether places below Europa’s ice could support life.',
     source: clipper,
     facts: [
       { label: 'Launch', value: 'Oct. 14, 2024', source: exploration },
       { label: 'Earth gravity assist', value: 'Dec. 3, 2026', source: clipperEarthFlyby },
       { label: 'Jupiter arrival', value: '2030', source: exploration },
+      { label: 'Science focus', value: 'Ice shell, ocean chemistry, and geology for habitability', source: clipper },
     ],
     images: [
       { id: 'pia26822', file: 'jupiter/clipper-captures-crescent-earth.webp',
@@ -299,6 +300,11 @@ export const jupiterMissions: JupiterMission[] = [
         caption: 'The E-THEMIS instrument observed Earth during the flyby. At Europa, it will measure surface temperatures and look for unusual warm areas.',
         credit: 'NASA / JPL-Caltech / ASU', moons: ['europa'],
         source: 'https://science.nasa.gov/photojournal/nasas-europa-clipper-captures-earth-in-infrared-during-flyby/' },
+      { id: 'pia26438', file: 'jupiter/ocean/europa-interior.jpg',
+        title: 'Europa’s mysterious interior', alt: 'Cutaway artist concept of Europa’s ice, ocean, and rocky interior',
+        caption: 'Artist’s concept of the ice shell, global saltwater ocean, and possible seafloor vents Clipper is designed to investigate.',
+        credit: 'NASA / JPL-Caltech', moons: ['europa'],
+        source: 'https://science.nasa.gov/photojournal/europas-mysterious-interior-artists-concept-3/' },
     ],
   },
 ]

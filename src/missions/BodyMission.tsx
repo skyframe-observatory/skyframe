@@ -47,6 +47,7 @@ import { isPlanetId, planetFactsSource, planets } from "../scene/bodies/planets"
 import type { PlanetId } from "../scene/bodies/planets";
 import PlanetCloseups, { CloseupViewer, closeupDirectory } from "./PlanetCloseups";
 import MissionImage from "./MissionImage";
+import { oceanWorldNotes } from "./oceanWorlds";
 import LunarMissionCatalog from "./lunar/LunarMissionCatalog";
 import type { LunarMission } from "./lunar/lunarMissions";
 import type { LunarHistory } from "./lunar/LunarHistory";
@@ -496,6 +497,7 @@ export default function BodyMission({
           : uranus ? <p className="muted">{body === "puck" ? "Puck’s globe shows its approximate size. Voyager’s photo shows the observed surface." : "The globe uses a NASA/JPL Voyager surface map. Smooth blue-gray areas mark gaps in the image coverage."}</p>
           : <SaturnImage image={body} />}
         {body === "enceladus" && <p className="muted">The pale jets in the close-up view illustrate water vapor and ice escaping from the south polar tiger stripes. Cassini flew through the plume and sampled material from the ocean below.</p>}
+        <OceanWorldPanel body={body} />
         {neptune ? <>
           <EncounterImage photo={neptuneMoonPhotos[body][0]} />
           <NeptuneMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onNeptunePhoto} />
@@ -560,6 +562,7 @@ export default function BodyMission({
             <span>{galileanMoonImages[body].credit} </span>
             <a href={galileanMoonImages[body].source}>Official image source</a>
           </>} />
+        <OceanWorldPanel body={body} />
         <JupiterMissionCatalog moon={body} onFlight={onGiantPlanetFlight} onPhoto={onJupiterPhoto} onEntry={onGalileoProbeEntry} />
       </>
     );
@@ -916,5 +919,25 @@ export default function BodyMission({
         </>
       )}
     </>
+  );
+}
+
+function OceanWorldPanel({ body }: { body: string }) {
+  const note = oceanWorldNotes[body];
+  if (!note) return null;
+  return (
+    <section className="ocean-world-note">
+      <h2 className="mission-subheading">{note.headline}</h2>
+      {note.paragraphs.map(paragraph => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
+      {note.images.map(image => (
+        <MissionImage key={image.file} src={import.meta.env.BASE_URL + image.file} title={image.title}
+          alt={image.alt} caption={<>
+            <p>{image.caption}</p>
+            <span>{image.credit} </span>
+            <a href={image.source}>Official image source</a>
+          </>} />
+      ))}
+      <p className="sources"><a href={note.source}>NASA ocean-world overview</a></p>
+    </section>
   );
 }

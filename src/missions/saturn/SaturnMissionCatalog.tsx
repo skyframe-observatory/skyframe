@@ -3,6 +3,7 @@ import closeups from '../planet-closeups.json'
 import type { RefObject } from 'react'
 import { missionGroupTone } from '../missionGroupTone'
 import MissionImage from '../MissionImage'
+import MissionVideo from '../MissionVideo'
 import { huygensLanding } from '../../scene/bodies/saturnSystem'
 import type { SaturnMoonId } from '../../scene/bodies/saturnSystem'
 import { encounterCenter, encounterCenterName, trackDuration, trackFor } from '../giantPlanetTracks'
@@ -38,7 +39,7 @@ function HuygensSite({ onFocus }: { onFocus: () => void }) {
   return (
     <div className="mars-flight-entry">
       <h3>{huygensLanding.name}</h3>
-      <p>Huygens touched down near Adiri and Shangri-La on January 14, 2005. Titan is the only moon beyond Earth’s Moon where a spacecraft has successfully landed. Dragonfly is a future mission.</p>
+      <p>Huygens touched down near Adiri and Shangri-La on January 14, 2005. Titan is the only moon beyond Earth’s Moon where a spacecraft has successfully landed. The video below rebuilds the two-and-a-half-hour parachute descent from the probe’s own camera frames. Dragonfly is planned to explore Titan’s surface in the 2030s.</p>
       <p>10.25° S · 192.32° W <a href={huygensLanding.source}>Landing record</a></p>
       <button type="button" className="quiet" onClick={onFocus}>View Huygens landing site</button>
     </div>
@@ -97,6 +98,11 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPho
       <div className="mission-entry-body">
         <p>{mission.agency} · {mission.description}</p>
         {mission.id === 'huygens' && <HuygensSite onFocus={onHuygensSite} />}
+        {mission.videos?.map(video => (
+          <MissionVideo key={video.id}
+            src={import.meta.env.BASE_URL + video.file}
+            title={video.title} credit={video.credit} source={video.source} />
+        ))}
         {mission.id === 'cassini' && !moon && (
           <p>
             <button type="button" className="quiet" onClick={onEntry}>Show atmospheric entry point</button>
