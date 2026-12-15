@@ -59,6 +59,8 @@ import VenusFlightControls from "./missions/venus/VenusFlightControls";
 import { trackDuration as venusTrackDuration, trackFor as venusTrackFor } from "./missions/venus/venusTracks";
 import type { VenusFlight, VenusReplay } from "./missions/venus/venusTracks";
 import type { VenusPhoto } from "./missions/venus/venusPhotos";
+import { marsPhotoById } from "./missions/mars/marsPhotos";
+import type { MarsPhoto } from "./missions/mars/marsPhotos";
 import { photoTime } from "./missions/BodyMission";
 import type { MarsOverlay } from "./scene/bodies/MarsObjects";
 import { isPlanetId, planetIds, planetOrder, planets } from "./scene/bodies/planets";
@@ -114,7 +116,9 @@ type Stage =
   | "mercury-flight"
   | "mercury"
   | "venus-flight"
-  | "venus";
+  | "venus"
+  | "mars-photo-flight"
+  | "mars-photo";
 type CameraPreset =
   | "earth"
   | "moon"
@@ -232,6 +236,7 @@ function App() {
   const [venusPlaying, setVenusPlaying] = useState(false);
   const [venusSpeed, setVenusSpeed] = useState(1);
   const [venusPhoto, setVenusPhoto] = useState<VenusPhoto | null>(null);
+  const [marsReplayPhoto, setMarsReplayPhoto] = useState<MarsPhoto | null>(null);
   const [giantPlanetFlight, setGiantPlanetFlight] = useState<GiantPlanetReplay | null>(null);
   const [giantPlanetPlaying, setGiantPlanetPlaying] = useState(false);
   const [giantPlanetSpeed, setGiantPlanetSpeed] = useState(1);
@@ -471,9 +476,10 @@ function App() {
   const lunarReplay = stage === "lunar-flight" || stage === "lunar";
   const mercuryReplay = stage === "mercury-flight" || stage === "mercury";
   const venusReplay = stage === "venus-flight" || stage === "venus";
-  const surfaceReplay = earthReplay || lunarReplay || mercuryReplay || venusReplay;
+  const marsPhotoReplay = stage === "mars-photo-flight" || stage === "mars-photo";
+  const surfaceReplay = earthReplay || lunarReplay || mercuryReplay || venusReplay || marsPhotoReplay;
   const slewing =
-    stage === "slew" || stage === "epic-flight" || stage === "lunar-flight" || stage === "mercury-flight" || stage === "venus-flight";
+    stage === "slew" || stage === "epic-flight" || stage === "lunar-flight" || stage === "mercury-flight" || stage === "venus-flight" || stage === "mars-photo-flight";
   const replay = surfaceReplay || stage === "slew" || stage === "replay";
   useEffect(() => {
     if (offeredTutorial.current) return;
@@ -514,6 +520,8 @@ function App() {
           ? mercuryPhoto.date
           : venusReplay && venusPhoto
             ? venusPhoto.date
+            : marsPhotoReplay && marsReplayPhoto
+              ? marsReplayPhoto.date
         : originVisit.start;
   const replayDate = useMemo(() => new Date(replayStamp), [replayStamp]);
   const missionEpoch = lunarHistory ? historyEpoch(lunarHistory)
@@ -587,7 +595,11 @@ function App() {
   );
   const viewedId = preset.startsWith("planet-") ? preset.slice(7) : "";
   const earthMoonActive = !replay && !lunarHistory && (preset === "earth" || preset === "moon" || preset === "inspect-moon");
-  const marsActive = !replay && !lunarHistory && (viewedId === "mars" || isMarsMoonId(viewedId));
+  // Keep Mars HD textures during framed photo replay (replay otherwise suppresses planet detail).
+  const marsActive = !lunarHistory && (
+    marsPhotoReplay
+    || (!replay && (viewedId === "mars" || isMarsMoonId(viewedId)))
+  );
   const saturnMoon = isSaturnMoonId(viewedId) ? viewedId : null;
   const saturnActive = !replay && !lunarHistory && (viewedId === "saturn" || saturnMoon !== null);
   useEffect(() => { if (!saturnActive) setShowAllSaturnMoons(false); }, [saturnActive]);
@@ -654,6 +666,8 @@ function App() {
       return { kind: "mercury-photo", photo: mercuryPhoto } as const;
     if (venusReplay && venusPhoto)
       return { kind: "venus-photo", photo: venusPhoto } as const;
+    if (marsPhotoReplay && marsReplayPhoto)
+      return { kind: "mars-photo", photo: marsReplayPhoto } as const;
     if (earthReplay && earthPhoto)
       return { kind: "earth-photo", photo: earthPhoto } as const;
     if (replay)
@@ -725,6 +739,8 @@ function App() {
             ? "mercury"
             : current === "venus-flight" || current === "venus"
               ? "venus"
+              : current === "mars-photo-flight" || current === "mars-photo"
+                ? "mars-photo"
           : "replay",
     );
   }, []);
@@ -740,6 +756,7 @@ function App() {
     setMercuryPlaying(false);
     setVenusFlight(null);
     setVenusPlaying(false);
+    if (next !== "mars-photo" && next !== "mars-photo-flight") setMarsReplayPhoto(null);
     setGiantPlanetFlight(null);
     setGiantPlanetPlaying(false);
     setLunarPlaying(false);
@@ -886,7 +903,7 @@ function App() {
       ? voyagerPhotos.find(photo => photo.id === selectedVoyagerPhoto)?.subjects[0]
       : undefined;
     const planet = giantPlanetFlight ? encounterPlanet(giantPlanetFlight.flight.id)
-      : marsFlight ? "mars"
+      : marsFlight || marsPhotoReplay ? "mars"
       : mercuryFlight || mercuryReplay ? "mercury"
       : venusFlight || venusReplay ? "venus"
       : voyagerSubject === "triton" ? "neptune"
@@ -926,6 +943,7 @@ function App() {
 
   const startMercuryPhoto = (photo: MercuryPhoto, immediate = false) => {
     setVenusPhoto(null);
+    setMarsReplayPhoto(null);
     setMercuryPhoto(photo);
     setPreset("planet-mercury");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -946,10 +964,20 @@ function App() {
 
   const startVenusPhoto = (photo: VenusPhoto, immediate = false) => {
     setMercuryPhoto(null);
+    setMarsReplayPhoto(null);
     setVenusPhoto(photo);
     setPreset("planet-venus");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     changeStage(immediate || reduced || !viewAvailable ? "venus" : "venus-flight");
+  };
+
+  const startMarsPhoto = (photo: MarsPhoto, immediate = false) => {
+    setMercuryPhoto(null);
+    setVenusPhoto(null);
+    setMarsReplayPhoto(photo);
+    setPreset("planet-mars");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    changeStage(immediate || reduced || !viewAvailable ? "mars-photo" : "mars-photo-flight");
   };
 
   const startGiantPlanetFlight = (flight: GiantPlanetFlight) => {
@@ -1151,6 +1179,11 @@ function App() {
       }
       case "mars-mission": {
         const { mission, photo } = target;
+        const framed = photo ? marsPhotoById[photo.id] : undefined;
+        if (framed && mission.surfacePhotos?.some(item => item.id === framed.id)) {
+          startMarsPhoto(framed);
+          break;
+        }
         selectMission("mars");
         setSearchedPhoto({ id: photo?.id ?? mission.name, selection: ++searchSelection.current });
         const waypoint = photo?.sol !== undefined ? mission.survey?.photoSites[photo.sol] : undefined;
@@ -1492,6 +1525,7 @@ function App() {
               lunarPhoto={lunarReplay ? moonPhoto : null}
               mercuryPhoto={mercuryReplay ? mercuryPhoto : null}
               venusPhoto={venusReplay ? venusPhoto : null}
+              marsPhoto={marsPhotoReplay ? marsReplayPhoto : null}
               selectedVisit={replay && !surfaceReplay ? activeVisit : null}
               currentRoman={currentPosition}
               trackRoman={trackRoman}
@@ -2322,6 +2356,41 @@ function App() {
                 </div>
                 {venusPhoto.notes && <p className="muted">{venusPhoto.notes}</p>}
               </>
+            ) : marsPhotoReplay && marsReplayPhoto ? (
+              <>
+                <button
+                  className="quiet back"
+                  onClick={() => openBodyMission("mars")}
+                >
+                  Back to Mars mission
+                </button>
+                <p className="eyebrow">Mars photo replay</p>
+                <h1 ref={heading} tabIndex={-1}>
+                  {marsReplayPhoto.title}
+                </h1>
+                <figure>
+                  <MissionImage src={import.meta.env.BASE_URL + marsReplayPhoto.file} alt={marsReplayPhoto.alt} title={marsReplayPhoto.title} caption={marsReplayPhoto.credit} />
+                  <figcaption>{marsReplayPhoto.credit}</figcaption>
+                </figure>
+                <p>{marsReplayPhoto.caption}</p>
+                <p className="muted">The white frame shows the published image along the reconstructed sightline. Coverage notes document how approximate the surface box is.</p>
+                <details>
+                  <summary>Capture details</summary>
+                  <dl>
+                    <div><dt>Capture time</dt><dd>{photoTime(marsReplayPhoto.date)}</dd></div>
+                    <div><dt>Target (lat, lon)</dt><dd>{marsReplayPhoto.target.join(", ")}°</dd></div>
+                    <div><dt>Observer (lat, lon, range)</dt><dd>{marsReplayPhoto.observer.slice(0, 2).join(", ")}° · {marsReplayPhoto.observer[2]} km</dd></div>
+                    <div><dt>Altitude</dt><dd>{marsReplayPhoto.altitude} km</dd></div>
+                  </dl>
+                </details>
+                <div className="sources">
+                  <a href={marsReplayPhoto.source}>Published image</a>
+                  {marsReplayPhoto.observationLinks.map(link => (
+                    <a key={link.id} href={link.url}>{link.id}</a>
+                  ))}
+                </div>
+                {marsReplayPhoto.notes && <p className="muted">{marsReplayPhoto.notes}</p>}
+              </>
             ) : earthReplay && earthPhoto ? (
               <>
                 <button
@@ -2378,6 +2447,7 @@ function App() {
                 onVenusFlight={startVenusFlight}
                 onVenusPhoto={startVenusPhoto}
                 onMarsFlight={startMarsFlight}
+                onMarsPhoto={startMarsPhoto}
                 onGiantPlanetFlight={startGiantPlanetFlight}
                 showAllSaturnMoons={showAllSaturnMoons}
                 onToggleAllSaturnMoons={() => setShowAllSaturnMoons(shown => !shown)}

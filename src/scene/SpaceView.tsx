@@ -80,6 +80,7 @@ import VenusFlightOverlay from '../missions/venus/VenusFlightOverlay'
 import { venusTrackFrame, venusTrackPosition } from '../missions/venus/venusTracks'
 import type { VenusReplay, VenusTrackId } from '../missions/venus/venusTracks'
 import type { VenusPhoto } from '../missions/venus/venusPhotos'
+import type { MarsPhoto } from '../missions/mars/marsPhotos'
 import { surfaceReplayGeometry } from '../missions/surfaceReplay'
 import SurfacePhotoFrame from '../missions/SurfacePhotoFrame'
 import LunarHistoryOverlay from '../missions/lunar/LunarHistoryOverlay'
@@ -110,6 +111,7 @@ type Props = {
   lunarPhoto: MoonPhoto | null
   mercuryPhoto: MercuryPhoto | null
   venusPhoto: VenusPhoto | null
+  marsPhoto: MarsPhoto | null
   selectedVisit: Visit | null
   currentRoman: number[] | null
   trackRoman: boolean
@@ -178,7 +180,7 @@ type Props = {
 }
 type CaptureLocation = { observer: Vector3; target: Vector3 }
 
-type CameraProps = Pick<Props, 'slewing' | 'command' | 'onArrive' | 'roadsterPosition' | 'earthLaunch' | 'voyagerPositions'> & { origin: Vector3 | null; aim: Vector3 | null; bodies: SolarSystemState; roman: Vector3 | null; other: Record<AdditionalTelescope, Vector3 | null>; initialFov: number; fitTelescopeFrame: boolean; orbitRadius: number; lunarHistory: LunarHistory | null; marsFlight: MarsReplay | null; mercuryFlight: MercuryReplay | null; venusFlight: VenusReplay | null; giantPlanetFlight: GiantPlanetReplay | null; captureLocation: CaptureLocation | null }
+type CameraProps = Pick<Props, 'slewing' | 'command' | 'onArrive' | 'roadsterPosition' | 'earthLaunch' | 'voyagerPositions'> & { origin: Vector3 | null; aim: Vector3 | null; bodies: SolarSystemState; roman: Vector3 | null; other: Record<AdditionalTelescope, Vector3 | null>; initialFov: number; fitTelescopeFrame: boolean; orbitRadius: number; maxOrbitRadius?: number; lunarHistory: LunarHistory | null; marsFlight: MarsReplay | null; mercuryFlight: MercuryReplay | null; venusFlight: VenusReplay | null; giantPlanetFlight: GiantPlanetReplay | null; captureLocation: CaptureLocation | null }
 
 const earthCenter = new Vector3()
 
@@ -203,7 +205,7 @@ const earthDragSpeed = 0.24
 const replayDragSpeed = (fov: number) => -fov / 420
 const duration = 1.95
 
-function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyagerPositions, earthLaunch, initialFov: frameFov, fitTelescopeFrame, orbitRadius, lunarHistory, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, captureLocation, slewing, command, onArrive }: CameraProps) {
+function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyagerPositions, earthLaunch, initialFov: frameFov, fitTelescopeFrame, orbitRadius, maxOrbitRadius, lunarHistory, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, captureLocation, slewing, command, onArrive }: CameraProps) {
   const { camera, gl, size } = useThree()
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 1
   const initialFov = fitTelescopeFrame && aspect < 1
@@ -220,6 +222,8 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   const position = useMemo(() => new Vector3(), [])
   const zoomGoal = useRef(skyFov)
   const replayZoomLimit = Math.max(maxReplayFov, initialFov)
+  // Surface photo frames: allow dollying out far enough to see the whole body.
+  const surfaceDistanceZoom = maxOrbitRadius !== undefined && maxOrbitRadius > orbitRadius
   const system = useRef(bodies)
   const historicalView = useRef(lunarHistory)
   const historicalMarsFlight = useRef(marsFlight)
@@ -277,9 +281,9 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   useLayoutEffect(() => {
     clearInertia()
     trackedBody.current = null
-    controls.enableZoom = !replay
+    controls.enableZoom = !replay || surfaceDistanceZoom
     controls.minDistance = replay ? orbitRadius : 1.2
-    controls.maxDistance = replay ? orbitRadius : maxEarthDistance
+    controls.maxDistance = replay ? (maxOrbitRadius ?? orbitRadius) : maxEarthDistance
     // Surface photo pullbacks can be tens of km — keep near well below the look distance.
     view.near = replay ? Math.min(0.002, Math.max(orbitRadius * 0.06, 1e-7)) : 0.002
     controls.enabled = !slewing
@@ -310,7 +314,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
     zoomGoal.current = view.fov
     controls.rotateSpeed = replay ? replayDragSpeed(view.fov) : earthDragSpeed
     view.updateProjectionMatrix()
-  }, [view, controls, origin, destination, replay, slewing, clearInertia, initialFov, orbitRadius, captureLocation])
+  }, [view, controls, origin, destination, replay, slewing, clearInertia, initialFov, orbitRadius, maxOrbitRadius, surfaceDistanceZoom, captureLocation])
 
   useEffect(() => {
     if (!command || slewing) return
@@ -578,7 +582,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
       view.fov = replay ? initialFov : 39
       zoomGoal.current = view.fov
     } else if (action === 'zoom-in' || action === 'zoom-out') {
-      if (replay) {
+      if (replay && !surfaceDistanceZoom) {
         const factor = action === 'zoom-in' ? 1 / 1.12 : 1.12
         zoomGoal.current = MathUtils.clamp(zoomGoal.current * factor, minReplayFov, replayZoomLimit)
       } else {
@@ -595,14 +599,17 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
     }
     view.updateProjectionMatrix()
     controls.update()
-  }, [command, controls, destination, offset, position, replay, slewing, view, clearInertia, initialFov, replayZoomLimit])
+  }, [command, controls, destination, offset, position, replay, surfaceDistanceZoom, slewing, view, clearInertia, initialFov, replayZoomLimit])
 
   useFrame((_, dt) => {
     if (!slewing) {
       if (replay) {
-        view.fov = controls.enableDamping ? MathUtils.damp(view.fov, zoomGoal.current, 18, dt) : zoomGoal.current
+        if (!surfaceDistanceZoom) {
+          view.fov = controls.enableDamping ? MathUtils.damp(view.fov, zoomGoal.current, 18, dt) : zoomGoal.current
+        }
         controls.rotateSpeed = replayDragSpeed(view.fov)
-        const replayNear = Math.min(0.002, Math.max(orbitRadius * 0.06, 1e-7))
+        const distance = view.position.distanceTo(controls.target)
+        const replayNear = Math.min(0.002, Math.max(Math.min(orbitRadius, distance) * 0.06, 1e-7))
         if (view.near !== replayNear) view.near = replayNear
         view.updateProjectionMatrix()
       }
@@ -819,7 +826,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, mercuryPhoto, venusPhoto, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, mercuryPhoto, venusPhoto, marsPhoto, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
@@ -853,12 +860,22 @@ export default function SpaceView({ observation, observationPosition, otherTeles
     bodies.planets.venus.rotation,
     planetRadius('venus'),
   ) : null, [venusPhoto, bodies])
-  const surface = lunar ?? mercury ?? venus
+  const mars = useMemo(() => marsPhoto ? surfaceReplayGeometry(
+    marsPhoto,
+    bodies.planets.mars.position,
+    bodies.planets.mars.rotation,
+    planetRadius('mars'),
+  ) : null, [marsPhoto, bodies])
+  const surface = lunar ?? mercury ?? venus ?? mars
   const archiveObserver = observation?.reference ? origin : null
   // Surface photos: Earth ISS pattern — fly to a pulled-back camera, look at the frame, then show it.
   const orbitRadius = surface
     ? surface.cameraPullback
     : archiveObserver ? 0.00002 : radius
+  // Let surface-frame viewers dolly out far enough to see the whole planet/moon.
+  const maxOrbitRadius = surface
+    ? Math.max(surface.cameraPullback * 90, surface.surfaceRadius * 22, 0.45)
+    : undefined
   const issTarget = useMemo(() => issCapture ? photographDirection(issCapture, bodies.earthRotation) : null, [issCapture, bodies.earthRotation])
   const captureLocation = useMemo(() => showIssCaptureLocation && epic && issTarget ? { observer: epic, target: issTarget } : null,
     [showIssCaptureLocation, epic, issTarget])
@@ -894,7 +911,9 @@ export default function SpaceView({ observation, observationPosition, otherTeles
         landingAnchors={huygensSiteAnchors} reportSceneLoading={reportSceneLoading} />
       <JupiterObjects system={bodies} markers={cameraOrigin ? null : jupiterMoonMarkers} showAllMoons={showAllJupiterMoons}
         hideMoonOrbits={hideMoonOrbits} date={date} jupiterActive={jupiterActive} reportSceneLoading={reportSceneLoading} />
-      <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive} ringPlanet={ringPlanet} reportSceneLoading={reportSceneLoading} />
+      <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive}
+        forceDetailedPlanet={marsPhoto ? 'mars' : venusPhoto ? 'venus' : mercuryPhoto ? 'mercury' : null}
+        ringPlanet={ringPlanet} reportSceneLoading={reportSceneLoading} />
       {!lunarHistory && !cameraOrigin && (
         <>
           <LunarSiteProjection system={bodies} anchors={siteAnchors} />
@@ -958,11 +977,21 @@ export default function SpaceView({ observation, observationPosition, otherTeles
           onFrame={onFrame}
         />
       </Suspense>}
+      {mars && marsPhoto && !slewing && <Suspense fallback={null}>
+        <SurfacePhotoFrame
+          file={marsPhoto.file}
+          observer={mars.observer}
+          target={mars.target}
+          framePosition={mars.framePosition}
+          frameWidth={mars.frameWidth}
+          onFrame={onFrame}
+        />
+      </Suspense>}
       {captureLocation && <IssCaptureLocation {...captureLocation} />}
       {issCapture && epic && issTarget && !slewing && !captureLocation && <Suspense fallback={null}>
         <IssPhotoFrame capture={issCapture} observer={epic} target={issTarget} onFrame={onFrame} />
       </Suspense>}
-      <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} roadsterPosition={roadsterPosition} voyagerPositions={voyagerPositions} earthLaunch={earthLaunch} fitTelescopeFrame={Boolean(observation?.reference && observation.telescope !== 'roman')} initialFov={surface?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} lunarHistory={lunarHistory} marsFlight={marsFlight} mercuryFlight={mercuryFlight} venusFlight={venusFlight} giantPlanetFlight={giantPlanetFlight} slewing={slewing} command={command} onArrive={onArrive} />
+      <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} roadsterPosition={roadsterPosition} voyagerPositions={voyagerPositions} earthLaunch={earthLaunch} fitTelescopeFrame={Boolean(observation?.reference && observation.telescope !== 'roman')} initialFov={surface?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} maxOrbitRadius={maxOrbitRadius} lunarHistory={lunarHistory} marsFlight={marsFlight} mercuryFlight={mercuryFlight} venusFlight={venusFlight} giantPlanetFlight={giantPlanetFlight} slewing={slewing} command={command} onArrive={onArrive} />
       {flashlight && <CameraFlashlight />}
       </FlashlightContext.Provider>
     </Canvas>

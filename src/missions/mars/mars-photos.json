@@ -1,0 +1,410 @@
+[
+  {
+    "id": "mars-viking-first",
+    "title": "First photograph from the surface",
+    "file": "planet-gallery/mars-viking-first.webp",
+    "mission": "Viking 1",
+    "alt": "Rocks and soil beside the lander footpad in the first Mars surface photograph.",
+    "caption": "Viking 1 took this picture minutes after landing on July 20, 1976. The center of the frame is about 1.4 meters from camera 2.",
+    "credit": "NASA / JPL",
+    "source": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/",
+    "date": "1976-07-20T11:53:00Z",
+    "start": "1976-07-20T11:53:00Z",
+    "end": "1976-07-20T11:53:00Z",
+    "target": [
+      22.27,
+      312.05
+    ],
+    "observer": [
+      22.3241,
+      312.05,
+      3408.2
+    ],
+    "altitude": 12,
+    "footprints": [
+      [
+        [
+          22.297,
+          312.0208
+        ],
+        [
+          22.297,
+          312.0792
+        ],
+        [
+          22.243,
+          312.0792
+        ],
+        [
+          22.243,
+          312.0208
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "PIA00381",
+        "url": "https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/"
+      }
+    ],
+    "notes": "Surface photograph minutes after touchdown at Chryse Planitia (22.27\u00b0N, 47.95\u00b0W). No published camera azimuth; replay uses a short northward overlook so the framed image sits on a clear sightline over the landing site."
+  },
+  {
+    "id": "mars-opportunity-eagle",
+    "title": "Panorama of Eagle Crater",
+    "file": "mars/opportunity.webp",
+    "mission": "Opportunity",
+    "alt": "Wide view of layered crater walls and the Opportunity lander petal area.",
+    "caption": "Opportunity surveyed Eagle Crater shortly after landing in Meridiani Planum, finding evidence of past water.",
+    "credit": "NASA / JPL / Cornell",
+    "source": "https://science.nasa.gov/photojournal/eyeing-eagle-crater/",
+    "date": "2004-01-27T12:00:00Z",
+    "start": "2004-01-27T12:00:00Z",
+    "end": "2004-01-27T12:00:00Z",
+    "target": [
+      -1.946,
+      354.473
+    ],
+    "observer": [
+      -1.8739,
+      354.473,
+      3408.2
+    ],
+    "altitude": 12,
+    "footprints": [
+      [
+        [
+          -1.9136,
+          354.4405
+        ],
+        [
+          -1.9136,
+          354.5055
+        ],
+        [
+          -1.9784,
+          354.5055
+        ],
+        [
+          -1.9784,
+          354.4405
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "Eagle Crater panorama",
+        "url": "https://science.nasa.gov/photojournal/eyeing-eagle-crater/"
+      }
+    ],
+    "notes": "Framed landing-site overlook for Eagle Crater (\u22121.946\u00b0, 5.527\u00b0W). Surface panorama; camera azimuth not recovered, so the replay uses a short northward overlook."
+  },
+  {
+    "id": "mars-crocodile",
+    "title": "Crocodile Bridge panorama",
+    "file": "mars/crocodile.webp",
+    "mission": "Perseverance",
+    "alt": "A Mastcam-Z panorama across rocky Jezero terrain nicknamed Crocodile Bridge.",
+    "caption": "Perseverance surveyed the area nicknamed Crocodile Bridge with Mastcam-Z near sol 1,717.",
+    "credit": "NASA / JPL-Caltech / ASU / MSSS",
+    "source": "https://science.nasa.gov/photojournal/nasas-perseverance-mars-rover-surveys-crocodile-bridge/",
+    "date": "2025-12-01T12:00:00Z",
+    "start": "2025-12-01T12:00:00Z",
+    "end": "2025-12-01T12:00:00Z",
+    "target": [
+      18.4276,
+      77.2352
+    ],
+    "observer": [
+      18.4726,
+      77.2352,
+      3406.2
+    ],
+    "altitude": 10,
+    "footprints": [
+      [
+        [
+          18.4546,
+          77.2067
+        ],
+        [
+          18.4546,
+          77.2637
+        ],
+        [
+          18.4006,
+          77.2637
+        ],
+        [
+          18.4006,
+          77.2067
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "Photojournal",
+        "url": "https://science.nasa.gov/photojournal/nasas-perseverance-mars-rover-surveys-crocodile-bridge/"
+      },
+      {
+        "id": "MMGIS waypoint",
+        "url": "https://science.nasa.gov/mission/mars-2020-perseverance/location-map/"
+      }
+    ],
+    "notes": "Rover panorama near MMGIS waypoint sol 1710 ([77.235, 18.428]). Approximate northward overlook; Mastcam-Z azimuth not published for this product."
+  },
+  {
+    "id": "mars-dust-devil-selfie",
+    "title": "Dust devil photobomb",
+    "file": "planet-gallery/mars-dust-devil-selfie.webp",
+    "mission": "Perseverance",
+    "alt": "Perseverance on rocky ground with a distant dust devil.",
+    "caption": "Perseverance assembled this selfie from 59 WATSON images on May 10, 2025 (sol 1,500). A dust devil about 5 kilometers away spins to the left of the rover.",
+    "credit": "NASA / JPL-Caltech / MSSS",
+    "source": "https://science.nasa.gov/photojournal/dust-devil-photobombs-perseverances-selfie/",
+    "date": "2025-05-10T12:00:00Z",
+    "start": "2025-05-10T12:00:00Z",
+    "end": "2025-05-10T12:00:00Z",
+    "target": [
+      18.4608,
+      77.2557
+    ],
+    "observer": [
+      18.5058,
+      77.2557,
+      3406.2
+    ],
+    "altitude": 10,
+    "footprints": [
+      [
+        [
+          18.4878,
+          77.2272
+        ],
+        [
+          18.4878,
+          77.2842
+        ],
+        [
+          18.4338,
+          77.2842
+        ],
+        [
+          18.4338,
+          77.2272
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "Photojournal",
+        "url": "https://science.nasa.gov/photojournal/dust-devil-photobombs-perseverances-selfie/"
+      }
+    ],
+    "notes": "Ground selfie near MMGIS waypoint sol 1502. Replay uses a short overlook of the published site so the framed image is readable."
+  },
+  {
+    "id": "mars-curiosity-mercou",
+    "title": "Selfie at Mont Mercou",
+    "file": "mars/mercou.webp",
+    "mission": "Curiosity",
+    "alt": "Curiosity selfie beside a tall rock outcrop at Mont Mercou.",
+    "caption": "Curiosity recorded this selfie at the Mont Mercou outcrop on sol 3,070 while climbing Mount Sharp in Gale Crater.",
+    "credit": "NASA / JPL-Caltech / MSSS",
+    "source": "https://science.nasa.gov/photojournal/curiositys-selfie-at-mont-mercou/",
+    "date": "2021-03-16T12:00:00Z",
+    "start": "2021-03-16T12:00:00Z",
+    "end": "2021-03-16T12:00:00Z",
+    "target": [
+      -4.7355,
+      137.4125
+    ],
+    "observer": [
+      -4.6814,
+      137.4125,
+      3408.2
+    ],
+    "altitude": 12,
+    "footprints": [
+      [
+        [
+          -4.7084,
+          137.3854
+        ],
+        [
+          -4.7084,
+          137.4396
+        ],
+        [
+          -4.7625,
+          137.4396
+        ],
+        [
+          -4.7625,
+          137.3854
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "Photojournal",
+        "url": "https://science.nasa.gov/photojournal/curiositys-selfie-at-mont-mercou/"
+      }
+    ],
+    "notes": "Curiosity selfie near MMGIS waypoint sol 3072 ([137.413, -4.735]). Approximate northward overlook; camera azimuth unpublished."
+  },
+  {
+    "id": "mars-candor-dunes",
+    "title": "Dunes on Candor Mensa",
+    "file": "planet-gallery/mars-candor-dunes.webp",
+    "mission": "Mars Reconnaissance Orbiter",
+    "alt": "Layered canyon rock with a band of dunes climbing a slope.",
+    "caption": "Candor Mensa is a plateau in Valles Marineris. Its layered deposits are interpreted as sedimentary rock cemented by sulfates, and modern dunes are climbing the slopes.",
+    "credit": "NASA / JPL-Caltech / University of Arizona",
+    "source": "https://hirise.lpl.arizona.edu/ESP_093578_1745",
+    "date": "2026-07-13T00:00:00Z",
+    "start": "2026-07-13T00:00:00Z",
+    "end": "2026-07-13T00:00:00Z",
+    "target": [
+      -5.529,
+      286.337
+    ],
+    "observer": [
+      -5.529,
+      286.337,
+      3661.2
+    ],
+    "altitude": 265.0,
+    "footprints": [
+      [
+        [
+          -5.5065,
+          286.3144
+        ],
+        [
+          -5.5065,
+          286.3596
+        ],
+        [
+          -5.5515,
+          286.3596
+        ],
+        [
+          -5.5515,
+          286.3144
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "ESP_093578_1745",
+        "url": "https://hirise.lpl.arizona.edu/ESP_093578_1745"
+      }
+    ],
+    "notes": "Nadir HiRISE frame ESP_093578_1745. Center \u22125.529\u00b0, 286.337\u00b0E; spacecraft altitude 265.0 km; ~53 cm/pixel. Coverage box ~5 km follows the published map-projected strip scale."
+  },
+  {
+    "id": "mars-valles-landslides",
+    "title": "Landslides in Coprates Chasma",
+    "file": "planet-gallery/mars-valles-landslides.webp",
+    "mission": "Mars Reconnaissance Orbiter",
+    "alt": "Lobe-shaped landslide deposits on a canyon floor.",
+    "caption": "These lobe-shaped deposits in Coprates Chasma formed when rock on steep slopes collapsed and flowed downhill.",
+    "credit": "NASA / JPL-Caltech / University of Arizona",
+    "source": "https://hirise.lpl.arizona.edu/ESP_089701_1660",
+    "date": "2025-09-14T00:00:00Z",
+    "start": "2025-09-14T00:00:00Z",
+    "end": "2025-09-14T00:00:00Z",
+    "target": [
+      -13.74,
+      303.373
+    ],
+    "observer": [
+      -13.74,
+      303.373,
+      3658.1
+    ],
+    "altitude": 261.9,
+    "footprints": [
+      [
+        [
+          -13.7175,
+          303.3498
+        ],
+        [
+          -13.7175,
+          303.3962
+        ],
+        [
+          -13.7625,
+          303.3962
+        ],
+        [
+          -13.7625,
+          303.3498
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "ESP_089701_1660",
+        "url": "https://hirise.lpl.arizona.edu/ESP_089701_1660"
+      }
+    ],
+    "notes": "Nadir HiRISE frame ESP_089701_1660. Center \u221213.740\u00b0, 303.373\u00b0E; altitude 261.9 km; ~52.4 cm/pixel."
+  },
+  {
+    "id": "mars-victoria",
+    "title": "Victoria Crater",
+    "file": "planet-gallery/mars-victoria.webp",
+    "mission": "Mars Reconnaissance Orbiter",
+    "alt": "A scalloped crater with layered cliffs and a dark dune field on its floor.",
+    "caption": "This orbital view shows the layered walls and wind-shaped floor of the crater explored by Opportunity.",
+    "credit": "NASA / JPL-Caltech / University of Arizona",
+    "source": "https://science.nasa.gov/photojournal/victoria-crater-at-meridiani-planum/",
+    "date": "2006-10-03T00:00:00Z",
+    "start": "2006-10-03T00:00:00Z",
+    "end": "2006-10-03T00:00:00Z",
+    "target": [
+      -2.05,
+      354.47
+    ],
+    "observer": [
+      -2.05,
+      354.47,
+      3662.2
+    ],
+    "altitude": 266.0,
+    "footprints": [
+      [
+        [
+          -2.0275,
+          354.4475
+        ],
+        [
+          -2.0275,
+          354.4925
+        ],
+        [
+          -2.0725,
+          354.4925
+        ],
+        [
+          -2.0725,
+          354.4475
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "Victoria Crater Photojournal",
+        "url": "https://science.nasa.gov/photojournal/victoria-crater-at-meridiani-planum/"
+      },
+      {
+        "id": "HiRISE Opportunity context",
+        "url": "https://hirise.lpl.arizona.edu/PSP_001414_1780"
+      }
+    ],
+    "notes": "Orbital framed view centered on Victoria Crater (~2.05\u00b0S, 5.53\u00b0W). Altitude uses a typical MRO science-orbit height (~266 km) consistent with nearby HiRISE Opportunity-site imaging; exact product ID for this gallery crop is the Photojournal release."
+  }
+]

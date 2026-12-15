@@ -109,6 +109,11 @@ const results: Result[] = [
       id: 'mars-photo-' + photo.id, title: photo.title, context: 'Mars / ' + mission.name,
       target: { kind: 'mars-mission' as const, mission, photo },
     })),
+    ...(mission.surfacePhotos ?? []).map(photo => ({
+      id: 'mars-frame-' + photo.id, title: photo.title, context: 'Mars framed replay / ' + mission.name,
+      keywords: photo.alt + ' ' + photo.caption + ' ' + photo.mission,
+      target: { kind: 'mars-mission' as const, mission, photo: { id: photo.id, title: photo.title, credit: photo.credit, article: photo.source } },
+    })),
   ]),
   ...telescopeIds.map(telescope => ({
     id: telescope, title: telescopes[telescope].fullName, context: telescope === 'iss' ? 'Space station mission' : 'Telescope mission',

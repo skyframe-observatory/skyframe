@@ -59,14 +59,16 @@ function MissionEntry({ mission, moon, open, onFlight }: {
       <summary><strong>{mission.name}</strong> <small>{mission.year}</small></summary>
       <div className="mission-entry-body">
         <p>{mission.agency} · {mission.description}</p>
-        <dl className="mission-facts">
-          {mission.facts.map(fact => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}{fact.source && <> <small><a href={fact.source}>Source</a></small></>}</dd>
-            </div>
-          ))}
-        </dl>
+        {mission.facts.length > 0 && (
+          <dl className="mission-facts">
+            {mission.facts.map(fact => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}{fact.source && <> <small><a href={fact.source}>Source</a></small></>}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {flight && track && (
           <div className="mars-flight-entry">
             <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>

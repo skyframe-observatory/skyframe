@@ -1,9 +1,12 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import MissionImage from '../MissionImage'
+import MissionVideo from '../MissionVideo'
 import { marsMissions, marsPhoto } from './marsMissions'
 import { trackDuration, trackFor } from './marsTracks'
 import type { MarsFlight } from './marsTracks'
 import type { MarsFact } from './marsMissions'
+import type { MarsPhoto } from './marsPhotos'
+import { ingenuityPath } from './ingenuityFlights'
 import type { MarsOverlay } from '../../scene/bodies/MarsObjects'
 import type { MarsSite } from '../../scene/bodies/marsSystem'
 import { missionGroupTone } from '../missionGroupTone'
@@ -26,13 +29,23 @@ function coordinates([lon, lat]: MarsSite) {
   return Math.abs(lat).toFixed(5) + (lat < 0 ? '° S' : '° N') + ', ' + Math.abs(lon).toFixed(5) + (lon < 0 ? '° W' : '° E')
 }
 
-export default function MarsMissionCatalog({ onFocus, onFlight, initialSelection }: {
-  onFocus: (overlay: MarsOverlay) => void; onFlight: (flight: MarsFlight) => void; initialSelection?: string
+function siteAlongRoute(route: MarsSite[][], percent: number): MarsSite {
+  const vertices = route.flat()
+  if (vertices.length === 0) return [0, 0]
+  const index = Math.round((percent / 100) * (vertices.length - 1))
+  return vertices[Math.max(0, Math.min(vertices.length - 1, index))]
+}
+
+export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, initialSelection }: {
+  onFocus: (overlay: MarsOverlay) => void; onFlight: (flight: MarsFlight) => void
+  onMarsPhoto?: (photo: MarsPhoto) => void; initialSelection?: string
 }) {
   const selectedSummary = useRef<HTMLElement>(null)
   const selectedPhoto = useRef<HTMLElement>(null)
+  const [traversePercent, setTraversePercent] = useState<Record<string, number>>({})
   const selectedMission = marsMissions.find(mission => mission.name === initialSelection ||
-    mission.pictures?.some(photo => photo.id === initialSelection))
+    mission.pictures?.some(photo => photo.id === initialSelection) ||
+    mission.surfacePhotos?.some(photo => photo.id === initialSelection))
   useLayoutEffect(() => {
     const target = selectedPhoto.current ?? selectedSummary.current
     target?.scrollIntoView({ block: 'nearest' })
@@ -51,22 +64,28 @@ export default function MarsMissionCatalog({ onFocus, onFlight, initialSelection
             const facts: MarsFact[] = survey
               ? [{ label: 'Distance driven through Sol ' + survey.latestSol, meters: survey.distanceMeters, source: mission.source }, ...mission.facts]
               : mission.facts
+            const routeVertices = survey ? survey.route.flat() : []
+            const scrub = traversePercent[mission.name] ?? 100
+            const scrubSite = survey && routeVertices.length ? siteAlongRoute(survey.route, scrub) : null
+            const ingenuityEnd = ingenuityPath[ingenuityPath.length - 1]
             return (
               <details key={mission.name} className="mission-entry" open={mission === selectedMission || undefined}>
                 <summary ref={mission.name === initialSelection ? selectedSummary : undefined}><strong>{mission.name}</strong> <small>{mission.year}</small></summary>
                 <div className="mission-entry-body">
                 <p>{mission.agency} · {mission.description}</p>
-                <h3 className="mission-facts-title">Highlights</h3>
-                <dl className="mission-facts">
-                  {facts.map(fact => (
-                    <div key={fact.label}>
-                      <dt>{fact.label}</dt>
-                      <dd>{factValue(fact)}
-                        {fact.source && <small><a href={fact.source} aria-label={'Source for ' + fact.label}>Source</a></small>}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+                {facts.length > 0 && <>
+                  <h3 className="mission-facts-title">Highlights</h3>
+                  <dl className="mission-facts">
+                    {facts.map(fact => (
+                      <div key={fact.label}>
+                        <dt>{fact.label}</dt>
+                        <dd>{factValue(fact)}
+                          {fact.source && <small><a href={fact.source} aria-label={'Source for ' + fact.label}>Source</a></small>}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>}
                 {flight && track && (
                   <div className="mars-flight-entry">
                     <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
@@ -82,12 +101,46 @@ export default function MarsMissionCatalog({ onFocus, onFlight, initialSelection
                   </button>
                   <p className="muted">{landing.name} · {coordinates(landing.site)}</p>
                 </>}
+                {mission.name === 'Ingenuity' && ingenuityEnd && (
+                  <button type="button" className="quiet" onClick={() => onFocus({ name: mission.name, site: ingenuityEnd, route: [ingenuityPath], showLocator: true })}>
+                    Show Ingenuity flight path
+                  </button>
+                )}
                 {survey && <>
                   <button type="button" className="quiet" onClick={() => onFocus({ name: mission.name + ' · Sol ' + survey.latestSol, site: survey.latestSite, route: survey.route, showLocator: true })}>
                     Show rover and traverse
                   </button>
+                  <label className="mars-traverse-scrub">
+                    Scrub traverse{' '}
+                    <input type="range" min={0} max={100} value={scrub}
+                      onChange={event => {
+                        const percent = Number(event.target.value)
+                        setTraversePercent(current => ({ ...current, [mission.name]: percent }))
+                        onFocus({ name: mission.name + ' · traverse scrub', site: siteAlongRoute(survey.route, percent), route: survey.route, showLocator: true })
+                      }} />
+                    {' '}{scrub}%
+                  </label>
+                  {scrubSite && <p className="muted">Scrub point · {coordinates(scrubSite)}. Timed playback is approximate along simplified vertices.</p>}
                   <p className="muted">Latest published waypoint in this snapshot · Sol {survey.latestSol} · {coordinates(survey.latestSite)}. The route is simplified for the globe.</p>
                 </>}
+                {mission.surfacePhotos?.map(photo => (
+                  <div key={photo.id}>
+                    {onMarsPhoto && (
+                      <button type="button" className="quiet" onClick={() => onMarsPhoto(photo)}>
+                        Replay spacecraft viewpoint
+                      </button>
+                    )}
+                    <figure ref={initialSelection === photo.id ? selectedPhoto : undefined}>
+                      <MissionImage src={import.meta.env.BASE_URL + photo.file} alt={photo.alt} title={photo.title} caption={photo.credit} />
+                      <figcaption>{photo.caption} <a href={photo.source}>Image source</a></figcaption>
+                    </figure>
+                  </div>
+                ))}
+                {mission.videos?.map(video => (
+                  <MissionVideo key={video.id}
+                    src={import.meta.env.BASE_URL + video.file}
+                    title={video.title} credit={video.credit} source={video.source} />
+                ))}
                 {mission.pictures?.map(photo => {
                   const waypoint = photo.sol !== undefined ? survey?.photoSites[photo.sol] : undefined
                   return (

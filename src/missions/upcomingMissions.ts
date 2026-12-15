@@ -1,4 +1,5 @@
 import type { BodyId } from './BodyMission'
+import type { MarsTrackId } from './mars/marsTracks'
 
 export type MissionMilestone = {
   id: string
@@ -11,6 +12,7 @@ export type MissionMilestone = {
   until?: string
   image?: { file: string; title: string; credit: string; source: string }
   marsImage?: { id: string; title: string; alt: string; credit: string }
+  marsFlightId?: MarsTrackId
 }
 
 const mmxSource = 'https://www.isas.jaxa.jp/en/missions/spacecraft/developing/mmx.html'

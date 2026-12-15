@@ -4,6 +4,7 @@ import MissionImage from './MissionImage'
 import { marsPhoto } from './mars/marsMissions'
 import { milestoneIsCurrent, upcomingMissions } from './upcomingMissions'
 import { historicalMissionGroups } from './historicalMissionGroups'
+import type { MarsTrackId } from './mars/marsTracks'
 import { spaceXMissions } from './spaceXMissions'
 import { missionGroupTone } from './missionGroupTone'
 import solarPhotos from './solar-photos.json'
@@ -25,7 +26,9 @@ export function missionMilestoneKey(body: BodyId, group: string, missionId: stri
   return body + '-' + group + '-' + missionId
 }
 
-export default function MissionMilestoneCatalog({ body, initialSelection }: { body: BodyId; initialSelection?: string }) {
+export default function MissionMilestoneCatalog({ body, initialSelection, onMarsFlight }: {
+  body: BodyId; initialSelection?: string; onMarsFlight?: (id: MarsTrackId) => void
+}) {
   const selection = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -51,6 +54,11 @@ export default function MissionMilestoneCatalog({ body, initialSelection }: { bo
               {mission.marsImage && (
                 <MissionImage src={marsPhoto(mission.marsImage.id)} title={mission.marsImage.title}
                   alt={mission.marsImage.alt} caption={mission.marsImage.credit} />
+              )}
+              {mission.marsFlightId && onMarsFlight && (
+                <button type="button" className="quiet" onClick={() => onMarsFlight(mission.marsFlightId!)}>
+                  Replay Mars encounter
+                </button>
               )}
               {body === 'sun' && solarPhotos.sun.filter(photo => photo.missionId === mission.id).map(photo => (
                 <figure className="encounter-photo" key={photo.file}>

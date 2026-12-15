@@ -1,0 +1,1310 @@
+{
+  "source": "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/m20_heli_waypoints.json",
+  "credit": "NASA / JPL-Caltech MMGIS Mars 2020 helicopter waypoints",
+  "latestFlight": 72,
+  "totalDistanceMeters": 18138.8,
+  "path": [
+    [
+      77.451019,
+      18.444863
+    ],
+    [
+      77.45102,
+      18.444864
+    ],
+    [
+      77.451022,
+      18.444865
+    ],
+    [
+      77.451009,
+      18.444855
+    ],
+    [
+      77.451116,
+      18.444857
+    ],
+    [
+      77.451388,
+      18.442665
+    ],
+    [
+      77.449943,
+      18.44166
+    ],
+    [
+      77.45015,
+      18.439879
+    ],
+    [
+      77.450786,
+      18.437237
+    ],
+    [
+      77.445438,
+      18.428094
+    ],
+    [
+      77.443713,
+      18.428081
+    ],
+    [
+      77.438797,
+      18.432687
+    ],
+    [
+      77.439239,
+      18.432689
+    ],
+    [
+      77.439142,
+      18.432878
+    ],
+    [
+      77.439175,
+      18.432859
+    ],
+    [
+      77.445017,
+      18.42871
+    ],
+    [
+      77.446447,
+      18.430132
+    ],
+    [
+      77.447733,
+      18.433061
+    ],
+    [
+      77.450088,
+      18.436243
+    ],
+    [
+      77.450754,
+      18.437057
+    ],
+    [
+      77.448572,
+      18.443352
+    ],
+    [
+      77.442209,
+      18.445145
+    ],
+    [
+      77.442925,
+      18.446101
+    ],
+    [
+      77.443285,
+      18.450581
+    ],
+    [
+      77.442457,
+      18.450761
+    ],
+    [
+      77.430596,
+      18.454774
+    ],
+    [
+      77.43047,
+      18.451645
+    ],
+    [
+      77.426343,
+      18.452507
+    ],
+    [
+      77.420641,
+      18.457132
+    ],
+    [
+      77.417676,
+      18.455987
+    ],
+    [
+      77.417643,
+      18.455974
+    ],
+    [
+      77.415908,
+      18.455825
+    ],
+    [
+      77.414231,
+      18.455925
+    ],
+    [
+      77.412264,
+      18.455623
+    ],
+    [
+      77.412266,
+      18.455621
+    ],
+    [
+      77.412093,
+      18.455814
+    ],
+    [
+      77.412086,
+      18.455805
+    ],
+    [
+      77.411524,
+      18.456524
+    ],
+    [
+      77.409895,
+      18.457283
+    ],
+    [
+      77.409884,
+      18.457264
+    ],
+    [
+      77.407133,
+      18.458712
+    ],
+    [
+      77.407096,
+      18.459032
+    ],
+    [
+      77.403781,
+      18.461706
+    ],
+    [
+      77.400381,
+      18.467083
+    ],
+    [
+      77.39843,
+      18.472252
+    ],
+    [
+      77.392399,
+      18.477195
+    ],
+    [
+      77.387833,
+      18.47513
+    ],
+    [
+      77.3814,
+      18.471325
+    ],
+    [
+      77.376723,
+      18.474482
+    ],
+    [
+      77.372299,
+      18.476024
+    ],
+    [
+      77.368855,
+      18.479892
+    ],
+    [
+      77.366476,
+      18.480074
+    ],
+    [
+      77.360141,
+      18.480451
+    ],
+    [
+      77.360327,
+      18.482856
+    ],
+    [
+      77.360328,
+      18.482857
+    ],
+    [
+      77.356982,
+      18.48173
+    ],
+    [
+      77.350953,
+      18.484529
+    ],
+    [
+      77.350985,
+      18.487967
+    ],
+    [
+      77.348329,
+      18.489385
+    ],
+    [
+      77.348347,
+      18.489391
+    ],
+    [
+      77.345112,
+      18.493918
+    ],
+    [
+      77.345116,
+      18.493915
+    ],
+    [
+      77.344846,
+      18.494364
+    ],
+    [
+      77.336507,
+      18.488839
+    ],
+    [
+      77.333779,
+      18.494838
+    ],
+    [
+      77.333654,
+      18.494823
+    ],
+    [
+      77.333653,
+      18.494814
+    ],
+    [
+      77.327109,
+      18.497425
+    ],
+    [
+      77.327084,
+      18.497509
+    ],
+    [
+      77.327099,
+      18.497509
+    ],
+    [
+      77.323749,
+      18.49677
+    ],
+    [
+      77.322496,
+      18.497298
+    ],
+    [
+      77.322534,
+      18.497269
+    ]
+  ],
+  "flights": [
+    {
+      "flight": 1,
+      "sol": 58,
+      "date": "April 19, 2021",
+      "site": [
+        77.45102,
+        18.444864
+      ],
+      "distanceMeters": 2.3,
+      "maxAltitudeMeters": 3.0,
+      "durationSeconds": 39.1,
+      "from": "Wright Brothers Field",
+      "to": "Wright Brothers Field"
+    },
+    {
+      "flight": 2,
+      "sol": 61,
+      "date": "April 22, 2021",
+      "site": [
+        77.451022,
+        18.444865
+      ],
+      "distanceMeters": 6.3,
+      "maxAltitudeMeters": 5.0,
+      "durationSeconds": 51.9,
+      "from": "Wright Brothers Field",
+      "to": "Wright Brothers Field"
+    },
+    {
+      "flight": 3,
+      "sol": 64,
+      "date": "April 25, 2021",
+      "site": [
+        77.451009,
+        18.444855
+      ],
+      "distanceMeters": 102.4,
+      "maxAltitudeMeters": 5.0,
+      "durationSeconds": 80.3,
+      "from": "Wright Brothers Field",
+      "to": "Wright Brothers Field"
+    },
+    {
+      "flight": 4,
+      "sol": 69,
+      "date": "April 30, 2021",
+      "site": [
+        77.451116,
+        18.444857
+      ],
+      "distanceMeters": 271.1,
+      "maxAltitudeMeters": 5.0,
+      "durationSeconds": 116.9,
+      "from": "Wright Brothers Field",
+      "to": "Wright Brothers Field"
+    },
+    {
+      "flight": 5,
+      "sol": 76,
+      "date": "May 7, 2021",
+      "site": [
+        77.451388,
+        18.442665
+      ],
+      "distanceMeters": 134.7,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 108.2,
+      "from": "Wright Brothers Field",
+      "to": "Airfield B"
+    },
+    {
+      "flight": 6,
+      "sol": 91,
+      "date": "May 22, 2021",
+      "site": [
+        77.449943,
+        18.44166
+      ],
+      "distanceMeters": 517.1,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 139.9,
+      "from": "Airfield B",
+      "to": "Airfield C"
+    },
+    {
+      "flight": 7,
+      "sol": 107,
+      "date": "June 8, 2021",
+      "site": [
+        77.45015,
+        18.439879
+      ],
+      "distanceMeters": 112.7,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 62.8,
+      "from": "Airfield C",
+      "to": "Airfield D"
+    },
+    {
+      "flight": 8,
+      "sol": 120,
+      "date": "June 21, 2021",
+      "site": [
+        77.450786,
+        18.437237
+      ],
+      "distanceMeters": 168.2,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 77.4,
+      "from": "Airfield D",
+      "to": "Airfield E"
+    },
+    {
+      "flight": 9,
+      "sol": 133,
+      "date": "July 5, 2021",
+      "site": [
+        77.445438,
+        18.428094
+      ],
+      "distanceMeters": 656.5,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 166.4,
+      "from": "Airfield E",
+      "to": "Airfield F"
+    },
+    {
+      "flight": 10,
+      "sol": 152,
+      "date": "July 24, 2021",
+      "site": [
+        77.443713,
+        18.428081
+      ],
+      "distanceMeters": 245.6,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 165.4,
+      "from": "Airfield F",
+      "to": "Airfield G"
+    },
+    {
+      "flight": 11,
+      "sol": 163,
+      "date": "Aug. 4, 2021",
+      "site": [
+        77.438797,
+        18.432687
+      ],
+      "distanceMeters": 432.1,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 130.9,
+      "from": "Airfield G",
+      "to": "Airfield H"
+    },
+    {
+      "flight": 12,
+      "sol": 174,
+      "date": "Aug. 16, 2021",
+      "site": [
+        77.439239,
+        18.432689
+      ],
+      "distanceMeters": 469.3,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 169.5,
+      "from": "Airfield H",
+      "to": "Airfield H"
+    },
+    {
+      "flight": 13,
+      "sol": 193,
+      "date": "Sept. 4, 2021",
+      "site": [
+        77.439142,
+        18.432878
+      ],
+      "distanceMeters": 226.9,
+      "maxAltitudeMeters": 8.0,
+      "durationSeconds": 160.5,
+      "from": "Airfield H",
+      "to": "Airfield H"
+    },
+    {
+      "flight": 14,
+      "sol": 241,
+      "date": "Oct. 24, 2021",
+      "site": [
+        77.439175,
+        18.432859
+      ],
+      "distanceMeters": 4.2,
+      "maxAltitudeMeters": 5.0,
+      "durationSeconds": 23.0,
+      "from": "Airfield H",
+      "to": "Airfield H"
+    },
+    {
+      "flight": 15,
+      "sol": 254,
+      "date": "Nov. 6, 2021",
+      "site": [
+        77.445017,
+        18.42871
+      ],
+      "distanceMeters": 450.2,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 128.8,
+      "from": "Airfield H",
+      "to": "Airfield F"
+    },
+    {
+      "flight": 16,
+      "sol": 268,
+      "date": "Nov. 20, 2021",
+      "site": [
+        77.446447,
+        18.430132
+      ],
+      "distanceMeters": 125.9,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 107.9,
+      "from": "Airfield F",
+      "to": "Airfield J"
+    },
+    {
+      "flight": 17,
+      "sol": 282,
+      "date": "Dec. 5, 2021",
+      "site": [
+        77.447733,
+        18.433061
+      ],
+      "distanceMeters": 207.6,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 116.8,
+      "from": "Airfield J",
+      "to": "Airfield K"
+    },
+    {
+      "flight": 18,
+      "sol": 292,
+      "date": "Dec. 15, 2021",
+      "site": [
+        77.450088,
+        18.436243
+      ],
+      "distanceMeters": 234.8,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 124.3,
+      "from": "Airfield K",
+      "to": "Airfield L"
+    },
+    {
+      "flight": 19,
+      "sol": 345,
+      "date": "Feb. 7, 2022",
+      "site": [
+        77.450754,
+        18.437057
+      ],
+      "distanceMeters": 66.8,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 99.8,
+      "from": "Airfield L",
+      "to": "Airfield E"
+    },
+    {
+      "flight": 20,
+      "sol": 362,
+      "date": "Feb. 25, 2022",
+      "site": [
+        77.448572,
+        18.443352
+      ],
+      "distanceMeters": 401.9,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 130.3,
+      "from": "Airfield E",
+      "to": "Airfield M"
+    },
+    {
+      "flight": 21,
+      "sol": 375,
+      "date": "March 10, 2022",
+      "site": [
+        77.442209,
+        18.445145
+      ],
+      "distanceMeters": 381.2,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 129.2,
+      "from": "Airfield M",
+      "to": "Airfield N"
+    },
+    {
+      "flight": 22,
+      "sol": 384,
+      "date": "March 19, 2022",
+      "site": [
+        77.442925,
+        18.446101
+      ],
+      "distanceMeters": 71.4,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 101.4,
+      "from": "Airfield N",
+      "to": "Airfield N"
+    },
+    {
+      "flight": 23,
+      "sol": 388,
+      "date": "March 24, 2022",
+      "site": [
+        77.443285,
+        18.450581
+      ],
+      "distanceMeters": 363.7,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 129.1,
+      "from": "Airfield N",
+      "to": "Airfield P"
+    },
+    {
+      "flight": 24,
+      "sol": 398,
+      "date": "April 3, 2022",
+      "site": [
+        77.442457,
+        18.450761
+      ],
+      "distanceMeters": 52.7,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 69.5,
+      "from": "Airfield P",
+      "to": "Airfield P"
+    },
+    {
+      "flight": 25,
+      "sol": 403,
+      "date": "April 8, 2022",
+      "site": [
+        77.430596,
+        18.454774
+      ],
+      "distanceMeters": 715.3,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 161.3,
+      "from": "Airfield P",
+      "to": "Airfield Q"
+    },
+    {
+      "flight": 26,
+      "sol": 414,
+      "date": "April 20, 2022",
+      "site": [
+        77.43047,
+        18.451645
+      ],
+      "distanceMeters": 369.8,
+      "maxAltitudeMeters": 8.0,
+      "durationSeconds": 159.0,
+      "from": "Airfield Q",
+      "to": "Airfield R"
+    },
+    {
+      "flight": 27,
+      "sol": 418,
+      "date": "April 24, 2022",
+      "site": [
+        77.426343,
+        18.452507
+      ],
+      "distanceMeters": 318.6,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 152.9,
+      "from": "Airfield R",
+      "to": "Airfield S"
+    },
+    {
+      "flight": 28,
+      "sol": 423,
+      "date": "April 29, 2022",
+      "site": [
+        77.420641,
+        18.457132
+      ],
+      "distanceMeters": 431.8,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 152.4,
+      "from": "Airfield S",
+      "to": "Airfield T"
+    },
+    {
+      "flight": 29,
+      "sol": 465,
+      "date": "June 11, 2022",
+      "site": [
+        77.417676,
+        18.455987
+      ],
+      "distanceMeters": 185.0,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 66.6,
+      "from": "Airfield T",
+      "to": "Airfield U"
+    },
+    {
+      "flight": 30,
+      "sol": 533,
+      "date": "Aug. 20, 2022",
+      "site": [
+        77.417643,
+        18.455974
+      ],
+      "distanceMeters": 3.0,
+      "maxAltitudeMeters": 5.0,
+      "durationSeconds": 33.3,
+      "from": "Airfield U",
+      "to": "Airfield U"
+    },
+    {
+      "flight": 31,
+      "sol": 550,
+      "date": "Sept. 6, 2022",
+      "site": [
+        77.415908,
+        18.455825
+      ],
+      "distanceMeters": 99.6,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 55.6,
+      "from": "Airfield U",
+      "to": "Airfield V"
+    },
+    {
+      "flight": 32,
+      "sol": 561,
+      "date": "Sept. 17, 2022",
+      "site": [
+        77.414231,
+        18.455925
+      ],
+      "distanceMeters": 97.7,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 55.3,
+      "from": "Airfield V",
+      "to": "Airfield W"
+    },
+    {
+      "flight": 33,
+      "sol": 567,
+      "date": "Sept. 24, 2022",
+      "site": [
+        77.412264,
+        18.455623
+      ],
+      "distanceMeters": 115.5,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 55.2,
+      "from": "Airfield W",
+      "to": "Airfield X"
+    },
+    {
+      "flight": 34,
+      "sol": 625,
+      "date": "Nov. 22, 2022",
+      "site": [
+        77.412266,
+        18.455621
+      ],
+      "distanceMeters": 1.8,
+      "maxAltitudeMeters": 5.0,
+      "durationSeconds": 18.3,
+      "from": "Airfield X",
+      "to": "Airfield X"
+    },
+    {
+      "flight": 35,
+      "sol": 635,
+      "date": "Dec. 3, 2022",
+      "site": [
+        77.412093,
+        18.455814
+      ],
+      "distanceMeters": 18.7,
+      "maxAltitudeMeters": 14.0,
+      "durationSeconds": 52.0,
+      "from": "Airfield X",
+      "to": "Airfield X"
+    },
+    {
+      "flight": 36,
+      "sol": 642,
+      "date": "Dec. 10, 2022",
+      "site": [
+        77.412086,
+        18.455805
+      ],
+      "distanceMeters": 111.9,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 60.5,
+      "from": "Airfield X",
+      "to": "Airfield X"
+    },
+    {
+      "flight": 37,
+      "sol": 649,
+      "date": "Dec. 17, 2022",
+      "site": [
+        77.411524,
+        18.456524
+      ],
+      "distanceMeters": 65.4,
+      "maxAltitudeMeters": 14.0,
+      "durationSeconds": 55.2,
+      "from": "Airfield X",
+      "to": "Airfield Y"
+    },
+    {
+      "flight": 38,
+      "sol": 667,
+      "date": "Jan. 5, 2023",
+      "site": [
+        77.409895,
+        18.457283
+      ],
+      "distanceMeters": 118.2,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 74.3,
+      "from": "Airfield Y",
+      "to": "Airfield Z"
+    },
+    {
+      "flight": 39,
+      "sol": 673,
+      "date": "Jan. 11, 2023",
+      "site": [
+        77.409884,
+        18.457264
+      ],
+      "distanceMeters": 145.8,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 78.7,
+      "from": "Airfield Z",
+      "to": "Airfield Z"
+    },
+    {
+      "flight": 40,
+      "sol": 681,
+      "date": "Jan. 19, 2023",
+      "site": [
+        77.407133,
+        18.458712
+      ],
+      "distanceMeters": 184.4,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 91.6,
+      "from": "Airfield Z",
+      "to": "Airfield Beta"
+    },
+    {
+      "flight": 41,
+      "sol": 689,
+      "date": "Jan. 27, 2023",
+      "site": [
+        77.407096,
+        18.459032
+      ],
+      "distanceMeters": 187.9,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 109.1,
+      "from": "Airfield Beta",
+      "to": "Airfield Beta"
+    },
+    {
+      "flight": 42,
+      "sol": 697,
+      "date": "Feb. 4, 2023",
+      "site": [
+        77.403781,
+        18.461706
+      ],
+      "distanceMeters": 257.3,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 137.2,
+      "from": "Airfield Beta",
+      "to": "Airfield Gamma"
+    },
+    {
+      "flight": 43,
+      "sol": 708,
+      "date": "Feb. 16, 2023",
+      "site": [
+        77.400381,
+        18.467083
+      ],
+      "distanceMeters": 397.8,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 146.0,
+      "from": "Airfield Gamma",
+      "to": "Airfield Epsilon"
+    },
+    {
+      "flight": 44,
+      "sol": 711,
+      "date": "Feb. 19, 2023",
+      "site": [
+        77.39843,
+        18.472252
+      ],
+      "distanceMeters": 348.7,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 141.3,
+      "from": "Airfield Epsilon",
+      "to": "Airfield Zeta"
+    },
+    {
+      "flight": 45,
+      "sol": 714,
+      "date": "Feb. 22, 2023",
+      "site": [
+        77.392399,
+        18.477195
+      ],
+      "distanceMeters": 510.3,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 144.5,
+      "from": "Airfield Zeta",
+      "to": "Airfield Eta"
+    },
+    {
+      "flight": 46,
+      "sol": 717,
+      "date": "Feb. 25, 2023",
+      "site": [
+        77.387833,
+        18.47513
+      ],
+      "distanceMeters": 453.3,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 135.9,
+      "from": "Airfield Eta",
+      "to": "Airfield Theta"
+    },
+    {
+      "flight": 47,
+      "sol": 729,
+      "date": "March 9, 2023",
+      "site": [
+        77.3814,
+        18.471325
+      ],
+      "distanceMeters": 448.6,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 146.1,
+      "from": "Airfield Theta",
+      "to": "Airfield Iota"
+    },
+    {
+      "flight": 48,
+      "sol": 741,
+      "date": "March 21, 2023",
+      "site": [
+        77.376723,
+        18.474482
+      ],
+      "distanceMeters": 413.1,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 149.9,
+      "from": "Airfield Iota",
+      "to": "Airfield Kappa"
+    },
+    {
+      "flight": 49,
+      "sol": 752,
+      "date": "April 2, 2023",
+      "site": [
+        77.372299,
+        18.476024
+      ],
+      "distanceMeters": 288.8,
+      "maxAltitudeMeters": 16.0,
+      "durationSeconds": 142.7,
+      "from": "Airfield Kappa",
+      "to": "Airfield Lambda"
+    },
+    {
+      "flight": 50,
+      "sol": 763,
+      "date": "April 13, 2023",
+      "site": [
+        77.368855,
+        18.479892
+      ],
+      "distanceMeters": 337.4,
+      "maxAltitudeMeters": 18.0,
+      "durationSeconds": 145.7,
+      "from": "Airfield Lambda",
+      "to": "Airfield Mu"
+    },
+    {
+      "flight": 51,
+      "sol": 772,
+      "date": "April 22, 2023",
+      "site": [
+        77.366476,
+        18.480074
+      ],
+      "distanceMeters": 196.9,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 136.9,
+      "from": "Airfield Mu",
+      "to": "Airfield Nu"
+    },
+    {
+      "flight": 52,
+      "sol": 776,
+      "date": "April 26, 2023",
+      "site": [
+        77.360141,
+        18.480451
+      ],
+      "distanceMeters": 375.4,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 145.0,
+      "from": "Airfield Nu",
+      "to": "Airfield Xi"
+    },
+    {
+      "flight": 53,
+      "sol": 864,
+      "date": "July 22, 2023",
+      "site": [
+        77.360327,
+        18.482856
+      ],
+      "distanceMeters": 143.9,
+      "maxAltitudeMeters": 5.0,
+      "durationSeconds": 74.8,
+      "from": "Airfield Xi",
+      "to": "Airfield Omicron"
+    },
+    {
+      "flight": 54,
+      "sol": 872,
+      "date": "Aug. 3, 2023",
+      "site": [
+        77.360328,
+        18.482857
+      ],
+      "distanceMeters": 1.5,
+      "maxAltitudeMeters": 5.0,
+      "durationSeconds": 24.4,
+      "from": "Airfield Omicron",
+      "to": "Airfield Omicron"
+    },
+    {
+      "flight": 55,
+      "sol": 881,
+      "date": "Aug. 12, 2023",
+      "site": [
+        77.356982,
+        18.48173
+      ],
+      "distanceMeters": 270.5,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 143.0,
+      "from": "Airfield Omicron",
+      "to": "Airfield Pi"
+    },
+    {
+      "flight": 56,
+      "sol": 894,
+      "date": "Aug. 25, 2023",
+      "site": [
+        77.350953,
+        18.484529
+      ],
+      "distanceMeters": 436.4,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 140.9,
+      "from": "Airfield Pi",
+      "to": "Airfield Rho"
+    },
+    {
+      "flight": 57,
+      "sol": 902,
+      "date": "Sept. 3, 2023",
+      "site": [
+        77.350985,
+        18.487967
+      ],
+      "distanceMeters": 226.2,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 128.6,
+      "from": "Airfield Rho",
+      "to": "Airfield Rho"
+    },
+    {
+      "flight": 58,
+      "sol": 910,
+      "date": "Sept. 11, 2023",
+      "site": [
+        77.348329,
+        18.489385
+      ],
+      "distanceMeters": 179.9,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 106.8,
+      "from": "Airfield Rho",
+      "to": "Airfield Sigma"
+    },
+    {
+      "flight": 59,
+      "sol": 915,
+      "date": "Sept. 16, 2023",
+      "site": [
+        77.348347,
+        18.489391
+      ],
+      "distanceMeters": 9.4,
+      "maxAltitudeMeters": 20.0,
+      "durationSeconds": 142.6,
+      "from": "Airfield Sigma",
+      "to": "Airfield Sigma"
+    },
+    {
+      "flight": 60,
+      "sol": 924,
+      "date": "Sept. 26, 2023",
+      "site": [
+        77.345112,
+        18.493918
+      ],
+      "distanceMeters": 361.9,
+      "maxAltitudeMeters": 16.0,
+      "durationSeconds": 132.8,
+      "from": "Airfield Sigma",
+      "to": "Airfield Tau"
+    },
+    {
+      "flight": 61,
+      "sol": 933,
+      "date": "Oct. 5, 2023",
+      "site": [
+        77.345116,
+        18.493915
+      ],
+      "distanceMeters": 7.1,
+      "maxAltitudeMeters": 24.0,
+      "durationSeconds": 129.5,
+      "from": "Airfield Tau",
+      "to": "Airfield Tau"
+    },
+    {
+      "flight": 62,
+      "sol": 940,
+      "date": "Oct. 12, 2023",
+      "site": [
+        77.344846,
+        18.494364
+      ],
+      "distanceMeters": 293.0,
+      "maxAltitudeMeters": 18.0,
+      "durationSeconds": 121.1,
+      "from": "Airfield Tau",
+      "to": "Airfield Tau"
+    },
+    {
+      "flight": 63,
+      "sol": 947,
+      "date": "Oct. 19, 2023",
+      "site": [
+        77.336507,
+        18.488839
+      ],
+      "distanceMeters": 599.7,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 142.6,
+      "from": "Airfield Tau",
+      "to": "Airfield Upsilon"
+    },
+    {
+      "flight": 64,
+      "sol": 955,
+      "date": "Oct. 27, 2023",
+      "site": [
+        77.333779,
+        18.494838
+      ],
+      "distanceMeters": 440.1,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 139.1,
+      "from": "Airfield Upsilon",
+      "to": "Airfield Phi"
+    },
+    {
+      "flight": 65,
+      "sol": 961,
+      "date": "Nov. 2, 2023",
+      "site": [
+        77.333654,
+        18.494823
+      ],
+      "distanceMeters": 14.4,
+      "maxAltitudeMeters": 10.0,
+      "durationSeconds": 48.0,
+      "from": "Airfield Phi",
+      "to": "Airfield Phi"
+    },
+    {
+      "flight": 66,
+      "sol": 962,
+      "date": "Nov. 3, 2023",
+      "site": [
+        77.333653,
+        18.494814
+      ],
+      "distanceMeters": 2.7,
+      "maxAltitudeMeters": 3.0,
+      "durationSeconds": 23.0,
+      "from": "Airfield Phi",
+      "to": "Airfield Phi"
+    },
+    {
+      "flight": 67,
+      "sol": 990,
+      "date": "Dec. 2, 2023",
+      "site": [
+        77.327109,
+        18.497425
+      ],
+      "distanceMeters": 414.8,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 135.9,
+      "from": "Airfield Phi",
+      "to": "Airfield Chi"
+    },
+    {
+      "flight": 68,
+      "sol": 1003,
+      "date": "Dec. 16, 2023",
+      "site": [
+        77.327084,
+        18.497509
+      ],
+      "distanceMeters": 724.8,
+      "maxAltitudeMeters": 16.0,
+      "durationSeconds": 135.1,
+      "from": "Airfield Chi",
+      "to": "Airfield Chi"
+    },
+    {
+      "flight": 69,
+      "sol": 1007,
+      "date": "Dec. 20, 2023",
+      "site": [
+        77.327099,
+        18.497509
+      ],
+      "distanceMeters": 722.2,
+      "maxAltitudeMeters": 16.0,
+      "durationSeconds": 135.4,
+      "from": "Airfield Chi",
+      "to": "Airfield Chi"
+    },
+    {
+      "flight": 70,
+      "sol": 1009,
+      "date": "Dec. 22, 2023",
+      "site": [
+        77.323749,
+        18.49677
+      ],
+      "distanceMeters": 286.3,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 132.9,
+      "from": "Airfield Chi",
+      "to": "Airfield Chi"
+    },
+    {
+      "flight": 71,
+      "sol": 1024,
+      "date": "Jan. 6, 2024",
+      "site": [
+        77.322496,
+        18.497298
+      ],
+      "distanceMeters": 93.9,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 35.0,
+      "from": "Airfield Chi",
+      "to": "Airfield Chi"
+    },
+    {
+      "flight": 72,
+      "sol": 1036,
+      "date": "Jan. 18, 2024",
+      "site": [
+        77.322534,
+        18.497269
+      ],
+      "distanceMeters": 6.9,
+      "maxAltitudeMeters": 12.0,
+      "durationSeconds": 32.2,
+      "from": "Airfield Chi",
+      "to": "Airfield Chi"
+    }
+  ]
+}

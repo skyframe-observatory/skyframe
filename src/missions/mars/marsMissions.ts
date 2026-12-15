@@ -1,5 +1,7 @@
 import type { MarsFlight } from './marsTracks'
 import type { MarsSite } from '../../scene/bodies/marsSystem'
+import { marsPhotoById } from './marsPhotos'
+import type { MarsPhoto } from './marsPhotos'
 import perseverance from './perseverance-route.json'
 import curiosity from './curiosity-route.json'
 
@@ -26,6 +28,8 @@ export type MarsMission = {
   landing?: { name: string; site: MarsSite }
   survey?: RoverSurvey
   pictures?: MarsPicture[]
+  surfacePhotos?: MarsPhoto[]
+  videos?: { id: string; title: string; file: string; credit: string; source: string }[]
 }
 
 export type MarsPicture = { id: string; title: string; credit: string; article: string; sol?: number; archiveFile?: string }
@@ -58,6 +62,10 @@ const tianwenFacts = 'https://www.cnsa.gov.cn/english/n6465652/n6465653/c6840321
 const pathfinderFacts = 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/'
 
 export const marsMissions: MarsMission[] = [
+  { name: 'Schiaparelli', kind: 'Surface', agency: 'ESA', year: 2016,
+    source: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2016-022A',
+    description: 'The ExoMars Entry, Descent and Landing Demonstrator reached Mars but its soft landing failed. MRO later imaged hardware in Meridiani Planum.',
+    facts: [], landing: { name: 'Meridiani Planum', site: [-6.21, -2.05] } },
   { name: 'Beagle 2', kind: 'Surface', agency: 'United Kingdom / ESA', year: 2003,
     source: 'https://www.jpl.nasa.gov/news/lost-2003-mars-lander-found-by-mars-reconnaissance-orbiter/',
     description: 'Landed in Isidis Planitia but never established contact. MRO images revealed the lander and evidence of partial deployment.',
@@ -81,20 +89,26 @@ export const marsMissions: MarsMission[] = [
     picture('crocodile', 'Crocodile Bridge panorama', 'photojournal/nasas-perseverance-mars-rover-surveys-crocodile-bridge', 'NASA/JPL-Caltech/ASU/MSSS', 1717),
     picture('dust-devil', 'Dust devil photobombs Perseverance', 'photojournal/dust-devil-photobombs-perseverances-selfie', 'NASA/JPL-Caltech/MSSS', 1500),
     picture('cheyava', 'Selfie with Cheyava Falls', 'resource/perseverances-selfie-with-cheyava-falls', 'NASA/JPL-Caltech/MSSS', 1218),
-  ] },
+  ], surfacePhotos: [marsPhotoById['mars-crocodile'], marsPhotoById['mars-dust-devil-selfie']] },
   { name: 'Curiosity', flight: { id: 'curiosity-arrival', kind: 'approach', label: 'Mars Science Laboratory final approach' }, facts: [{ label: 'Onboard lab', value: 'CheMin uses X-ray diffraction to identify minerals in powdered rock and soil.', source: 'https://science.nasa.gov/mission/msl-curiosity/science-instruments/' }], kind: 'Surface', agency: 'NASA', year: 2012, source: nasa + 'msl-curiosity/location-map/', description: 'Climbs Mount Sharp in Gale Crater to study environments that once held water.', landing: { name: 'Bradbury Landing', site: [137.4416, -4.5895] }, survey: normalizeSurvey(curiosity), pictures: [
     picture('gediz', 'Gediz Vallis channel', 'resource/curiosity-views-gediz-vallis-channel', 'NASA/JPL-Caltech/MSSS', 4142),
     picture('mercou', 'Selfie at Mont Mercou', 'photojournal/curiositys-selfie-at-mont-mercou', 'NASA/JPL-Caltech/MSSS', 3070),
-  ] },
-  { name: 'Ingenuity', facts: [{ label: 'Flights completed', value: '72 flights, from an original plan for up to five', source: ingenuityFacts }, { label: 'Total distance flown', meters: 17000, source: 'https://science.nasa.gov/wp-content/uploads/2024/06/ingenuity-helicopter-flight-log.pdf' }, { label: 'Highest flight', value: '24 m / 79 ft on flight 61', source: ingenuityFacts }], kind: 'Surface', agency: 'NASA', year: 2021, source: nasa + 'mars-2020-perseverance/ingenuity-mars-helicopter/', description: 'Made the first powered flights on another planet and flew 72 times. It arrived aboard Perseverance.', landing: { name: 'Mars 2020 arrival site', site: [77.4509, 18.4446] }, pictures: [picture('ingenuity', 'Ingenuity at Valinor Hills', 'photojournal/ingenuity-at-valinor-hills', 'NASA/JPL-Caltech/ASU/MSSS')] },
+  ], surfacePhotos: [marsPhotoById['mars-curiosity-mercou']] },
+  { name: 'Ingenuity', facts: [{ label: 'Flights completed', value: '72 flights, from an original plan for up to five', source: ingenuityFacts }, { label: 'Total distance flown', meters: 17000, source: 'https://science.nasa.gov/wp-content/uploads/2024/06/ingenuity-helicopter-flight-log.pdf' }, { label: 'Highest flight', value: '24 m / 79 ft on flight 61', source: ingenuityFacts }], kind: 'Surface', agency: 'NASA', year: 2021, source: nasa + 'mars-2020-perseverance/ingenuity-mars-helicopter/', description: 'Made the first powered flights on another planet and flew 72 times. It arrived aboard Perseverance.', landing: { name: 'Mars 2020 arrival site', site: [77.4509, 18.4446] }, pictures: [picture('ingenuity', 'Ingenuity at Valinor Hills', 'photojournal/ingenuity-at-valinor-hills', 'NASA/JPL-Caltech/ASU/MSSS')],
+    videos: [
+      { id: 'ingenuity-takeoff-landing', title: 'Ingenuity takeoff and landing', file: 'mars/media/ingenuity-takeoff-landing.mp4', credit: 'NASA/JPL-Caltech/ASU/MSSS', source: 'https://science.nasa.gov/resource/mastcam-z-video-of-ingenuity-taking-off-and-landing/' },
+      { id: 'ingenuity-first-flight', title: 'First powered flight on another planet', file: 'mars/media/ingenuity-first-flight.mp4', credit: 'NASA/JPL-Caltech/ASU/MSSS', source: 'https://science.nasa.gov/resource/first-video-of-nasas-ingenuity-mars-helicopter-in-flight/' },
+    ] },
   { name: 'Zhurong', facts: [{ label: 'Distance driven by May 2022', meters: 1921, source: tianwenFacts }], kind: 'Surface', agency: 'CNSA', year: 2021, source: timeline, description: 'The Tianwen-1 rover explored southern Utopia Planitia.', landing: { name: 'Utopia Planitia', site: [109.925, 25.066] } },
   { name: 'InSight', facts: [{ label: 'Seismic events detected', value: '1,319, including marsquakes and meteoroid impacts', source: 'https://www.nasa.gov/wp-content/uploads/2026/10/nasas-discovery-program-21st-c-e-book.pdf#page=166' }], kind: 'Surface', agency: 'NASA', year: 2018, source: nasa + 'insight/', description: 'Used a seismometer to measure marsquakes and probe the planet’s interior.', landing: { name: 'Elysium Planitia', site: [135.623, 4.502] }, pictures: [picture('insight', "InSight's first selfie", 'photojournal/insights-first-selfie')] },
   { name: 'Phoenix', facts: [{ label: 'Arctic fieldwork', value: 'A robotic arm dug trenches to collect samples of Martian soil and ice.' }], kind: 'Surface', agency: 'NASA', year: 2008, source: nasa + 'phoenix/', description: 'Dug into the northern plains and confirmed water ice beneath the surface.', landing: { name: 'Vastitas Borealis', site: [-125.75, 68.22] }, pictures: [picture('phoenix', 'Phoenix landing site and deck', 'resource/mars-panorama-of-phoenix-landing-site-and-lander-deck', 'NASA/JPL-Caltech/University of Arizona')] },
-  { name: 'Opportunity', facts: [{ label: 'Total distance driven', meters: 45160 }, { label: 'Milestone', value: 'First rover to drive a marathon distance off Earth.' }], kind: 'Surface', agency: 'NASA', year: 2004, source: nasa + 'mer-opportunity/', description: 'Found evidence of past water at Meridiani Planum and explored Endeavour Crater.', landing: { name: 'Eagle Crater', site: [-5.527, -1.946] }, pictures: [picture('opportunity', 'Panorama of Eagle Crater', 'photojournal/eyeing-eagle-crater', 'NASA/JPL/Cornell')] },
+  { name: 'Opportunity', facts: [{ label: 'Total distance driven', meters: 45160 }, { label: 'Milestone', value: 'First rover to drive a marathon distance off Earth.' }], kind: 'Surface', agency: 'NASA', year: 2004, source: nasa + 'mer-opportunity/', description: 'Found evidence of past water at Meridiani Planum and explored Endeavour Crater.', landing: { name: 'Eagle Crater', site: [-5.527, -1.946] }, pictures: [picture('opportunity', 'Panorama of Eagle Crater', 'photojournal/eyeing-eagle-crater', 'NASA/JPL/Cornell')],
+    surfacePhotos: [marsPhotoById['mars-opportunity-eagle']] },
   { name: 'Spirit', facts: [{ label: 'Total distance driven', meters: 7730 }, { label: 'Climbing record', value: 'First robot to summit a hill on another planet, climbing slopes up to 30 degrees.', source: 'https://science.nasa.gov/3d-resources/mars-spirit-rover-path/' }], kind: 'Surface', agency: 'NASA', year: 2004, source: nasa + 'mer-spirit/', description: 'Investigated Gusev Crater and climbed the Columbia Hills.', landing: { name: 'Columbia Memorial Station', site: [175.4729, -14.5692] } },
   { name: 'Pathfinder and Sojourner', facts: [{ label: 'Total distance driven', meters: 100, source: pathfinderFacts }, { label: 'Time on Mars', value: '83 sols for a rover planned for seven', source: pathfinderFacts }], kind: 'Surface', agency: 'NASA', year: 1997, source: 'https://science.nasa.gov/resource/mars-pathfinder-landing-site/', description: 'Delivered the first rover to operate on Mars.', landing: { name: 'Ares Vallis', site: [-33.21, 19.17] }, pictures: [picture('pathfinder', 'Pathfinder landing site from orbit', 'resource/mars-pathfinder-landing-site', 'NASA/JPL')] },
   { name: 'Viking 2', facts: [{ label: 'First photo', value: 'Its first surface image was taken within minutes of touchdown.', source: 'https://science.nasa.gov/photojournal/viking-lander-2s-first-picture-on-the-surface-of-mars/' }], kind: 'Surface', agency: 'NASA', year: 1976, source: nasa + 'viking/', description: 'Returned surface panoramas and searched for signs of life in the soil.', landing: { name: 'Utopia Planitia', site: [134.28, 47.67] }, pictures: [picture('viking-2', "Viking 2's first surface image", 'photojournal/viking-lander-2s-first-picture-on-the-surface-of-mars', 'NASA/JPL')] },
-  { name: 'Viking 1', facts: [{ label: 'First photo', value: 'The first photo from the surface of Mars showed one of its own footpads.', source: 'https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/' }], kind: 'Surface', agency: 'NASA', year: 1976, source: nasa + 'viking/', description: 'Returned the first images from a long-lived Mars lander.', landing: { name: 'Chryse Planitia', site: [-47.95, 22.27] }, pictures: [picture('viking-1', 'First close-up from the surface of Mars', 'photojournal/first-photograph-taken-on-mars-surface', 'NASA/JPL'), picture('viking-color', 'First color image from Viking 1', 'photojournal/first-color-image-from-viking-lander-1', 'NASA/JPL')] },
+  { name: 'Viking 1', facts: [{ label: 'First photo', value: 'The first photo from the surface of Mars showed one of its own footpads.', source: 'https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/' }], kind: 'Surface', agency: 'NASA', year: 1976, source: nasa + 'viking/', description: 'Returned the first images from a long-lived Mars lander.', landing: { name: 'Chryse Planitia', site: [-47.95, 22.27] }, pictures: [picture('viking-1', 'First close-up from the surface of Mars', 'photojournal/first-photograph-taken-on-mars-surface', 'NASA/JPL'), picture('viking-color', 'First color image from Viking 1', 'photojournal/first-color-image-from-viking-lander-1', 'NASA/JPL')],
+    surfacePhotos: [marsPhotoById['mars-viking-first']] },
   { name: 'Psyche', kind: 'Orbit and flyby', agency: 'NASA', year: 2026,
     source: 'https://www.jpl.nasa.gov/news/nasas-psyche-mission-delivers-mars-flyby-data-time-lapse-video/',
     description: 'Launched on a SpaceX Falcon Heavy. Psyche flew past Mars on May 15, 2026, using a gravity assist on its way to the metal-rich asteroid Psyche.',
@@ -130,9 +144,30 @@ export const marsMissions: MarsMission[] = [
     pictures: [{ id: 'rosetta-flyby', title: 'Rosetta above Mars', credit: 'ESA/Rosetta/Philae/CIVA', article: 'https://www.esa.int/ESA_Multimedia/Images/2014/02/Rosetta_s_self-portrait_at_Mars' }],
     facts: [{ label: 'Camera observation', value: 'OSIRIS photographed Mars shortly before the spacecraft entered the planet’s shadow.' }],
     flight: { id: 'rosetta', kind: 'flyby', label: 'Rosetta Mars gravity assist' } },
-  { name: 'Mars Reconnaissance Orbiter', flight: { id: 'mro', kind: 'orbit', label: 'Mars Reconnaissance Orbiter science track' }, facts: [{ label: 'HiRISE pixel scale', value: 'About 30 to 60 cm per pixel from its science orbit', source: nasa + 'mars-reconnaissance-orbiter/science-instruments/' }], kind: 'Orbit and flyby', agency: 'NASA', year: 2006, source: nasa + 'mars-reconnaissance-orbiter/', description: 'HiRISE maps surface detail and the spacecraft relays rover data.', pictures: [{ id: 'phobos', title: 'Phobos through HiRISE', credit: 'NASA/JPL-Caltech/University of Arizona', article: 'https://science.nasa.gov/photojournal/phobos-from-5800-kilometers-color/' }, { id: 'deimos', title: 'Deimos through HiRISE', credit: 'NASA/JPL-Caltech/University of Arizona', article: 'https://science.nasa.gov/photojournal/martian-moon-deimos-in-high-resolution/' }] },
+  { name: 'Mars Reconnaissance Orbiter', flight: { id: 'mro', kind: 'orbit', label: 'Mars Reconnaissance Orbiter science track' }, facts: [{ label: 'HiRISE pixel scale', value: 'About 30 to 60 cm per pixel from its science orbit', source: nasa + 'mars-reconnaissance-orbiter/science-instruments/' }], kind: 'Orbit and flyby', agency: 'NASA', year: 2006, source: nasa + 'mars-reconnaissance-orbiter/', description: 'HiRISE maps surface detail and the spacecraft relays rover data.', pictures: [{ id: 'phobos', title: 'Phobos through HiRISE', credit: 'NASA/JPL-Caltech/University of Arizona', article: 'https://science.nasa.gov/photojournal/phobos-from-5800-kilometers-color/' }, { id: 'deimos', title: 'Deimos through HiRISE', credit: 'NASA/JPL-Caltech/University of Arizona', article: 'https://science.nasa.gov/photojournal/martian-moon-deimos-in-high-resolution/' }],
+    surfacePhotos: [marsPhotoById['mars-candor-dunes'], marsPhotoById['mars-valles-landslides'], marsPhotoById['mars-victoria']] },
   { name: 'Mars Express', flight: { id: 'mars-express', kind: 'orbit', label: 'Mars Express science track' }, facts: [{ label: 'Subsurface instrument', value: 'MARSIS sends radar pulses to study layers beneath the surface.' }], kind: 'Orbit and flyby', agency: 'ESA', year: 2003, source: 'https://www.esa.int/Science_Exploration/Space_Science/Mars_Express', description: 'Studies the surface, atmosphere, and subsurface with a stereo camera, spectrometers, and radar.' },
   { name: 'Mars Odyssey', flight: { id: 'odyssey', kind: 'orbit', label: 'Mars Odyssey science track' }, facts: [{ label: 'Infrared camera', value: 'THEMIS looks at how the ground releases heat to distinguish materials such as rock, dust, and sand.' }], kind: 'Orbit and flyby', agency: 'NASA', year: 2001, source: nasa + 'odyssey/', description: 'Mapped surface chemistry and used infrared imaging to study geology.', pictures: [picture('odyssey', 'Mars horizon in infrared', 'photojournal/odysseys-themis-views-the-horizon-of-mars', 'NASA/JPL-Caltech/ASU')] },
+  { name: 'Mars Polar Lander', kind: 'Surface', agency: 'NASA', year: 1999,
+    source: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-001A',
+    description: 'Lost contact during landing near the south polar layered deposits. Its Deep Space 2 microprobes also failed to return data.',
+    facts: [], landing: { name: 'South polar layered deposits', site: [164.7, -76.5] } },
+  { name: 'Deep Space 2', kind: 'Surface', agency: 'NASA', year: 1999,
+    source: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-001C',
+    description: 'Two penetrator probes rode to Mars aboard Mars Polar Lander. No signal was received after separation.',
+    facts: [] },
+  { name: 'Mars Climate Orbiter', kind: 'Orbit and flyby', agency: 'NASA', year: 1999,
+    source: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-069A',
+    description: 'Lost during Mars orbit insertion when navigation units were mixed between metric and imperial values.',
+    facts: [] },
+  { name: 'Nozomi', kind: 'Orbit and flyby', agency: 'ISAS (Japan)', year: 1998,
+    source: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-041A',
+    description: 'Used Earth and Mars gravity assists en route to Mars. A propulsion problem prevented orbit insertion in 2003.',
+    facts: [] },
+  { name: 'Mars 96', kind: 'Orbit and flyby', agency: 'Russia', year: 1996,
+    source: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-064A',
+    description: 'An orbiter, two landers, and two penetrators were lost when the Proton upper stage failed after launch.',
+    facts: [] },
   { name: 'Mars Global Surveyor', facts: [{ label: 'Instrument legacy', value: 'The MOLA laser altimeter measured the elevations used to shade the Mars globe in SkyFrame.', source: 'https://pds-geosciences.wustl.edu/missions/mgs/megdr.html' }], kind: 'Orbit and flyby', agency: 'NASA', year: 1997, source: timeline, description: 'Mapped Mars with cameras, a laser altimeter, and other instruments.' },
   { name: 'Mariner 9', facts: [{ label: 'Images returned', value: '7,329, including views of Phobos and Deimos', source: 'https://nssdc.gsfc.nasa.gov/planetary/mars/mariner.html' }], kind: 'Orbit and flyby', agency: 'NASA', year: 1971, source: timeline, description: 'The first spacecraft to orbit another planet. Its images revealed volcanoes and giant canyons.' },
   { name: 'Mariner 4', facts: [{ label: 'Flyby images', value: '21 complete images and part of a 22nd', source: nasa + 'mariner-4/' }], kind: 'Orbit and flyby', agency: 'NASA', year: 1965, source: timeline, description: 'Returned the first close-up pictures of Mars during a flyby.' },

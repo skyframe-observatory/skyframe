@@ -7,7 +7,8 @@ import MarsMissionCatalog from "./mars/MarsMissionCatalog";
 import InnerPlanetMissionCatalog from "./InnerPlanetMissionCatalog";
 import MissionMilestoneCatalog from "./MissionMilestoneCatalog";
 import type { InnerPlanetId, InnerPlanetSite } from "./innerPlanetMissions";
-import { marsPhoto } from "./mars/marsMissions";
+import { marsMissions, marsPhoto } from "./mars/marsMissions";
+import type { MarsTrackId } from "./mars/marsTracks";
 import { isRingPlanet, ringSources } from "../scene/bodies/planetRings";
 import type { RingPlanet } from "../scene/bodies/planetRings";
 import PlutoMissionCatalog from "./pluto/PlutoMissionCatalog";
@@ -268,6 +269,7 @@ export default function BodyMission({
   onVenusFlight,
   onVenusPhoto,
   onMarsFlight,
+  onMarsPhoto,
   onGiantPlanetFlight,
   ringPlanet,
   onToggleRings,
@@ -305,6 +307,7 @@ export default function BodyMission({
   onVenusFlight: (flight: import("./venus/venusTracks").VenusFlight) => void;
   onVenusPhoto: (photo: import("./venus/venusPhotos").VenusPhoto) => void;
   onMarsFlight: (flight: MarsFlight) => void;
+  onMarsPhoto: (photo: import("./mars/marsPhotos").MarsPhoto) => void;
   onGiantPlanetFlight: (flight: GiantPlanetFlight) => void;
   ringPlanet: RingPlanet | null;
   onToggleRings: (planet: RingPlanet) => void;
@@ -336,6 +339,10 @@ export default function BodyMission({
     body === "moon" ? moonGallery.find(photo => photo.id === initialPhotoId) ?? null : null,
   );
   const [visiblePhotos, setVisiblePhotos] = useState(6);
+  const replayMarsEncounter = (id: MarsTrackId) => {
+    const mission = marsMissions.find(item => item.flight?.id === id);
+    if (mission?.flight) onMarsFlight({ ...mission.flight, name: mission.name });
+  };
   const parent = body === "moon" ? "earth" : isMarsMoonId(body) ? "mars" : isJupiterMoonId(body) ? "jupiter" : isSaturnMoonId(body) ? "saturn" : isUranusMoonId(body) ? "uranus" : isNeptuneMoonId(body) ? "neptune" : isPlutoMoonId(body) ? "pluto" : null;
   const ringSystem = isRingPlanet(body) ? body : parent && isRingPlanet(parent) ? parent : null;
   const ringToggle = ringSystem && (
@@ -572,7 +579,7 @@ export default function BodyMission({
             <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL physical parameters</a>
           </p>
         </details>
-        <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
+        <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} onMarsFlight={replayMarsEncounter} />
         <MissionImage src={marsPhoto(body)} title={moon.name + " from Mars orbit"} alt={moon.name}
           caption={<>
             <p>{moon.name} from Mars orbit</p>
@@ -642,7 +649,7 @@ export default function BodyMission({
                 <span><strong>{marsMoons[id].name}</strong><small>Mars moon · {marsOrbitDistance.format(marsMoons[id].orbitKm)} km from Mars · {marsSurfaceGravity.format(marsMoonGravity(marsMoons[id]))} m/s²</small></span>
               </button>
             ))}
-            <MarsMissionCatalog onFocus={onMarsFocus} onFlight={onMarsFlight} initialSelection={initialPhotoId} />
+            <MarsMissionCatalog onFocus={onMarsFocus} onFlight={onMarsFlight} onMarsPhoto={onMarsPhoto} initialSelection={initialPhotoId} />
           </>
         )}
         {(body === "mercury" || body === "venus") && (

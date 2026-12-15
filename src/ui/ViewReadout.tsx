@@ -15,6 +15,7 @@ import type { MercuryReplay } from '../missions/mercury/mercuryTracks'
 import { venusTrackPosition } from '../missions/venus/venusTracks'
 import type { VenusReplay } from '../missions/venus/venusTracks'
 import type { VenusPhoto } from '../missions/venus/venusPhotos'
+import type { MarsPhoto } from '../missions/mars/marsPhotos'
 import type { MercuryPhoto } from '../missions/mercury/mercuryPhotos'
 import { earthLaunchPhase, earthLaunchPosition } from '../scene/bodies/earthLaunchPath'
 import useBooleanPreference from '../hooks/useBooleanPreference'
@@ -45,6 +46,7 @@ type CurrentView =
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'mercury-photo'; photo: MercuryPhoto }
   | { kind: 'venus-photo'; photo: VenusPhoto }
+  | { kind: 'mars-photo'; photo: MarsPhoto }
   | { kind: 'system' }
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
   | { kind: 'voyager'; position: Vector3 | null; speed: number | null; label: string }
@@ -230,6 +232,11 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         { label: 'Photo center', value: geographic(view.photo.target[0], view.photo.target[1]) },
         { label: 'Altitude', value: distanceUnits(view.photo.altitude, true) },
       ] }
+    case 'mars-photo':
+      return { title: view.photo.mission + ' at Mars', metrics: [
+        { label: 'Photo center', value: geographic(view.photo.target[0], view.photo.target[1]) },
+        { label: 'Altitude', value: distanceUnits(view.photo.altitude, true) },
+      ] }
     case 'earth-photo': {
       const position = geocentricScenePosition(view.photo.position)
       const point = skyCoordinates(position.clone().applyQuaternion(system.earthRotation.clone().invert()))
@@ -362,7 +369,7 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
   const [uranusFromEarth, setUranusFromEarth] = useBooleanPreference('uranus-range-from-earth')
   const home = giantPlanet ? encounterPlanet(view.replay.flight.id) : null
   const mission = lunar || mars || mercury || venus || giantPlanet
-  const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo' || view.kind === 'mercury-photo' || view.kind === 'venus-photo'
+  const surfacePhoto = view.kind === 'earth-photo' || view.kind === 'moon-photo' || view.kind === 'mercury-photo' || view.kind === 'venus-photo' || view.kind === 'mars-photo'
   const compactReplay = mission || surfacePhoto || view.kind === 'sky' || view.kind === 'roadster-launch'
   const missionFromEarth = venus ? venusFromEarth : mercury ? mercuryFromEarth : mars ? marsFromEarth : home === "pluto" ? plutoFromEarth : home === "neptune" ? neptuneFromEarth : home === "uranus" ? uranusFromEarth : home === "saturn" ? saturnFromEarth : giantPlanet ? jupiterFromEarth : lunarFromEarth
   const { title, metrics } = makeReadout(view, system, fromSun, missionFromEarth)

@@ -1,45 +1,48 @@
-# temp_progress — Venus galleries & missions
+# temp_progress — Mars galleries & missions
 
-**Goal (BACKLOG):** Magellan georeferenced radar frames; Venera landing framed replays; Pioneer Multiprobe + Vega audit; descent/balloon paths where timed archives exist.
+**Goal (BACKLOG):** Verified rover pose / panorama + orbital framed replay; timed traverses + Ingenuity; earlier/attempted mission audit; Phobos/Deimos encounter links; flight images and videos.
 
 **Started:** 2026-12-14  
-**Status:** Done for backlog Venus item (with Mercury). Ready for manual test before push.
+**Status:** Core Mars backlog delivered. Smoke-tested Candor Mensa framed fly-to. Ready for broader manual check before push.
 
 ---
 
 ## Done
 
-### Magellan framed radar
-- `venus-maat` (PIA00254) — published viewpoint 560 km N of Maat Mons at 1.7 km elevation
-- `pia00107` Sapas Mons — published viewpoint 527 km NW at 4 km elevation
-- Wired as Magellan `surfacePhotos` → SurfacePhotoFrame
+### Framed photo replays (`mars-photos.json` → `SurfacePhotoFrame`)
+- Viking 1 first surface photo (landing-site overlook)
+- Opportunity Eagle Crater panorama
+- Perseverance Crocodile Bridge + dust-devil selfie (MMGIS waypoints)
+- Curiosity Mont Mercou selfie
+- MRO HiRISE Candor Mensa, Coprates landslides, Victoria Crater (sourced centers / altitudes)
+- Stages `mars-photo-flight` → `mars-photo` (Earth/Mercury/Venus pattern)
 
-### Venera framed panoramas
-- Venera 9 / 10 / 13 / 14 at Magellan-frame landing sites (Abdrakhimov / Akim)
-- Approximate ground observer (~2 m); camera azimuth not published
-- Site pins updated to Magellan-frame lon/lat where they differed
+### Ingenuity
+- MMGIS flight waypoints → `ingenuity-flights.json` (72 flights + path)
+- “Show Ingenuity flight path” on Mars globe
+- Videos: Mastcam-Z takeoff/landing (~2.5 MB) + first full flight (~40 MB)
 
-### Pioneer Venus Multiprobe audit
-- Parent mission + Large / North / Day / Night subcraft entries with impact sites (NSSDC)
-- Vertical descent tracks from entry→impact times (documented model; no Horizons probe IDs)
-- Bus milestones only (signal lost ~110 km)
+### Rover traverses
+- Perseverance / Curiosity “Scrub traverse” slider along simplified route vertices
 
-### Vega 1 / 2
-- Lander site pins (Magellan-frame)
-- Balloon drift tracks from PDS VEGA1/VEGA2-V-2/3-VENUS-V1.0 VLBI Level-3
-- Flyby-bus → Halley noted as milestones (no Venus-centered Horizons track)
+### Mission audit
+- Added Schiaparelli, Mars Polar Lander, Deep Space 2, Mars Climate Orbiter, Nozomi, Mars 96
 
-### Venus Express
-- Horizons `-248` mapping-orbit window on 2007-07-23 (UV image day)
+### Phobos / Deimos
+- Milestone “Replay Mars encounter” → MRO / Hera flyby tracks
+- Hera Deimos image on Deimos milestone
 
-### Wiring
-- `src/missions/venus/` parallel to Mercury (photos, tracks, overlay, controls)
-- Stages `venus` / `venus-flight`; catalog encounters + surfacePhotos
-- Cache script: `scripts/cache-venus-tracks.py`
+### Search
+- Framed Mars photos indexed; selecting one starts the framed replay
 
-### Not available
-- Magellan / Pioneer Venus Orbiter Venus-centered Horizons spacecraft IDs
-- Redistributable Venus probe GLBs (catalog milestones only)
+---
+
+## Gaps / next polish
+- Sol-timed rover animation with per-vertex sols (scrubber is approximate)
+- Per-flight Ingenuity animation (path is waypoint sequence, not dense MMGIS track)
+- Extra stills for Hope / Mars Express / Mariner 4 & 9 (no local assets yet)
+- Psyche time-lapse video not hosted (news page only)
+- BACKLOG Mars checkbox: leave until you are happy with the smoke pass
 
 ---
 
@@ -47,7 +50,8 @@
 
 | File | Role |
 |------|------|
-| `src/missions/venus/venus-photos.json` | Magellan + Venera framed replays |
-| `src/missions/venus/venus-tracks.json` | Balloons, Pioneer descents, VEx orbit |
-| `scripts/cache-venus-tracks.py` | Rebuild tracks |
-| `src/missions/innerPlanetMissions.ts` | Venus encounters / sites / milestones |
+| `src/missions/mars/mars-photos.json` | Framed surface / orbital replays |
+| `src/missions/mars/ingenuity-flights.json` | 72-flight MMGIS waypoints |
+| `public/mars/media/*.mp4` | Ingenuity clips |
+| `src/missions/mars/MarsMissionCatalog.tsx` | Replay / scrub / video UI |
+| `src/missions/MissionVideo.tsx` | Mission clip player |
