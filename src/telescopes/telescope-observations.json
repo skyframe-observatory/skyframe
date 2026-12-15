@@ -2345,6 +2345,129 @@
     }
   },
   {
+    "id": "roman-fornax-shells",
+    "telescope": "roman",
+    "name": "Fornax A · Shells and companion galaxy",
+    "window": "November 10–11, 2026 UTC",
+    "program": "1060 · CAR-169.2",
+    "description": "The bright core of NGC 1316 is surrounded by faint stellar shells. The smaller spiral galaxy NGC 1317 lies to its upper left. This is a crop of the published composite.",
+    "source": "https://science.nasa.gov/asset/roman/fornax-a/",
+    "filters": "F062, F146, F158, F213",
+    "wcs": {
+      "dimension": [
+        910,
+        730
+      ],
+      "sky": [
+        50.6476631048,
+        -37.1624376742
+      ],
+      "pixel": [
+        398.53022786652116,
+        429.0886313576292
+      ],
+      "cd": [
+        -0.00025156074207972217,
+        -0.0003875382866329351,
+        -0.0003874517326648828,
+        0.00025161693896464364
+      ]
+    },
+    "instrument": "Wide Field Instrument",
+    "credit": "NASA, STScI, Caltech/IPAC · cropped from the published composite",
+    "reference": {
+      "id": "0106001001001001001",
+      "start": "2026-11-10T15:35:20.063Z",
+      "position": [
+        1296369.467,
+        366972.166,
+        197246.272
+      ]
+    }
+  },
+  {
+    "id": "roman-carina-clouds",
+    "telescope": "roman",
+    "name": "Carina Nebula · Central clouds",
+    "window": "October 23, 2026 UTC",
+    "program": "1059 · CAR-169.1",
+    "description": "Dense dust silhouettes stand out against a cavity lit by massive young stars. This is a crop of Roman’s Carina Nebula Complex mosaic.",
+    "source": "https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164",
+    "filters": "F062, F087, F106, F129, F146, F158, F184, F213 (observing program)",
+    "wcs": {
+      "dimension": [
+        1050,
+        740
+      ],
+      "sky": [
+        159.372494353,
+        -58.2054963096
+      ],
+      "pixel": [
+        1107.8949211908932,
+        462.66250088009576
+      ],
+      "cd": [
+        -0.00012270384167455432,
+        0.0006868489349425669,
+        0.000687017225746876,
+        0.00012267378430854756
+      ]
+    },
+    "instrument": "Wide Field Instrument",
+    "credit": "NASA, STScI, Caltech/IPAC · cropped from the published composite",
+    "reference": {
+      "id": "0105901001001001001",
+      "start": "2026-10-23T06:07:41.099Z",
+      "position": [
+        1488116.356,
+        -41102.719,
+        -118679.841
+      ]
+    }
+  },
+  {
+    "id": "roman-lmc-stellar-bar",
+    "telescope": "roman",
+    "name": "Large Magellanic Cloud · Stellar bar detail",
+    "window": "November 9–10, 2026 UTC",
+    "program": "1006 · CAR-138",
+    "description": "This crop of Roman’s Large Magellanic Cloud mosaic shows the crowded stellar bar, where stars of many ages overlap in the same field.",
+    "source": "https://science.nasa.gov/asset/roman/large-magellanic-cloud/",
+    "filters": "F062, F087, F106, F129, F146, F158, F184, F213 (observing program)",
+    "wcs": {
+      "dimension": [
+        900,
+        695
+      ],
+      "sky": [
+        80.1214985384,
+        -69.4588501401
+      ],
+      "pixel": [
+        472.7153050474092,
+        307.3907317699144
+      ],
+      "cd": [
+        -0.00010624021366117052,
+        0.0007905859694023327,
+        0.000790468919764888,
+        0.00010625594530877888
+      ]
+    },
+    "instrument": "Wide Field Instrument",
+    "credit": "NASA, STScI, Caltech/IPAC · cropped from the published composite",
+    "reference": {
+      "id": "0100601001001001001",
+      "start": "2026-11-09T11:58:00.517Z",
+      "position": [
+        1317661.025,
+        338342.323,
+        175958.752
+      ]
+    }
+  },
+  {
     "id": "r0100801001001001001_0001_wfi16_f213",
     "telescope": "roman",
     "name": "Large Magellanic Cloud (WFI16, F213)",
@@ -3408,6 +3531,178 @@
         -220754.6968233,
         243826.8606,
         -88789.9191108
+      ]
+    }
+  },
+  {
+    "id": "chandra-cas-a-obs-114",
+    "telescope": "chandra",
+    "name": "Cassiopeia A · ACIS observation",
+    "window": "2000-01-30 10:40:41 to 2000-01-31 01:14:38 UTC",
+    "program": "Chandra Data Archive · ObsID 114",
+    "description": "Chandra’s ACIS camera records X-rays from debris heated by the supernova shock. This grayscale archive image shows one observation, including the bright shell and central compact source.",
+    "source": "https://cxc.cfa.harvard.edu/cdaftp/byobsid/4/114/primary/",
+    "wcs": {
+      "dimension": [
+        1024,
+        1024
+      ],
+      "pixel": [
+        304.58,
+        329.54
+      ],
+      "sky": [
+        350.9158670415,
+        58.792643896417
+      ],
+      "cd": [
+        -0.00013666666666667,
+        0.0,
+        0.0,
+        0.00013666666666667
+      ]
+    },
+    "instrument": "ACIS-S",
+    "filters": "Broadband X-ray counts",
+    "credit": "NASA / Chandra X-ray Center / Smithsonian Astrophysical Observatory",
+    "detectorPreview": false,
+    "linearizedFrame": false,
+    "reference": {
+      "id": "acisf00114N006_cntr_img2",
+      "start": "2000-01-30T10:40:41.731Z",
+      "position": [
+        -33567.4548813,
+        -67003.2883543,
+        39199.0881584
+      ]
+    }
+  },
+  {
+    "id": "euclid-q1-vis-2681-00",
+    "telescope": "euclid",
+    "name": "Euclid Deep Field North · VIS exposure 1",
+    "window": "2024-07-17 16:06:32 to 2024-07-17 16:17:15 UTC",
+    "program": "Euclid Q1 · Observation 2681",
+    "description": "A single calibrated visible-light detector quadrant in Euclid Deep Field North. This grayscale preview shows the galaxy field before Euclid combines the dithered exposures into a wider mosaic.",
+    "source": "https://doi.org/10.26131/IRSA599",
+    "wcs": {
+      "dimension": [
+        2048,
+        2066
+      ],
+      "pixel": [
+        1024.5,
+        1033.5
+      ],
+      "sky": [
+        264.765012131019,
+        66.9032355317672
+      ],
+      "cd": [
+        -1.5991398567541e-05,
+        2.28256320600923e-05,
+        2.28685623709773e-05,
+        1.61201589310732e-05
+      ]
+    },
+    "instrument": "VIS · quadrant 1-1.E",
+    "filters": "VIS broad optical band (Iₑ)",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA/IPAC IRSA · Euclid Q1 (doi:10.26131/IRSA599)",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "reference": {
+      "id": "EUC_VIS_SWL-DET-002681-00-1-0000000__20241017T042839.727728Z:1-1.E.SCI",
+      "start": "2024-07-17T16:06:32.410Z",
+      "position": [
+        702893.0422876,
+        -1585591.3628839,
+        -243587.0286547
+      ]
+    }
+  },
+  {
+    "id": "euclid-q1-vis-2681-01",
+    "telescope": "euclid",
+    "name": "Euclid Deep Field North · VIS exposure 2",
+    "window": "2024-07-17 16:24:18 to 2024-07-17 16:35:01 UTC",
+    "program": "Euclid Q1 · Observation 2681",
+    "description": "A single calibrated visible-light detector quadrant in Euclid Deep Field North. This grayscale preview shows the galaxy field before Euclid combines the dithered exposures into a wider mosaic.",
+    "source": "https://doi.org/10.26131/IRSA599",
+    "wcs": {
+      "dimension": [
+        2048,
+        2066
+      ],
+      "pixel": [
+        1024.5,
+        1033.5
+      ],
+      "sky": [
+        264.854022578,
+        66.9069244865761
+      ],
+      "cd": [
+        -1.5958575785922e-05,
+        2.28487357878296e-05,
+        2.28914813371259e-05,
+        1.60873976116954e-05
+      ]
+    },
+    "instrument": "VIS · quadrant 1-1.E",
+    "filters": "VIS broad optical band (Iₑ)",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA/IPAC IRSA · Euclid Q1 (doi:10.26131/IRSA599)",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "reference": {
+      "id": "EUC_VIS_SWL-DET-002681-01-1-0000000__20241017T042835.894737Z:1-1.E.SCI",
+      "start": "2024-07-17T16:24:18.413Z",
+      "position": [
+        702938.1941829,
+        -1585577.7770229,
+        -243588.7466785
+      ]
+    }
+  },
+  {
+    "id": "chandra-perseus-obs-3209",
+    "telescope": "chandra",
+    "name": "Perseus Cluster · ACIS observation",
+    "window": "2002-08-08 08:03:49 to 2002-08-09 11:29:07 UTC",
+    "program": "Chandra Data Archive · ObsID 3209",
+    "description": "This Chandra view records X-rays from the hot gas between galaxies in the Perseus Cluster. The bright core surrounds NGC 1275.",
+    "source": "https://cxc.cfa.harvard.edu/cdaftp/byobsid/9/3209/primary/",
+    "wcs": {
+      "dimension": [
+        1025,
+        1024
+      ],
+      "pixel": [
+        510.48,
+        661.64
+      ],
+      "sky": [
+        49.948520023556,
+        41.53079683252
+      ],
+      "cd": [
+        -0.00013666666666667,
+        0.0,
+        0.0,
+        0.00013666666666667
+      ]
+    },
+    "instrument": "ACIS-S",
+    "filters": "Broadband X-ray counts",
+    "credit": "NASA / Chandra X-ray Center / Smithsonian Astrophysical Observatory",
+    "detectorPreview": false,
+    "linearizedFrame": false,
+    "reference": {
+      "id": "acisf03209N004_cntr_img2",
+      "start": "2002-08-08T08:03:49.761Z",
+      "position": [
+        -24512.7602137,
+        -96875.5319798,
+        78786.0849143
       ]
     }
   }

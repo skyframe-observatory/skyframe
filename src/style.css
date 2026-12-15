@@ -1001,6 +1001,8 @@ dd { margin: 0; text-align: right; }
   background: #05080f;
   cursor: zoom-in;
 }
+.beta-carinae-movie-trigger { margin-block-end: 0.6rem; }
+
 .replay-photo-viewer {
   width: min(96vw, 110rem);
   height: 94dvh;
@@ -1024,7 +1026,7 @@ dd { margin: 0; text-align: right; }
   gap: 0.75rem;
 }
 .replay-photo-viewer h2 { margin: 0; font-size: 1rem; }
-.replay-photo-viewer img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: contain; }
+.replay-photo-viewer :is(img, video) { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: contain; }
 .replay-photo-viewer footer { color: var(--muted); text-align: center; font-size: 0.8rem; }
 .replay-photo-viewer footer p { margin: 0 0 0.35rem; }
 .closeup-capture-details {

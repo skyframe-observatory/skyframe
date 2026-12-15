@@ -69,6 +69,7 @@ import { TelescopeGalleryFacts, TelescopeImageViewer } from "./telescopes/Telesc
 import { hasTelescopeGallery, observationComparisonImages, telescopeGalleryImages } from "./telescopes/telescopeGallery";
 import type { TelescopeImage } from "./telescopes/telescopeGallery";
 import TelescopeFlightHistory from "./telescopes/TelescopeFlightHistory";
+import BetaCarinaeMovie from "./telescopes/BetaCarinaeMovie";
 import { solarSystemAt } from "./scene/bodies/solarSystem";
 import ViewReadout from "./ui/ViewReadout";
 import SceneClock from "./ui/SceneClock";
@@ -508,7 +509,8 @@ function App() {
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
   const releasePhotos = telescopeGalleryImages.filter(photo => photo.telescope === selectedTelescope);
-  const gallerySize = stationGallery ? issPhotos.length : telescopePhotos.length + releasePhotos.length;
+  const hiddenPhotoCount = Math.max(0, (stationGallery ? issPhotos.length : telescopePhotos.length) - telescopePhotoLimit)
+    + Math.max(0, releasePhotos.length - telescopePhotoLimit);
   const comparisonImages = observationComparisonImages(observation.id);
   const featuredPosition = telescopePositions[selectedTelescope];
   const hasIssPosition = otherTelescopes.iss !== null;
@@ -2311,6 +2313,7 @@ function App() {
                 )}
                 {(selectedTelescope === "roman" || selectedTelescope === "hubble" || selectedTelescope === "webb") && <TelescopeFlightHistory key={selectedTelescope} telescope={selectedTelescope} />}
                 <p className="muted">{stationGallery ? "Astronaut photographs" : "Selected observations"}</p>
+                {selectedTelescope === "roman" && <BetaCarinaeMovie />}
                 <div className="featured-list">
                   {stationGallery && issPhotos.slice(0, telescopePhotoLimit).map(photo => (
                     <button key={photo.file} className="featured" onClick={() => startEarthPhoto(photo)}>
@@ -2327,26 +2330,31 @@ function App() {
                       <img src={item.thumb ?? item.image} alt="" loading="lazy" />
                       <span>
                         <strong>{item.name}</strong>
-                        {(item.telescope === "webb" || item.telescope === "hubble") && item.reference && (
+                        {item.telescope !== "roman" && item.reference && (
                           <small>{item.instrument} · {formatVisit(item.reference)}</small>
                         )}
                         <small>Replay observation →</small>
                       </span>
                     </button>
                   ))}
-                  {releasePhotos.slice(0, Math.max(0, telescopePhotoLimit - telescopePhotos.length)).map(photo => (
-                    <button key={photo.id} type="button" className="featured" aria-haspopup="dialog"
-                      onClick={() => setTelescopeImage(photo)}>
-                      <img src={photo.thumb} alt="" loading="lazy" />
-                      <span><strong>{photo.title}</strong><small>{photo.band}</small></span>
-                    </button>
-                  ))}
                 </div>
-                {telescopePhotoLimit < gallerySize && (
+                {releasePhotos.length > 0 && <>
+                  <p className="muted">Release images</p>
+                  <div className="featured-list">
+                    {releasePhotos.slice(0, telescopePhotoLimit).map(photo => (
+                      <button key={photo.id} type="button" className="featured" aria-haspopup="dialog"
+                        onClick={() => setTelescopeImage(photo)}>
+                        <img src={photo.thumb} alt="" loading="lazy" />
+                        <span><strong>{photo.title}</strong><small>{photo.band}</small></span>
+                      </button>
+                    ))}
+                  </div>
+                </>}
+                {hiddenPhotoCount > 0 && (
                   <button className="quiet" onClick={() => setTelescopePhotoLimits(limits => ({
                     ...limits, [selectedTelescope]: limits[selectedTelescope] + 6,
                   }))}>
-                    Load more ({gallerySize - telescopePhotoLimit} remaining)
+                    Load more ({hiddenPhotoCount} remaining)
                   </button>
                 )}
               </>
@@ -2376,6 +2384,7 @@ function App() {
                     caption={observation.credit} />
                   <figcaption>{observation.credit}</figcaption>
                 </figure>
+                {observation.id === "roman-beta-carinae" && <BetaCarinaeMovie />}
                 {comparisonImages.length > 1 && (
                   <button type="button" className="quiet" aria-haspopup="dialog"
                     onClick={() => setTelescopeImage(comparisonImages.find(photo => photo.id === observation.id) ?? comparisonImages[0])}>

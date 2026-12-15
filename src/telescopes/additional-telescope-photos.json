@@ -104,6 +104,7 @@
   },
   {
     "id": "euclid-perseus",
+    "target": "perseus",
     "telescope": "euclid",
     "title": "Perseus Cluster",
     "caption": "Euclid’s wide field captures cluster members and many fainter galaxies behind them.",
@@ -209,5 +210,106 @@
     "caption": "TESS stitched together its northern survey sectors into a panorama. Repeated coverage near the center gives the mission a longer record of stellar brightness.",
     "source": "https://svs.gsfc.nasa.gov/13710/",
     "credit": "NASA / MIT / TESS and Ethan Kruse (USRA)"
+  },
+  {
+    "id": "hubble-arp273-rose",
+    "telescope": "hubble",
+    "title": "Arp 273 · Rose of galaxies",
+    "source": "https://science.nasa.gov/image-detail/46646118205-6b0b936128-o/",
+    "band": "Visible and near-ultraviolet",
+    "caption": "A close pass stretched one galaxy’s spiral arms into the shape of a rose. Its smaller companion lies below.",
+    "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)"
+  },
+  {
+    "id": "hubble-v838",
+    "telescope": "hubble",
+    "title": "V838 Monocerotis · Light echo",
+    "source": "https://science.nasa.gov/asset/hubble/light-echo-from-star-v838-monocerotis/",
+    "band": "Visible light",
+    "caption": "Light from an outburst illuminates successive layers of dust around the star, producing an expanding light echo.",
+    "credit": "NASA, ESA, and H. Bond (STScI)"
+  },
+  {
+    "id": "hubble-ngc1672",
+    "telescope": "hubble",
+    "title": "NGC 1672 · Barred spiral",
+    "source": "https://science.nasa.gov/missions/hubble/hubble-captures-a-galaxy-with-many-lights/",
+    "band": "Visible and ultraviolet",
+    "caption": "Young stars light up the spiral arms. A bar of stars and gas crosses the galaxy’s bright central region.",
+    "credit": "ESA/Hubble & NASA, O. Fox, L. Jenkins, S. Van Dyk, A. Filippenko, J. Lee and the PHANGS-HST Team, D. de Martin, M. Zamani",
+    "target": "ngc1672"
+  },
+  {
+    "id": "webb-sn1987a-spectroscopy",
+    "telescope": "webb",
+    "title": "SN 1987A · From image to spectrum",
+    "source": "https://science.nasa.gov/asset/webb/sn-1987a-nircam-miri-and-nirspec-images/",
+    "band": "Near- and mid-infrared",
+    "caption": "Imaging shows rings of debris. Spectroscopy isolates emission from ionized gas near the center, where a compact remnant may be buried.",
+    "credit": "NASA, ESA, CSA, STScI, Claes Fransson, Mikako Matsuura, M. Barlow, Patrick Kavanagh, Josefin Larsson"
+  },
+  {
+    "id": "webb-ngc1672-comparison",
+    "telescope": "webb",
+    "title": "NGC 1672 · Webb and Hubble",
+    "source": "https://science.nasa.gov/asset/webb/webb-and-hubbles-views-of-spiral-galaxy-ngc-1672/",
+    "band": "Infrared and visible-light comparison",
+    "caption": "A split view shows the same galaxy in two wavelength ranges. Webb highlights dusty structures, while Hubble reveals many of the stars in visible and ultraviolet light.",
+    "credit": "NASA, ESA, CSA, STScI, PHANGS Team",
+    "target": "ngc1672"
+  },
+  {
+    "id": "webb-phangs-19",
+    "telescope": "webb",
+    "title": "Nineteen spiral galaxies",
+    "source": "https://science.nasa.gov/asset/webb/webbs-stunning-collection-of-19-face-on-spiral-galaxies/",
+    "band": "Near- and mid-infrared",
+    "caption": "The PHANGS survey places 19 nearby spiral galaxies side by side, showing how dust and young stars trace each galaxy’s arms.",
+    "credit": "NASA, ESA, CSA, STScI, PHANGS Team"
+  },
+  {
+    "id": "roman-star-formation-comparison",
+    "telescope": "roman",
+    "title": "Carina Cosmic Cliffs · Gum 31",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "band": "Wide Field Instrument · release close-up",
+    "caption": "The lower rim of the Gum 31 bubble shows where radiation from young stars has sculpted the surrounding cloud.",
+    "credit": "NASA, STScI, Caltech/IPAC"
+  },
+  {
+    "id": "roman-carina-jewel-box",
+    "telescope": "roman",
+    "title": "Little Jewel Box · NGC 3293",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "band": "Wide Field Instrument · release close-up",
+    "caption": "Bright young stars form an open cluster in the lower-right region of the Carina mosaic.",
+    "credit": "NASA, STScI, Caltech/IPAC"
+  },
+  {
+    "id": "roman-carina-active-jet",
+    "telescope": "roman",
+    "title": "Carina · Young stellar jet",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "band": "Wide Field Instrument · release close-up",
+    "caption": "A young star embedded in a dark band of dust drives a narrow jet through the surrounding cloud.",
+    "credit": "NASA, STScI, Caltech/IPAC"
+  },
+  {
+    "id": "roman-carina-background-galaxy",
+    "telescope": "roman",
+    "title": "Galaxy behind the Carina Nebula",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "band": "Wide Field Instrument · release close-up",
+    "caption": "A distant galaxy shines through a foreground cloud in our own Milky Way.",
+    "credit": "NASA, STScI, Caltech/IPAC"
+  },
+  {
+    "id": "roman-carina-planetary-nebula",
+    "telescope": "roman",
+    "title": "Carina · Planetary nebula",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "band": "Wide Field Instrument · release close-up",
+    "caption": "A small shell of gas shed by a dying star appears among the young stars of the wider Carina field.",
+    "credit": "NASA, STScI, Caltech/IPAC"
   }
 ]
