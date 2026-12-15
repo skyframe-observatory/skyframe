@@ -1,0 +1,37 @@
+[
+  {
+    "id": "mercury-messenger-final",
+    "title": "MESSENGER's final image",
+    "file": "planet-gallery/mercury-messenger-final.webp",
+    "mission": "MESSENGER",
+    "alt": "A tight monochrome view of cratered terrain on the floor of Jokai.",
+    "caption": "MESSENGER's narrow-angle camera recorded this view of Jokai crater's floor on April 30, 2015, before the spacecraft impacted Mercury later that day.",
+    "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
+    "source": "https://science.nasa.gov/photojournal/messengers-final-image/",
+    "date": "2015-04-30T11:09:00Z",
+    "start": "2015-04-30T11:09:00Z",
+    "end": "2015-04-30T11:09:00Z",
+    "target": [72.0, 223.8],
+    "observer": [69.988, 221.58, 2467.4],
+    "altitude": 27.7,
+    "footprints": [
+      [
+        [72.0117, 223.762],
+        [72.0117, 223.838],
+        [71.9883, 223.838],
+        [71.9883, 223.762]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "PIA19448",
+        "url": "https://science.nasa.gov/photojournal/messengers-final-image/"
+      },
+      {
+        "id": "Horizons -236 / MESSENGER_MERGED_2",
+        "url": "https://ssd.jpl.nasa.gov/horizons/"
+      }
+    ],
+    "notes": "Target lat/lon and ~1 km scale from NASA Photojournal PIA19448 (center 72.0°N, 223.8°E). Observer lat/lon/range from JPL Horizons Mercury-centered ICRF vectors for MESSENGER (-236, MESSENGER_MERGED_2) converted with astronomy-engine IAU Mercury rotation to match the scene globe. Epoch is the Jokai overflight near periapsis (~11:09 UTC), not the later impact at 19:26 UTC. Replay shows a framed image along the reconstructed sightline (not a surface outline alone). Coverage notes use a 1 km box from the published image scale; NAC corners were not recovered from PDS in this pass."
+  }
+]

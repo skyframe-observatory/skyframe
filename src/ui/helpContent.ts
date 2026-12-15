@@ -14,7 +14,7 @@ export const about = [
   {
     title: 'Why there is a white frame',
     paragraphs: [
-      'The frame puts a telescope image in context. It shows where the telescope was pointed, how the image was oriented, and how much of the sky it covers. Zoom out to see where the field sits among the surrounding stars. In a lunar photo replay, the outline can show the original observation footprint on the surface. The published image may be a crop within it.',
+      'The frame puts an observation image in context. For telescope replays it shows where the instrument was pointed, how the image was oriented, and how much of the sky it covers. Zoom out to see where the field sits among the surrounding stars. For surface replays such as MESSENGER at Mercury, the framed image sits along the reconstructed spacecraft sightline. A lunar photo replay may instead outline the original observation footprint on the surface. The published image may be a crop within a larger footprint.',
     ],
   },
   {
@@ -37,7 +37,7 @@ export const guide = [
     title: 'Open a mission or photo',
     paragraphs: [
       'Open Missions from the upper-left menu. Choose an object to go to its view and see its facts and images. Inspect moves the camera closer. Click the object label in the upper right to open its mission without moving the camera. Use the square beside it to hide or restore the label.',
-      'Planet close-ups open in a larger image viewer with captions, credits, and official release links. Earth and Moon entries labeled “Replay spacecraft viewpoint” reconstruct the view from published spacecraft data. A Moon replay also outlines the source observation on the surface.',
+      'Planet close-ups open in a larger image viewer with captions, credits, and official release links. Earth, Moon, and Mercury entries labeled “Replay spacecraft viewpoint” reconstruct the view from published spacecraft data. Moon replays can outline the source footprint on the surface; Mercury MESSENGER replays show a framed image along the sightline.',
     ],
   },
   {
@@ -88,7 +88,7 @@ export const glossary: HelpEntry[] = [
   { term: 'DSCOVR / EPIC', description: 'Deep Space Climate Observatory and Earth Polychromatic Imaging Camera. EPIC takes the full-disk Earth images used in the DSCOVR replays.', source: { label: 'NASA DSCOVR mission', url: 'https://science.nasa.gov/mission/dscovr/' } },
   { term: 'LRO / LROC', description: 'Lunar Reconnaissance Orbiter and Lunar Reconnaissance Orbiter Camera. LROC images and observation metadata are used for the Moon replays.' },
   { term: 'WFI · Wide Field Instrument', description: 'Roman’s main camera. Codes such as F062, F146, F158, and F213 name filters that admit different wavelength bands. In a released composite, these measurements may be assigned visible colors.', source: { label: 'NASA Roman filter specifications', url: 'https://science.nasa.gov/mission/roman-space-telescope/wfi-technical/' } },
-  { term: 'Visit, exposure, mosaic, and footprint', description: 'A visit is a scheduled group of observations. An exposure is an individual image capture. A mosaic combines multiple images. A footprint is the outline of the observed area on the sky or a surface.' },
+  { term: 'Visit, exposure, mosaic, footprint, and frame', description: 'A visit is a scheduled group of observations. An exposure is an individual image capture. A mosaic combines multiple images. A footprint is the outline of the observed area on the sky or a surface. A frame is the textured published image placed in the 3D view along the reconstructed sightline or sky field, usually with a white border.' },
   { term: 'STScI / MAST', description: 'Space Telescope Science Institute and the Mikulski Archive for Space Telescopes. MAST is hosted by STScI and provides access to observations from missions including Roman, Hubble, and Webb.', source: { label: 'About MAST', url: 'https://archive.stsci.edu/about-mast' } },
   { term: 'JPL / Horizons', description: 'NASA’s Jet Propulsion Laboratory and its service for looking up or calculating solar-system positions over time. An ephemeris is a table of positions or other motion data over time.', source: { label: 'JPL Horizons', url: 'https://ssd.jpl.nasa.gov/horizons/' } },
   { term: 'HST / JWST / NIRCam', description: 'Hubble Space Telescope, James Webb Space Telescope, and Near-Infrared Camera, the Webb instrument behind some of the mission gallery images.' },

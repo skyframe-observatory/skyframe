@@ -1,18 +1,12 @@
 import { useEffect, useMemo } from 'react'
-import { BufferGeometry, LineBasicMaterial, LineLoop, MathUtils, Vector3 } from 'three'
+import { BufferGeometry, LineBasicMaterial, LineLoop, Vector3 } from 'three'
 import type { MoonPhoto } from '../BodyMission'
-import { EARTH_RADIUS_KM, skyDirection } from '../../scene/skyGeometry'
 import { moonRadius } from '../../scene/bodies/solarSystem'
 import type { SolarSystemState } from '../../scene/bodies/solarSystem'
+import { surfaceReplayGeometry } from '../surfaceReplay'
 
 export function lunarReplayGeometry(photo: MoonPhoto, moon: Pick<SolarSystemState, 'moon' | 'moonRotation'>) {
-  const at = ([lat, lon]: number[], radius: number) =>
-    skyDirection(lon, lat).multiplyScalar(radius).applyQuaternion(moon.moonRotation).add(moon.moon)
-  const observer = at(photo.observer, photo.observer[2] / EARTH_RADIUS_KM)
-  const aim = at(photo.target, moonRadius).sub(observer).normalize()
-  const corners = photo.footprints.map(points => points.map(point => at(point, moonRadius + 0.2 / EARTH_RADIUS_KM)))
-  const angle = Math.max(...corners.flat().map(point => point.clone().sub(observer).angleTo(aim)))
-  return { observer, aim, corners, fov: MathUtils.clamp(MathUtils.radToDeg(angle) * 2.6, 15, 75) }
+  return surfaceReplayGeometry(photo, moon.moon, moon.moonRotation, moonRadius)
 }
 
 export default function LunarFootprint({ corners, center }: { corners: Vector3[][]; center: Vector3 }) {

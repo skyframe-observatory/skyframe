@@ -1,0 +1,196 @@
+[
+  {
+    "id": "venus-maat",
+    "title": "Maat Mons",
+    "file": "planet-gallery/venus-maat.webp",
+    "mission": "Magellan",
+    "alt": "A large volcano rises in the distance behind darker, ridged volcanic plains.",
+    "caption": "A Magellan radar perspective shows Maat Mons on the horizon. The published viewpoint sits 560 km north of the volcano, looking south.",
+    "credit": "NASA / JPL",
+    "source": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-maat-mons-2/",
+    "date": "1991-01-01T00:00:00Z",
+    "start": "1991-01-01T00:00:00Z",
+    "end": "1991-01-01T00:00:00Z",
+    "target": [0.9, 194.5],
+    "observer": [6.2, 194.5, 6091.8],
+    "altitude": 40,
+    "footprints": [
+      [
+        [2.4, 192.8],
+        [2.4, 196.2],
+        [-0.4, 196.2],
+        [-0.4, 192.8]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "PIA00254",
+        "url": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-maat-mons-2/"
+      },
+      {
+        "id": "USGS Maat Mons",
+        "url": "https://planetarynames.wr.usgs.gov/Feature/3550"
+      }
+    ],
+    "notes": "Georeferenced Magellan radar perspective (PIA00254). Target ~0.9°N, 194.5°E; observer on the published northward ground track (~6.2°N, 194.5°E). Photojournal places the render camera 1.7 km above the terrain; that grazing chord dips below Venus’s sphere, so the replay uses 40 km altitude on the same look direction so the framed image sits on a clear sightline. Coverage box follows the imaged plains-to-summit field. Vertical exaggeration in the product is 22.5×."
+  },
+  {
+    "id": "pia00107",
+    "title": "Sapas Mons",
+    "file": "planet-gallery/pia00107.webp",
+    "mission": "Magellan",
+    "alt": "This radar-derived perspective shows a broad volcano and its surrounding lava flows.",
+    "caption": "A Magellan radar perspective centers Sapas Mons, with Maat Mons on the far horizon. The published viewpoint is 527 km northwest of Sapas Mons.",
+    "credit": "NASA / JPL",
+    "source": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-sapas-mons/",
+    "date": "1992-04-22T00:00:00Z",
+    "start": "1992-04-22T00:00:00Z",
+    "end": "1992-04-22T00:00:00Z",
+    "target": [8.0, 188.0],
+    "observer": [11.53, 184.47, 6086.8],
+    "altitude": 35,
+    "footprints": [
+      [
+        [9.6, 186.0],
+        [9.6, 190.0],
+        [6.8, 190.0],
+        [6.8, 186.0]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "PIA00107",
+        "url": "https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-sapas-mons/"
+      }
+    ],
+    "notes": "Georeferenced Magellan radar perspective (PIA00107). Target ≈8°N, 188°E; observer on the published NW ground track (~11.53°N, 184.47°E). Photojournal elevation is 4 km above terrain; the replay uses 35 km on that look so the sightline clears Venus’s sphere. Looking southeast toward Sapas Mons. Vertical exaggeration is 10×."
+  },
+  {
+    "id": "venus-venera-9",
+    "title": "Venera 9 first surface photo",
+    "file": "planet-gallery/venus-venera-9.webp",
+    "mission": "Venera 9",
+    "alt": "Black-and-white panorama of angular rocks beside the Venus lander.",
+    "caption": "Captured on October 22, 1975, this is the first photograph returned from the surface of another planet.",
+    "credit": "Soviet Venera program / NASA NSSDC archive",
+    "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v09_lander.html",
+    "date": "1975-10-22T05:13:00Z",
+    "start": "1975-10-22T05:13:00Z",
+    "end": "1975-10-22T05:13:00Z",
+    "target": [31.01, 291.64],
+    "observer": [31.08, 291.64, 6066.8],
+    "altitude": 15,
+    "footprints": [
+      [
+        [31.05, 291.58],
+        [31.05, 291.70],
+        [30.97, 291.70],
+        [30.97, 291.58]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "NSSDC Venera 9",
+        "url": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v09_lander.html"
+      },
+      {
+        "id": "Landing site (Abdrakhimov / Akim)",
+        "url": "https://www.lpi.usra.edu/meetings/lpsc2001/pdf/1601.pdf"
+      }
+    ],
+    "notes": "Framed landing-site view for the Magellan-frame site 31.01°N, 291.64°E (Abdrakhimov / Akim; ~150 km probable error). The panorama was taken from the surface; no published camera azimuth exists, so the replay uses a 15 km northward overlook of the site with a ~10 km coverage box. Frame aspect follows the archival scan (~4:1)."
+  },
+  {
+    "id": "venus-venera-10",
+    "title": "Venera 10 surface panorama",
+    "file": "planet-gallery/venus-venera-10.webp",
+    "mission": "Venera 10",
+    "alt": "Black-and-white scan showing slabs and fine material near the lander.",
+    "caption": "An archival scan of the panorama Venera 10 sent from its landing site on October 25, 1975.",
+    "credit": "Soviet Venera program / NASA NSSDC archive",
+    "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v10_lander_raw.html",
+    "date": "1975-10-25T05:17:00Z",
+    "start": "1975-10-25T05:17:00Z",
+    "end": "1975-10-25T05:17:00Z",
+    "target": [15.42, 291.51],
+    "observer": [15.49, 291.51, 6066.8],
+    "altitude": 15,
+    "footprints": [
+      [
+        [15.46, 291.45],
+        [15.46, 291.57],
+        [15.38, 291.57],
+        [15.38, 291.45]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "NSSDC Venera 10",
+        "url": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v10_lander_raw.html"
+      }
+    ],
+    "notes": "Framed landing-site view for Magellan-frame site 15.42°N, 291.51°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival scan."
+  },
+  {
+    "id": "venus-venera-13",
+    "title": "Venera 13 surface panorama",
+    "file": "planet-gallery/venus-venera-13.webp",
+    "mission": "Venera 13",
+    "alt": "A wide color panorama of rocky Venusian ground in front of the lander.",
+    "caption": "Venera 13 returned this color view from the surface of Venus on March 1, 1982.",
+    "credit": "USSR Venera 13 / NASA NSSDC archive",
+    "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_vg261_262.html",
+    "date": "1982-03-01T03:57:00Z",
+    "start": "1982-03-01T03:57:00Z",
+    "end": "1982-03-01T03:57:00Z",
+    "target": [-7.55, 303.69],
+    "observer": [-7.48, 303.69, 6066.8],
+    "altitude": 15,
+    "footprints": [
+      [
+        [-7.51, 303.63],
+        [-7.51, 303.75],
+        [-7.59, 303.75],
+        [-7.59, 303.63]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "NSSDC Venera 13",
+        "url": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_vg261_262.html"
+      }
+    ],
+    "notes": "Framed landing-site view for Magellan-frame site 7.55°S, 303.69°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival scan (~4.6:1)."
+  },
+  {
+    "id": "venus-venera-14",
+    "title": "Venera 14 surface panoramas",
+    "file": "planet-gallery/venus-venera-14.webp",
+    "mission": "Venera 14",
+    "alt": "Two monochrome views of flat, fractured rocks and pieces of the lander.",
+    "caption": "Venera 14 sent these two views from the surface on March 5, 1982.",
+    "credit": "Soviet Venera program / NASA NSSDC archive",
+    "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v14_yg06848.html",
+    "date": "1982-03-05T07:00:00Z",
+    "start": "1982-03-05T07:00:00Z",
+    "end": "1982-03-05T07:00:00Z",
+    "target": [-13.05, 310.19],
+    "observer": [-12.98, 310.19, 6066.8],
+    "altitude": 15,
+    "footprints": [
+      [
+        [-13.01, 310.13],
+        [-13.01, 310.25],
+        [-13.09, 310.25],
+        [-13.09, 310.13]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "NSSDC Venera 14",
+        "url": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v14_yg06848.html"
+      }
+    ],
+    "notes": "Framed landing-site view for Magellan-frame site 13.05°S, 310.19°E. Surface panorama; replay uses a 15 km northward overlook with a ~10 km coverage box. Frame aspect follows the archival product (~2:1)."
+  }
+]

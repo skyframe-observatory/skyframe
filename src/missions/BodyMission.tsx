@@ -263,6 +263,10 @@ export default function BodyMission({
   onMarsFocus,
   onHuygensSite,
   onInnerPlanetSite,
+  onMercuryFlight,
+  onMercuryPhoto,
+  onVenusFlight,
+  onVenusPhoto,
   onMarsFlight,
   onGiantPlanetFlight,
   ringPlanet,
@@ -296,6 +300,10 @@ export default function BodyMission({
   onMarsFocus: (overlay: MarsOverlay) => void;
   onHuygensSite: () => void;
   onInnerPlanetSite: (body: InnerPlanetId, site: InnerPlanetSite) => void;
+  onMercuryFlight: (flight: import("./mercury/mercuryTracks").MercuryFlight) => void;
+  onMercuryPhoto: (photo: import("./mercury/mercuryPhotos").MercuryPhoto) => void;
+  onVenusFlight: (flight: import("./venus/venusTracks").VenusFlight) => void;
+  onVenusPhoto: (photo: import("./venus/venusPhotos").VenusPhoto) => void;
   onMarsFlight: (flight: MarsFlight) => void;
   onGiantPlanetFlight: (flight: GiantPlanetFlight) => void;
   ringPlanet: RingPlanet | null;
@@ -638,7 +646,9 @@ export default function BodyMission({
           </>
         )}
         {(body === "mercury" || body === "venus") && (
-          <InnerPlanetMissionCatalog body={body} initialSelection={initialPhotoId} onViewSite={onInnerPlanetSite} />
+          <InnerPlanetMissionCatalog body={body} initialSelection={initialPhotoId} onViewSite={onInnerPlanetSite}
+            onMercuryFlight={onMercuryFlight} onMercuryPhoto={onMercuryPhoto}
+            onVenusFlight={onVenusFlight} onVenusPhoto={onVenusPhoto} />
         )}
         {body === "pluto" && (
           <>
