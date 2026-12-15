@@ -6,15 +6,51 @@ import type { SolarSystemState } from './solarSystem'
 import catalog from './saturn-moons.json'
 
 export const saturnMoonProfiles = {
-  titan: { color: '#e5ad65', summary: 'A nitrogen-rich atmosphere hides lakes and seas of liquid methane and ethane. Huygens landed here in 2005, and NASA plans to explore the surface with Dragonfly.' },
-  enceladus: { color: '#b8e6f6', summary: 'Jets of water vapor and ice escape through fractures near the south pole. Cassini sampled the plumes, which come from a global ocean below the ice.' },
-  mimas: { color: '#cbbec0', summary: 'The impact crater Herschel spans nearly a third of this icy moon. Analysis of Cassini observations points to a young subsurface ocean.' },
-  tethys: { color: '#d6d1c5', summary: 'The giant Odysseus crater and the long Ithaca Chasma canyon stand out on this mostly icy moon.' },
-  dione: { color: '#c0c7df', summary: 'Cassini resolved the bright, wispy markings on Dione into steep ice cliffs.' },
-  rhea: { color: '#e0d3b9', summary: 'Saturn’s second-largest moon has an old, heavily cratered surface and a very thin oxygen and carbon dioxide atmosphere.' },
-  iapetus: { color: '#a99785', summary: 'Iapetus has a bright side, a dark leading side, and a tall ridge that follows much of its equator.' },
-  hyperion: { color: '#ceaa91', summary: 'This low-density moon has deep, sponge-like craters and tumbles chaotically as it orbits Saturn.' },
-  phoebe: { color: '#9dacc7', summary: 'This dark, cratered moon follows a distant retrograde orbit. Cassini flew past it before entering Saturn orbit.' },
+  titan: {
+    color: '#e5ad65',
+    summary: 'A nitrogen-rich atmosphere hides lakes and seas of liquid methane and ethane. Huygens landed here in 2005, and NASA plans to explore the surface with Dragonfly.',
+    visits: 'Pioneer 11 and Voyager 1 made distant passes. Cassini mapped lakes and dunes for 13 years, and Huygens landed on January 14, 2005. Dragonfly is planned to explore the surface in the 2030s.',
+  },
+  enceladus: {
+    color: '#b8e6f6',
+    summary: 'Jets of water vapor and ice escape through fractures near the south pole. Cassini sampled the plumes, which come from a global ocean below the ice.',
+    visits: 'Voyager 2 imaged Enceladus in 1981. Cassini discovered the south-polar plumes, flew through them on October 28, 2015, and made its final close pass in December 2015.',
+  },
+  mimas: {
+    color: '#cbbec0',
+    summary: 'The impact crater Herschel spans nearly a third of this icy moon. Analysis of Cassini observations points to a young subsurface ocean.',
+    visits: 'Voyager 1 and 2 resolved Herschel crater. Cassini’s February 2010 flyby mapped the surface in detail.',
+  },
+  tethys: {
+    color: '#d6d1c5',
+    summary: 'The giant Odysseus crater and the long Ithaca Chasma canyon stand out on this mostly icy moon.',
+    visits: 'Voyager and Cassini surveyed Odysseus and Ithaca Chasma. Cassini’s September 2005 flyby is archived in this viewer.',
+  },
+  dione: {
+    color: '#c0c7df',
+    summary: 'Cassini resolved the bright, wispy markings on Dione into steep ice cliffs.',
+    visits: 'Voyager 1 and 2 returned the first close views. Cassini’s final targeted pass was August 17, 2015.',
+  },
+  rhea: {
+    color: '#e0d3b9',
+    summary: 'Saturn’s second-largest moon has an old, heavily cratered surface and a very thin oxygen and carbon dioxide atmosphere.',
+    visits: 'Voyager imaged Rhea in 1980–1981. Cassini’s November 2005 encounter mapped its cratered ice.',
+  },
+  iapetus: {
+    color: '#a99785',
+    summary: 'Iapetus has a bright side, a dark leading side, and a tall ridge that follows much of its equator.',
+    visits: 'Voyager revealed the two-tone surface. Cassini’s September 2007 flyby examined the equatorial ridge up close.',
+  },
+  hyperion: {
+    color: '#ceaa91',
+    summary: 'This low-density moon has deep, sponge-like craters and tumbles chaotically as it orbits Saturn.',
+    visits: 'Voyager 2 imaged Hyperion in 1981. Cassini’s final close pass was in May 2015.',
+  },
+  phoebe: {
+    color: '#9dacc7',
+    summary: 'This dark, cratered moon follows a distant retrograde orbit. Cassini flew past it before entering Saturn orbit.',
+    visits: 'Voyager 2 obtained a distant view in 1981. Cassini flew by Phoebe in June 2004 before Saturn orbit insertion.',
+  },
 } as const
 
 export type SaturnMoonId = keyof typeof saturnMoonProfiles

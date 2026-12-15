@@ -272,6 +272,8 @@ export default function BodyMission({
   onMarsPhoto,
   onJupiterPhoto,
   onGalileoProbeEntry,
+  onSaturnPhoto,
+  onCassiniFinaleEntry,
   onGiantPlanetFlight,
   ringPlanet,
   onToggleRings,
@@ -312,6 +314,8 @@ export default function BodyMission({
   onMarsPhoto: (photo: import("./mars/marsPhotos").MarsPhoto) => void;
   onJupiterPhoto: (photo: import("./jupiter/jupiterPhotos").JupiterPhoto) => void;
   onGalileoProbeEntry: () => void;
+  onSaturnPhoto: (photo: import("./saturn/saturnPhotos").SaturnPhoto) => void;
+  onCassiniFinaleEntry: () => void;
   onGiantPlanetFlight: (flight: GiantPlanetFlight) => void;
   ringPlanet: RingPlanet | null;
   onToggleRings: (planet: RingPlanet) => void;
@@ -434,6 +438,7 @@ export default function BodyMission({
         <p className="eyebrow">{host} moon</p>
         <h1 ref={heading} tabIndex={-1} style={{ color: profile.color }}>{moon.name}</h1>
         <p>{profile.summary}</p>
+        {"visits" in profile && <p>{profile.visits}</p>}
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
         {ringToggle}
         {neptune ? <NeptuneAllMoons pressed={showAllNeptuneMoons} onToggle={onToggleAllNeptuneMoons} />
@@ -476,7 +481,8 @@ export default function BodyMission({
         </> : uranus ? <>
           <UranusImage photo={uranusMoonPhotos[body][0]} />
           <UranusMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
-        </> : <SaturnMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onHuygensSite={onHuygensSite} />}
+        </> : <SaturnMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight}
+          onHuygensSite={onHuygensSite} onPhoto={onSaturnPhoto} onEntry={onCassiniFinaleEntry} />}
       </>
     );
   }
@@ -686,7 +692,8 @@ export default function BodyMission({
           <>
             <SaturnMoonCatalog onSelect={onSelectBody} showAllMoons={showAllSaturnMoons} onToggleAllMoons={onToggleAllSaturnMoons}
               hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <SaturnMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onHuygensSite={onHuygensSite} />
+            <SaturnMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight}
+              onHuygensSite={onHuygensSite} onPhoto={onSaturnPhoto} onEntry={onCassiniFinaleEntry} />
           </>
         )}
         {body === "jupiter" && (

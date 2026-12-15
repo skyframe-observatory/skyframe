@@ -5,6 +5,8 @@ import type { EarthPhoto, MoonPhoto } from './BodyMission'
 import photos from './solar-photos.json'
 import { jupiterPhotos } from './jupiter/jupiterPhotos'
 import type { JupiterPhoto } from './jupiter/jupiterPhotos'
+import { saturnPhotos } from './saturn/saturnPhotos'
+import type { SaturnPhoto } from './saturn/saturnPhotos'
 import { mercuryPhotoById } from './mercury/mercuryPhotos'
 import type { MercuryPhoto } from './mercury/mercuryPhotos'
 import { venusPhotoById } from './venus/venusPhotos'
@@ -17,6 +19,7 @@ type ReplayLink =
   | { kind: 'earth' | 'iss'; photo: EarthPhoto }
   | { kind: 'moon'; photo: MoonPhoto }
   | { kind: 'jupiter'; photo: JupiterPhoto }
+  | { kind: 'saturn'; photo: SaturnPhoto }
   | { kind: 'mercury'; photo: MercuryPhoto }
   | { kind: 'venus'; photo: VenusPhoto }
   | { kind: 'mars'; photo: MarsPhoto }
@@ -44,6 +47,8 @@ export function resolveReplayLink(hash: string): { replay: ReplayLink | null; me
   if (moonPhoto) return { replay: { kind: 'moon', photo: moonPhoto } }
   const jupiterPhoto = jupiterPhotos.find(photo => photo.id === id)
   if (jupiterPhoto) return { replay: { kind: 'jupiter', photo: jupiterPhoto } }
+  const saturnPhoto = saturnPhotos.find(photo => photo.id === id)
+  if (saturnPhoto) return { replay: { kind: 'saturn', photo: saturnPhoto } }
   if (Object.hasOwn(mercuryPhotoById, id)) return { replay: { kind: 'mercury', photo: mercuryPhotoById[id] } }
   if (Object.hasOwn(venusPhotoById, id)) return { replay: { kind: 'venus', photo: venusPhotoById[id] } }
   if (Object.hasOwn(marsPhotoById, id)) return { replay: { kind: 'mars', photo: marsPhotoById[id] } }

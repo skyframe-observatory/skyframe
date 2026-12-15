@@ -123,13 +123,13 @@ export function saturnEncounterImages(id: GiantPlanetTrackId): SaturnEncounterIm
 }
 
 export const encounterNotes: Partial<Record<GiantPlanetTrackId, string>> = {
-  'saturn-pioneer-11': 'Pioneer 11 crossed Saturn’s ring plane and revealed the narrow F ring beyond the A ring.',
+  'saturn-pioneer-11': 'Pioneer 11 crossed Saturn’s ring plane and revealed the narrow F ring beyond the A ring. The archived closest sample falls on September 1, 1979, inside the documented encounter window.',
   'titan-pioneer-11': 'Titan appeared as a hazy orange disk in Pioneer’s images. Voyager later studied the atmosphere in more detail.',
-  'saturn-voyager-1': 'Voyager 1 resolved fine structure in the rings and observed dark spokes over the B ring.',
-  'saturn-voyager-2': 'The encounter sent Voyager 2 onward to Uranus, where it made the first spacecraft flyby in 1986.',
+  'saturn-voyager-1': 'Voyager 1 resolved fine structure in the rings and observed dark spokes over the B ring. The archived closest sample is November 12, 1980, within the published Saturn encounter.',
+  'saturn-voyager-2': 'The encounter sent Voyager 2 onward to Uranus, where it made the first spacecraft flyby in 1986. The archived closest sample is August 26, 1981, inside the documented encounter window.',
   'titan-voyager-1': 'The close pass probed Titan’s nitrogen-rich atmosphere. Haze hid its surface from Voyager’s cameras.',
   'saturn-cassini-insertion': 'Cassini fired its main engine to slow down enough for Saturn to capture it into orbit.',
-  'saturn-cassini-finale': 'The final orbit ended on September 15, 2017, when Cassini entered Saturn’s atmosphere.',
+  'saturn-cassini-finale': 'The final orbit ended on September 15, 2017, when Cassini entered Saturn’s atmosphere near 9.4° N, 53° W.',
   'saturn-cassini-first-dive': 'This was the first of 22 passes between Saturn and its innermost ring.',
   'phoebe-voyager-2': 'Voyager 2 obtained a distant view of Saturn’s outer moon as it departed the system.',
   'enceladus-cassini-e21': 'Cassini flew through the south-polar plume and sampled gas and ice with its mass spectrometer and dust analyzer.',

@@ -51,7 +51,7 @@ import { isUranusMoonId, uranusFrameDistance, uranusMoonRadius, uranusMoonRotati
 import type { UranusMoonId } from './bodies/uranusSystem'
 import SaturnObjects from './bodies/SaturnObjects'
 import type { SaturnMoonMarkers } from './bodies/SaturnObjects'
-import { huygensSiteOffset, isSaturnMoonId, saturnFrameDistance, saturnMoonRadius } from './bodies/saturnSystem'
+import { huygensSiteOffset, isSaturnMoonId, saturnFrameDistance, saturnMoonRadius, saturnMoonRotation } from './bodies/saturnSystem'
 import type { SaturnMoonId } from './bodies/saturnSystem'
 import JupiterObjects, { jupiterMoonRotation } from './bodies/JupiterObjects'
 import type { JupiterMoonMarkers } from './bodies/JupiterObjects'
@@ -84,6 +84,8 @@ import type { MarsPhoto } from '../missions/mars/marsPhotos'
 import { surfaceReplayGeometry } from '../missions/surfaceReplay'
 import { galileoProbeEntry } from '../missions/jupiter/jupiterPhotos'
 import type { JupiterPhoto } from '../missions/jupiter/jupiterPhotos'
+import { cassiniFinaleEntry } from '../missions/saturn/saturnPhotos'
+import type { SaturnPhoto } from '../missions/saturn/saturnPhotos'
 import { LandingSiteProjection } from '../missions/LandingSites'
 import SurfacePhotoFrame from '../missions/SurfacePhotoFrame'
 import LunarHistoryOverlay from '../missions/lunar/LunarHistoryOverlay'
@@ -98,7 +100,7 @@ import { au, moonRadius, sunRadius } from './bodies/solarSystem'
 import type { SolarSystemState } from './bodies/solarSystem'
 
 export type ViewAction = 'left' | 'right' | 'up' | 'down' | 'zoom-in' | 'zoom-out' | 'reset' | 'lunar-history' | 'wide' | 'moon' | 'solar' | 'inspect-roman' | `inspect-${AdditionalTelescope}` | 'inspect-roadster' | 'roadster-orbit' | 'roadster-earth-launch' | 'inspect-voyager-1' | 'inspect-voyager-2' | 'voyager-1-path' | 'voyager-2-path' | 'inspect-moon' | 'inspect-sun' | 'system' | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`
-export type CameraCommand = { action: ViewAction; frameRings?: boolean; closest?: boolean; marsSite?: MarsSite; huygensSite?: boolean; showTraverse?: boolean; marsTrack?: MarsTrackId; mercuryTrack?: MercuryTrackId; venusTrack?: VenusTrackId; giantPlanetTrack?: GiantPlanetTrackId; voyagerPhoto?: string; innerPlanetSite?: { body: InnerPlanetId | 'jupiter'; coordinates: InnerPlanetSite['coordinates'] } }
+export type CameraCommand = { action: ViewAction; frameRings?: boolean; closest?: boolean; marsSite?: MarsSite; huygensSite?: boolean; showTraverse?: boolean; marsTrack?: MarsTrackId; mercuryTrack?: MercuryTrackId; venusTrack?: VenusTrackId; giantPlanetTrack?: GiantPlanetTrackId; voyagerPhoto?: string; innerPlanetSite?: { body: InnerPlanetId | 'jupiter' | 'saturn'; coordinates: InnerPlanetSite['coordinates'] } }
 
 type Props = {
   observation: Observation | null
@@ -116,7 +118,9 @@ type Props = {
   venusPhoto: VenusPhoto | null
   marsPhoto: MarsPhoto | null
   jupiterPhoto: JupiterPhoto | null
+  saturnPhoto: SaturnPhoto | null
   galileoEntryAnchors: RefObject<(HTMLButtonElement | null)[]>
+  cassiniEntryAnchors: RefObject<(HTMLButtonElement | null)[]>
   selectedVisit: Visit | null
   currentRoman: number[] | null
   trackRoman: boolean
@@ -831,7 +835,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, galileoEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
@@ -878,10 +882,21 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       ? surfaceReplayGeometry(jupiterPhoto, bodies.jupiterMoons.europa, jupiterMoonRotation('europa', bodies), jupiterMoonRadius('europa'))
       : surfaceReplayGeometry(jupiterPhoto, bodies.planets.jupiter.position, bodies.planets.jupiter.rotation, planetRadius('jupiter'))
   }, [jupiterPhoto, bodies])
+  const saturnFrame = useMemo(() => {
+    if (!saturnPhoto) return null
+    const body = saturnPhoto.body
+    if (body === 'enceladus' || body === 'titan') {
+      return surfaceReplayGeometry(saturnPhoto, bodies.saturnMoons[body], saturnMoonRotation(body, bodies), saturnMoonRadius(body))
+    }
+    return surfaceReplayGeometry(saturnPhoto, bodies.planets.saturn.position, bodies.planets.saturn.rotation, planetRadius('saturn'))
+  }, [saturnPhoto, bodies])
   const galileoEntryOffset = useMemo(() => [
     innerPlanetSiteOffset('jupiter', galileoProbeEntry.coordinates, bodies),
   ], [bodies])
-  const surface = lunar ?? mercury ?? venus ?? mars ?? jupiterFrame
+  const cassiniEntryOffset = useMemo(() => [
+    innerPlanetSiteOffset('saturn', cassiniFinaleEntry.coordinates, bodies),
+  ], [bodies])
+  const surface = lunar ?? mercury ?? venus ?? mars ?? jupiterFrame ?? saturnFrame
   const archiveObserver = observation?.reference ? origin : null
   // Surface photos: Earth ISS pattern — fly to a pulled-back camera, look at the frame, then show it.
   const orbitRadius = surface
@@ -926,10 +941,12 @@ export default function SpaceView({ observation, observationPosition, otherTeles
         landingAnchors={huygensSiteAnchors} reportSceneLoading={reportSceneLoading} />
       {jupiterActive && !cameraOrigin && <LandingSiteProjection anchors={galileoEntryAnchors}
         center={bodies.planets.jupiter.position} radius={planetRadius('jupiter')} sites={galileoEntryOffset} />}
+      {saturnActive && !cameraOrigin && <LandingSiteProjection anchors={cassiniEntryAnchors}
+        center={bodies.planets.saturn.position} radius={planetRadius('saturn')} sites={cassiniEntryOffset} />}
       <JupiterObjects system={bodies} markers={cameraOrigin ? null : jupiterMoonMarkers} showAllMoons={showAllJupiterMoons}
         hideMoonOrbits={hideMoonOrbits} date={date} jupiterActive={jupiterActive} reportSceneLoading={reportSceneLoading} />
       <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive}
-        forceDetailedPlanet={marsPhoto ? 'mars' : venusPhoto ? 'venus' : mercuryPhoto ? 'mercury' : null}
+        forceDetailedPlanet={marsPhoto ? 'mars' : venusPhoto ? 'venus' : mercuryPhoto ? 'mercury' : saturnPhoto?.body === 'saturn' ? 'saturn' : null}
         ringPlanet={ringPlanet} reportSceneLoading={reportSceneLoading} />
       {!lunarHistory && !cameraOrigin && (
         <>
@@ -1007,6 +1024,10 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       {jupiterFrame && jupiterPhoto && !slewing && <Suspense fallback={null}>
         <SurfacePhotoFrame file={jupiterPhoto.file} observer={jupiterFrame.craft} target={jupiterFrame.target}
           framePosition={jupiterFrame.framePosition} frameWidth={jupiterFrame.frameWidth} onFrame={onFrame} />
+      </Suspense>}
+      {saturnFrame && saturnPhoto && !slewing && <Suspense fallback={null}>
+        <SurfacePhotoFrame file={saturnPhoto.file} observer={saturnFrame.craft} target={saturnFrame.target}
+          framePosition={saturnFrame.framePosition} frameWidth={saturnFrame.frameWidth} onFrame={onFrame} />
       </Suspense>}
       {captureLocation && <IssCaptureLocation {...captureLocation} />}
       {issCapture && epic && issTarget && !slewing && !captureLocation && <Suspense fallback={null}>

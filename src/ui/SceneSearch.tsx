@@ -25,6 +25,8 @@ import { saturnMoonIds } from '../scene/bodies/saturnSystem'
 import { jupiterMissions } from '../missions/jupiter/jupiterMissions'
 import { jupiterPhotos } from '../missions/jupiter/jupiterPhotos'
 import type { JupiterPhoto } from '../missions/jupiter/jupiterPhotos'
+import { saturnPhotos } from '../missions/saturn/saturnPhotos'
+import type { SaturnPhoto } from '../missions/saturn/saturnPhotos'
 import { mercuryPhotos } from '../missions/mercury/mercuryPhotos'
 import type { MercuryPhoto } from '../missions/mercury/mercuryPhotos'
 import { venusPhotos } from '../missions/venus/venusPhotos'
@@ -51,6 +53,7 @@ export type SearchTarget =
   | { kind: 'telescope-image'; photo: TelescopeImage }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'jupiter-photo'; photo: JupiterPhoto }
+  | { kind: 'saturn-photo'; photo: SaturnPhoto }
   | { kind: 'mercury-photo'; photo: MercuryPhoto }
   | { kind: 'venus-photo'; photo: VenusPhoto }
   | { kind: 'mars-frame'; photo: MarsPhoto }
@@ -119,6 +122,11 @@ const results: Result[] = [
     id: photo.id, title: photo.title, context: photo.mission + ' · Photo replay',
     keywords: bodyName(photo.body) + ' ' + photo.instrument,
     target: { kind: 'jupiter-photo' as const, photo },
+  })),
+  ...saturnPhotos.map(photo => ({
+    id: photo.id, title: photo.title, context: photo.mission + ' · Photo replay',
+    keywords: bodyName(photo.body) + ' ' + photo.instrument,
+    target: { kind: 'saturn-photo' as const, photo },
   })),
   ...mercuryPhotos.map(photo => ({
     id: 'mercury-frame-' + photo.id, title: photo.title, context: 'Mercury · Photo replay',

@@ -12,6 +12,8 @@ import type { SaturnEncounterImage } from './saturnEncounterImages'
 import { saturnMissionGroups, saturnMissions } from './saturnMissions'
 import type { saturnImages, SaturnMission } from './saturnMissions'
 import { giantPlanetFlightLabel, numberDuplicateLabels } from '../replayLabels'
+import { cassiniFinaleEntry, saturnPhotos } from './saturnPhotos'
+import type { SaturnPhoto } from './saturnPhotos'
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hourCycle: 'h23',
@@ -43,11 +45,13 @@ function HuygensSite({ onFocus }: { onFocus: () => void }) {
   )
 }
 
-export default function SaturnMissionCatalog({ moon, initialSelection, onFlight, onHuygensSite }: {
+export default function SaturnMissionCatalog({ moon, initialSelection, onFlight, onHuygensSite, onPhoto, onEntry }: {
   moon?: SaturnMoonId
   initialSelection?: string
   onFlight: (flight: GiantPlanetFlight) => void
   onHuygensSite: () => void
+  onPhoto: (photo: SaturnPhoto) => void
+  onEntry: () => void
 }) {
   const missions = moon ? saturnMissions.filter(mission => mission.moons.includes(moon)) : saturnMissions
   const selection = useRef<HTMLElement>(null)
@@ -60,11 +64,13 @@ export default function SaturnMissionCatalog({ moon, initialSelection, onFlight,
         if (!entries.length) return null
         return (
           <details key={group} className="mission-group" data-tone={missionGroupTone(group)}
-            open={entries.some(mission => mission.id === initialSelection) || undefined}>
+            open={entries.some(mission => mission.id === initialSelection || saturnPhotos.some(photo =>
+              photo.mission === mission.name && photo.id === initialSelection && (!moon || photo.body === moon))) || undefined}>
             <summary>{label}</summary>
             <div className="mission-group-list">
               {entries.map(mission => <MissionEntry key={mission.id} mission={mission} moon={moon}
-                selection={mission.id === initialSelection ? selection : undefined} onFlight={onFlight} onHuygensSite={onHuygensSite} />)}
+                selection={mission.id === initialSelection ? selection : undefined} onFlight={onFlight}
+                onHuygensSite={onHuygensSite} onPhoto={onPhoto} onEntry={onEntry} />)}
             </div>
           </details>
         )
@@ -73,21 +79,41 @@ export default function SaturnMissionCatalog({ moon, initialSelection, onFlight,
   )
 }
 
-function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite }: {
+function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPhoto, onEntry }: {
   mission: SaturnMission
   moon?: SaturnMoonId
   selection?: RefObject<HTMLElement | null>
   onFlight: (flight: GiantPlanetFlight) => void
   onHuygensSite: () => void
+  onPhoto: (photo: SaturnPhoto) => void
+  onEntry: () => void
 }) {
   const encounters = mission.encounters.filter(encounter => !moon || encounterCenter(encounter.id) === moon)
+  const photos = saturnPhotos.filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
   const image = closeups.saturn.find(photo => photo.id === mission.galleryImage)
   return (
-    <details className="mission-entry" open={selection ? true : undefined}>
+    <details className="mission-entry" open={selection || photos.length > 0 ? true : undefined}>
       <summary ref={selection}><strong>{mission.name}</strong> <small>{mission.period}</small></summary>
       <div className="mission-entry-body">
         <p>{mission.agency} · {mission.description}</p>
         {mission.id === 'huygens' && <HuygensSite onFocus={onHuygensSite} />}
+        {mission.id === 'cassini' && !moon && (
+          <p>
+            <button type="button" className="quiet" onClick={onEntry}>Show atmospheric entry point</button>
+            {' '}<a href={cassiniFinaleEntry.source}>NASA entry record</a>
+          </p>
+        )}
+        {photos.map(photo => <div className="mars-flight-entry" key={photo.id}>
+          <figure>
+            <MissionImage src={import.meta.env.BASE_URL + photo.file} alt={photo.alt} title={photo.title} caption={<>
+              <p>{photo.caption}</p>
+              <span>{photo.credit} </span><a href={photo.source}>Official image source</a>
+            </>} />
+            <figcaption>{photo.credit} / <a href={photo.source}>Image source</a></figcaption>
+          </figure>
+          <button type="button" className="quiet" onClick={() => onPhoto(photo)}>Replay {photo.title}</button>
+          <p className="muted">{dateFormat.format(new Date(photo.date))} UTC · {photo.instrument}</p>
+        </div>)}
         {(() => {
           const replayButtons = numberDuplicateLabels(encounters.map(item => giantPlanetFlightLabel(item.kind)))
           return encounters.map((encounter, index) => {
