@@ -8,10 +8,7 @@ export default function EarthObservationPhotoDetails({ photo }: { photo: EarthOb
       <figcaption>{photo.credit}</figcaption>
     </figure>
     <p>{photo.caption}</p>
-    <p className="muted">
-      The white frame shows the published image along the reconstructed Earth-observation sightline.
-      Regional scenes use a framed image by default; surface footprint outlines are reserved for observations large enough to read as an area on the globe (for example LROC strips on the Moon).
-    </p>
+    <p className="muted">{photo.notes}</p>
     <details>
       <summary>Capture details</summary>
       <dl>
@@ -24,6 +21,5 @@ export default function EarthObservationPhotoDetails({ photo }: { photo: EarthOb
       </dl>
     </details>
     <p className="sources"><a href={photo.source}>Image source</a></p>
-    {photo.notes && <p className="muted">{photo.notes}</p>}
   </>
 }

@@ -21,6 +21,7 @@ const toneByGroup: Record<string, MissionGroupTone> = {
   'Earth observation': 'observation',
   Weather: 'observation',
   Historic: 'flown',
+  'Gravity assists': 'flown',
 }
 
 export function missionGroupTone(group: string): MissionGroupTone {

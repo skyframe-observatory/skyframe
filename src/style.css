@@ -1432,6 +1432,15 @@ dd {
 .moon-orbit-controls .all-moons-toggle {
   margin: 0;
 }
+.moon-group-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.55rem;
+}
+.moon-group-filters .all-moons-toggle {
+  margin: 0;
+}
 .view-options {
   flex-direction: row;
   flex-wrap: wrap;

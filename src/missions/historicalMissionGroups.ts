@@ -56,6 +56,10 @@ export const historicalMissionGroups: Partial<Record<BodyId, { title: string; en
       milestone: '1981–2011 · Orbiter Earth looking',
       description: 'Shuttle flights carried Earth-looking payloads, radar mappers, and crew photography across more than 130 missions.',
       source: 'https://www.nasa.gov/space-shuttle/' },
+    { id: 'earth-gravity-assists', name: 'Planetary gravity assists', agency: 'NASA / ESA / JAXA',
+      milestone: '1990–present · Cruise flybys of Earth',
+      description: 'Galileo, Cassini, NEAR, Rosetta, Juno, BepiColombo, and Europa Clipper used Earth flybys to shape interplanetary trajectories.',
+      source: 'https://science.nasa.gov/solar-system/missions/' },
   ] },
   moon: { title: 'Lunar exploration milestones', entries: [
     { id: 'lro-milestone', name: 'Lunar Reconnaissance Orbiter', agency: 'NASA',

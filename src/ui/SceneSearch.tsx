@@ -35,7 +35,7 @@ import { plutoPhotos } from '../missions/pluto/plutoPhotos'
 import type { PlutoPhoto } from '../missions/pluto/plutoPhotos'
 import { mercuryPhotos } from '../missions/mercury/mercuryPhotos'
 import type { MercuryPhoto } from '../missions/mercury/mercuryPhotos'
-import { earthObservationPhotos } from '../missions/earth/earthPhotos'
+import { earthObservationPhotoById, earthObservationPhotos } from '../missions/earth/earthPhotos'
 import type { EarthObservationPhoto } from '../missions/earth/earthPhotos'
 import { venusPhotos } from '../missions/venus/venusPhotos'
 import type { VenusPhoto } from '../missions/venus/venusPhotos'
@@ -212,10 +212,12 @@ const results: Result[] = [
     id: photo.id, title: photo.title, context: 'Moon / ' + photo.mission, keywords: photo.caption,
     target: { kind: 'closeup' as const, body: 'moon' as const, photoId: photo.id },
   })),
-  ...galleryBodies.flatMap(body => closeups[body].map(photo => ({
-    id: photo.id, title: photo.title, context: bodyName(body) + ' / ' + photo.mission, keywords: photo.caption + ' ' + photo.alt,
-    target: { kind: 'closeup' as const, body, photoId: photo.id },
-  }))),
+  ...galleryBodies.flatMap(body => closeups[body]
+    .filter(photo => body !== 'earth' || !Object.hasOwn(earthObservationPhotoById, photo.id))
+    .map(photo => ({
+      id: photo.id, title: photo.title, context: bodyName(body) + ' / ' + photo.mission, keywords: photo.caption + ' ' + photo.alt,
+      target: { kind: 'closeup' as const, body, photoId: photo.id },
+    }))),
 ]
 
 function normalize(value: string) {

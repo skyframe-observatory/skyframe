@@ -128,6 +128,7 @@ const missions = {
       "The Moon spins at nearly the same rate it orbits Earth, so the same side generally faces us.",
     facts: [
       ["Mean radius", 1737.4],
+      ["Mean density", "About 3.34 g/cm³"],
       ["Orbit around Earth", "About 27.3 days"],
       ["Surface", "Rocky, with impact craters"],
     ],

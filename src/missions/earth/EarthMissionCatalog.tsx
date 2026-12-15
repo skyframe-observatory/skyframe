@@ -32,6 +32,7 @@ export default function EarthMissionCatalog({ initialSelection, onPhoto }: {
           {entries.map(mission => {
             const selected = mission.id === initialSelection
               || mission.framedPhotos?.some(photo => photo.id === initialSelection)
+              || mission.galleryIds?.includes(initialSelection ?? '')
             return <details key={mission.id} className="mission-entry" open={selected || undefined}>
               <summary ref={selected ? anchor : undefined}>
                 <strong>{mission.name}</strong> <small>{mission.period}</small>
@@ -41,16 +42,16 @@ export default function EarthMissionCatalog({ initialSelection, onPhoto }: {
                 {mission.orbit && <p className="muted">{mission.orbit}</p>}
                 {mission.framedPhotos?.map(photo => (
                   <div className="mars-flight-entry" key={photo.id}>
-                    <figure>
-                      <MissionImage src={import.meta.env.BASE_URL + photo.file} alt={photo.alt} title={photo.title} caption={photo.credit} />
-                      <figcaption>{photo.caption}</figcaption>
-                    </figure>
                     <p>
                       <button type="button" className="quiet" onClick={() => onPhoto(photo)}>
                         Replay spacecraft viewpoint
                       </button>
                     </p>
-                    <p className="muted">{dates.format(new Date(photo.date))} UTC · {photo.instrument} · Image frame</p>
+                    <figure>
+                      <MissionImage src={import.meta.env.BASE_URL + photo.file} alt={photo.alt} title={photo.title} caption={photo.credit} />
+                      <figcaption>{photo.caption} <a href={photo.source}>Image source</a></figcaption>
+                    </figure>
+                    <p className="muted">{dates.format(new Date(photo.date))} UTC · {photo.instrument}</p>
                   </div>
                 ))}
                 {mission.galleryIds?.map(id => {

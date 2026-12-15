@@ -2,6 +2,7 @@ import { useState } from 'react'
 import MissionImage from './MissionImage'
 import closeups from './planet-closeups.json'
 import type { PlanetId } from '../scene/bodies/planets'
+import { earthObservationPhotoById } from './earth/earthPhotos'
 
 export type Closeup = {
   id: string
@@ -38,7 +39,10 @@ export default function PlanetCloseups({ body, initialPhotoId }: { body: PlanetI
   )
 
   const [visible, setVisible] = useState(6)
-  const photos: Closeup[] = closeups[body]
+  // Framed Earth-observation replays live under Earth missions; keep close-ups for lightbox-only gallery images.
+  const photos: Closeup[] = body === 'earth'
+    ? closeups.earth.filter(photo => !Object.hasOwn(earthObservationPhotoById, photo.id))
+    : closeups[body]
 
   return <>
     <h2 className="mission-subheading">{body === "earth" ? "Earth close-ups and crew photos" : "Planet close-ups"}</h2>

@@ -2051,7 +2051,9 @@ function App() {
           {scale && <OverviewScaleLabel scale={scale} anchor={overviewAnchor} />}
           {!replay && !lunarHistory && (
             <>
-              <LunarSiteButtons anchors={lunarSiteAnchors} onOpen={openLunarMission} />
+              {(preset === "moon" || preset === "inspect-moon" || bodyMission === "moon") && (
+                <LunarSiteButtons anchors={lunarSiteAnchors} onOpen={openLunarMission} />
+              )}
               <LandingSiteButton anchors={galileoEntryAnchors} index={0} mission="Galileo probe" site="Atmospheric entry" onOpen={() => {
                 showMissions();
                 openBodyMission("jupiter");

@@ -4,6 +4,9 @@ import { jupiterMoonGravity } from '../../scene/bodies/jupiterSystem'
 import { otherSaturnMoons, saturnMoonIds, saturnMoonProfiles, saturnMoonRecord } from '../../scene/bodies/saturnSystem'
 import type { SaturnMoonId } from '../../scene/bodies/saturnSystem'
 import { saturnDiscoverySource, saturnElementsSource, saturnPhysicalSource } from './saturnMissions'
+import { MoonGroupFilterControls, moonMatchesGroupFilter } from '../moonGroupFilter'
+import type { MoonGroupFilter } from '../moonGroupFilter'
+import { systemAuditCheckpoints } from '../systemAudit'
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
 const gravity = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 })
@@ -23,29 +26,35 @@ export default function SaturnMoonCatalog({ onSelect, showAllMoons, onToggleAllM
   onToggleHideMoonOrbits: () => void
 }) {
   const [query, setQuery] = useState('')
+  const [groupFilter, setGroupFilter] = useState<MoonGroupFilter>('all')
   const filter = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '')
   const matches = (name: string) => filter(name).includes(filter(query))
   const untracked = 'S/2009 S 1'
+  const showMajor = groupFilter === 'all' || groupFilter === 'major'
+  const showOther = groupFilter !== 'major'
+  const saturnCheckpoint = systemAuditCheckpoints.find(item => item.system === 'Saturn')
   return (
     <>
       <h2 className="mission-subheading">Moons</h2>
       <MoonOrbitControls showAllMoons={showAllMoons} onToggleAllMoons={onToggleAllMoons}
         hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
+      <MoonGroupFilterControls value={groupFilter} onChange={setGroupFilter} />
       <p className="muted">Draws {otherSaturnMoons.length + saturnMoonIds.length} moon paths. Hover the smaller moons for names and zoom out to see the distant orbits. The view stays on as you move between Saturn and its moons.</p>
-      {saturnMoonIds.map(id => {
+      {showMajor && saturnMoonIds.map(id => {
         const moon = saturnMoonRecord(id)
         return <button key={id} type="button" className="mission" style={{ color: saturnMoonProfiles[id].color }} onClick={() => onSelect(id)}>
           <span className="mission-dot" aria-hidden="true" />
           <span><strong>{moon.name}</strong><small>{number.format(moon.orbitKm)} km mean distance · {gravity.format(jupiterMoonGravity(moon)!)} m/s²</small></span>
         </button>
       })}
-      <details className="mission-group">
+      {showOther && <details className="mission-group" open={groupFilter === 'inner' || groupFilter === 'irregular' || undefined}>
         <summary>Other recognized moons ({otherSaturnMoons.length + 1})</summary>
         <div className="mission-group-list">
           <label className="help-search">Moon name
             <input value={query} onChange={event => setQuery(event.currentTarget.value)} placeholder="Search names or designations" />
           </label>
           {(['inner', 'irregular'] as const).map(group => {
+            if (!moonMatchesGroupFilter(groupFilter, group, false)) return null
             const moons = otherSaturnMoons.filter(moon => moon.group === group && matches(moon.name))
             const showUntracked = group === 'inner' && matches(untracked)
             if (!moons.length && !showUntracked) return null
@@ -60,7 +69,8 @@ export default function SaturnMoonCatalog({ onSelect, showAllMoons, onToggleAllM
           })}
           {!matches(untracked) && !otherSaturnMoons.some(moon => matches(moon.name)) && <p className="muted">No moon matches that name.</p>}
         </div>
-      </details>
+      </details>}
+      {saturnCheckpoint && <p className="muted">Audit checkpoint · {saturnCheckpoint.moon}</p>}
       <p className="sources"><a href={saturnDiscoverySource}>JPL confirmed moons</a><a href={saturnElementsSource}>JPL mean orbital elements</a><a href={saturnPhysicalSource}>JPL physical parameters</a></p>
     </>
   )

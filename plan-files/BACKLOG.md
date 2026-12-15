@@ -21,10 +21,6 @@
 - [ ] Validate sky registration independently. Check the galactic center and another landmark in both spacecraft and replay views. Compare preview corners, crop, scale, rotation, and handedness against an archive sky viewer. Cover cropped, irregular, right-ascension-wrap, and near-pole fields. Verify that the overlay stays aligned while zooming and that the frame opens the correct image details. Check Roman’s Earth-and-Moon framing and keyboard access to an Earth-facing view.
 - [ ] Support a labeled sky-only replay when pointing is verified and historical spacecraft position is unavailable. Use an image and notes when pointing is missing. Verify capture intervals, reference timestamps, and shared-link behavior. Decide whether individual exposures should open at midpoint and whether an overlay opacity control would help. Fill available technical details such as integration time, filters, product IDs, colors, and the distinction between capture and publication.
 
-## Solar System galleries and missions
-
-- [ ] **Shared audit.** Compare existing moon and spacecraft inventories with agency catalogs. Fill gaps in moon stats, named and provisional satellites, international visitors, gravity assists, deployed vehicles, and documented failed missions. Add inner, major, and irregular moon filters where useful. Independently check one moon position and spacecraft checkpoint per system. Preserve stable IDs, source credits, UTC, frame and coverage metadata, and labels for approximate views.
-
 ## Optional ideas
 
 - [ ] Consider a toggleable Science Fiction section in Missions for clearly labeled fictional locations or phenomena, such as a cinematic wormhole (interstellar, i think it was out by Saturn as an example of this idea).
