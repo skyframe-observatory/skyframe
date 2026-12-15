@@ -544,17 +544,16 @@ function App() {
   useEffect(() => {
     if (!moonSystemActive) setHideMoonOrbits(false);
   }, [moonSystemActive]);
+  const l2TelescopeSelected =
+    selectedTelescope === "webb" || selectedTelescope === "roman" || selectedTelescope === "euclid";
+  const l2RegionActive =
+    showL2Region &&
+    stage === "telescope" &&
+    l2TelescopeSelected &&
+    (preset === "wide" || preset === `inspect-${selectedTelescope}`);
   useEffect(() => {
-    const onL2Telescope =
-      stage === "telescope" &&
-      (selectedTelescope === "webb" || selectedTelescope === "roman" || selectedTelescope === "euclid");
-    const focusedOnL2Craft =
-      preset === "wide" ||
-      preset === "inspect-webb" ||
-      preset === "inspect-roman" ||
-      preset === "inspect-euclid";
-    if (!onL2Telescope || !focusedOnL2Craft) setShowL2Region(false);
-  }, [stage, selectedTelescope, preset]);
+    if (showL2Region && !l2RegionActive) setShowL2Region(false);
+  }, [l2RegionActive, showL2Region]);
   const ringSystem = jupiterActive ? "jupiter" : uranusActive ? "uranus"
     : neptuneActive ? "neptune" : null;
   useEffect(() => { setRingPlanet(shown => shown === ringSystem ? shown : null); }, [ringSystem]);
@@ -678,6 +677,7 @@ function App() {
     setInspected(null);
     setCommand(next === "earth" ? { action: "reset" } : null);
     setVisitsPlaying(false);
+    if (next !== "telescope") setShowL2Region(false);
     setStage(next);
   };
   useEffect(() => {
@@ -737,12 +737,19 @@ function App() {
     setMarsPlaying(false);
     setGiantPlanetFlight(null);
     setGiantPlanetPlaying(false);
+    const stayingOnL2 =
+      (next === "wide" && selectedTelescope === "roman") ||
+      next === "inspect-webb" ||
+      next === "inspect-roman" ||
+      next === "inspect-euclid";
+    if (!stayingOnL2) setShowL2Region(false);
     setPreset(next);
     setInspected(closest ? next : null);
     setCommand({ action: next === "earth" ? "reset" : next, closest, frameRings: ringPlanet !== null && next === bodyPreset(ringPlanet) });
   };
 
   const jumpToBody = (body: BodyId) => {
+    setShowL2Region(false);
     choosePreset(bodyPreset(body), false);
     viewport.current?.focus();
   };
@@ -750,6 +757,7 @@ function App() {
   const openBodyMission = (body: BodyId | null) => {
     searchFlight.current?.abort();
     setSearchedPhoto(null);
+    setShowL2Region(false);
     if (lunarHistory && body !== "moon") {
       setLunarPlaying(false);
       setLunarHistory(null);
@@ -862,6 +870,9 @@ function App() {
     changeStage("telescope");
     const next = wide || (id === "roman" && !telescopePositions[id]) ? "wide"
       : telescopePositions[id] ? `inspect-${id}` as const : "earth";
+    const keepL2 = (id === "webb" || id === "roman" || id === "euclid") &&
+      (next === "wide" || next === `inspect-${id}`);
+    if (!keepL2) setShowL2Region(false);
     setPreset(next);
     setCommand({ action: next === "earth" ? "reset" : next });
   };
@@ -1328,7 +1339,7 @@ function App() {
               showTelescopeOrbits={showTelescopeOrbits}
               showIssOrbit={showIssOrbit}
               showPlanetOrbits={showPlanetOrbits}
-              showL2Region={showL2Region}
+              showL2Region={l2RegionActive}
               earthMoonActive={earthMoonActive}
               hideMoonOrbits={hideMoonOrbits}
               romanMarker={romanMarker}
@@ -1434,7 +1445,7 @@ function App() {
                   onMission={() => selectTelescopeMission("roman")}
                 />
               )}
-              {showL2Region && (
+              {l2RegionActive && (
                 <div ref={l2Marker} className="object-anchor l2-region-label" hidden>
                   <span>Sun–Earth L2</span>
                   <small>Shared halo band</small>
@@ -2263,7 +2274,7 @@ function App() {
                     <button
                       type="button"
                       className="quiet l2-region-toggle"
-                      aria-pressed={showL2Region}
+                      aria-pressed={l2RegionActive}
                       disabled={!viewAvailable}
                       onClick={() => {
                         setShowL2Region((visible) => {
@@ -2273,7 +2284,7 @@ function App() {
                         });
                       }}
                     >
-                      {showL2Region ? "Hide Sun–Earth L2" : "Show Sun–Earth L2"}
+                      {l2RegionActive ? "Hide Sun–Earth L2" : "Show Sun–Earth L2"}
                     </button>
                   )}
                 </div>
@@ -2293,7 +2304,7 @@ function App() {
                 )}
                 {hasTelescopeGallery(selectedTelescope) && <TelescopeGalleryFacts telescope={selectedTelescope} />}
                 {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
-                {(selectedTelescope === "webb" || selectedTelescope === "roman" || selectedTelescope === "euclid") && showL2Region && (
+                {l2RegionActive && (
                   <p className="muted">
                     The gold dashed axis tracks the live Sun–Earth line. Rings mark the shared L2 halo band (~1.15–1.75 million km from Earth) used by Webb, Roman, and Euclid.
                   </p>
