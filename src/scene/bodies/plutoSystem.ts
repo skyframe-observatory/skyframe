@@ -10,11 +10,31 @@ const plutoSystemGm = 975.5
 const charonMassFraction = 106.1 / plutoSystemGm
 
 export const plutoMoonProfiles = {
-  charon: { color: '#d1b4b2', summary: 'Pluto’s largest moon has a reddish polar cap, a long system of chasms, and broad plains. Pluto and Charon keep the same faces turned toward each other.' },
-  styx: { color: '#b6bccb', summary: 'The innermost of Pluto’s four small moons. Hubble discovered Styx in 2012, and New Horizons later resolved its elongated shape.' },
-  nix: { color: '#e7cbaa', summary: 'Hubble discovered Nix in 2005. New Horizons found a bright, irregular moon with a reddish patch around a large crater.' },
-  kerberos: { color: '#b2d5c0', summary: 'Hubble discovered Kerberos in 2011. Its New Horizons portrait revealed two lobes and a brighter surface than researchers had expected.' },
-  hydra: { color: '#b7c9ec', summary: 'The outermost known moon of Pluto. Hubble discovered Hydra in 2005, and New Horizons measured a bright, water-ice-rich surface.' },
+  charon: {
+    color: '#d1b4b2',
+    summary: 'Pluto’s largest moon has a reddish polar cap, a long system of chasms, and broad plains. Pluto and Charon keep the same faces turned toward each other.',
+    visits: 'New Horizons’ Charon closest sample is 12:02 UTC on July 14, 2015—about 14 minutes after Pluto closest approach. Hubble discovered the smaller moons; Webb later detected CO₂ and H₂O₂ on Charon.',
+  },
+  styx: {
+    color: '#b6bccb',
+    summary: 'The innermost of Pluto’s four small moons. Hubble discovered Styx in 2012, and New Horizons later resolved its elongated shape.',
+    visits: 'Hubble found Styx in 2012. New Horizons resolved its shape during the July 2015 flyby. Like Nix, Kerberos, and Hydra, it orbits the Pluto–Charon barycenter.',
+  },
+  nix: {
+    color: '#e7cbaa',
+    summary: 'Hubble discovered Nix in 2005. New Horizons found a bright, irregular moon with a reddish patch around a large crater.',
+    visits: 'Hubble discovered Nix in 2005. New Horizons returned the sharpest small-moon imagery, including a reddish crater association, in July 2015.',
+  },
+  kerberos: {
+    color: '#b2d5c0',
+    summary: 'Hubble discovered Kerberos in 2011. Its New Horizons portrait revealed two lobes and a brighter surface than researchers had expected.',
+    visits: 'Hubble discovered Kerberos in 2011. New Horizons imaged its double-lobed shape during the 2015 encounter.',
+  },
+  hydra: {
+    color: '#b7c9ec',
+    summary: 'The outermost known moon of Pluto. Hubble discovered Hydra in 2005, and New Horizons measured a bright, water-ice-rich surface.',
+    visits: 'Hubble discovered Hydra in 2005. New Horizons photographed its irregular outline and water-ice signature in July 2015.',
+  },
 } as const
 
 export type PlutoMoonId = keyof typeof plutoMoonProfiles

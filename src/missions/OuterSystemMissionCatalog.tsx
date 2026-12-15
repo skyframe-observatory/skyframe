@@ -12,6 +12,13 @@ export type OuterSystemMission = {
   id: string; group: keyof typeof outerSystemMissionGroups; name: string; period: string; agency: string
   description: string; source: string; moons: readonly string[]; galleryIds?: string[]; photos?: EncounterPhoto[]
 }
+export type OuterSystemFramedPhoto = EncounterPhoto & {
+  id: string
+  mission: string
+  body: string
+  date: string
+  instrument: string
+}
 
 export const outerSystemMissionGroups = {
   'Orbit and flyby': 'Orbit and flyby missions',
@@ -45,13 +52,15 @@ export function EncounterImage({ photo }: { photo: EncounterPhoto }) {
   </figure>
 }
 
-export default function OuterSystemMissionCatalog({ planet, missions, flyby, moon, initialSelection, onFlight }: {
+export default function OuterSystemMissionCatalog({ planet, missions, flyby, moon, initialSelection, onFlight, framedPhotos, onPhoto }: {
   planet: OuterSystem
   missions: OuterSystemMission[]
   flyby: EncounterGallery
   moon?: string
   initialSelection?: string
   onFlight: (flight: GiantPlanetFlight) => void
+  framedPhotos?: OuterSystemFramedPhoto[]
+  onPhoto?: (photo: OuterSystemFramedPhoto) => void
 }) {
   const anchor = useRef<HTMLElement>(null)
   useEffect(() => { anchor.current?.scrollIntoView({ block: 'nearest' }) }, [initialSelection])
@@ -61,15 +70,23 @@ export default function OuterSystemMissionCatalog({ planet, missions, flyby, moo
       const entries = missions.filter(mission => mission.group === group && (!moon || mission.moons.includes(moon)))
       if (!entries.length) return null
       return <details key={group} className="mission-group" data-tone={missionGroupTone(group)}
-        open={entries.some(mission => mission.id === initialSelection) || undefined}>
+        open={entries.some(mission => mission.id === initialSelection
+          || (framedPhotos ?? []).some(photo => photo.mission === mission.name && photo.id === initialSelection && (!moon || photo.body === moon)))
+          || undefined}>
         <summary>{title}</summary>
         <div className="mission-group-list">
           {entries.map(mission => {
             const selected = mission.id === initialSelection
-            return <details key={mission.id} className="mission-entry" open={selected || undefined}>
+            const frames = (framedPhotos ?? []).filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
+            return <details key={mission.id} className="mission-entry" open={selected || frames.length > 0 || undefined}>
               <summary ref={selected ? anchor : undefined}><strong>{mission.name}</strong> <small>{mission.period}</small></summary>
               <div className="mission-entry-body">
                 <p>{mission.agency} · {mission.description}</p>
+                {frames.map(photo => <div className="mars-flight-entry" key={photo.id}>
+                  <EncounterImage photo={photo} />
+                  {onPhoto && <p><button type="button" className="quiet" onClick={() => onPhoto(photo)}>Replay {photo.title}</button></p>}
+                  <p className="muted">{dates.format(new Date(photo.date))} UTC · {photo.instrument}</p>
+                </div>)}
                 {mission.id === flyby.missionId && <FlybyEncounters planet={planet} flyby={flyby} moon={moon} onFlight={onFlight} />}
                 {[...photosFromGallery(planet, mission.galleryIds ?? []), ...(mission.photos ?? [])].map(photo => <EncounterImage key={photo.file} photo={photo} />)}
                 <p className="sources">

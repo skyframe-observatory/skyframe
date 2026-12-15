@@ -2,6 +2,8 @@ import OuterSystemMissionCatalog from '../OuterSystemMissionCatalog'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { UranusMoonId } from '../../scene/bodies/uranusSystem'
 import { uranusEncounters, uranusMissions, uranusMoonPhotos, uranusVoyagerGallery } from './uranusMissions'
+import { uranusPhotos } from './uranusPhotos'
+import type { UranusPhoto } from './uranusPhotos'
 
 export { EncounterImage as UranusImage } from '../OuterSystemMissionCatalog'
 
@@ -11,8 +13,23 @@ const voyager = {
   planetPhotoIds: ['uranus-voyager-portrait', 'uranus-voyager-true-false', 'uranus-voyager-ring-plane', 'uranus-epsilon-color', 'pia00143'],
 }
 
-export default function UranusMissionCatalog(props: {
-  moon?: UranusMoonId; initialSelection?: string; onFlight: (flight: GiantPlanetFlight) => void
+export default function UranusMissionCatalog({ moon, initialSelection, onFlight, onPhoto }: {
+  moon?: UranusMoonId
+  initialSelection?: string
+  onFlight: (flight: GiantPlanetFlight) => void
+  onPhoto: (photo: UranusPhoto) => void
 }) {
-  return <OuterSystemMissionCatalog planet='uranus' missions={uranusMissions} flyby={voyager} {...props} />
+  return <OuterSystemMissionCatalog
+    planet="uranus"
+    missions={uranusMissions}
+    flyby={voyager}
+    moon={moon}
+    initialSelection={initialSelection}
+    onFlight={onFlight}
+    framedPhotos={uranusPhotos}
+    onPhoto={photo => {
+      const match = uranusPhotos.find(item => item.id === photo.id)
+      if (match) onPhoto(match)
+    }}
+  />
 }

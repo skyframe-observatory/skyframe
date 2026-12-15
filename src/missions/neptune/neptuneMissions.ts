@@ -35,8 +35,8 @@ export const neptuneVoyagerGallery = [
 ]
 
 export const neptuneEncounters: OuterSystemEncounter[] = [
-  { id: 'neptune-voyager-2', label: 'Neptune · August 25, 1989', note: 'Voyager flew above Neptune’s north pole, photographed storms and faint rings, and discovered six moons before heading toward Triton.' },
-  { id: 'neptune-voyager-2-triton', label: 'Triton close flyby', note: 'The final close encounter of Voyager’s planetary tour revealed a thin nitrogen atmosphere, varied icy terrain, and active geyser-like plumes.' },
+  { id: 'neptune-voyager-2', label: 'Neptune · August 25, 1989', note: 'Voyager flew above Neptune’s north pole, photographed storms and faint rings, and discovered six moons before heading toward Triton. The archived closest sample is 04:00 UTC at about 29,824 km from Neptune’s center. The Great Dark Spot sat near 20° S in August 1989 approach imagery.' },
+  { id: 'neptune-voyager-2-triton', label: 'Triton close flyby', note: 'The final close encounter of Voyager’s planetary tour revealed a thin nitrogen atmosphere, varied icy terrain, and active geyser-like plumes. Triton’s orbit is retrograde (inclination 157.3°). The archived closest sample is 09:10 UTC at about 39,735 km from Triton’s center.' },
   { id: 'neptune-voyager-2-larissa', label: 'Larissa encounter', note: 'Voyager recovered the moon previously inferred from an occultation and obtained images of its irregular shape.' },
   { id: 'neptune-voyager-2-proteus', label: 'Proteus encounter', note: 'Voyager discovered the largest inner moon and gathered images that reveal its dark, angular body and large impact basin.' },
   { id: 'neptune-voyager-2-nereid', label: 'Distant pass by Nereid', note: 'Voyager imaged Nereid from several million kilometers away during the Neptune encounter.' },

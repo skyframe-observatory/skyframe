@@ -35,6 +35,9 @@ export function viewLabel(view: CurrentView): string {
     case 'mars-photo':
     case 'jupiter-photo':
     case 'saturn-photo':
+    case 'uranus-photo':
+    case 'neptune-photo':
+    case 'pluto-photo':
     case 'mercury-photo':
     case 'venus-photo': return view.photo.mission + ' viewpoint'
     case 'roadster-launch': return 'Falcon Heavy launch'
@@ -66,6 +69,9 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
     case 'mars-photo':
     case 'jupiter-photo':
     case 'saturn-photo':
+    case 'uranus-photo':
+    case 'neptune-photo':
+    case 'pluto-photo':
     case 'mercury-photo':
     case 'venus-photo':
       return [{ label: 'Observation source', url: view.photo.source }]

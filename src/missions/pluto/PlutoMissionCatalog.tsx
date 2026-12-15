@@ -2,15 +2,31 @@
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { PlutoMoonId } from '../../scene/bodies/plutoSystem'
 import { plutoEncounters, plutoMissions, plutoMoonPhotos, plutoPhotoIds } from './plutoMissions'
+import { plutoPhotos } from './plutoPhotos'
+import type { PlutoPhoto } from './plutoPhotos'
 
 const flyby = {
   missionId: 'new-horizons', name: 'New Horizons', modelSource: 'https://science.nasa.gov/resource/new-horizons-3d-model/',
   encounters: plutoEncounters, moonPhotos: plutoMoonPhotos, planetPhotoIds: plutoPhotoIds, portraits: [],
 }
 
-export default function PlutoMissionCatalog(props: {
-  moon?: PlutoMoonId; initialSelection?: string; onFlight: (flight: GiantPlanetFlight) => void
+export default function PlutoMissionCatalog({ moon, initialSelection, onFlight, onPhoto }: {
+  moon?: PlutoMoonId
+  initialSelection?: string
+  onFlight: (flight: GiantPlanetFlight) => void
+  onPhoto: (photo: PlutoPhoto) => void
 }) {
-  return <OuterSystemMissionCatalog planet="pluto" missions={plutoMissions} flyby={flyby} {...props} />
+  return <OuterSystemMissionCatalog
+    planet="pluto"
+    missions={plutoMissions}
+    flyby={flyby}
+    moon={moon}
+    initialSelection={initialSelection}
+    onFlight={onFlight}
+    framedPhotos={plutoPhotos}
+    onPhoto={photo => {
+      const match = plutoPhotos.find(item => item.id === photo.id)
+      if (match) onPhoto(match)
+    }}
+  />
 }
-

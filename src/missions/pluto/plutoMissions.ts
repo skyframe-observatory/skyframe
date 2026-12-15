@@ -27,9 +27,9 @@ export const plutoMoonPhotos: Record<PlutoMoonId, EncounterPhoto[]> = {
 }
 
 export const plutoEncounters: OuterSystemEncounter[] = [
-  { id: 'pluto-new-horizons', label: 'Pluto · July 14, 2015', note: 'New Horizons swept past Pluto and photographed the icy mountains around Sputnik Planitia. As it departed, the spacecraft looked back at layers of blue atmospheric haze.' },
-  { id: 'pluto-new-horizons-charon', label: 'Charon flyby', note: 'The spacecraft mapped Charon’s reddish north polar cap, fractures, and broad icy plains. It then passed through Charon’s shadow to look for an atmosphere.' },
-  { id: 'pluto-new-horizons-styx', label: 'Styx observation pass', note: 'LORRI resolved the shape of the innermost small moon. The track shows the spacecraft’s closest sampled pass, which can differ from the time the camera was pointed at Styx.' },
+  { id: 'pluto-new-horizons', label: 'Pluto · July 14, 2015', note: 'New Horizons swept past Pluto and photographed the icy mountains around Sputnik Planitia. The archived closest sample is 11:48 UTC at about 13,682 km from Pluto’s center—distinct from Charon’s later 12:02 UTC pass.' },
+  { id: 'pluto-new-horizons-charon', label: 'Charon flyby', note: 'The spacecraft mapped Charon’s reddish north polar cap, fractures, and broad icy plains. The archived closest sample is 12:02 UTC at about 29,434 km from Charon’s center, about 14 minutes after Pluto closest approach.' },
+  { id: 'pluto-new-horizons-styx', label: 'Styx observation pass', note: 'LORRI resolved the shape of the innermost small moon. Styx, like Nix, Kerberos, and Hydra, orbits the Pluto–Charon barycenter in the scene’s PLU060 mean elements.' },
   { id: 'pluto-new-horizons-nix', label: 'Nix observation pass', note: 'New Horizons obtained the sharpest small-moon imagery at Nix, including a reddish region associated with a crater.' },
   { id: 'pluto-new-horizons-kerberos', label: 'Kerberos observation pass', note: 'Encounter images showed that Kerberos is bright and has a distinctive double-lobed shape.' },
   { id: 'pluto-new-horizons-hydra', label: 'Hydra observation pass', note: 'New Horizons photographed Hydra’s irregular outline and found evidence for water ice on its surface.' },
@@ -39,6 +39,16 @@ export const plutoMissions: OuterSystemMission[] = [
   { id: 'new-horizons', name: 'New Horizons', group: 'Orbit and flyby', period: '2015 Pluto encounter', agency: team,
     description: 'The only spacecraft to visit Pluto. Launched in 2006, New Horizons crossed the Pluto system on July 14, 2015 and observed all five moons. It later flew past the Kuiper Belt object Arrokoth.',
     source: nasa + 'mission/new-horizons/', moons: plutoMoonIds, galleryIds: ['pluto-family', 'pluto-and-charon', 'pluto-five', 'pluto-topography'] },
+  { id: 'arrokoth', name: 'New Horizons · Arrokoth', group: 'Orbit and flyby', period: '2019 Kuiper Belt flyby', agency: team,
+    description: 'On January 1, 2019, New Horizons flew past Arrokoth (2014 MU69), a bilobed Kuiper Belt contact binary about 1.6 billion km beyond Pluto. No Horizons trajectory track is archived in this viewer yet; the encounter is documented here with NASA imagery and mission records.',
+    source: nasa + 'mission/new-horizons/new-horizons-legacy/', moons: [],
+    photos: [{
+      file: 'pluto/arrokoth.jpg',
+      title: 'Arrokoth from New Horizons',
+      caption: 'LORRI and color data show Arrokoth’s two lobes joined at a narrow neck. Closest approach was about 05:33 UTC on January 1, 2019.',
+      credit: team,
+      source: 'https://photojournal.jpl.nasa.gov/catalog/PIA23178',
+    }] },
   { id: 'hubble', name: 'Hubble Space Telescope', group: 'Observatories', period: '1990s–2010s', agency: 'NASA / ESA',
     description: 'Hubble mapped broad changes across Pluto’s surface and discovered the four small moons. Nix and Hydra were found in 2005, Kerberos in 2011, and Styx in 2012.',
     source: 'https://esahubble.org/images/heic1212a/', moons: plutoMoonIds, galleryIds: ['pluto-hubble', 'pluto-hubble-moons'] },

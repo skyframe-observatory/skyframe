@@ -6,12 +6,36 @@ import type { SolarSystemState } from './solarSystem'
 import catalog from './uranus-moons.json'
 
 export const uranusMoonProfiles = {
-  puck: { color: '#b6aca4', summary: 'The largest of Uranus’s small inner moons. Voyager 2 discovered Puck in approach images in 1985 and photographed its cratered surface.' },
-  miranda: { color: '#d7cac3', summary: 'Miranda’s surface has enormous fault scarps, grooved regions, and sharp boundaries between different terrains. Voyager 2 made its closest of the five major moon encounters here.' },
-  ariel: { color: '#d3dfed', summary: 'Deep canyons cut through Ariel’s bright, icy surface. Smoother terrain in the valleys suggests some regions were resurfaced after older craters formed.' },
-  umbriel: { color: '#a5acbe', summary: 'Umbriel is the darkest of Uranus’s five major moons. A bright ring inside the crater Wunda stands out against its dark, heavily cratered terrain.' },
-  titania: { color: '#e0c4a9', summary: 'Uranus’s largest moon has an old, cratered surface crossed by long faults and valleys. Voyager 2 photographed part of its southern hemisphere in January 1986.' },
-  oberon: { color: '#b5a5a8', summary: 'The outermost of the five large moons has bright rays around some craters and dark deposits on crater floors. Voyager 2 saw a high mountain on its limb.' },
+  puck: {
+    color: '#b6aca4',
+    summary: 'The largest of Uranus’s small inner moons. Voyager 2 discovered Puck in approach images in 1985 and photographed its cratered surface.',
+    visits: 'Voyager 2 discovered Puck in 1985 approach images and obtained a closer cratered view during the January 24, 1986 flyby. Hubble later resolved several of Uranus’s small inner moons from Earth orbit.',
+  },
+  miranda: {
+    color: '#d7cac3',
+    summary: 'Miranda’s surface has enormous fault scarps, grooved regions, and sharp boundaries between different terrains. Voyager 2 made its closest of the five major moon encounters here.',
+    visits: 'Voyager 2 made its closest major-moon pass at Miranda on January 24, 1986, returning the high-resolution south-polar mosaic and fault views archived in this viewer.',
+  },
+  ariel: {
+    color: '#d3dfed',
+    summary: 'Deep canyons cut through Ariel’s bright, icy surface. Smoother terrain in the valleys suggests some regions were resurfaced after older craters formed.',
+    visits: 'Voyager 2 photographed Ariel’s southern canyons and cratered plains during the 1986 encounter. No later spacecraft has visited.',
+  },
+  umbriel: {
+    color: '#a5acbe',
+    summary: 'Umbriel is the darkest of Uranus’s five major moons. A bright ring inside the crater Wunda stands out against its dark, heavily cratered terrain.',
+    visits: 'Voyager 2 imaged Umbriel near closest approach in January 1986, highlighting Wunda’s bright floor deposit on the dark disk.',
+  },
+  titania: {
+    color: '#e0c4a9',
+    summary: 'Uranus’s largest moon has an old, cratered surface crossed by long faults and valleys. Voyager 2 photographed part of its southern hemisphere in January 1986.',
+    visits: 'Voyager 2 recorded Titania’s fractures and cratered terrain in 1986. It remains the only close spacecraft view of the largest Uranian moon.',
+  },
+  oberon: {
+    color: '#b5a5a8',
+    summary: 'The outermost of the five large moons has bright rays around some craters and dark deposits on crater floors. Voyager 2 saw a high mountain on its limb.',
+    visits: 'Voyager 2’s approach images of Oberon in January 1986 show bright crater rays and dark floor deposits on the outermost major moon.',
+  },
 } as const
 
 export type UranusMoonId = keyof typeof uranusMoonProfiles

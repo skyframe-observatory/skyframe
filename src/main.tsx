@@ -51,6 +51,12 @@ import type { JupiterPhoto } from "./missions/jupiter/jupiterPhotos";
 import SaturnPhotoDetails from "./missions/saturn/SaturnPhotoDetails";
 import { cassiniFinaleEntry } from "./missions/saturn/saturnPhotos";
 import type { SaturnPhoto } from "./missions/saturn/saturnPhotos";
+import UranusPhotoDetails from "./missions/uranus/UranusPhotoDetails";
+import type { UranusPhoto } from "./missions/uranus/uranusPhotos";
+import NeptunePhotoDetails from "./missions/neptune/NeptunePhotoDetails";
+import type { NeptunePhoto } from "./missions/neptune/neptunePhotos";
+import PlutoPhotoDetails from "./missions/pluto/PlutoPhotoDetails";
+import type { PlutoPhoto } from "./missions/pluto/plutoPhotos";
 import GiantPlanetFlightControls from "./missions/GiantPlanetFlightControls";
 import { encounterCenter, encounterCenterName, encounterPlanet, trackDuration as giantPlanetTrackDuration, trackFor as giantPlanetTrackFor, uranusEncounterPositions, neptuneEncounterPositions, plutoEncounterPositions } from "./missions/giantPlanetTracks";
 import type { GiantPlanetFlight, GiantPlanetReplay, GiantPlanetTrackId } from "./missions/giantPlanetTracks";
@@ -132,7 +138,13 @@ type Stage =
   | "jupiter-photo-flight"
   | "jupiter-photo"
   | "saturn-photo-flight"
-  | "saturn-photo";
+  | "saturn-photo"
+  | "uranus-photo-flight"
+  | "uranus-photo"
+  | "neptune-photo-flight"
+  | "neptune-photo"
+  | "pluto-photo-flight"
+  | "pluto-photo";
 const probeReplayDurationMs = 120_000;
 const junoOrbitReplayDurationMs = 240_000;
 
@@ -287,6 +299,9 @@ function App() {
   const [venusPhoto, setVenusPhoto] = useState<VenusPhoto | null>(null);
   const [jupiterPhoto, setJupiterPhoto] = useState<JupiterPhoto | null>(null);
   const [saturnPhoto, setSaturnPhoto] = useState<SaturnPhoto | null>(null);
+  const [uranusPhoto, setUranusPhoto] = useState<UranusPhoto | null>(null);
+  const [neptunePhoto, setNeptunePhoto] = useState<NeptunePhoto | null>(null);
+  const [plutoPhoto, setPlutoPhoto] = useState<PlutoPhoto | null>(null);
   const [marsReplayPhoto, setMarsReplayPhoto] = useState<MarsPhoto | null>(null);
   const [giantPlanetFlight, setGiantPlanetFlight] = useState<GiantPlanetReplay | null>(null);
   const [giantPlanetPlaying, setGiantPlanetPlaying] = useState(false);
@@ -535,9 +550,12 @@ function App() {
   const marsPhotoReplay = stage === "mars-photo-flight" || stage === "mars-photo";
   const jupiterReplay = stage === "jupiter-photo-flight" || stage === "jupiter-photo";
   const saturnReplay = stage === "saturn-photo-flight" || stage === "saturn-photo";
-  const surfaceReplay = earthReplay || lunarReplay || mercuryReplay || venusReplay || marsPhotoReplay || jupiterReplay || saturnReplay;
+  const uranusReplay = stage === "uranus-photo-flight" || stage === "uranus-photo";
+  const neptuneReplay = stage === "neptune-photo-flight" || stage === "neptune-photo";
+  const plutoReplay = stage === "pluto-photo-flight" || stage === "pluto-photo";
+  const surfaceReplay = earthReplay || lunarReplay || mercuryReplay || venusReplay || marsPhotoReplay || jupiterReplay || saturnReplay || uranusReplay || neptuneReplay || plutoReplay;
   const slewing =
-    stage === "slew" || stage === "epic-flight" || stage === "lunar-flight" || stage === "mercury-flight" || stage === "venus-flight" || stage === "mars-photo-flight" || stage === "jupiter-photo-flight" || stage === "saturn-photo-flight";
+    stage === "slew" || stage === "epic-flight" || stage === "lunar-flight" || stage === "mercury-flight" || stage === "venus-flight" || stage === "mars-photo-flight" || stage === "jupiter-photo-flight" || stage === "saturn-photo-flight" || stage === "uranus-photo-flight" || stage === "neptune-photo-flight" || stage === "pluto-photo-flight";
   const replay = surfaceReplay || stage === "slew" || stage === "replay";
   useEffect(() => {
     if (offeredTutorial.current) return;
@@ -552,6 +570,9 @@ function App() {
       : lunarReplay && moonPhoto ? replayHash(moonPhoto.file)
         : jupiterReplay && jupiterPhoto ? replayHash(jupiterPhoto.id)
         : saturnReplay && saturnPhoto ? replayHash(saturnPhoto.id)
+        : uranusReplay && uranusPhoto ? replayHash(uranusPhoto.id)
+        : neptuneReplay && neptunePhoto ? replayHash(neptunePhoto.id)
+        : plutoReplay && plutoPhoto ? replayHash(plutoPhoto.id)
         : mercuryReplay && mercuryPhoto ? replayHash(mercuryPhoto.id)
         : venusReplay && venusPhoto ? replayHash(venusPhoto.id)
         : marsPhotoReplay && marsReplayPhoto ? replayHash(marsReplayPhoto.id)
@@ -577,6 +598,9 @@ function App() {
   const replayStamp =
     jupiterReplay && jupiterPhoto ? jupiterPhoto.date :
     saturnReplay && saturnPhoto ? saturnPhoto.date :
+    uranusReplay && uranusPhoto ? uranusPhoto.date :
+    neptuneReplay && neptunePhoto ? neptunePhoto.date :
+    plutoReplay && plutoPhoto ? plutoPhoto.date :
     earthReplay && earthPhoto
       ? earthPhoto.date
       : lunarReplay && moonPhoto
@@ -615,8 +639,17 @@ function App() {
     if (saturnReplay && saturnPhoto?.moonOffsetKm && (saturnPhoto.body === "enceladus" || saturnPhoto.body === "titan")) {
       system.saturnMoons[saturnPhoto.body] = geocentricScenePosition(saturnPhoto.moonOffsetKm).add(system.planets.saturn.position);
     }
+    if (uranusReplay && uranusPhoto?.moonOffsetKm && uranusPhoto.body === "miranda") {
+      system.uranusMoons.miranda = geocentricScenePosition(uranusPhoto.moonOffsetKm).add(system.planets.uranus.position);
+    }
+    if (neptuneReplay && neptunePhoto?.moonOffsetKm && neptunePhoto.body === "triton") {
+      system.neptuneMoons.triton = geocentricScenePosition(neptunePhoto.moonOffsetKm).add(system.planets.neptune.position);
+    }
+    if (plutoReplay && plutoPhoto?.moonOffsetKm && plutoPhoto.body === "charon") {
+      system.plutoMoons.charon = geocentricScenePosition(plutoPhoto.moonOffsetKm).add(system.planets.pluto.position);
+    }
     return system;
-  }, [jupiterPhoto, jupiterReplay, saturnPhoto, saturnReplay, sceneDate]);
+  }, [jupiterPhoto, jupiterReplay, saturnPhoto, saturnReplay, uranusPhoto, uranusReplay, neptunePhoto, neptuneReplay, plutoPhoto, plutoReplay, sceneDate]);
   const roadsterPosition = useMemo(() => roadsterOffset(sceneDate.getTime())?.add(bodies.sun) ?? null, [sceneDate, bodies.sun]);
   const voyagerPositions = useMemo(() => {
     const epoch = sceneDate.getTime();
@@ -675,12 +708,12 @@ function App() {
   const saturnActive = saturnReplay || (!replay && !lunarHistory && (viewedId === "saturn" || saturnMoon !== null));
   useEffect(() => { if (!saturnActive) setShowAllSaturnMoons(false); }, [saturnActive]);
   const uranusMoon = isUranusMoonId(viewedId) ? viewedId : null;
-  const uranusActive = !replay && !lunarHistory && (viewedId === "uranus" || uranusMoon !== null);
+  const uranusActive = uranusReplay || (!replay && !lunarHistory && (viewedId === "uranus" || uranusMoon !== null));
   useEffect(() => { if (!uranusActive) setShowAllUranusMoons(false); }, [uranusActive]);
   const neptuneMoon = isNeptuneMoonId(viewedId) ? viewedId : null;
   const plutoMoon = isPlutoMoonId(viewedId) ? viewedId : null;
-  const neptuneActive = !replay && !lunarHistory && (viewedId === "neptune" || neptuneMoon !== null);
-  const plutoActive = !replay && !lunarHistory && (viewedId === "pluto" || plutoMoon !== null);
+  const neptuneActive = neptuneReplay || (!replay && !lunarHistory && (viewedId === "neptune" || neptuneMoon !== null));
+  const plutoActive = plutoReplay || (!replay && !lunarHistory && (viewedId === "pluto" || plutoMoon !== null));
   useEffect(() => { if (!neptuneActive) setShowAllNeptuneMoons(false); }, [neptuneActive]);
   const jupiterActive = jupiterReplay || (!replay && !lunarHistory && (viewedId === "jupiter" || isJupiterMoonId(viewedId)));
   useEffect(() => {
@@ -741,6 +774,12 @@ function App() {
       return { kind: "jupiter-photo", photo: jupiterPhoto } as const;
     if (saturnReplay && saturnPhoto)
       return { kind: "saturn-photo", photo: saturnPhoto } as const;
+    if (uranusReplay && uranusPhoto)
+      return { kind: "uranus-photo", photo: uranusPhoto } as const;
+    if (neptuneReplay && neptunePhoto)
+      return { kind: "neptune-photo", photo: neptunePhoto } as const;
+    if (plutoReplay && plutoPhoto)
+      return { kind: "pluto-photo", photo: plutoPhoto } as const;
     if (marsPhotoReplay && marsReplayPhoto)
       return { kind: "mars-photo", photo: marsReplayPhoto } as const;
     if (earthReplay && earthPhoto)
@@ -792,7 +831,7 @@ function App() {
     ...marsMoonIds.map(id => sceneLoading[id] && marsMoons[id].name + " model")].filter(Boolean);
   const loadingJupiterAssets = jupiterMoonIds.map(id => sceneLoading[id] && jupiterMoonRecord(id).name + " model").filter(Boolean);
   const surfaceInView = viewFocus.kind === "body" ? viewFocus.id
-    : viewFocus.kind === "jupiter-photo" || viewFocus.kind === "saturn-photo" ? viewFocus.photo.body
+    : viewFocus.kind === "jupiter-photo" || viewFocus.kind === "saturn-photo" || viewFocus.kind === "uranus-photo" || viewFocus.kind === "neptune-photo" || viewFocus.kind === "pluto-photo" ? viewFocus.photo.body
     : viewFocus.kind === "lunar-history" || viewFocus.kind === "moon-photo" ? "moon"
     : viewFocus.kind === "earth-photo" ? "earth" : null;
   const loadingMessage = !viewAvailable ? null
@@ -822,6 +861,12 @@ function App() {
                   ? "jupiter-photo"
                   : current === "saturn-photo-flight" || current === "saturn-photo"
                     ? "saturn-photo"
+                    : current === "uranus-photo-flight" || current === "uranus-photo"
+                      ? "uranus-photo"
+                      : current === "neptune-photo-flight" || current === "neptune-photo"
+                        ? "neptune-photo"
+                        : current === "pluto-photo-flight" || current === "pluto-photo"
+                          ? "pluto-photo"
                   : "replay",
     );
   }, []);
@@ -839,6 +884,9 @@ function App() {
     setVenusPlaying(false);
     if (next !== "jupiter-photo" && next !== "jupiter-photo-flight") setJupiterPhoto(null);
     if (next !== "saturn-photo" && next !== "saturn-photo-flight") setSaturnPhoto(null);
+    if (next !== "uranus-photo" && next !== "uranus-photo-flight") setUranusPhoto(null);
+    if (next !== "neptune-photo" && next !== "neptune-photo-flight") setNeptunePhoto(null);
+    if (next !== "pluto-photo" && next !== "pluto-photo-flight") setPlutoPhoto(null);
     if (next !== "mars-photo" && next !== "mars-photo-flight") setMarsReplayPhoto(null);
     setGiantPlanetFlight(null);
     setGiantPlanetPlaying(false);
@@ -1000,6 +1048,9 @@ function App() {
     const planet = giantPlanetFlight ? encounterPlanet(giantPlanetFlight.flight.id)
       : jupiterReplay ? "jupiter"
       : saturnReplay ? "saturn"
+      : uranusReplay ? "uranus"
+      : neptuneReplay ? "neptune"
+      : plutoReplay ? "pluto"
       : marsFlight || marsPhotoReplay ? "mars"
       : mercuryFlight || mercuryReplay ? "mercury"
       : venusFlight || venusReplay ? "venus"
@@ -1089,6 +1140,33 @@ function App() {
     setPreset(bodyPreset(photo.body));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     changeStage(immediate || reduced || !viewAvailable ? "saturn-photo" : "saturn-photo-flight");
+  };
+
+  const startUranusPhoto = (photo: UranusPhoto, immediate = false) => {
+    setUranusPhoto(photo);
+    setPreset(bodyPreset(photo.body));
+    if (photo.body === "uranus" && (photo.id.includes("ring") || photo.id.includes("webb") || photo.id.includes("hubble"))) {
+      setRingPlanet("uranus");
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    changeStage(immediate || reduced || !viewAvailable ? "uranus-photo" : "uranus-photo-flight");
+  };
+
+  const startNeptunePhoto = (photo: NeptunePhoto, immediate = false) => {
+    setNeptunePhoto(photo);
+    setPreset(bodyPreset(photo.body));
+    if (photo.body === "neptune" && (photo.id.includes("ring") || photo.id.includes("webb"))) {
+      setRingPlanet("neptune");
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    changeStage(immediate || reduced || !viewAvailable ? "neptune-photo" : "neptune-photo-flight");
+  };
+
+  const startPlutoPhoto = (photo: PlutoPhoto, immediate = false) => {
+    setPlutoPhoto(photo);
+    setPreset(bodyPreset(photo.body));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    changeStage(immediate || reduced || !viewAvailable ? "pluto-photo" : "pluto-photo-flight");
   };
 
   const focusGalileoProbeEntry = () => {
@@ -1309,6 +1387,9 @@ function App() {
       else if (linked.kind === "moon") startMoonPhoto(linked.photo, true);
       else if (linked.kind === "jupiter") startJupiterPhoto(linked.photo, true);
       else if (linked.kind === "saturn") startSaturnPhoto(linked.photo, true);
+      else if (linked.kind === "uranus") startUranusPhoto(linked.photo, true);
+      else if (linked.kind === "neptune") startNeptunePhoto(linked.photo, true);
+      else if (linked.kind === "pluto") startPlutoPhoto(linked.photo, true);
       else if (linked.kind === "mercury") startMercuryPhoto(linked.photo, true);
       else if (linked.kind === "venus") startVenusPhoto(linked.photo, true);
       else if (linked.kind === "mars") startMarsPhoto(linked.photo, true);
@@ -1352,6 +1433,9 @@ function App() {
       case "moon-photo": startMoonPhoto(target.photo); break;
       case "jupiter-photo": startJupiterPhoto(target.photo); break;
       case "saturn-photo": startSaturnPhoto(target.photo); break;
+      case "uranus-photo": startUranusPhoto(target.photo); break;
+      case "neptune-photo": startNeptunePhoto(target.photo); break;
+      case "pluto-photo": startPlutoPhoto(target.photo); break;
       case "mercury-photo": startMercuryPhoto(target.photo); break;
       case "venus-photo": startVenusPhoto(target.photo); break;
       case "mars-frame": startMarsPhoto(target.photo); break;
@@ -1836,6 +1920,9 @@ function App() {
               marsPhoto={marsPhotoReplay ? marsReplayPhoto : null}
               jupiterPhoto={jupiterReplay ? jupiterPhoto : null}
               saturnPhoto={saturnReplay ? saturnPhoto : null}
+              uranusPhoto={uranusReplay ? uranusPhoto : null}
+              neptunePhoto={neptuneReplay ? neptunePhoto : null}
+              plutoPhoto={plutoReplay ? plutoPhoto : null}
               selectedVisit={replay && !surfaceReplay ? activeVisit : null}
               currentRoman={currentPosition}
               trackRoman={trackRoman}
@@ -1907,7 +1994,7 @@ function App() {
               command={command}
               onArrive={arrive}
               onFrame={() => {
-                if (jupiterReplay || saturnReplay || mercuryReplay || venusReplay || marsPhotoReplay) showMissions();
+                if (jupiterReplay || saturnReplay || uranusReplay || neptuneReplay || plutoReplay || mercuryReplay || venusReplay || marsPhotoReplay) showMissions();
                 if (earthPhoto?.iss && earthReplay) {
                   setIssImageOpen(true);
                   return;
@@ -2641,6 +2728,33 @@ function App() {
                 <h1 ref={heading} tabIndex={-1}>{saturnPhoto.title}</h1>
                 <SaturnPhotoDetails photo={saturnPhoto} />
               </>
+            ) : uranusReplay && uranusPhoto ? (
+              <>
+                <button className="quiet back" onClick={() => { choosePreset(bodyPreset(uranusPhoto.body)); openBodyMission(uranusPhoto.body); }}>
+                  Back to {bodyName(uranusPhoto.body)} mission
+                </button>
+                <p className="eyebrow">{bodyName(uranusPhoto.body)} photo replay</p>
+                <h1 ref={heading} tabIndex={-1}>{uranusPhoto.title}</h1>
+                <UranusPhotoDetails photo={uranusPhoto} />
+              </>
+            ) : neptuneReplay && neptunePhoto ? (
+              <>
+                <button className="quiet back" onClick={() => { choosePreset(bodyPreset(neptunePhoto.body)); openBodyMission(neptunePhoto.body); }}>
+                  Back to {bodyName(neptunePhoto.body)} mission
+                </button>
+                <p className="eyebrow">{bodyName(neptunePhoto.body)} photo replay</p>
+                <h1 ref={heading} tabIndex={-1}>{neptunePhoto.title}</h1>
+                <NeptunePhotoDetails photo={neptunePhoto} />
+              </>
+            ) : plutoReplay && plutoPhoto ? (
+              <>
+                <button className="quiet back" onClick={() => { choosePreset(bodyPreset(plutoPhoto.body)); openBodyMission(plutoPhoto.body); }}>
+                  Back to {bodyName(plutoPhoto.body)} mission
+                </button>
+                <p className="eyebrow">{bodyName(plutoPhoto.body)} photo replay</p>
+                <h1 ref={heading} tabIndex={-1}>{plutoPhoto.title}</h1>
+                <PlutoPhotoDetails photo={plutoPhoto} />
+              </>
             ) : marsPhotoReplay && marsReplayPhoto ? (
               <>
                 <button
@@ -2737,6 +2851,9 @@ function App() {
                 onGalileoProbeEntry={focusGalileoProbeEntry}
                 onSaturnPhoto={startSaturnPhoto}
                 onCassiniFinaleEntry={focusCassiniFinaleEntry}
+                onUranusPhoto={startUranusPhoto}
+                onNeptunePhoto={startNeptunePhoto}
+                onPlutoPhoto={startPlutoPhoto}
                 onGiantPlanetFlight={startGiantPlanetFlight}
                 showAllSaturnMoons={showAllSaturnMoons}
                 onToggleAllSaturnMoons={() => setShowAllSaturnMoons(shown => !shown)}

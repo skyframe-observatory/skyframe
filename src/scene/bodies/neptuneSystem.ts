@@ -6,10 +6,26 @@ import type { SolarSystemState } from './solarSystem'
 import catalog from './neptune-moons.json'
 
 export const neptuneMoonProfiles = {
-  larissa: { color: '#b7a99c', summary: 'A small, irregular, cratered inner moon. It was detected in a stellar occultation in 1981 and recovered in Voyager 2 images in 1989.' },
-  proteus: { color: '#b0acaa', summary: 'Neptune’s second-largest moon is dark and irregular. Voyager 2 discovered it and photographed its prominent crater Pharos.' },
-  triton: { color: '#e5c7bb', summary: 'Neptune’s largest moon travels backward around the planet. Voyager 2 found a nitrogen-frosted surface, distinctive cantaloupe terrain, and active dark plumes.' },
-  nereid: { color: '#b0bdd2', summary: 'Gerard Kuiper discovered Nereid in 1949. Its elongated orbit takes it from roughly 1.4 million to 9.7 million kilometers from Neptune.' },
+  larissa: {
+    color: '#b7a99c',
+    summary: 'A small, irregular, cratered inner moon. It was detected in a stellar occultation in 1981 and recovered in Voyager 2 images in 1989.',
+    visits: 'Voyager 2 recovered Larissa during the August 25, 1989 encounter and imaged its irregular outline near Neptune’s rings.',
+  },
+  proteus: {
+    color: '#b0acaa',
+    summary: 'Neptune’s second-largest moon is dark and irregular. Voyager 2 discovered it and photographed its prominent crater Pharos.',
+    visits: 'Voyager 2 discovered Proteus in 1989 and returned the only close views of its dark, angular surface and the Pharos basin.',
+  },
+  triton: {
+    color: '#e5c7bb',
+    summary: 'Neptune’s largest moon travels backward around the planet. Voyager 2 found a nitrogen-frosted surface, distinctive cantaloupe terrain, and active dark plumes.',
+    visits: 'Voyager 2 made its closest Triton pass on August 25, 1989 (archived sample 09:10 UTC). Hubble and Webb continue remote monitoring from Earth orbit. Triton’s orbit is retrograde (inclination 157.3°).',
+  },
+  nereid: {
+    color: '#b0bdd2',
+    summary: 'Gerard Kuiper discovered Nereid in 1949. Its elongated orbit takes it from roughly 1.4 million to 9.7 million kilometers from Neptune.',
+    visits: 'Voyager 2 obtained only distant images of Nereid during the 1989 Neptune encounter. No later spacecraft has visited.',
+  },
 } as const
 
 export type NeptuneMoonId = keyof typeof neptuneMoonProfiles

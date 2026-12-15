@@ -7,6 +7,12 @@ import { jupiterPhotos } from './jupiter/jupiterPhotos'
 import type { JupiterPhoto } from './jupiter/jupiterPhotos'
 import { saturnPhotos } from './saturn/saturnPhotos'
 import type { SaturnPhoto } from './saturn/saturnPhotos'
+import { uranusPhotos } from './uranus/uranusPhotos'
+import type { UranusPhoto } from './uranus/uranusPhotos'
+import { neptunePhotos } from './neptune/neptunePhotos'
+import type { NeptunePhoto } from './neptune/neptunePhotos'
+import { plutoPhotos } from './pluto/plutoPhotos'
+import type { PlutoPhoto } from './pluto/plutoPhotos'
 import { mercuryPhotoById } from './mercury/mercuryPhotos'
 import type { MercuryPhoto } from './mercury/mercuryPhotos'
 import { venusPhotoById } from './venus/venusPhotos'
@@ -20,6 +26,9 @@ type ReplayLink =
   | { kind: 'moon'; photo: MoonPhoto }
   | { kind: 'jupiter'; photo: JupiterPhoto }
   | { kind: 'saturn'; photo: SaturnPhoto }
+  | { kind: 'uranus'; photo: UranusPhoto }
+  | { kind: 'neptune'; photo: NeptunePhoto }
+  | { kind: 'pluto'; photo: PlutoPhoto }
   | { kind: 'mercury'; photo: MercuryPhoto }
   | { kind: 'venus'; photo: VenusPhoto }
   | { kind: 'mars'; photo: MarsPhoto }
@@ -49,6 +58,12 @@ export function resolveReplayLink(hash: string): { replay: ReplayLink | null; me
   if (jupiterPhoto) return { replay: { kind: 'jupiter', photo: jupiterPhoto } }
   const saturnPhoto = saturnPhotos.find(photo => photo.id === id)
   if (saturnPhoto) return { replay: { kind: 'saturn', photo: saturnPhoto } }
+  const uranusPhoto = uranusPhotos.find(photo => photo.id === id)
+  if (uranusPhoto) return { replay: { kind: 'uranus', photo: uranusPhoto } }
+  const neptunePhoto = neptunePhotos.find(photo => photo.id === id)
+  if (neptunePhoto) return { replay: { kind: 'neptune', photo: neptunePhoto } }
+  const plutoPhoto = plutoPhotos.find(photo => photo.id === id)
+  if (plutoPhoto) return { replay: { kind: 'pluto', photo: plutoPhoto } }
   if (Object.hasOwn(mercuryPhotoById, id)) return { replay: { kind: 'mercury', photo: mercuryPhotoById[id] } }
   if (Object.hasOwn(venusPhotoById, id)) return { replay: { kind: 'venus', photo: venusPhotoById[id] } }
   if (Object.hasOwn(marsPhotoById, id)) return { replay: { kind: 'mars', photo: marsPhotoById[id] } }

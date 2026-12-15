@@ -2,6 +2,8 @@
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { NeptuneMoonId } from '../../scene/bodies/neptuneSystem'
 import { neptuneEncounters, neptuneMissions, neptuneMoonPhotos, neptuneVoyagerGallery } from './neptuneMissions'
+import { neptunePhotos } from './neptunePhotos'
+import type { NeptunePhoto } from './neptunePhotos'
 
 const voyager = {
   missionId: 'voyager-2', name: 'Voyager 2', modelSource: 'https://science.nasa.gov/resource/voyager-3d-model/',
@@ -14,8 +16,23 @@ const voyager = {
   ],
 }
 
-export default function NeptuneMissionCatalog(props: {
-  moon?: NeptuneMoonId; initialSelection?: string; onFlight: (flight: GiantPlanetFlight) => void
+export default function NeptuneMissionCatalog({ moon, initialSelection, onFlight, onPhoto }: {
+  moon?: NeptuneMoonId
+  initialSelection?: string
+  onFlight: (flight: GiantPlanetFlight) => void
+  onPhoto: (photo: NeptunePhoto) => void
 }) {
-  return <OuterSystemMissionCatalog planet="neptune" missions={neptuneMissions} flyby={voyager} {...props} />
+  return <OuterSystemMissionCatalog
+    planet="neptune"
+    missions={neptuneMissions}
+    flyby={voyager}
+    moon={moon}
+    initialSelection={initialSelection}
+    onFlight={onFlight}
+    framedPhotos={neptunePhotos}
+    onPhoto={photo => {
+      const match = neptunePhotos.find(item => item.id === photo.id)
+      if (match) onPhoto(match)
+    }}
+  />
 }

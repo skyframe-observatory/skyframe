@@ -274,6 +274,9 @@ export default function BodyMission({
   onGalileoProbeEntry,
   onSaturnPhoto,
   onCassiniFinaleEntry,
+  onUranusPhoto,
+  onNeptunePhoto,
+  onPlutoPhoto,
   onGiantPlanetFlight,
   ringPlanet,
   onToggleRings,
@@ -316,6 +319,9 @@ export default function BodyMission({
   onGalileoProbeEntry: () => void;
   onSaturnPhoto: (photo: import("./saturn/saturnPhotos").SaturnPhoto) => void;
   onCassiniFinaleEntry: () => void;
+  onUranusPhoto: (photo: import("./uranus/uranusPhotos").UranusPhoto) => void;
+  onNeptunePhoto: (photo: import("./neptune/neptunePhotos").NeptunePhoto) => void;
+  onPlutoPhoto: (photo: import("./pluto/plutoPhotos").PlutoPhoto) => void;
   onGiantPlanetFlight: (flight: GiantPlanetFlight) => void;
   ringPlanet: RingPlanet | null;
   onToggleRings: (planet: RingPlanet) => void;
@@ -410,7 +416,7 @@ export default function BodyMission({
           </p>
         </details>
         <EncounterImage photo={plutoMoonPhotos[body][0]} />
-        <PlutoMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+        <PlutoMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onPlutoPhoto} />
       </>
     );
   }
@@ -477,10 +483,10 @@ export default function BodyMission({
         {body === "enceladus" && <p className="muted">The pale jets in the close-up view illustrate water vapor and ice escaping from the south polar tiger stripes. Cassini flew through the plume and sampled material from the ocean below.</p>}
         {neptune ? <>
           <EncounterImage photo={neptuneMoonPhotos[body][0]} />
-          <NeptuneMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+          <NeptuneMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onNeptunePhoto} />
         </> : uranus ? <>
           <UranusImage photo={uranusMoonPhotos[body][0]} />
-          <UranusMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+          <UranusMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onUranusPhoto} />
         </> : <SaturnMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight}
           onHuygensSite={onHuygensSite} onPhoto={onSaturnPhoto} onEntry={onCassiniFinaleEntry} />}
       </>
@@ -671,21 +677,22 @@ export default function BodyMission({
         {body === "pluto" && (
           <>
             <PlutoMoonCatalog onSelect={onSelectBody} hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <PlutoMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+            <PlutoMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onPlutoPhoto} />
+            <p className="muted">Styx, Nix, Kerberos, and Hydra use Pluto–Charon barycenter offsets from JPL PLU060 mean elements. Charon orbits Pluto; the barycenter lies about 2,130 km toward Charon from Pluto’s center.</p>
           </>
         )}
         {body === "neptune" && (
           <>
             <NeptuneMoonCatalog onSelect={onSelectBody} showAllMoons={showAllNeptuneMoons} onToggleAllMoons={onToggleAllNeptuneMoons}
               hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <NeptuneMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+            <NeptuneMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onNeptunePhoto} />
           </>
         )}
         {body === "uranus" && (
           <>
             <UranusMoonCatalog onSelect={onSelectBody} showAllMoons={showAllUranusMoons} onToggleAllMoons={onToggleAllUranusMoons}
               hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <UranusMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
+            <UranusMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onUranusPhoto} />
           </>
         )}
         {body === "saturn" && (

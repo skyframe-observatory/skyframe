@@ -32,8 +32,8 @@ export const uranusVoyagerGallery = [
 ]
 
 export const uranusEncounters: OuterSystemEncounter[] = [
-  { id: 'uranus-voyager-2', label: 'Uranus · January 24, 1986', note: 'Voyager 2 measured the atmosphere and magnetic field, found new rings and moons, and used Uranus’s gravity to continue toward Neptune.' },
-  { id: 'uranus-voyager-2-miranda', label: 'Miranda close flyby', note: 'The closest encounter with a major Uranian moon resolved Miranda’s grooved regions and steep fault scarps.' },
+  { id: 'uranus-voyager-2', label: 'Uranus · January 24, 1986', note: 'Voyager 2 measured the atmosphere and magnetic field, found new rings and moons, and used Uranus’s gravity to continue toward Neptune. The archived closest sample is 18:00 UTC at about 107,160 km from Uranus’s center.' },
+  { id: 'uranus-voyager-2-miranda', label: 'Miranda close flyby', note: 'The closest encounter with a major Uranian moon resolved Miranda’s grooved regions and steep fault scarps. The archived closest sample is 17:05 UTC at about 28,353 km from Miranda’s center, inside the documented January 24 encounter window.' },
   { id: 'uranus-voyager-2-ariel', label: 'Ariel encounter', note: 'Voyager photographed canyons and cratered terrain in Ariel’s illuminated southern hemisphere.' },
   { id: 'uranus-voyager-2-umbriel', label: 'Umbriel encounter', note: 'Voyager saw a dark, heavily cratered moon with a bright deposit inside the crater Wunda.' },
   { id: 'uranus-voyager-2-titania', label: 'Titania encounter', note: 'The spacecraft recorded long fractures crossing older impact craters.' },
