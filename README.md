@@ -58,4 +58,4 @@ Enable **Settings ? Actions ? General ? Workflow permissions ? Allow GitHub Acti
 
 Run it on demand from **Actions ? Review new Roman and Webb images ? Run workflow** to check a different release window. For a local preview, install Pillow and run `python scripts/refresh-telescope-gallery.py --dry-run`. Use `--source` with an official NASA image page to check a particular release.
 
-See the [project backlog](plan-files/BACKLOG.md) for open work and release checks.
+See the [project backlog](plan-files/BACKLOG.md) for open work and release checks. The latest Pages smoke-test notes are in [plan-files/SMOKE-TEST.md](plan-files/SMOKE-TEST.md).

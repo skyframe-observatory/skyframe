@@ -2,7 +2,6 @@
 
 ## Release checks and performance
 
-- [ ] Smoke-test the deployed GitHub Pages build in desktop Chrome. Check direct links and refreshes for Earth, a planetary gallery, the nine original featured telescope replays, and a Roman mosaic component. Exercise Now, Skip, Return to Now, keyboard and screen-reader navigation, reduced motion, unavailable imagery or positions, stale trajectories, and the no-3D fallback. Record the workflow run, deployed commit, artifact size, and rollback procedure.
 - [ ] Measure startup bytes and time to first interaction, frame times during camera motion, and gallery and replay loading on representative hardware and a slower connection. Include Earth, the Milky Way, the ISS preview and detailed models, and a Roman mosaic. Set budgets, then optimize asset and bundle loading against them.
 - [ ] Evaluate deep-zoom links, tiles, and separate media or catalog storage if measurements justify them. Compare bandwidth, storage, deployment, and maintenance costs before moving off the current setup.
 

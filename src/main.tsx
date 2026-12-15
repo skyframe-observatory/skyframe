@@ -544,6 +544,17 @@ function App() {
   useEffect(() => {
     if (!moonSystemActive) setHideMoonOrbits(false);
   }, [moonSystemActive]);
+  useEffect(() => {
+    const onL2Telescope =
+      stage === "telescope" &&
+      (selectedTelescope === "webb" || selectedTelescope === "roman" || selectedTelescope === "euclid");
+    const focusedOnL2Craft =
+      preset === "wide" ||
+      preset === "inspect-webb" ||
+      preset === "inspect-roman" ||
+      preset === "inspect-euclid";
+    if (!onL2Telescope || !focusedOnL2Craft) setShowL2Region(false);
+  }, [stage, selectedTelescope, preset]);
   const ringSystem = jupiterActive ? "jupiter" : uranusActive ? "uranus"
     : neptuneActive ? "neptune" : null;
   useEffect(() => { setRingPlanet(shown => shown === ringSystem ? shown : null); }, [ringSystem]);
