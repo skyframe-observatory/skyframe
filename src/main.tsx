@@ -128,6 +128,9 @@ type Stage =
   | "mars-photo"
   | "jupiter-photo-flight"
   | "jupiter-photo";
+const probeReplayDurationMs = 120_000;
+const junoOrbitReplayDurationMs = 240_000;
+
 type CameraPreset =
   | "earth"
   | "moon"
@@ -295,7 +298,7 @@ function App() {
     let previous = performance.now();
     const timer = window.setInterval(() => {
       const now = performance.now();
-      const advance = (now - previous) * marsEnd * marsSpeed / 60000;
+      const advance = (now - previous) * marsEnd * marsSpeed / probeReplayDurationMs;
       previous = now;
       setMarsFlight(current => current?.flight.id === marsFlightId
         ? { ...current, elapsed: Math.min(marsEnd, current.elapsed + advance) }
@@ -311,7 +314,7 @@ function App() {
     let previous = performance.now();
     const timer = window.setInterval(() => {
       const now = performance.now();
-      const advance = (now - previous) * mercuryEnd * mercurySpeed / 60000;
+      const advance = (now - previous) * mercuryEnd * mercurySpeed / probeReplayDurationMs;
       previous = now;
       setMercuryFlight(current => current?.flight.id === mercuryFlightId
         ? { ...current, elapsed: Math.min(mercuryEnd, current.elapsed + advance) }
@@ -327,7 +330,7 @@ function App() {
     let previous = performance.now();
     const timer = window.setInterval(() => {
       const now = performance.now();
-      const advance = (now - previous) * venusEnd * venusSpeed / 60000;
+      const advance = (now - previous) * venusEnd * venusSpeed / probeReplayDurationMs;
       previous = now;
       setVenusFlight(current => current?.flight.id === venusFlightId
         ? { ...current, elapsed: Math.min(venusEnd, current.elapsed + advance) }
@@ -340,7 +343,8 @@ function App() {
     let previous = performance.now();
     const timer = window.setInterval(() => {
       const now = performance.now();
-      const advance = (now - previous) * giantPlanetEnd * giantPlanetSpeed / 60000;
+      const duration = giantPlanetFlightId === "juno" ? junoOrbitReplayDurationMs : probeReplayDurationMs;
+      const advance = (now - previous) * giantPlanetEnd * giantPlanetSpeed / duration;
       previous = now;
       setGiantPlanetFlight(current => current?.flight.id === giantPlanetFlightId
         ? { ...current, elapsed: Math.min(giantPlanetEnd, current.elapsed + advance) }
