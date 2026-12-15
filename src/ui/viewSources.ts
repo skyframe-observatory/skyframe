@@ -31,6 +31,7 @@ export function viewLabel(view: CurrentView): string {
     case 'roadster': return view.label
     case 'sky': return telescopes[view.telescope].name + ' viewpoint'
     case 'earth-photo': return view.photo.iss ? 'ISS viewpoint' : 'DSCOVR viewpoint'
+    case 'earth-observation-photo': return view.photo.mission + ' viewpoint'
     case 'moon-photo': return 'Lunar Reconnaissance Orbiter viewpoint'
     case 'mars-photo':
     case 'jupiter-photo':
@@ -64,6 +65,8 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
       return [{ label: 'Observation source', url: view.source }, horizons]
     case 'earth-photo':
       return [{ label: view.photo.iss ? 'Astronaut photo · NASA/JSC' : 'DSCOVR photo · NASA EPIC', url: view.photo.source }]
+    case 'earth-observation-photo':
+      return [{ label: 'Observation source', url: view.photo.source }]
     case 'moon-photo':
       return [{ label: 'Observation source · LROC', url: view.photo.source }]
     case 'mars-photo':

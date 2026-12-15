@@ -24,8 +24,6 @@
 ## Solar System galleries and missions
 
 - [ ] **Shared audit.** Compare existing moon and spacecraft inventories with agency catalogs. Fill gaps in moon stats, named and provisional satellites, international visitors, gravity assists, deployed vehicles, and documented failed missions. Add inner, major, and irregular moon filters where useful. Independently check one moon position and spacecraft checkpoint per system. Preserve stable IDs, source credits, UTC, frame and coverage metadata, and labels for approximate views.
-- [ ] **Replay frames vs footprints.** Prefer a textured image **frame** along the reconstructed sightline (ISS / telescope style) when showing a dated spacecraft photo replay. Use a surface **footprint outline** only when the observation is large enough on the globe to read as an area (e.g. LROC). Document which mode each replay uses, and keep credits, UTC, observer pose, and approximate coverage notes with the frame. Mercury, Venus, and Mars framed replays are in; extend the same pattern to remaining moon-image replays as they are added.
-- [ ] **Earth and Moon.** Expand lunar mission data and surface context. Connect Earth’s overview to existing views and group spacecraft by orbit and mission type. Add Landsat, Terra, Aqua, Sentinel, selected weather spacecraft such as GOES, and historic Skylab, Mir, and Shuttle records as data permits. Start with one Earth-observation replay that has a documented capture time, sensor, viewpoint, and footprint or framed image.
 
 ## Optional ideas
 

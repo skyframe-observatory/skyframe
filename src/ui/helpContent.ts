@@ -14,7 +14,7 @@ export const about = [
   {
     title: 'Why there is a white frame',
     paragraphs: [
-      'The frame puts an observation image in context. For telescope replays it shows where the instrument was pointed, how the image was oriented, and how much of the sky it covers. Zoom out to see where the field sits among the surrounding stars. For surface replays such as MESSENGER at Mercury, the framed image sits along the reconstructed spacecraft sightline. A lunar photo replay may instead outline the original observation footprint on the surface. The published image may be a crop within a larger footprint.',
+      'The frame puts an observation image in context. For telescope replays it shows where the instrument was pointed, how the image was oriented, and how much of the sky it covers. Zoom out to see where the field sits among the surrounding stars. For dated spacecraft surface photos, the default is a textured image frame along the reconstructed sightline (ISS, Earth observation, Mercury, Venus, Mars, and outer-planet viewpoints). A surface footprint outline is used only when the observation is large enough to read as an area on the globe, such as LROC strips on the Moon. The published image may be a crop within a larger footprint.',
     ],
   },
   {
@@ -44,7 +44,7 @@ export const guide = [
     title: 'Open a mission or photo',
     paragraphs: [
       'Open Missions from the upper-left menu. Choose an object to go to its view and see its facts and images. Inspect moves the camera closer. Click the object label in the upper right to open its mission without moving the camera. Use the square beside it to hide or restore the label.',
-      'Planet close-ups open in a larger image viewer with captions, credits, and official release links. Earth, Moon, and Mercury entries labeled “Replay spacecraft viewpoint” reconstruct the view from published spacecraft data. Moon replays can outline the source footprint on the surface; Mercury MESSENGER replays show a framed image along the sightline.',
+      'Planet close-ups open in a larger image viewer with captions, credits, and official release links. Entries labeled “Replay spacecraft viewpoint” reconstruct the view from published spacecraft data. Framed image overlays are the default for dated photos; lunar LROC replays instead outline the source footprint when that area reads on the globe.',
     ],
   },
   {

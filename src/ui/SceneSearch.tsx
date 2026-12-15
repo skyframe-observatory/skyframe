@@ -35,6 +35,8 @@ import { plutoPhotos } from '../missions/pluto/plutoPhotos'
 import type { PlutoPhoto } from '../missions/pluto/plutoPhotos'
 import { mercuryPhotos } from '../missions/mercury/mercuryPhotos'
 import type { MercuryPhoto } from '../missions/mercury/mercuryPhotos'
+import { earthObservationPhotos } from '../missions/earth/earthPhotos'
+import type { EarthObservationPhoto } from '../missions/earth/earthPhotos'
 import { venusPhotos } from '../missions/venus/venusPhotos'
 import type { VenusPhoto } from '../missions/venus/venusPhotos'
 import { marsPhotos, marsPhotoById } from '../missions/mars/marsPhotos'
@@ -66,6 +68,7 @@ export type SearchTarget =
   | { kind: 'mercury-photo'; photo: MercuryPhoto }
   | { kind: 'venus-photo'; photo: VenusPhoto }
   | { kind: 'mars-frame'; photo: MarsPhoto }
+  | { kind: 'earth-observation-photo'; photo: EarthObservationPhoto }
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'sun-photo'; photoId: string }
   | { kind: 'closeup'; body: PlanetId | 'earth' | 'moon'; photoId: string }
@@ -151,6 +154,11 @@ const results: Result[] = [
     id: photo.id, title: photo.title, context: photo.mission + ' · Photo replay',
     keywords: bodyName(photo.body) + ' ' + photo.instrument,
     target: { kind: 'pluto-photo' as const, photo },
+  })),
+  ...earthObservationPhotos.map(photo => ({
+    id: 'earth-frame-' + photo.id, title: photo.title, context: 'Earth · Observation replay',
+    keywords: photo.mission + ' ' + photo.instrument + ' Landsat Terra MODIS VIIRS',
+    target: { kind: 'earth-observation-photo' as const, photo },
   })),
   ...mercuryPhotos.map(photo => ({
     id: 'mercury-frame-' + photo.id, title: photo.title, context: 'Mercury · Photo replay',

@@ -22,6 +22,7 @@ import type { UranusPhoto } from '../missions/uranus/uranusPhotos'
 import type { NeptunePhoto } from '../missions/neptune/neptunePhotos'
 import type { PlutoPhoto } from '../missions/pluto/plutoPhotos'
 import type { MercuryPhoto } from '../missions/mercury/mercuryPhotos'
+import type { EarthObservationPhoto } from '../missions/earth/earthPhotos'
 import { earthLaunchPhase, earthLaunchPosition } from '../scene/bodies/earthLaunchPath'
 import useBooleanPreference from '../hooks/useBooleanPreference'
 import type { Vector3 } from 'three'
@@ -48,6 +49,7 @@ export type CurrentView =
   | { kind: 'telescope'; position: number[] | null; label: string; telescope: TelescopeId }
   | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId; source: string }
   | { kind: 'earth-photo'; photo: EarthPhoto }
+  | { kind: 'earth-observation-photo'; photo: EarthObservationPhoto }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'mercury-photo'; photo: MercuryPhoto }
   | { kind: 'venus-photo'; photo: VenusPhoto }
@@ -231,11 +233,19 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       return { title: 'Moon from LRO', metrics: [
         { label: 'Photo center', value: geographic(view.photo.target[0], view.photo.target[1]) },
         { label: 'Orbiter altitude', value: distanceUnits(view.photo.altitude, true) },
+        { label: 'Display mode', value: 'Surface footprint' },
+      ] }
+    case 'earth-observation-photo':
+      return { title: view.photo.mission + ' at Earth', metrics: [
+        { label: 'Photo center', value: geographic(view.photo.target[0], view.photo.target[1]) },
+        { label: 'Orbital altitude', value: distanceUnits(view.photo.altitude, true) },
+        { label: 'Display mode', value: 'Image frame' },
       ] }
     case 'mercury-photo':
       return { title: 'Mercury from MESSENGER', metrics: [
         { label: 'Photo center', value: geographic(view.photo.target[0], view.photo.target[1]) },
         { label: 'Orbiter altitude', value: distanceUnits(view.photo.altitude, true) },
+        { label: 'Display mode', value: 'Image frame' },
       ] }
     case 'venus-photo':
       return { title: view.photo.mission + ' at Venus', metrics: [

@@ -50,6 +50,8 @@ import MissionImage from "./MissionImage";
 import LunarMissionCatalog from "./lunar/LunarMissionCatalog";
 import type { LunarMission } from "./lunar/lunarMissions";
 import type { LunarHistory } from "./lunar/LunarHistory";
+import EarthMissionCatalog from "./earth/EarthMissionCatalog";
+import type { EarthObservationPhoto } from "./earth/earthPhotos";
 import { sceneColors } from "../scene/sceneColors";
 
 export type BodyId = "earth" | "moon" | "sun" | PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId;
@@ -175,9 +177,9 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
       <p>
         {photo.iss
           ? photo.iss.center
-            ? "The replay starts at the archived ISS position and aims toward the approximate photo location."
-            : "The replay starts at the archived ISS position and points toward the ground directly below it."
-          : "The camera is at DSCOVR's published location for this image, looking toward Earth."}
+            ? "The replay starts at the archived ISS position and aims toward the approximate photo location. Display mode is a framed image along the sightline."
+            : "The replay starts at the archived ISS position and points toward the ground directly below it. Display mode is a framed image along the sightline."
+          : "The camera is at DSCOVR's published location for this image, looking toward Earth. Full-disk EPIC views use the recorded spacecraft position rather than a surface footprint."}
       </p>
       <details>
         <summary>Capture details</summary>
@@ -205,6 +207,10 @@ export function EpicPhoto({ photo }: { photo: EarthPhoto }) {
             <dt>Position frame</dt>
             <dd>Earth-centered J2000</dd>
           </div>
+          <div>
+            <dt>Display mode</dt>
+            <dd>{photo.iss ? "Image frame along the reconstructed sightline" : "Full-disk view from the recorded spacecraft position"}</dd>
+          </div>
         </dl>
       </details>
       <div className="sources">
@@ -223,8 +229,10 @@ export function LunarPhoto({ photo }: { photo: MoonPhoto }) {
         <figcaption>{photo.credit}</figcaption>
       </figure>
       <p>
-        The white outline shows the original LROC observation footprint. The
-        published photo is a crop within that area.
+        Display mode is a surface footprint outline: the white outline shows the
+        original LROC observation area on the Moon. The published photo is a crop
+        within that footprint. Framed image overlays are used instead when a dated
+        spacecraft photo is shown along a reconstructed sightline.
       </p>
       <details>
         <summary>Capture details</summary>
@@ -240,6 +248,10 @@ export function LunarPhoto({ photo }: { photo: MoonPhoto }) {
           <div>
             <dt>Orbiter altitude</dt>
             <dd>{photo.altitude} km</dd>
+          </div>
+          <div>
+            <dt>Display mode</dt>
+            <dd>Surface footprint outline (LROC-scale area on the globe)</dd>
           </div>
         </dl>
       </details>
@@ -291,6 +303,7 @@ export default function BodyMission({
   hideMoonOrbits,
   onToggleHideMoonOrbits,
   onEarthPhoto,
+  onEarthObservationPhoto,
   onMoonPhoto,
   lunarHistory,
   onLunarHistory,
@@ -336,6 +349,7 @@ export default function BodyMission({
   hideMoonOrbits: boolean;
   onToggleHideMoonOrbits: () => void;
   onEarthPhoto: (photo: EarthPhoto) => void;
+  onEarthObservationPhoto: (photo: EarthObservationPhoto) => void;
   onMoonPhoto: (photo: MoonPhoto) => void;
   lunarHistory: LunarHistory | null;
   onLunarHistory: (view: LunarHistory, refit?: boolean, play?: boolean) => void;
@@ -806,6 +820,9 @@ export default function BodyMission({
       )}
       {(body !== "moon" || !selectedLunarMission) && (
         <>
+          {body === "earth" && (
+            <EarthMissionCatalog initialSelection={initialPhotoId} onPhoto={onEarthObservationPhoto} />
+          )}
           <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
           <h2 className="mission-subheading">{body === "earth" ? "Full-disc Earth replays" : body === "sun" ? "Solar image gallery" : "Selected photos"}</h2>
           <div className="featured-list">
