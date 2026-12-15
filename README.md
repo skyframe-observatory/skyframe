@@ -46,7 +46,9 @@ The app serves a curated catalog and bundled orbital samples. Current spacecraft
 
 ### Refresh spacecraft trajectories
 
-GitHub Actions checks all four spacecraft every Monday at 8:17 a.m. Central time. A scheduled run deploys only when trajectory data changes. For an extra refresh, open **Deploy SkyFrame Observatory to GitHub Pages** in **Actions**, select **Run workflow** on `main`, and enable **Refresh spacecraft trajectories**. The workflow checks NASA/JSC data for the ISS and JPL Horizons data for Roman, Hubble, and Webb. It saves successful updates to `main` and deploys that revision. A failed refresh keeps the previous data for that spacecraft. The workflow summary lists each result. If every refresh fails, the site stays on its current deployment.
+GitHub Actions refreshes ISS and JPL spacecraft predictions every Monday at 8:17 a.m. Central time. A scheduled run deploys only when trajectory data changes. For an extra refresh, open **Deploy SkyFrame Observatory to GitHub Pages** in **Actions**, select **Run workflow** on `main`, and enable **Refresh spacecraft trajectories**. The workflow checks NASA/JSC OEM data for the ISS and JPL Horizons data for Hubble, Webb, Roman, Chandra, Euclid, and TESS. It saves successful updates to `main` and deploys that revision. A failed refresh keeps the previous data for that spacecraft. The workflow summary lists each result. If every refresh fails, the site stays on its current deployment.
+
+Cadence, coverage, prediction status, and alignment tolerances are documented in [plan-files/TRAJECTORY-REFRESH.md](plan-files/TRAJECTORY-REFRESH.md). Validate feeds with `python scripts/refresh-trajectories.py --check`, failure-preserve behavior with `python scripts/verify-trajectory-refresh.py`, and live vector alignment with `python scripts/spotcheck-trajectories.py`.
 
 ### Monthly Roman and Webb gallery review
 
@@ -55,7 +57,5 @@ GitHub Actions checks all four spacecraft every Monday at 8:17 a.m. Central time
 Enable **Settings ? Actions ? General ? Workflow permissions ? Allow GitHub Actions to create and approve pull requests** if the organization allows it. The workflow uses the repository token to create or update the PR. It leaves approval and merging to a reviewer.
 
 Run it on demand from **Actions ? Review new Roman and Webb images ? Run workflow** to check a different release window. For a local preview, install Pillow and run `python scripts/refresh-telescope-gallery.py --dry-run`. Use `--source` with an official NASA image page to check a particular release.
-
-Run `python scripts/refresh-trajectories.py --check` to validate all four feeds locally without saving files.
 
 See the [project backlog](plan-files/BACKLOG.md) for open work and release checks.

@@ -38,7 +38,7 @@ const steps = [
     id: 'upcoming',
     target: '[data-tour="upcoming"], #upcoming-drawer',
     title: 'Upcoming',
-    body: 'This tab lists launches that have not happened yet. Missions and Upcoming share this side of the screen, so only one stays open.',
+    body: 'This tab lists launches that have not happened yet. A launch name opens livestream or coverage when available. Missions and Upcoming share this side of the screen, so only one stays open.',
   },
   {
     id: 'search',

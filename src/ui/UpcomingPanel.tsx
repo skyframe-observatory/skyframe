@@ -14,6 +14,15 @@ const lunarMilestones = artemisMissions
 const plannedMissions = [...new Map([...lunarMilestones, ...Object.values(upcomingMissions).flat()]
   .map(mission => [mission.id, mission])).values()]
 
+type LaunchLink = {
+  priority?: number
+  source?: string
+  publisher?: string
+  title?: string
+  url: string
+  type?: { name: string } | null
+}
+
 type Launch = {
   id: string
   name: string
@@ -21,6 +30,9 @@ type Launch = {
   net_precision?: { name: string } | null
   status: { name: string; abbrev: string }
   launch_service_provider: { name: string }
+  webcast_live?: boolean
+  vid_urls?: LaunchLink[]
+  info_urls?: LaunchLink[]
 }
 
 type Schedule = { launches: Launch[]; unavailable: boolean; retryAt?: number }
@@ -49,7 +61,7 @@ function loadFeed(filter: string) {
 
   const entry = {
     expires: Date.now() + refreshMs,
-    request: fetch(launchApi + 'upcoming/?format=json&ordering=net&limit=12&' + filter, {
+    request: fetch(launchApi + 'upcoming/?format=json&mode=detailed&ordering=net&limit=12&' + filter, {
       signal: AbortSignal.timeout(12_000),
     }).then(async response => {
       if (response.status === 429) {
@@ -163,6 +175,150 @@ function countdown(ms: number) {
   return [days ? days + 'd' : '', hours || days ? hours + 'h' : '', minutes % 60 + 'm'].filter(Boolean).join(' ')
 }
 
+function hostOf(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '').toLowerCase()
+  } catch {
+    return ''
+  }
+}
+
+function isYoutube(url: string) {
+  const host = hostOf(url)
+  return host === 'youtube.com' || host === 'youtu.be' || host.endsWith('.youtube.com')
+}
+
+function publisherScore(link: LaunchLink) {
+  const publisher = (link.publisher || link.source || '').toLowerCase()
+  if (/\bnasa\b|nasa tv|nasatv/.test(publisher)) return 0
+  if (/\bspacex\b/.test(publisher)) return 1
+  if (/\besa\b/.test(publisher)) return 2
+  if (/spaceflight now|nasaspaceflight/.test(publisher)) return 3
+  return 8
+}
+
+function videoScore(link: LaunchLink) {
+  const host = hostOf(link.url)
+  const hostRank = isYoutube(link.url) ? 0 : host === 'x.com' || host === 'twitter.com' ? 4 : 2
+  return publisherScore(link) * 10 + hostRank * 2 + (link.priority ?? 50)
+}
+
+function agencyWatchUrl(provider: string) {
+  const name = provider.toLowerCase()
+  if (name.includes('spacex')) return 'https://www.youtube.com/@SpaceX/streams'
+  if (name.includes('national aeronautics') || name === 'nasa' || /\bnasa\b/.test(name)) {
+    return 'https://www.youtube.com/@NASA/streams'
+  }
+  if (name.includes('esa') || name.includes('european space')) return 'https://www.youtube.com/@ESA/streams'
+  return null
+}
+
+type WatchDestination = {
+  id: 'youtube' | 'x' | 'spacex' | 'nasa' | 'esa' | 'web'
+  name: string
+}
+
+function watchDestination(url: string): WatchDestination {
+  const host = hostOf(url)
+  if (isYoutube(url)) return { id: 'youtube', name: 'YouTube' }
+  if (host === 'x.com' || host === 'twitter.com') return { id: 'x', name: 'X' }
+  if (host === 'spacex.com' || host.endsWith('.spacex.com')) return { id: 'spacex', name: 'SpaceX' }
+  if (host === 'nasa.gov' || host.endsWith('.nasa.gov')) return { id: 'nasa', name: 'NASA' }
+  if (host === 'esa.int' || host.endsWith('.esa.int')) return { id: 'esa', name: 'ESA' }
+  return { id: 'web', name: host || 'Website' }
+}
+
+function DestinationMark({ destination }: { destination: WatchDestination }) {
+  return (
+    <span className={`upcoming-destination upcoming-destination-${destination.id}`} title={`Opens ${destination.name}`}>
+      <svg className="upcoming-destination-icon" aria-hidden="true" viewBox="0 0 16 16">
+        {destination.id === 'youtube' && (
+          <>
+            <rect x="1.5" y="3.5" width="13" height="9" rx="2.2" fill="currentColor" opacity="0.92" />
+            <path d="M7 6.1v3.8L10.4 8Z" fill="#0b1220" />
+          </>
+        )}
+        {destination.id === 'x' && (
+          <path
+            fill="currentColor"
+            d="M3.2 3.2h2.3l2.1 2.9 2.5-2.9h2.5L9.1 7.4l3.7 5.4h-2.3L8.3 9.6 5.6 12.8H3.1l3.8-4.4Z"
+          />
+        )}
+        {destination.id === 'spacex' && (
+          <path
+            fill="currentColor"
+            d="M2.2 11.2 8 2.8l5.8 8.4H11L8 6.7 5 11.2Zm2.3 1.2h7v1.2h-7z"
+          />
+        )}
+        {destination.id === 'nasa' && (
+          <path
+            fill="currentColor"
+            d="M8 1.6a6.4 6.4 0 1 1 0 12.8A6.4 6.4 0 0 1 8 1.6Zm0 1.3a5.1 5.1 0 1 0 0 10.2A5.1 5.1 0 0 0 8 2.9Zm-3.4 4.4h6.8v1.4H4.6Z"
+          />
+        )}
+        {destination.id === 'esa' && (
+          <path
+            fill="currentColor"
+            d="M3 4.2h10v1.4H5.6v1.8H12v1.4H5.6v2.2H13V12H3Z"
+          />
+        )}
+        {destination.id === 'web' && (
+          <>
+            <circle cx="8" cy="8" r="5.4" fill="none" stroke="currentColor" strokeWidth="1.3" />
+            <path
+              d="M2.6 8h10.8M8 2.6c1.6 1.7 2.4 3.5 2.4 5.4S9.6 11.7 8 13.4C6.4 11.7 5.6 9.9 5.6 8S6.4 4.3 8 2.6Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+          </>
+        )}
+      </svg>
+      <span>{destination.name}</span>
+    </span>
+  )
+}
+
+function launchWatch(launch: Launch) {
+  const videos = [...(launch.vid_urls ?? [])]
+    .filter(link => /^https:\/\//i.test(link.url))
+    .sort((first, second) => videoScore(first) - videoScore(second))
+  if (videos[0]) {
+    return {
+      href: videos[0].url,
+      label: launch.webcast_live ? 'Watch live' : 'Watch coverage',
+      destination: watchDestination(videos[0].url),
+    }
+  }
+  const official = (launch.info_urls ?? []).find(link =>
+    link.type?.name === 'Official Page' && /^https:\/\//i.test(link.url),
+  )
+  if (official) {
+    return {
+      href: official.url,
+      label: 'Launch page',
+      destination: watchDestination(official.url),
+    }
+  }
+  const agency = agencyWatchUrl(launch.launch_service_provider.name)
+  if (agency) {
+    return {
+      href: agency,
+      label: 'Agency livestreams',
+      destination: watchDestination(agency),
+    }
+  }
+  return {
+    href: 'https://www.nasa.gov/live/',
+    label: 'NASA Live',
+    destination: watchDestination('https://www.nasa.gov/live/'),
+  }
+}
+
+function libraryUrl(id: string) {
+  return launchApi + encodeURIComponent(id) + '/'
+}
+
 export default function UpcomingPanel() {
   const [schedule, setSchedule] = useState<Schedule | null>(null)
   const [now, setNow] = useState(Date.now)
@@ -196,7 +352,7 @@ export default function UpcomingPanel() {
     <div className="mission-content upcoming-content">
       <h1 id="upcoming-heading">Upcoming</h1>
       <h2>NASA &amp; SpaceX launches</h2>
-      <p>Launch times are shown in your time zone and may change.</p>
+      <p>Launch names open livestream or coverage when available. Times are shown in your time zone and may change.</p>
       {!schedule && <p role="status">Loading launch schedule…</p>}
       {schedule?.unavailable && <p role="status">{schedule.retryAt && schedule.retryAt > now
         ? `Launch Library is limiting requests, so the live SpaceX and NASA list is paused. It should load again in ${retryLabel(schedule.retryAt - now)}.`
@@ -208,11 +364,18 @@ export default function UpcomingPanel() {
           const precision = launch.net_precision?.name.toLowerCase() ?? ''
           const remaining = date.getTime() - now
           const timed = /minute|second/.test(precision) && remaining > 0 && /^(Go|TBC|TBD)$/i.test(launch.status.abbrev)
+          const watch = launchWatch(launch)
           return <li key={launch.id}>
-            <a href={launchApi + encodeURIComponent(launch.id) + '/'}>{launch.name}</a>
-            <small>{launch.launch_service_provider.name} · {launch.status.name}</small>
+            <a className="upcoming-launch-heading" href={watch.href} target="_blank" rel="noreferrer">
+              <span className="upcoming-launch-name">{launch.name}</span>
+              <DestinationMark destination={watch.destination} />
+            </a>
+            <small>{launch.launch_service_provider.name} · {launch.status.name} · {watch.label}</small>
             <time dateTime={launch.net}>{launchDate(date, precision)}</time>
             {timed && <span className="upcoming-countdown">T− {countdown(remaining)}</span>}
+            <a className="upcoming-library-link" href={libraryUrl(launch.id)} target="_blank" rel="noreferrer">
+              Launch Library record
+            </a>
           </li>
         })}
       </ul>

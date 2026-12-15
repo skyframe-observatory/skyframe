@@ -21,7 +21,6 @@
 - [ ] Add verified Roman component exposures where supported. For Fornax A (1060), Carina (1059), and the Large Magellanic Cloud (1006), verify which products contributed to each release and their exact UTC bounds. Add component previews and footprints, label partial coverage, and show the full mosaic by default with a one-click return. Keep previous and next, slider, details, and deep links in sync. The existing visit pointings provide a starting point.
 - [ ] Validate sky registration independently. Check the galactic center and another landmark in both spacecraft and replay views. Compare preview corners, crop, scale, rotation, and handedness against an archive sky viewer. Cover cropped, irregular, right-ascension-wrap, and near-pole fields. Verify that the overlay stays aligned while zooming and that the frame opens the correct image details. Check Roman’s Earth-and-Moon framing and keyboard access to an Earth-facing view.
 - [ ] Support a labeled sky-only replay when pointing is verified and historical spacecraft position is unavailable. Use an image and notes when pointing is missing. Verify capture intervals, reference timestamps, and shared-link behavior. Decide whether individual exposures should open at midpoint and whether an overlay opacity control would help. Fill available technical details such as integration time, filters, product IDs, colors, and the distinction between capture and publication.
-- [ ] Verify the scheduled ISS and JPL refreshes on Pages, including preserving the last usable data after a source failure. Document cadence, retrieval time, prediction status, coverage, and tolerances by mission. Spot-check historical and current vectors and marker/path alignment against independent references in matching frames and units. Keep orbit paths legible without relying on color alone.
 
 ## Solar System galleries and missions
 
@@ -40,10 +39,6 @@
 
 - [ ] Consider a toggleable Science Fiction section in Missions for clearly labeled fictional locations or phenomena, such as a cinematic wormhole (interstellar, i think it was out by Saturn as an example of this idea).
 - [ ] Constellations, when someone is looking around there should exist constellations, can be a button in lower right to turn it on, but it would be cool that when a viewer is looking at an object (for example earth), and when they are panning the camera around, in the background should include constellations (all the main ones or all of them would be sick) based on its real locations, but basically whatever one that would be visible in the background would fade in and out and they would be able to see it in the background when they are panning the camera around. I would want the fade in and fade outs to load when someone is viewing certain areas, have it be fast but smooth. This would also include a new Dropdown in the Overall Missions tab, where users can click and view constellations and its coordinates in space, and when clicking on certain ones it will do similar to what telescopes do, where it goes out into space where the constellation is located, and they can pan around and zoom in and out and such.
-
-## Upcoming Tab
-
-- [ ] When I click on the Upcoming tab, and I want to view a Rocket Launch, it should take me directly to the source so I can view the rocket launch, or at least take me to NASA / SpaceX YouTube or wherever they livestream the launches, keep the API in there for the source but maybe a smaller button, and make the main link on a launch bring you to where they will be livestreaming the launch
 
 ## Reference archives
 

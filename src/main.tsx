@@ -338,11 +338,13 @@ function App() {
   const [showTelescopeOrbits, setShowTelescopeOrbits] = useState(true);
   const [showIssOrbit, setShowIssOrbit] = useState(true);
   const [showRoadsterOrbit, setShowRoadsterOrbit] = useState(false);
+  const [showL2Region, setShowL2Region] = useState(false);
   const [voyagerPaths, setVoyagerPaths] = useState<Record<VoyagerId, boolean>>({ "voyager-1": false, "voyager-2": false });
   const [selectedVoyagerPhoto, setSelectedVoyagerPhoto] = useState<string | null>(null);
   const [voyagerMoment, setVoyagerMoment] = useState<number | null>(null);
   const [showPlanetOrbits, setShowPlanetOrbits] = useState(false);
   const romanMarker = useRef<HTMLDivElement>(null);
+  const l2Marker = useRef<HTMLDivElement>(null);
   const roadsterMarker = useRef<HTMLDivElement>(null);
   const voyagerMarkers = useRef<Record<VoyagerId, RefObject<HTMLDivElement | null>>>({
     "voyager-1": createRef<HTMLDivElement>(),
@@ -1315,9 +1317,11 @@ function App() {
               showTelescopeOrbits={showTelescopeOrbits}
               showIssOrbit={showIssOrbit}
               showPlanetOrbits={showPlanetOrbits}
+              showL2Region={showL2Region}
               earthMoonActive={earthMoonActive}
               hideMoonOrbits={hideMoonOrbits}
               romanMarker={romanMarker}
+              l2Marker={l2Marker}
               roadsterPosition={roadsterPosition}
               roadsterMarker={roadsterMarker}
               showRoadsterOrbit={showRoadsterOrbit}
@@ -1418,6 +1422,12 @@ function App() {
                   onView={() => selectTelescopeMission("roman")}
                   onMission={() => selectTelescopeMission("roman")}
                 />
+              )}
+              {showL2Region && (
+                <div ref={l2Marker} className="object-anchor l2-region-label" hidden>
+                  <span>Sun–Earth L2</span>
+                  <small>Shared halo band</small>
+                </div>
               )}
               {additionalTelescopes.filter(id => inspected !== `inspect-${id}`).map(id => (
                 <ObjectPopover key={id} anchor={telescopeMarkers[id]} name={telescopes[id].name}
@@ -1694,12 +1704,23 @@ function App() {
                         Telescope orbits
                       </label>
                       {showTelescopeOrbits && (
-                        <div className="orbit-legend" aria-label="Telescope orbit colors">
-                          {telescopeOptions.map((id) => (
-                            <span key={id} style={{ color: sceneColors[id] }}>
-                              {telescopes[id].name}
-                            </span>
-                          ))}
+                        <div className="orbit-legend" aria-label="Telescope orbit styles">
+                          {telescopeOptions.map((id) => {
+                            const style =
+                              id === "chandra" || id === "tess"
+                                ? "solid"
+                                : id === "webb" || id === "euclid" || id === "roman"
+                                  ? "dash"
+                                  : "fine-dash";
+                            const styleLabel =
+                              style === "solid" ? "solid" : style === "dash" ? "dashed" : "dotted";
+                            return (
+                              <span key={id} data-style={style} style={{ color: sceneColors[id] }}>
+                                {telescopes[id].name}
+                                <span className="orbit-style">{styleLabel}</span>
+                              </span>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
@@ -1727,6 +1748,22 @@ function App() {
                         />{" "}
                         {roadsterName}
                       </label>
+                      {(showIssOrbit || showRoadsterOrbit) && (
+                        <div className="orbit-legend" aria-label="Spacecraft orbit styles">
+                          {showIssOrbit && (
+                            <span data-style="fine-dash" style={{ color: sceneColors.iss }}>
+                              {telescopes.iss.name}
+                              <span className="orbit-style">dotted</span>
+                            </span>
+                          )}
+                          {showRoadsterOrbit && (
+                            <span data-style="solid" style={{ color: roadsterColor }}>
+                              {roadsterName}
+                              <span className="orbit-style">solid</span>
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                     <div className="orbit-group">
                       <span className="orbit-group-title">Planets</span>
@@ -1744,11 +1781,12 @@ function App() {
                       {showPlanetOrbits && (
                         <div
                           className="orbit-legend"
-                          aria-label="Planet orbit colors"
+                          aria-label="Planet orbit styles"
                         >
                           {planetOrder.map((id) => (
                             <span
                               key={id}
+                              data-style="solid"
                               style={{
                                 color:
                                   id === "earth"
@@ -1757,6 +1795,7 @@ function App() {
                               }}
                             >
                               {bodyName(id)}
+                              <span className="orbit-style">solid</span>
                             </span>
                           ))}
                         </div>
@@ -2201,13 +2240,32 @@ function App() {
                   <br />
                   {featuredCoverage && <small>{stationGallery ? "NASA/JSC" : "JPL"} trajectory samples &middot; {featuredCoverage}</small>}
                 </p>
-                <button
-                  className="quiet"
-                  disabled={!viewAvailable || !featuredPosition}
-                  onClick={() => choosePreset(`inspect-${selectedTelescope}`, true)}
-                >
-                  {stationGallery ? "Inspect ISS" : "Inspect telescope"}
-                </button>
+                <div className="telescope-mission-actions">
+                  <button
+                    className="quiet"
+                    disabled={!viewAvailable || !featuredPosition}
+                    onClick={() => choosePreset(`inspect-${selectedTelescope}`, true)}
+                  >
+                    {stationGallery ? "Inspect ISS" : "Inspect telescope"}
+                  </button>
+                  {(selectedTelescope === "webb" || selectedTelescope === "roman" || selectedTelescope === "euclid") && (
+                    <button
+                      type="button"
+                      className="quiet l2-region-toggle"
+                      aria-pressed={showL2Region}
+                      disabled={!viewAvailable}
+                      onClick={() => {
+                        setShowL2Region((visible) => {
+                          const next = !visible;
+                          if (next) setShowTelescopeOrbits(true);
+                          return next;
+                        });
+                      }}
+                    >
+                      {showL2Region ? "Hide Sun–Earth L2" : "Show Sun–Earth L2"}
+                    </button>
+                  )}
+                </div>
                 <small className="model-credit">
                   <a href={featuredTelescope.modelSource}>
                     {telescopeModelCredits[selectedTelescope] ?? "3D model / NASA"}
@@ -2224,6 +2282,11 @@ function App() {
                 )}
                 {hasTelescopeGallery(selectedTelescope) && <TelescopeGalleryFacts telescope={selectedTelescope} />}
                 {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
+                {(selectedTelescope === "webb" || selectedTelescope === "roman" || selectedTelescope === "euclid") && showL2Region && (
+                  <p className="muted">
+                    The gold dashed axis tracks the live Sun–Earth line. Rings mark the shared L2 halo band (~1.15–1.75 million km from Earth) used by Webb, Roman, and Euclid.
+                  </p>
+                )}
                 {(selectedTelescope === "roman" || selectedTelescope === "hubble" || selectedTelescope === "webb") && <TelescopeFlightHistory key={selectedTelescope} telescope={selectedTelescope} />}
                 <p className="muted">{stationGallery ? "Astronaut photographs" : "Selected observations"}</p>
                 <div className="featured-list">

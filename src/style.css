@@ -293,9 +293,48 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
   font-size: 0.82rem;
 }
 .upcoming-list li > a { width: fit-content; font-weight: 650; }
+.upcoming-launch-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  width: fit-content;
+  text-decoration: none;
+}
+.upcoming-launch-name { text-decoration: underline; text-underline-offset: 0.12em; }
+.upcoming-launch-heading:hover .upcoming-launch-name { color: #dce7ff; }
+.upcoming-destination {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.42rem 0.14rem 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 0.28rem;
+  font: 0.66rem ui-monospace, monospace;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.upcoming-destination-icon { width: 0.82rem; height: 0.82rem; flex: 0 0 auto; }
+.upcoming-destination-youtube { color: #ff8f8f; background: #2a1717; }
+.upcoming-destination-x { color: #d7e2f4; background: #171c26; }
+.upcoming-destination-spacex { color: #9fd0ff; background: #142033; }
+.upcoming-destination-nasa { color: #9bc4ff; background: #142033; }
+.upcoming-destination-esa { color: #b7d7ff; background: #142033; }
+.upcoming-destination-web { color: #d2c4a4; background: #241f16; }
 .upcoming-list small { color: var(--muted); }
 .upcoming-list time, .upcoming-countdown { font-variant-numeric: tabular-nums; }
 .upcoming-countdown { color: #a9e6ca; }
+.upcoming-library-link {
+  width: fit-content;
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+.upcoming-library-link:hover { color: #c9d7ef; }
 .upcoming-sources { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; }
 .panel :where(button:not(:disabled)) {
   box-shadow: 0 0 7px #aebaff24, inset 0 0 4px #aebaff12;
@@ -377,6 +416,12 @@ dd { margin: 0; text-align: right; }
   border-color: #d4b966;
   background: #332b17;
 }
+.telescope-mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.15rem;
+}
 .model-credit { display: block; margin-top: 0.5rem; }
 
 .view-navigation, .view-options { display: flex; flex-direction: column; gap: var(--control-gap); }
@@ -385,11 +430,48 @@ dd { margin: 0; text-align: right; }
 .view-options .view-buttons { justify-content: flex-end; }
 .orbit-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem 0.8rem; padding-inline: 0.25rem; }
 .orbit-legend span { display: inline-flex; align-items: center; gap: 0.38rem; font: 0.73rem ui-monospace, monospace; }
-.orbit-legend span::before { content: ""; width: 0.78rem; border-top: 1px solid currentColor; }
+.orbit-legend span[data-style]::before {
+  content: "";
+  width: 1.05rem;
+  border-top: 2px solid currentColor;
+  flex: 0 0 auto;
+}
+.orbit-legend span[data-style="dash"]::before {
+  border-top-style: dashed;
+  border-top-width: 2px;
+}
+.orbit-legend span[data-style="fine-dash"]::before {
+  border-top-style: dotted;
+  border-top-width: 2px;
+}
+.orbit-legend span[data-style="solid"]::before {
+  border-top-style: solid;
+}
+.orbit-legend .orbit-style {
+  opacity: 0.72;
+  font-size: 0.64rem;
+}
 .object-anchor {
   position: absolute;
   z-index: 2;
   transform: translate(-11px, -50%);
+}
+.l2-region-label {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.28rem 0.45rem;
+  border: 1px dashed #e8d7a4;
+  background: #121820ee;
+  color: #e8d7a4;
+  font: 0.72rem ui-monospace, monospace;
+  pointer-events: none;
+  transform: translate(10px, -50%);
+}
+.l2-region-label small { opacity: 0.78; font-size: 0.62rem; }
+.l2-region-toggle[aria-pressed="true"] {
+  color: #e8d7a4;
+  border-color: #e8d7a4;
+  background: #2a2418;
 }
 .voyager-photo {
   position: absolute;

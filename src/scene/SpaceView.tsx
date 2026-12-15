@@ -8,6 +8,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { sceneColors } from './sceneColors'
 import type { RefObject } from 'react'
 import RomanOrbit, { romanOverview } from '../telescopes/RomanOrbit'
+import L2Region from '../telescopes/L2Region'
 import LunarFootprint, { lunarReplayGeometry } from '../missions/lunar/LunarFootprint'
 import type { MoonPhoto } from '../missions/BodyMission'
 import { photographDirection } from '../telescopes/issPhotos'
@@ -102,6 +103,7 @@ type Props = {
   showTelescopeOrbits: boolean
   showIssOrbit: boolean
   showPlanetOrbits: boolean
+  showL2Region: boolean
   earthMoonActive: boolean
   hideMoonOrbits: boolean
   roadsterPosition: Vector3 | null
@@ -116,6 +118,7 @@ type Props = {
   selectedVoyagerPhoto: string | null
   earthLaunch: EarthLaunchReplay | null
   romanMarker: RefObject<HTMLDivElement | null>
+  l2Marker: RefObject<HTMLDivElement | null>
   bodyMarkers: { earth: RefObject<HTMLDivElement | null>; moon: RefObject<HTMLDivElement | null>; sun: RefObject<HTMLDivElement | null> }
   planetMarkers: PlanetMarkers
   date: Date
@@ -766,7 +769,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
@@ -848,6 +851,9 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       <SceneMarker position={earthCenter} anchor={bodyMarkers.earth} minDistance={12} />
       <SceneMarker position={bodies.moon} anchor={bodyMarkers.moon} maxDistance={moonMission ? Infinity : 950} fadeWorldSize={moonRadius * 2} />
       <SceneMarker position={bodies.sun} anchor={bodyMarkers.sun} fadeWorldSize={sunRadius * 2} />
+      {!observation && !observer && showL2Region && !lunarHistory && (
+        <L2Region sun={bodies.sun} marker={l2Marker} />
+      )}
       {!observation && !observer && <RomanOrbit position={currentRoman} showPath={showTelescopeOrbits && !lunarHistory}
         marker={romanMarker} modelReady={romanModelReady} wideLocator={moonMission} />}
       {!observation && !observer && additionalTelescopes.map(id => (
