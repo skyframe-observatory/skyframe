@@ -11,11 +11,12 @@ import type { SolarSystemState } from './solarSystem'
 
 export type UranusMoonMarkers = Record<UranusMoonId, RefObject<HTMLDivElement | null>>
 
-export default function UranusObjects({ system, markers, showOrbits, showAllMoons, date, selected, reportSceneLoading }: {
+export default function UranusObjects({ system, markers, uranusActive, showAllMoons, hideMoonOrbits, date, selected, reportSceneLoading }: {
   system: SolarSystemState
   markers: UranusMoonMarkers | null
-  showOrbits: boolean
+  uranusActive: boolean
   showAllMoons: boolean
+  hideMoonOrbits: boolean
   date: Date
   selected: UranusMoonId | null
   reportSceneLoading: ReportSceneLoading
@@ -36,9 +37,10 @@ export default function UranusObjects({ system, markers, showOrbits, showAllMoon
           </group>
         )
       })}
-      {(showOrbits || showAllMoons) && <group position={center}><UranusMoonPaths /></group>}
+      {(uranusActive || showAllMoons) && !hideMoonOrbits && <group position={center}><UranusMoonPaths /></group>}
       {showAllMoons && <group position={center}>
-        <OtherMoons date={date} moons={otherUranusMoons} offset={uranusMoonSceneOffset} colorFor={uranusOtherMoonColor} fadeRange={uranusSwarmFade} />
+        <OtherMoons date={date} moons={otherUranusMoons} offset={uranusMoonSceneOffset} colorFor={uranusOtherMoonColor}
+          fadeRange={uranusSwarmFade} showPaths={!hideMoonOrbits} />
       </group>}
     </>
   )

@@ -514,6 +514,14 @@ dd { margin: 0; text-align: right; }
 .moon-hover-name[hidden] { display: none; }
 .all-moons-toggle { margin: 0.35rem 0; }
 .all-moons-toggle[aria-pressed="true"] { color: #e7c4a2; border-color: #e7c4a2; background: #2a241c; }
+.moon-orbit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.35rem 0;
+}
+.moon-orbit-controls .all-moons-toggle { margin: 0; }
 .view-options { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; }
 .camera-shortcuts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--control-gap); }
 .view-options :is(button, select, .orbit-dropdown > summary) {
@@ -564,16 +572,31 @@ dd { margin: 0; text-align: right; }
   position: absolute;
   z-index: 6;
   inset: auto 0 calc(100% + 0.4rem) auto;
-  width: 13rem;
+  width: min(15.5rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
   display: grid;
-  gap: 0.55rem;
-  padding: 0.7rem;
+  gap: 0.65rem;
+  padding: 0.75rem;
   background: #111a2f;
   border: 1px solid #42506c;
+  box-shadow: 0 0.5rem 1.4rem #04070f99;
+}
+.orbit-group { display: grid; gap: 0.4rem; }
+.orbit-group + .orbit-group { border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.orbit-group-title {
+  font: 600 0.68rem/1 ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 .orbit-dropdown-panel label { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; }
 .orbit-dropdown-panel input { margin: 0; accent-color: currentColor; }
-.orbit-dropdown-panel .orbit-legend { justify-content: flex-start; border-top: 1px solid var(--border); padding-top: 0.55rem; }
+.orbit-dropdown-panel .orbit-legend {
+  justify-content: flex-start;
+  gap: 0.32rem 0.65rem;
+  padding: 0.1rem 0 0 1.25rem;
+}
 
 .help-dialog {
   width: min(44rem, calc(100% - 2rem));

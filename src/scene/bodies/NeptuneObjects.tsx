@@ -12,11 +12,12 @@ import type { SolarSystemState } from './solarSystem'
 
 export type NeptuneMoonMarkers = Record<NeptuneMoonId, RefObject<HTMLDivElement | null>>
 
-export default function NeptuneObjects({ system, markers, showOrbits, showAllMoons, date, selected, reportSceneLoading }: {
+export default function NeptuneObjects({ system, markers, neptuneActive, showAllMoons, hideMoonOrbits, date, selected, reportSceneLoading }: {
   system: SolarSystemState
   markers: NeptuneMoonMarkers | null
-  showOrbits: boolean
+  neptuneActive: boolean
   showAllMoons: boolean
+  hideMoonOrbits: boolean
   date: Date
   selected: NeptuneMoonId | null
   reportSceneLoading: ReportSceneLoading
@@ -38,9 +39,10 @@ export default function NeptuneObjects({ system, markers, showOrbits, showAllMoo
           </group>
         )
       })}
-      {(showOrbits || showAllMoons) && <group position={center}><NeptuneMoonPaths /></group>}
+      {(neptuneActive || showAllMoons) && !hideMoonOrbits && <group position={center}><NeptuneMoonPaths /></group>}
       {showAllMoons && <group position={center}>
-        <OtherMoons date={date} moons={otherNeptuneMoons} offset={neptuneMoonSceneOffset} colorFor={neptuneOtherMoonColor} fadeRange={neptuneSwarmFade} />
+        <OtherMoons date={date} moons={otherNeptuneMoons} offset={neptuneMoonSceneOffset} colorFor={neptuneOtherMoonColor}
+          fadeRange={neptuneSwarmFade} showPaths={!hideMoonOrbits} />
       </group>}
     </>
   )

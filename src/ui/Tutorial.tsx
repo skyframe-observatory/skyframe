@@ -85,20 +85,20 @@ const steps = [
   {
     id: 'orbits',
     target: '[data-tour="orbits"]',
-    title: 'Orbit paths',
-    body: 'Open this to show telescope paths or planet and Moon paths. Each path uses that object’s color.',
+    title: 'Orbits',
+    body: 'Open this to toggle orbits by category: Telescopes, Spacecraft, and Planets. Each orbit uses that object’s color. Main moon orbits appear automatically when you view a planet.',
   },
   {
     id: 'cameras',
     target: '[data-tour="cameras"]',
-    title: 'Earth, Roman, Webb, Hubble, and ISS',
-    body: 'These buttons move the camera to that object and open its page.',
+    title: 'Earth',
+    body: 'This quick button returns the camera to Earth and opens its page.',
   },
   {
     id: 'menus',
     target: '[data-tour="menus"]',
-    title: 'Planets, Sun & Moons, and Overview',
-    body: 'Planets includes Pluto. Sun & Moons includes the Sun and the moons in the scene. Overview has wider views, such as the whole solar system.',
+    title: 'Category views and Overview',
+    body: 'Jump straight to Spacecraft, Telescopes, Planets (including Pluto), or Sun & Moons. Overview has wider views, such as the whole solar system and Voyager paths.',
   },
 ] as const
 

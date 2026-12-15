@@ -14,11 +14,11 @@ import type { SolarSystemState } from './solarSystem'
 
 export type JupiterMoonMarkers = Record<JupiterMoonId, RefObject<HTMLDivElement | null>>
 
-export default function JupiterObjects({ system, markers, showOrbits, showAllMoons, date, jupiterActive, reportSceneLoading }: {
+export default function JupiterObjects({ system, markers, showAllMoons, hideMoonOrbits, date, jupiterActive, reportSceneLoading }: {
   system: SolarSystemState
   markers: JupiterMoonMarkers | null
-  showOrbits: boolean
   showAllMoons: boolean
+  hideMoonOrbits: boolean
   date: Date
   jupiterActive: boolean
   reportSceneLoading: ReportSceneLoading
@@ -44,8 +44,9 @@ export default function JupiterObjects({ system, markers, showOrbits, showAllMoo
           </group>
         )
       })}
-      {(showOrbits || showAllMoons) && <group position={jupiter}><MoonPaths /></group>}
-      {showAllMoons && <group position={jupiter}><OtherMoons date={date} moons={otherJupiterMoons} offset={jupiterMoonSceneOffset} colorFor={jupiterOtherMoonColor} /></group>}
+      {(jupiterActive || showAllMoons) && !hideMoonOrbits && <group position={jupiter}><MoonPaths /></group>}
+      {showAllMoons && <group position={jupiter}><OtherMoons date={date} moons={otherJupiterMoons} offset={jupiterMoonSceneOffset}
+        colorFor={jupiterOtherMoonColor} showPaths={!hideMoonOrbits} /></group>}
     </>
   )
 }
@@ -65,12 +66,13 @@ function MoonPaths() {
   return lines.map((line, index) => <primitive key={jupiterMoonIds[index]} object={line} />)
 }
 
-export function OtherMoons({ date, moons, offset, colorFor, fadeRange }: {
+export function OtherMoons({ date, moons, offset, colorFor, fadeRange, showPaths = true }: {
   date: Date
   moons: JupiterMoonRecord[]
   offset: (moon: JupiterMoonRecord, date: Date) => Vector3
   colorFor: (moon: JupiterMoonRecord) => string
   fadeRange?: [number, number]
+  showPaths?: boolean
 }) {
   const lines = useMemo(() => moons.map(moon => {
     const span = moon.periodDays * 86_400_000
@@ -126,17 +128,24 @@ export function OtherMoons({ date, moons, offset, colorFor, fadeRange }: {
     material.map?.dispose()
     material.dispose()
   }, [lines, points, material])
+  const holder = useRef<Group>(null)
   return (
-    <>
-      <OuterSwarmFade lines={outerLines} range={fadeRange} />
-      {lines.map((line, index) => <primitive key={moons[index].id} object={line} />)}
+    <group ref={holder}>
+      {showPaths && <OuterSwarmFade lines={outerLines} range={fadeRange} />}
+      {showPaths && lines.map((line, index) => <primitive key={moons[index].id} object={line} />)}
       <points geometry={points} material={material} renderOrder={2} />
-      <MoonHover lines={lines} places={points} moons={moons} colorFor={colorFor} />
-    </>
+      <MoonHover holder={holder} lines={showPaths ? lines : []} places={points} moons={moons} colorFor={colorFor} />
+    </group>
   )
 }
 
-function MoonHover({ lines, places, moons, colorFor }: { lines: Line[], places: BufferGeometry, moons: JupiterMoonRecord[], colorFor: (moon: JupiterMoonRecord) => string }) {
+function MoonHover({ holder, lines, places, moons, colorFor }: {
+  holder: RefObject<Group | null>
+  lines: Line[]
+  places: BufferGeometry
+  moons: JupiterMoonRecord[]
+  colorFor: (moon: JupiterMoonRecord) => string
+}) {
   const { camera, gl } = useThree()
   const scratch = useMemo(() => new Vector3(), [])
   useEffect(() => {
@@ -152,11 +161,11 @@ function MoonHover({ lines, places, moons, colorFor }: { lines: Line[], places: 
       const rect = canvas.getBoundingClientRect()
       const px = event.clientX - rect.left
       const py = event.clientY - rect.top
-      const holder = lines[0]?.parent
-      if (!holder) { hide(); return }
-      holder.updateWorldMatrix(true, false)
+      const frame = holder.current
+      if (!frame) { hide(); return }
+      frame.updateWorldMatrix(true, false)
       camera.updateMatrixWorld()
-      const matrix = holder.matrixWorld
+      const matrix = frame.matrixWorld
       let best = 18 * 18
       let name = ''
       let color = ''
@@ -226,7 +235,7 @@ function MoonHover({ lines, places, moons, colorFor }: { lines: Line[], places: 
       canvas.removeEventListener('pointerleave', hide)
       label.remove()
     }
-  }, [camera, gl, lines, places, scratch, moons, colorFor])
+  }, [camera, gl, holder, lines, places, scratch, moons, colorFor])
   return null
 }
 

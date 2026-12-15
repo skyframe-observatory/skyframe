@@ -99,11 +99,14 @@ type Props = {
   selectedVisit: Visit | null
   currentRoman: number[] | null
   trackRoman: boolean
-  showRomanPath: boolean
-  showNaturalPaths: boolean
+  showTelescopeOrbits: boolean
+  showIssOrbit: boolean
+  showPlanetOrbits: boolean
+  earthMoonActive: boolean
+  hideMoonOrbits: boolean
   roadsterPosition: Vector3 | null
   roadsterMarker: RefObject<HTMLDivElement | null>
-  showRoadsterPath: boolean
+  showRoadsterOrbit: boolean
   inspectRoadster: boolean
   voyagerPositions: Record<VoyagerId, Vector3 | null>
   voyagerMarkers: Record<VoyagerId, RefObject<HTMLDivElement | null>>
@@ -131,14 +134,17 @@ type Props = {
   marsMoonMarkers: MarsMoonMarkers
   huygensSiteAnchors: RefObject<(HTMLButtonElement | null)[]>
   saturnMoonMarkers: SaturnMoonMarkers
+  saturnActive: boolean
   saturnMoon: SaturnMoonId | null
   showAllSaturnMoons: boolean
   uranusMoonMarkers: UranusMoonMarkers
+  uranusActive: boolean
   uranusMoon: UranusMoonId | null
   showAllUranusMoons: boolean
   plutoMoonMarkers: PlutoMoonMarkers
   plutoActive: boolean
   neptuneMoonMarkers: NeptuneMoonMarkers
+  neptuneActive: boolean
   neptuneMoon: NeptuneMoonId | null
   showAllNeptuneMoons: boolean
   jupiterMoonMarkers: JupiterMoonMarkers
@@ -760,7 +766,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showRomanPath, showNaturalPaths, roadsterPosition, roadsterMarker, showRoadsterPath, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, telescopeNow, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
@@ -806,16 +812,19 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       <Suspense fallback={null}><MilkyWay /></Suspense>
       <SolarBodies system={bodies} reportSceneLoading={reportSceneLoading} />
       {overviewScale && <OverviewScaleLine scale={overviewScale} anchor={overviewAnchor} />}
-      <MarsObjects system={bodies} overlay={marsOverlay} markers={cameraOrigin ? null : marsMoonMarkers} showOrbits={showNaturalPaths} marsActive={marsActive} reportSceneLoading={reportSceneLoading} />
-      <PlutoObjects system={bodies} markers={cameraOrigin ? null : plutoMoonMarkers} activeSystem={plutoActive} showOrbits={showNaturalPaths}
-        reportSceneLoading={reportSceneLoading} />
-      <NeptuneObjects system={bodies} markers={cameraOrigin ? null : neptuneMoonMarkers} showOrbits={showNaturalPaths}
-        showAllMoons={showAllNeptuneMoons} date={date} selected={neptuneMoon} reportSceneLoading={reportSceneLoading} />
-      <UranusObjects system={bodies} markers={cameraOrigin ? null : uranusMoonMarkers} showOrbits={showNaturalPaths}
-        showAllMoons={showAllUranusMoons} date={date} selected={uranusMoon} reportSceneLoading={reportSceneLoading} />
-      <SaturnObjects system={bodies} markers={cameraOrigin ? null : saturnMoonMarkers} showOrbits={showNaturalPaths}
-        showAllMoons={showAllSaturnMoons} date={date} selected={saturnMoon} landingAnchors={huygensSiteAnchors} reportSceneLoading={reportSceneLoading} />
-      <JupiterObjects system={bodies} markers={cameraOrigin ? null : jupiterMoonMarkers} showOrbits={showNaturalPaths} showAllMoons={showAllJupiterMoons} date={date} jupiterActive={jupiterActive} reportSceneLoading={reportSceneLoading} />
+      <MarsObjects system={bodies} overlay={marsOverlay} markers={cameraOrigin ? null : marsMoonMarkers} marsActive={marsActive}
+        hideMoonOrbits={hideMoonOrbits} reportSceneLoading={reportSceneLoading} />
+      <PlutoObjects system={bodies} markers={cameraOrigin ? null : plutoMoonMarkers} activeSystem={plutoActive}
+        hideMoonOrbits={hideMoonOrbits} reportSceneLoading={reportSceneLoading} />
+      <NeptuneObjects system={bodies} markers={cameraOrigin ? null : neptuneMoonMarkers} neptuneActive={neptuneActive}
+        showAllMoons={showAllNeptuneMoons} hideMoonOrbits={hideMoonOrbits} date={date} selected={neptuneMoon} reportSceneLoading={reportSceneLoading} />
+      <UranusObjects system={bodies} markers={cameraOrigin ? null : uranusMoonMarkers} uranusActive={uranusActive}
+        showAllMoons={showAllUranusMoons} hideMoonOrbits={hideMoonOrbits} date={date} selected={uranusMoon} reportSceneLoading={reportSceneLoading} />
+      <SaturnObjects system={bodies} markers={cameraOrigin ? null : saturnMoonMarkers} saturnActive={saturnActive}
+        showAllMoons={showAllSaturnMoons} hideMoonOrbits={hideMoonOrbits} date={date} selected={saturnMoon}
+        landingAnchors={huygensSiteAnchors} reportSceneLoading={reportSceneLoading} />
+      <JupiterObjects system={bodies} markers={cameraOrigin ? null : jupiterMoonMarkers} showAllMoons={showAllJupiterMoons}
+        hideMoonOrbits={hideMoonOrbits} date={date} jupiterActive={jupiterActive} reportSceneLoading={reportSceneLoading} />
       <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive} ringPlanet={ringPlanet} reportSceneLoading={reportSceneLoading} />
       {!lunarHistory && !cameraOrigin && (
         <>
@@ -828,21 +837,22 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       {marsFlight && <MarsFlightOverlay replay={marsFlight} center={bodies.planets.mars.position} />}
       {giantPlanetFlight && <GiantPlanetFlightOverlay replay={giantPlanetFlight} center={encounterPosition(giantPlanetFlight.flight.id, bodies)} />}
       {lunarHistory && <LunarHistoryOverlay view={lunarHistory} system={bodies} />}
-      {showNaturalPaths && <NaturalOrbits date={date} system={bodies} />}
+      {(showPlanetOrbits || (earthMoonActive && !hideMoonOrbits)) && <NaturalOrbits date={date} system={bodies}
+        showPlanets={showPlanetOrbits} showMoon={earthMoonActive && !hideMoonOrbits} />}
       {earthLaunch && <EarthLaunchOverlay progress={earthLaunch.progress} system={bodies} />}
       {!cameraOrigin && !earthLaunch && <Roadster position={roadsterPosition} sun={bodies.sun} epoch={date.getTime()}
-        showPath={showRoadsterPath} inspect={inspectRoadster} anchor={roadsterMarker} />}
+        showPath={showRoadsterOrbit} inspect={inspectRoadster} anchor={roadsterMarker} />}
       {!cameraOrigin && !earthLaunch && <VoyagerCraft sun={bodies.sun} positions={voyagerPositions}
         showPath={showVoyagerPath} showModel={inspectVoyager} markers={voyagerMarkers}
         photoAnchors={voyagerPhotoAnchors} selectedPhoto={selectedVoyagerPhoto} />}
       <SceneMarker position={earthCenter} anchor={bodyMarkers.earth} minDistance={12} />
       <SceneMarker position={bodies.moon} anchor={bodyMarkers.moon} maxDistance={moonMission ? Infinity : 950} fadeWorldSize={moonRadius * 2} />
       <SceneMarker position={bodies.sun} anchor={bodyMarkers.sun} fadeWorldSize={sunRadius * 2} />
-      {!observation && !observer && <RomanOrbit position={currentRoman} showPath={showRomanPath && !lunarHistory}
+      {!observation && !observer && <RomanOrbit position={currentRoman} showPath={showTelescopeOrbits && !lunarHistory}
         marker={romanMarker} modelReady={romanModelReady} wideLocator={moonMission} />}
       {!observation && !observer && additionalTelescopes.map(id => (
         <TelescopeOrbit key={id} id={id} position={otherTelescopes[id]} date={telescopeNow}
-          showPath={showRomanPath && !lunarHistory} issOrbit={issOrbit} modelReady={Boolean(modelReady[id])} marker={telescopeMarkers[id]} />
+          showPath={(id === 'iss' ? showIssOrbit : showTelescopeOrbits) && !lunarHistory} issOrbit={issOrbit} modelReady={Boolean(modelReady[id])} marker={telescopeMarkers[id]} />
       ))}
       {trackedTelescope && telescopeModel && <Suspense key={trackedTelescope} fallback={<SceneAssetPending asset={trackedTelescope} report={reportSceneLoading} />}>
         <RomanModel key={trackedTelescope} id={trackedTelescope} position={telescopeModel} onReady={setModelReady[trackedTelescope]} />

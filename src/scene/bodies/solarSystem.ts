@@ -28,19 +28,27 @@ function planetRecord<T>(entry: (id: PlanetId) => T): Record<PlanetId, T> {
   return Object.fromEntries(planetIds.map(id => [id, entry(id)])) as Record<PlanetId, T>
 }
 
-export function sampleNaturalOrbits(utcDay: number) {
-  const day = 86_400_000
-  const sample = (start: number, step: number, count: number, position: (date: Date) => Vector3) => ({
+function sampleOrbit(start: number, step: number, count: number, position: (date: Date) => Vector3) {
+  return {
     start, step,
     points: Array.from({ length: count }, (_, index) => position(new Date(start + index * step))),
-  })
+  }
+}
+
+export function sampleMoonOrbit(utcDay: number) {
+  const day = 86_400_000
+  const anchor = utcDay * day
+  return sampleOrbit(anchor - 14 * day, day / 12, 337, date => positionFromAu(GeoMoon(date)))
+}
+
+export function samplePlanetOrbits(utcDay: number) {
+  const day = 86_400_000
   const anchor = utcDay * day
   return {
-    earth: sample(anchor - 184 * day, day, 369, date => positionFromAu(HelioVector(Body.Earth, date))),
-    moon: sample(anchor - 14 * day, day / 12, 337, date => positionFromAu(GeoMoon(date))),
+    earth: sampleOrbit(anchor - 184 * day, day, 369, date => positionFromAu(HelioVector(Body.Earth, date))),
     planets: planetRecord(id => {
       const period = planets[id].period * day
-      return sample(anchor - period / 2, period / 512, 513,
+      return sampleOrbit(anchor - period / 2, period / 512, 513,
         date => positionFromAu(HelioVector(planets[id].body, date)))
     }),
   }

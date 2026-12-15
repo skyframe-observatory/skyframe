@@ -6,6 +6,8 @@ const featured = plutoMoonIds.map(id => ({ id, color: plutoMoonProfiles[id].colo
 
 export default function PlutoMoonCatalog(props: {
   onSelect: (id: PlutoMoonId) => void
+  hideMoonOrbits: boolean
+  onToggleHideMoonOrbits: () => void
 }) {
   return <OuterSystemMoonCatalog planet="pluto" host="Pluto" moons={plutoMoonCatalog} featured={featured} {...props} />
 }

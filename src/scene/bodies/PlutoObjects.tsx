@@ -13,9 +13,9 @@ import type { SolarSystemState } from './solarSystem'
 export type PlutoMoonMarkers = Record<PlutoMoonId, RefObject<HTMLDivElement | null>>
 const smallMoonOrientation = new Quaternion()
 
-export default function PlutoObjects({ system, markers, activeSystem, showOrbits, reportSceneLoading }: {
-  system: SolarSystemState; markers: PlutoMoonMarkers | null; showOrbits: boolean
-  activeSystem: boolean; reportSceneLoading: ReportSceneLoading
+export default function PlutoObjects({ system, markers, activeSystem, hideMoonOrbits, reportSceneLoading }: {
+  system: SolarSystemState; markers: PlutoMoonMarkers | null
+  activeSystem: boolean; hideMoonOrbits: boolean; reportSceneLoading: ReportSceneLoading
 }) {
   const viewportAspect = useThree(({ size }) => size.width / Math.max(1, size.height))
   const center = system.planets.pluto.position
@@ -41,7 +41,7 @@ export default function PlutoObjects({ system, markers, activeSystem, showOrbits
         active={activeSystem}
         reportSceneLoading={reportSceneLoading} />}
       {visible && markers && <SceneMarker anchor={markers[id]} position={position} maxObjectDistance={Math.max(100, plutoFrameDistance(viewportAspect, 39) * 1.5)} />}
-      {(activeSystem || (showOrbits && visible)) && <group position={charon ? center : barycenter}>
+      {activeSystem && !hideMoonOrbits && <group position={charon ? center : barycenter}>
         <primitive object={lines[index]} />
       </group>}
     </group>

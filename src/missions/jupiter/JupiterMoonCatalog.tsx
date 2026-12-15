@@ -24,10 +24,34 @@ export function AllMoonsToggle({ pressed, onToggle }: { pressed: boolean; onTogg
   )
 }
 
-export default function JupiterMoonCatalog({ onSelect, showAllMoons, onToggleAllMoons }: {
+export function HideMoonOrbitsToggle({ pressed, onToggle }: { pressed: boolean; onToggle: () => void }) {
+  return (
+    <button type="button" className="quiet all-moons-toggle" aria-pressed={pressed} onClick={onToggle}>
+      Hide Moon Orbits
+    </button>
+  )
+}
+
+export function MoonOrbitControls({ showAllMoons, onToggleAllMoons, hideMoonOrbits, onToggleHideMoonOrbits }: {
+  showAllMoons?: boolean
+  onToggleAllMoons?: () => void
+  hideMoonOrbits: boolean
+  onToggleHideMoonOrbits: () => void
+}) {
+  return (
+    <div className="moon-orbit-controls">
+      {onToggleAllMoons && <AllMoonsToggle pressed={Boolean(showAllMoons)} onToggle={onToggleAllMoons} />}
+      <HideMoonOrbitsToggle pressed={hideMoonOrbits} onToggle={onToggleHideMoonOrbits} />
+    </div>
+  )
+}
+
+export default function JupiterMoonCatalog({ onSelect, showAllMoons, onToggleAllMoons, hideMoonOrbits, onToggleHideMoonOrbits }: {
   onSelect: (id: JupiterMoonId) => void
   showAllMoons: boolean
   onToggleAllMoons: () => void
+  hideMoonOrbits: boolean
+  onToggleHideMoonOrbits: () => void
 }) {
   const [query, setQuery] = useState('')
   const inner = jupiterMoonCatalog.filter(moon => moon.group === 'inner')
@@ -40,7 +64,8 @@ export default function JupiterMoonCatalog({ onSelect, showAllMoons, onToggleAll
     <>
       <h2 className="mission-subheading">Moons</h2>
       <p className="muted">Io, Europa, Ganymede, and Callisto are in the scene. Their places use JPL mean elements and are approximate.</p>
-      <AllMoonsToggle pressed={showAllMoons} onToggle={onToggleAllMoons} />
+      <MoonOrbitControls showAllMoons={showAllMoons} onToggleAllMoons={onToggleAllMoons}
+        hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
       <p className="muted">All moons draws a path for every Jupiter moon, using the same JPL list. The inner four share one warm color close to Jupiter. The other moons share one pale color, and those paths appear as you zoom out. The lines stay light, and the brighter dot is where that moon is now. Hover a moon or its path to see its name. This stays on while you view a Galilean moon and turns off when you leave Jupiter.</p>
       {jupiterMoonIds.map(id => (
         <button key={id} type="button" className="mission" style={{ color: galileanMoons[id].color }} onClick={() => onSelect(id)}>

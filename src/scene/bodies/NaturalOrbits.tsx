@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { DynamicDrawUsage } from 'three'
 import type { BufferAttribute, Vector3 } from 'three'
-import { sampleNaturalOrbits } from './solarSystem'
+import { sampleMoonOrbit, samplePlanetOrbits } from './solarSystem'
 import type { SolarSystemState } from './solarSystem'
 import { sceneColors } from '../sceneColors'
 import { orbitLine } from '../orbitLine'
 import { planetIds, planets } from './planets'
 
-type OrbitSamples = ReturnType<typeof sampleNaturalOrbits>['earth']
+type OrbitSamples = ReturnType<typeof sampleMoonOrbit>
 
 function NaturalPath({ samples, position, epoch, color, fadeNear }: {
   samples: OrbitSamples; position: Vector3; epoch: number; color: string; fadeNear: number
@@ -36,18 +36,31 @@ function NaturalPath({ samples, position, epoch, color, fadeNear }: {
   return <primitive object={line} />
 }
 
-export default function NaturalOrbits({ date, system }: { date: Date; system: SolarSystemState }) {
+function PlanetOrbits({ day, epoch, system }: { day: number; epoch: number; system: SolarSystemState }) {
+  const samples = useMemo(() => samplePlanetOrbits(day), [day])
+  return (
+    <group position={system.sun}>
+      <NaturalPath samples={samples.earth} epoch={epoch} position={system.sun.clone().negate()} color={sceneColors.earth} fadeNear={2} />
+      {planetIds.map(id => <NaturalPath key={id} samples={samples.planets[id]} epoch={epoch}
+        position={system.planets[id].position.clone().sub(system.sun)} color={planets[id].color} fadeNear={8} />)}
+    </group>
+  )
+}
+
+function MoonOrbit({ day, epoch, system }: { day: number; epoch: number; system: SolarSystemState }) {
+  const samples = useMemo(() => sampleMoonOrbit(day), [day])
+  return <NaturalPath samples={samples} position={system.moon} epoch={epoch} color={sceneColors.moon} fadeNear={0.5} />
+}
+
+export default function NaturalOrbits({ date, system, showPlanets, showMoon }: {
+  date: Date; system: SolarSystemState; showPlanets: boolean; showMoon: boolean
+}) {
   const epoch = date.getTime()
   const day = Math.floor(epoch / 86_400_000)
-  const samples = useMemo(() => sampleNaturalOrbits(day), [day])
   return (
     <>
-      <group position={system.sun}>
-        <NaturalPath samples={samples.earth} epoch={epoch} position={system.sun.clone().negate()} color={sceneColors.earth} fadeNear={2} />
-        {planetIds.map(id => <NaturalPath key={id} samples={samples.planets[id]} epoch={epoch}
-          position={system.planets[id].position.clone().sub(system.sun)} color={planets[id].color} fadeNear={8} />)}
-      </group>
-      <NaturalPath samples={samples.moon} position={system.moon} epoch={epoch} color={sceneColors.moon} fadeNear={0.5} />
+      {showPlanets && <PlanetOrbits day={day} epoch={epoch} system={system} />}
+      {showMoon && <MoonOrbit day={day} epoch={epoch} system={system} />}
     </>
   )
 }

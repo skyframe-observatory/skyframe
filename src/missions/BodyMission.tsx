@@ -32,7 +32,7 @@ import { saturnElementsSource, saturnPhysicalSource } from "./saturn/saturnMissi
 import { isSaturnMoonId, saturnMoonModelSource, saturnMoonOffset, saturnMoonProfiles, saturnMoonRecord, saturnMoonSource } from "../scene/bodies/saturnSystem";
 import type { SaturnMoonId } from "../scene/bodies/saturnSystem";
 import JupiterMissionCatalog from "./jupiter/JupiterMissionCatalog";
-import JupiterMoonCatalog, { AllMoonsToggle } from "./jupiter/JupiterMoonCatalog";
+import JupiterMoonCatalog, { AllMoonsToggle, MoonOrbitControls } from "./jupiter/JupiterMoonCatalog";
 import { galileanMoonImages, jupiterElementsSource, jupiterPhysicalSource } from "./jupiter/jupiterMissions";
 import { galileanMoons, isJupiterMoonId, jupiterMoonEscape, jupiterMoonGravity, jupiterMoonOffset, jupiterMoonOrbitSpeed, jupiterMoonRange, jupiterMoonRecord } from "../scene/bodies/jupiterSystem";
 import { EARTH_RADIUS_KM } from "../scene/skyGeometry";
@@ -275,6 +275,8 @@ export default function BodyMission({
   onToggleAllSaturnMoons,
   showAllJupiterMoons,
   onToggleAllJupiterMoons,
+  hideMoonOrbits,
+  onToggleHideMoonOrbits,
   onEarthPhoto,
   onMoonPhoto,
   lunarHistory,
@@ -306,6 +308,8 @@ export default function BodyMission({
   onToggleAllSaturnMoons: () => void;
   showAllJupiterMoons: boolean;
   onToggleAllJupiterMoons: () => void;
+  hideMoonOrbits: boolean;
+  onToggleHideMoonOrbits: () => void;
   onEarthPhoto: (photo: EarthPhoto) => void;
   onMoonPhoto: (photo: MoonPhoto) => void;
   lunarHistory: LunarHistory | null;
@@ -623,6 +627,7 @@ export default function BodyMission({
         {body === "mars" && (
           <>
             <h2 className="mission-subheading">Moons</h2>
+            <MoonOrbitControls hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
             {marsMoonIds.map(id => (
               <button key={id} type="button" className="mission" style={{ color: marsMoons[id].color }} onClick={() => onSelectBody(id)}>
                 <span className="mission-dot" aria-hidden="true" />
@@ -637,31 +642,35 @@ export default function BodyMission({
         )}
         {body === "pluto" && (
           <>
-            <PlutoMoonCatalog onSelect={onSelectBody} />
+            <PlutoMoonCatalog onSelect={onSelectBody} hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
             <PlutoMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
           </>
         )}
         {body === "neptune" && (
           <>
-            <NeptuneMoonCatalog onSelect={onSelectBody} showAllMoons={showAllNeptuneMoons} onToggleAllMoons={onToggleAllNeptuneMoons} />
+            <NeptuneMoonCatalog onSelect={onSelectBody} showAllMoons={showAllNeptuneMoons} onToggleAllMoons={onToggleAllNeptuneMoons}
+              hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
             <NeptuneMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
           </>
         )}
         {body === "uranus" && (
           <>
-            <UranusMoonCatalog onSelect={onSelectBody} showAllMoons={showAllUranusMoons} onToggleAllMoons={onToggleAllUranusMoons} />
+            <UranusMoonCatalog onSelect={onSelectBody} showAllMoons={showAllUranusMoons} onToggleAllMoons={onToggleAllUranusMoons}
+              hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
             <UranusMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
           </>
         )}
         {body === "saturn" && (
           <>
-            <SaturnMoonCatalog onSelect={onSelectBody} showAllMoons={showAllSaturnMoons} onToggleAllMoons={onToggleAllSaturnMoons} />
+            <SaturnMoonCatalog onSelect={onSelectBody} showAllMoons={showAllSaturnMoons} onToggleAllMoons={onToggleAllSaturnMoons}
+              hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
             <SaturnMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onHuygensSite={onHuygensSite} />
           </>
         )}
         {body === "jupiter" && (
           <>
-            <JupiterMoonCatalog onSelect={onSelectBody} showAllMoons={showAllJupiterMoons} onToggleAllMoons={onToggleAllJupiterMoons} />
+            <JupiterMoonCatalog onSelect={onSelectBody} showAllMoons={showAllJupiterMoons} onToggleAllMoons={onToggleAllJupiterMoons}
+              hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
             <JupiterMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} />
           </>
         )}
@@ -747,6 +756,7 @@ export default function BodyMission({
       {body === "earth" && (
         <>
           <h2 className="mission-subheading">Moons</h2>
+          <MoonOrbitControls hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
           <button type="button" className="mission" style={{ color: sceneColors.moon }} onClick={() => onSelectBody("moon")}>
             <span className="mission-dot" aria-hidden="true" />
             <span><strong>{bodyName("moon")}</strong><small>Natural satellite</small></span>

@@ -30,7 +30,7 @@ export const guide = [
     title: 'Move around the 3D view',
     paragraphs: [
       'Drag to rotate the view and scroll to zoom. With the 3D view focused, use the arrow keys to rotate, + or − to zoom, and Home to reset. The lower-left buttons also zoom. Click the navigation tip to tuck it into a dot and click the dot to bring it back.',
-      'Use the lower-right Earth and Roman buttons or pick an object from the Planets and Sun & Moon menus. Overview includes wider views such as Earth & Moon and Roman orbit. When an object marker is visible, hover over it or focus it with the keyboard to open its shortcuts.',
+      'Use the lower-right Earth button or pick an object from the Spacecraft, Telescopes, Planets, and Sun & Moons menus. Overview includes wider views such as Earth & Moon, Roman orbit, and Voyager paths. When an object marker is visible, hover over it or focus it with the keyboard to open its shortcuts.',
     ],
   },
   {
@@ -59,7 +59,7 @@ export const guide = [
   {
     title: 'Understand the orbits and image sources',
     paragraphs: [
-      'Orbit paths turns on telescope paths or planet and Moon paths. The colored names in Missions match the viewer’s object colors. Spacecraft paths and markers use the same cached trajectory data. Predictions can change as the source is updated. Phobos and Deimos use approximate orbits.',
+      'Orbits toggles orbits by category: Telescopes, Spacecraft, and Planets. Main moon orbits appear automatically when viewing a planet, and giant planets include an All moons button in Missions to show the rest. The colored names in Missions match the viewer’s object colors. Spacecraft orbits and markers use the same cached trajectory data. Predictions can change as the source is updated. Phobos and Deimos use approximate orbits.',
       'The star background uses NASA’s registered all-sky map. Globe textures and planetary photos show imagery from specific observations or historical composites. The current scene time controls the simulation. Image captions and release links identify the original data.',
     ],
   },

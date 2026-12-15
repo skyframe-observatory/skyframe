@@ -131,7 +131,12 @@ const bodyPreset = (body: BodyId): CameraPreset =>
 
 const cameraShortcuts = [
   { id: "earth", label: bodyName("earth"), color: sceneColors.earth },
+] as const;
+const spacecraftViews = [
   { id: "inspect-iss", label: telescopes.iss.name, color: sceneColors.iss },
+  { id: "inspect-voyager-1", label: voyagerCraft["voyager-1"].name, color: voyagerCraft["voyager-1"].color },
+  { id: "inspect-voyager-2", label: voyagerCraft["voyager-2"].name, color: voyagerCraft["voyager-2"].color },
+  { id: "inspect-roadster", label: roadsterName, color: roadsterColor },
 ] as const;
 const telescopeOptions = telescopeIds.filter(id => id !== "iss");
 const telescopeModelCredits: Partial<Record<TelescopeId, string>> = {
@@ -249,6 +254,7 @@ function App() {
   const [showAllUranusMoons, setShowAllUranusMoons] = useState(false);
   const [showAllNeptuneMoons, setShowAllNeptuneMoons] = useState(false);
   const [showAllJupiterMoons, setShowAllJupiterMoons] = useState(false);
+  const [hideMoonOrbits, setHideMoonOrbits] = useState(false);
   const [searchedPhoto, setSearchedPhoto] = useState<{ id: string; selection: number } | null>(null);
   const searchSelection = useRef(0);
   const searchFlight = useRef<AbortController | null>(null);
@@ -329,12 +335,13 @@ function App() {
   const [telescopeImage, setTelescopeImage] = useState<TelescopeImage | null>(null);
   const [selectedTelescope, setSelectedTelescope] = useState<TelescopeId>("roman");
   const [observation, setObservation] = useState<Observation>(observations[0]);
-  const [showRomanPath, setShowRomanPath] = useState(true);
-  const [showRoadsterPath, setShowRoadsterPath] = useState(false);
+  const [showTelescopeOrbits, setShowTelescopeOrbits] = useState(true);
+  const [showIssOrbit, setShowIssOrbit] = useState(true);
+  const [showRoadsterOrbit, setShowRoadsterOrbit] = useState(false);
   const [voyagerPaths, setVoyagerPaths] = useState<Record<VoyagerId, boolean>>({ "voyager-1": false, "voyager-2": false });
   const [selectedVoyagerPhoto, setSelectedVoyagerPhoto] = useState<string | null>(null);
   const [voyagerMoment, setVoyagerMoment] = useState<number | null>(null);
-  const [showNaturalPaths, setShowNaturalPaths] = useState(false);
+  const [showPlanetOrbits, setShowPlanetOrbits] = useState(false);
   const romanMarker = useRef<HTMLDivElement>(null);
   const roadsterMarker = useRef<HTMLDivElement>(null);
   const voyagerMarkers = useRef<Record<VoyagerId, RefObject<HTMLDivElement | null>>>({
@@ -514,6 +521,7 @@ function App() {
     [replay, lunarHistory, marsFlightId, giantPlanetFlightId, preset, bodies, currentPosition],
   );
   const viewedId = preset.startsWith("planet-") ? preset.slice(7) : "";
+  const earthMoonActive = !replay && !lunarHistory && (preset === "earth" || preset === "moon" || preset === "inspect-moon");
   const marsActive = !replay && !lunarHistory && (viewedId === "mars" || isMarsMoonId(viewedId));
   const saturnMoon = isSaturnMoonId(viewedId) ? viewedId : null;
   const saturnActive = !replay && !lunarHistory && (viewedId === "saturn" || saturnMoon !== null);
@@ -530,6 +538,10 @@ function App() {
   useEffect(() => {
     if (!jupiterActive) setShowAllJupiterMoons(false);
   }, [jupiterActive]);
+  const moonSystemActive = earthMoonActive || marsActive || jupiterActive || saturnActive || uranusActive || neptuneActive || plutoActive;
+  useEffect(() => {
+    if (!moonSystemActive) setHideMoonOrbits(false);
+  }, [moonSystemActive]);
   const ringSystem = jupiterActive ? "jupiter" : uranusActive ? "uranus"
     : neptuneActive ? "neptune" : null;
   useEffect(() => { setRingPlanet(shown => shown === ringSystem ? shown : null); }, [ringSystem]);
@@ -863,7 +875,7 @@ function App() {
     showMissions();
     setPreset(mode);
     setCommand({ action: mode });
-    if (mode === "roadster-orbit") setShowRoadsterPath(true);
+    if (mode === "roadster-orbit") setShowRoadsterOrbit(true);
     if (mode === "roadster-earth-launch") {
       setEarthLaunch({ progress: 0, follow: true });
       setEarthLaunchPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1300,12 +1312,15 @@ function App() {
               selectedVisit={replay && !surfaceReplay ? activeVisit : null}
               currentRoman={currentPosition}
               trackRoman={trackRoman}
-              showRomanPath={showRomanPath}
-              showNaturalPaths={showNaturalPaths}
+              showTelescopeOrbits={showTelescopeOrbits}
+              showIssOrbit={showIssOrbit}
+              showPlanetOrbits={showPlanetOrbits}
+              earthMoonActive={earthMoonActive}
+              hideMoonOrbits={hideMoonOrbits}
               romanMarker={romanMarker}
               roadsterPosition={roadsterPosition}
               roadsterMarker={roadsterMarker}
-              showRoadsterPath={showRoadsterPath}
+              showRoadsterOrbit={showRoadsterOrbit}
               inspectRoadster={preset === "inspect-roadster"}
               voyagerPositions={voyagerPositions}
               voyagerMarkers={voyagerMarkers}
@@ -1322,12 +1337,15 @@ function App() {
               planetMarkers={planetMarkers}
               marsMoonMarkers={marsMoonMarkers}
               saturnMoonMarkers={saturnMoonMarkers}
+              saturnActive={saturnActive}
               saturnMoon={saturnActive ? saturnMoon : null}
               showAllSaturnMoons={showAllSaturnMoons && saturnActive}
               uranusMoonMarkers={uranusMoonMarkers}
+              uranusActive={uranusActive}
               uranusMoon={uranusActive ? uranusMoon : null}
               showAllUranusMoons={showAllUranusMoons && uranusActive}
               neptuneMoonMarkers={neptuneMoonMarkers}
+              neptuneActive={neptuneActive}
               plutoMoonMarkers={plutoMoonMarkers}
               plutoActive={plutoActive}
               neptuneMoon={neptuneActive ? neptuneMoon : null}
@@ -1660,58 +1678,90 @@ function App() {
             <div className="view-options">
               {!replay && (
                 <details className="orbit-dropdown" data-tour="orbits">
-                  <summary className="quiet">Orbit paths</summary>
+                  <summary className="quiet">Orbits</summary>
                   <div className="orbit-dropdown-panel">
-                    <label style={{ color: sceneColors.roman }}>
-                      <input
-                        type="checkbox"
-                        checked={showRomanPath}
-                        disabled={!viewAvailable}
-                        onChange={(event) =>
-                          setShowRomanPath(event.currentTarget.checked)
-                        }
-                      />{" "}
-                      Telescope paths
-                    </label>
-                    {showRomanPath && <div className="orbit-legend" aria-label="Telescope path colors">
-                      {telescopeIds.map(id => <span key={id} style={{ color: sceneColors[id] }}>{telescopes[id].name}</span>)}
-                    </div>}
-                    <label style={{ color: roadsterColor }}>
-                      <input type="checkbox" checked={showRoadsterPath} disabled={!viewAvailable}
-                        onChange={event => setShowRoadsterPath(event.currentTarget.checked)} /> Roadster path
-                    </label>
-                    <label style={{ color: sceneColors.earth }}>
-                      <input
-                        type="checkbox"
-                        checked={showNaturalPaths}
-                        disabled={!viewAvailable}
-                        onChange={(event) =>
-                          setShowNaturalPaths(event.currentTarget.checked)
-                        }
-                      />{" "}
-                      Planet &amp; Moon paths
-                    </label>
-                    {showNaturalPaths && (
-                      <div
-                        className="orbit-legend"
-                        aria-label="Orbit path colors"
-                      >
-                        {planetOrder.map((id) => (
-                          <span
-                            key={id}
-                            style={{
-                              color:
-                                id === "earth"
-                                  ? sceneColors.earth
-                                  : planets[id].color,
-                            }}
-                          >
-                            {bodyName(id)}
-                          </span>
-                        ))}
-                        <span style={{ color: sceneColors.moon }}>Moon</span>
-                      </div>
-                    )}
+                    <div className="orbit-group">
+                      <span className="orbit-group-title">Telescopes</span>
+                      <label style={{ color: sceneColors.roman }}>
+                        <input
+                          type="checkbox"
+                          checked={showTelescopeOrbits}
+                          disabled={!viewAvailable}
+                          onChange={(event) =>
+                            setShowTelescopeOrbits(event.currentTarget.checked)
+                          }
+                        />{" "}
+                        Telescope orbits
+                      </label>
+                      {showTelescopeOrbits && (
+                        <div className="orbit-legend" aria-label="Telescope orbit colors">
+                          {telescopeOptions.map((id) => (
+                            <span key={id} style={{ color: sceneColors[id] }}>
+                              {telescopes[id].name}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div className="orbit-group">
+                      <span className="orbit-group-title">Spacecraft</span>
+                      <label style={{ color: sceneColors.iss }}>
+                        <input
+                          type="checkbox"
+                          checked={showIssOrbit}
+                          disabled={!viewAvailable}
+                          onChange={(event) =>
+                            setShowIssOrbit(event.currentTarget.checked)
+                          }
+                        />{" "}
+                        {telescopes.iss.name}
+                      </label>
+                      <label style={{ color: roadsterColor }}>
+                        <input
+                          type="checkbox"
+                          checked={showRoadsterOrbit}
+                          disabled={!viewAvailable}
+                          onChange={(event) =>
+                            setShowRoadsterOrbit(event.currentTarget.checked)
+                          }
+                        />{" "}
+                        {roadsterName}
+                      </label>
+                    </div>
+                    <div className="orbit-group">
+                      <span className="orbit-group-title">Planets</span>
+                      <label style={{ color: sceneColors.earth }}>
+                        <input
+                          type="checkbox"
+                          checked={showPlanetOrbits}
+                          disabled={!viewAvailable}
+                          onChange={(event) =>
+                            setShowPlanetOrbits(event.currentTarget.checked)
+                          }
+                        />{" "}
+                        Planet orbits
+                      </label>
+                      {showPlanetOrbits && (
+                        <div
+                          className="orbit-legend"
+                          aria-label="Planet orbit colors"
+                        >
+                          {planetOrder.map((id) => (
+                            <span
+                              key={id}
+                              style={{
+                                color:
+                                  id === "earth"
+                                    ? sceneColors.earth
+                                    : planets[id].color,
+                              }}
+                            >
+                              {bodyName(id)}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </details>
               )}
@@ -1733,28 +1783,62 @@ function App() {
                         disabled={!viewAvailable && !replay}
                         style={{ color: view.color }}
                         onClick={() => {
-                          if (view.id === "earth" || active) selectMission("earth");
-                          else selectTelescopeMission("iss");
+                          selectMission("earth");
                         }}
                       >
                         {view.label}
                       </button>
                     );
                   })}
-                {!replay && (
+                {!replay && (() => {
+                  const activeSpacecraft = preset === "roadster-earth-launch"
+                    ? spacecraftViews.find((view) => view.id === "inspect-roadster")
+                    : spacecraftViews.find((view) => view.id === preset);
+                  const activeTelescope = telescopeOptions.find((id) => preset === `inspect-${id}`);
+                  return (
                   <>
                     <select
-                      aria-label="Telescopes"
+                      aria-label="Spacecraft"
+                      data-tour="menus"
                       className="camera-select quiet"
-                      value={telescopeOptions.find(id => preset === `inspect-${id}`) ?? ""}
+                      value={activeSpacecraft?.id ?? ""}
                       disabled={!viewAvailable}
-                      onChange={event => {
-                        const id = telescopeOptions.find(id => id === event.currentTarget.value);
+                      style={{ color: activeSpacecraft?.color }}
+                      onChange={(event) => {
+                        const value = event.currentTarget.value;
+                        if (value === "inspect-iss") selectTelescopeMission("iss");
+                        else if (value === "inspect-voyager-1") selectVoyager("voyager-1");
+                        else if (value === "inspect-voyager-2") selectVoyager("voyager-2");
+                        else if (value === "inspect-roadster") selectRoadster();
+                      }}
+                    >
+                      <option value="" disabled hidden>
+                        Spacecraft
+                      </option>
+                      {spacecraftViews.map((view) => (
+                        <option key={view.id} value={view.id} style={{ color: view.color }}>
+                          {view.label}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label="Telescopes"
+                      data-tour="menus"
+                      className="camera-select quiet"
+                      value={activeTelescope ?? ""}
+                      disabled={!viewAvailable}
+                      style={{ color: activeTelescope ? sceneColors[activeTelescope] : undefined }}
+                      onChange={(event) => {
+                        const id = telescopeOptions.find((item) => item === event.currentTarget.value);
                         if (id) selectTelescopeMission(id);
                       }}
                     >
                       <option value="" disabled hidden>Telescopes</option>
-                      {telescopeOptions.map(id => <option key={id} value={id} style={{ color: sceneColors[id] }}>{telescopes[id].name}</option>)}
+                      {telescopeOptions.map((id) => (
+                        <option key={id} value={id} style={{ color: sceneColors[id] }}>
+                          {telescopes[id].name}
+                        </option>
+                      ))}
                     </select>
                     <select
                       aria-label="Planets and Pluto"
@@ -1869,7 +1953,8 @@ function App() {
                       ))}
                     </select>
                   </>
-                )}
+                  );
+                })()}
               </div>
               {replay && (
                 <button
@@ -2003,6 +2088,8 @@ function App() {
                 onToggleRings={toggleRings}
                 showAllJupiterMoons={showAllJupiterMoons}
                 onToggleAllJupiterMoons={() => setShowAllJupiterMoons(shown => !shown)}
+                hideMoonOrbits={hideMoonOrbits}
+                onToggleHideMoonOrbits={() => setHideMoonOrbits(hidden => !hidden)}
                 onEarthPhoto={startEarthPhoto}
                 onMoonPhoto={startMoonPhoto}
                 lunarHistory={lunarHistory}

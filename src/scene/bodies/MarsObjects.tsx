@@ -15,12 +15,12 @@ import type { SolarSystemState } from './solarSystem'
 export type MarsMoonMarkers = Record<MarsMoonId, RefObject<HTMLDivElement | null>>
 export type MarsOverlay = { site: MarsSite; name: string; route?: MarsSite[][]; showLocator?: boolean }
 
-export default function MarsObjects({ system, overlay, markers, showOrbits, marsActive, reportSceneLoading }: {
+export default function MarsObjects({ system, overlay, markers, marsActive, hideMoonOrbits, reportSceneLoading }: {
   system: SolarSystemState
   overlay: MarsOverlay | null
   markers: MarsMoonMarkers | null
-  showOrbits: boolean
   marsActive: boolean
+  hideMoonOrbits: boolean
   reportSceneLoading: ReportSceneLoading
 }) {
   const mars = system.planets.mars
@@ -37,7 +37,7 @@ export default function MarsObjects({ system, overlay, markers, showOrbits, mars
           </group>
         )
       })}
-      {showOrbits && <group position={mars.position}><MoonPaths /></group>}
+      {marsActive && !hideMoonOrbits && <group position={mars.position}><MoonPaths /></group>}
       {overlay && (
         <>
           <group position={mars.position} quaternion={mars.rotation}>

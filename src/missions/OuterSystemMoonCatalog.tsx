@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AllMoonsToggle } from './jupiter/JupiterMoonCatalog'
+import { AllMoonsToggle, MoonOrbitControls } from './jupiter/JupiterMoonCatalog'
 import { jupiterMoonGravity } from '../scene/bodies/jupiterSystem'
 import type { JupiterMoonRecord } from '../scene/bodies/jupiterSystem'
 import { ringSources } from '../scene/bodies/planetRings'
@@ -16,7 +16,7 @@ export function OuterSystemAllMoons({ host, count, pressed, onToggle }: { host: 
   </>
 }
 
-export default function OuterSystemMoonCatalog<MoonId extends string>({ planet, host, moons, featured, onSelect, showAllMoons = false, onToggleAllMoons }: {
+export default function OuterSystemMoonCatalog<MoonId extends string>({ planet, host, moons, featured, onSelect, showAllMoons = false, onToggleAllMoons, hideMoonOrbits, onToggleHideMoonOrbits }: {
   planet: OuterSystem
   host: string
   moons: JupiterMoonRecord[]
@@ -24,6 +24,8 @@ export default function OuterSystemMoonCatalog<MoonId extends string>({ planet, 
   onSelect: (id: MoonId) => void
   showAllMoons?: boolean
   onToggleAllMoons?: () => void
+  hideMoonOrbits?: boolean
+  onToggleHideMoonOrbits?: () => void
 }) {
   const [query, setQuery] = useState('')
   const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -31,7 +33,10 @@ export default function OuterSystemMoonCatalog<MoonId extends string>({ planet, 
   const matches = other.filter(moon => normalize(moon.name).includes(normalize(query)))
   return <>
     <h2 className="mission-subheading">Moons</h2>
-    {onToggleAllMoons && <OuterSystemAllMoons host={host} count={moons.length} pressed={showAllMoons} onToggle={onToggleAllMoons} />}
+    {onToggleHideMoonOrbits && <MoonOrbitControls showAllMoons={showAllMoons} onToggleAllMoons={onToggleAllMoons}
+      hideMoonOrbits={Boolean(hideMoonOrbits)} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />}
+    {onToggleAllMoons && !onToggleHideMoonOrbits && <OuterSystemAllMoons host={host} count={moons.length} pressed={showAllMoons} onToggle={onToggleAllMoons} />}
+    {onToggleAllMoons && onToggleHideMoonOrbits && <p className="muted">Draws {moons.length} moon paths. Hover the smaller moons for their names and zoom out to see the distant orbits. The paths stay on while you explore {host} and its moons.</p>}
     {planet === 'pluto' && <p className="muted">Charon’s distance is measured from Pluto. The four smaller moons orbit the pair’s common center of mass.</p>}
     {featured.map(({ id, color, moon }) => {
       const gravity = jupiterMoonGravity(moon)

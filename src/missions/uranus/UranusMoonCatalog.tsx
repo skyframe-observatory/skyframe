@@ -9,7 +9,11 @@ export function UranusAllMoons(props: { pressed: boolean; onToggle: () => void }
 }
 
 export default function UranusMoonCatalog(props: {
-  onSelect: (id: UranusMoonId) => void; showAllMoons: boolean; onToggleAllMoons: () => void
+  onSelect: (id: UranusMoonId) => void
+  showAllMoons: boolean
+  onToggleAllMoons: () => void
+  hideMoonOrbits: boolean
+  onToggleHideMoonOrbits: () => void
 }) {
   return <OuterSystemMoonCatalog planet='uranus' host='Uranus' moons={uranusMoonCatalog} featured={featured} {...props} />
 }

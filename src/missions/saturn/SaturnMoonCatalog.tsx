@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { AllMoonsToggle } from '../jupiter/JupiterMoonCatalog'
+import { AllMoonsToggle, MoonOrbitControls } from '../jupiter/JupiterMoonCatalog'
 import { jupiterMoonGravity } from '../../scene/bodies/jupiterSystem'
 import { otherSaturnMoons, saturnMoonIds, saturnMoonProfiles, saturnMoonRecord } from '../../scene/bodies/saturnSystem'
 import type { SaturnMoonId } from '../../scene/bodies/saturnSystem'
@@ -15,10 +15,12 @@ export function SaturnAllMoons({ pressed, onToggle }: { pressed: boolean; onTogg
   </>
 }
 
-export default function SaturnMoonCatalog({ onSelect, showAllMoons, onToggleAllMoons }: {
+export default function SaturnMoonCatalog({ onSelect, showAllMoons, onToggleAllMoons, hideMoonOrbits, onToggleHideMoonOrbits }: {
   onSelect: (id: SaturnMoonId) => void
   showAllMoons: boolean
   onToggleAllMoons: () => void
+  hideMoonOrbits: boolean
+  onToggleHideMoonOrbits: () => void
 }) {
   const [query, setQuery] = useState('')
   const filter = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -27,7 +29,9 @@ export default function SaturnMoonCatalog({ onSelect, showAllMoons, onToggleAllM
   return (
     <>
       <h2 className="mission-subheading">Moons</h2>
-      <SaturnAllMoons pressed={showAllMoons} onToggle={onToggleAllMoons} />
+      <MoonOrbitControls showAllMoons={showAllMoons} onToggleAllMoons={onToggleAllMoons}
+        hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
+      <p className="muted">Draws {otherSaturnMoons.length + saturnMoonIds.length} moon paths. Hover the smaller moons for names and zoom out to see the distant orbits. The view stays on as you move between Saturn and its moons.</p>
       {saturnMoonIds.map(id => {
         const moon = saturnMoonRecord(id)
         return <button key={id} type="button" className="mission" style={{ color: saturnMoonProfiles[id].color }} onClick={() => onSelect(id)}>

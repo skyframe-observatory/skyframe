@@ -9,7 +9,11 @@ export function NeptuneAllMoons(props: { pressed: boolean; onToggle: () => void 
 }
 
 export default function NeptuneMoonCatalog(props: {
-  onSelect: (id: NeptuneMoonId) => void; showAllMoons: boolean; onToggleAllMoons: () => void
+  onSelect: (id: NeptuneMoonId) => void
+  showAllMoons: boolean
+  onToggleAllMoons: () => void
+  hideMoonOrbits: boolean
+  onToggleHideMoonOrbits: () => void
 }) {
   return <OuterSystemMoonCatalog planet='neptune' host='Neptune' moons={neptuneMoonCatalog} featured={featured} {...props} />
 }

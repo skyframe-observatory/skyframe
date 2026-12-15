@@ -14,11 +14,12 @@ import type { SolarSystemState } from './solarSystem'
 
 export type SaturnMoonMarkers = Record<SaturnMoonId, RefObject<HTMLDivElement | null>>
 
-export default function SaturnObjects({ system, markers, showOrbits, showAllMoons, date, selected, landingAnchors, reportSceneLoading }: {
+export default function SaturnObjects({ system, markers, saturnActive, showAllMoons, hideMoonOrbits, date, selected, landingAnchors, reportSceneLoading }: {
   system: SolarSystemState
   markers: SaturnMoonMarkers | null
-  showOrbits: boolean
+  saturnActive: boolean
   showAllMoons: boolean
+  hideMoonOrbits: boolean
   date: Date
   selected: SaturnMoonId | null
   landingAnchors: SiteMarkerRefs
@@ -46,9 +47,10 @@ export default function SaturnObjects({ system, markers, showOrbits, showAllMoon
           </group>
         )
       })}
-      {(showOrbits || showAllMoons) && <group position={center}><SaturnMoonPaths /></group>}
+      {(saturnActive || showAllMoons) && !hideMoonOrbits && <group position={center}><SaturnMoonPaths /></group>}
       {showAllMoons && <group position={center}>
-        <OtherMoons date={date} moons={otherSaturnMoons} offset={saturnMoonSceneOffset} colorFor={saturnOtherMoonColor} />
+        <OtherMoons date={date} moons={otherSaturnMoons} offset={saturnMoonSceneOffset} colorFor={saturnOtherMoonColor}
+          showPaths={!hideMoonOrbits} />
       </group>}
     </>
   )
