@@ -11,6 +11,7 @@ import { dragonflyImage, encounterNotes, saturnEncounterImages, saturnPhoto, plu
 import type { SaturnEncounterImage } from './saturnEncounterImages'
 import { saturnMissionGroups, saturnMissions } from './saturnMissions'
 import type { saturnImages, SaturnMission } from './saturnMissions'
+import { giantPlanetFlightLabel, numberDuplicateLabels } from '../replayLabels'
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hourCycle: 'h23',
@@ -87,7 +88,9 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite }: {
       <div className="mission-entry-body">
         <p>{mission.agency} · {mission.description}</p>
         {mission.id === 'huygens' && <HuygensSite onFocus={onHuygensSite} />}
-        {encounters.map(encounter => {
+        {(() => {
+          const replayButtons = numberDuplicateLabels(encounters.map(item => giantPlanetFlightLabel(item.kind)))
+          return encounters.map((encounter, index) => {
           const track = trackFor(encounter.id)
           const hours = trackDuration(encounter.id) / 3_600_000
           const duration = hours >= 48 ? (hours / 24).toFixed(1) + ' days' : hours.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' hours'
@@ -101,7 +104,7 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite }: {
               {note && <p>{note}</p>}
               <p className="muted">Closest archived sample · {dateFormat.format(nearestDate)} UTC · {distance.format(nearestKm)} km from {target}’s center</p>
               <p><button type="button" className="quiet" onClick={() => onFlight({ ...encounter, name: mission.name })}>
-                {encounter.kind === 'descent' ? 'Replay descent' : encounter.kind === 'orbit' ? 'Replay orbit' : 'Replay flyby'}
+                {replayButtons[index]}
               </button></p>
               <p className="muted">{dateFormat.format(track.start)} UTC · {duration} · {target}-centered ICRF</p>
               <p className="sources">
@@ -111,7 +114,8 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite }: {
               {saturnEncounterImages(encounter.id).map(photo => <EncounterPhoto key={photo.file} photo={photo} />)}
             </div>
           )
-        })}
+          })
+        })()}
         {mission.id === 'dragonfly' && <EncounterPhoto photo={dragonflyImage} />}
         {image && <EncounterPhoto photo={{ ...image, file: 'planet-gallery/' + image.id + '.webp', description: image.caption }} />}
         {mission.group === 'Concepts' && <EncounterPhoto photo={plumeImage} />}

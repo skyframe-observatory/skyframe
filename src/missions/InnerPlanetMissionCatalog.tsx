@@ -11,6 +11,7 @@ import { trackDuration as mercuryDuration, trackFor as mercuryTrack } from './me
 import type { VenusFlight } from './venus/venusTracks'
 import type { VenusPhoto } from './venus/venusPhotos'
 import { trackDuration as venusDuration, trackFor as venusTrack } from './venus/venusTracks'
+import { numberDuplicateLabels, replayLabel } from './replayLabels'
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC',
@@ -24,16 +25,10 @@ function durationLabel(ms: number) {
   return Math.round(ms / 60_000) + ' min'
 }
 
-function replayLabel(kind: string) {
-  if (kind === 'orbit') return 'Replay orbit'
-  if (kind === 'cruise') return 'Replay balloon path'
-  if (kind === 'descent') return 'Replay descent'
-  return 'Replay flyby'
-}
-
-function MercuryEncounterEntry({ encounter, missionName, onFlight }: {
+function MercuryEncounterEntry({ encounter, missionName, label, onFlight }: {
   encounter: MercuryEncounter
   missionName: string
+  label: string
   onFlight: (flight: MercuryFlight) => void
 }) {
   const track = mercuryTrack(encounter.id)
@@ -49,7 +44,7 @@ function MercuryEncounterEntry({ encounter, missionName, onFlight }: {
       <p className="muted">Closest archived sample · {dateFormat.format(nearestDate)} UTC · {distance.format(nearestKm)} km from Mercury’s center</p>
       <p>
         <button type="button" className="quiet" onClick={() => onFlight({ ...encounter, name: missionName })}>
-          {replayLabel(encounter.kind)}
+          {label}
         </button>
       </p>
       <p className="muted">{dateFormat.format(track.start)} UTC · {durationLabel(mercuryDuration(encounter.id))} · Mercury-centered ICRF</p>
@@ -61,9 +56,10 @@ function MercuryEncounterEntry({ encounter, missionName, onFlight }: {
   )
 }
 
-function VenusEncounterEntry({ encounter, missionName, onFlight }: {
+function VenusEncounterEntry({ encounter, missionName, label, onFlight }: {
   encounter: VenusEncounter
   missionName: string
+  label: string
   onFlight: (flight: VenusFlight) => void
 }) {
   const track = venusTrack(encounter.id)
@@ -76,7 +72,7 @@ function VenusEncounterEntry({ encounter, missionName, onFlight }: {
       <p className="muted">Closest archived sample · {dateFormat.format(nearestDate)} UTC · {distance.format(nearestKm)} km from Venus’s center</p>
       <p>
         <button type="button" className="quiet" onClick={() => onFlight({ ...encounter, name: missionName })}>
-          {replayLabel(encounter.kind)}
+          {label}
         </button>
       </p>
       <p className="muted">{dateFormat.format(track.start)} UTC · {durationLabel(venusDuration(encounter.id))} · Venus-centered ICRF</p>
@@ -138,14 +134,20 @@ export default function InnerPlanetMissionCatalog({ body, initialSelection, onVi
                   </button>
                   <p className="muted"><a href={site.source}>Site coordinates source</a></p>
                 </>}
-                {body === 'mercury' && onMercuryFlight && encounters.map(encounter => (
-                  <MercuryEncounterEntry key={encounter.id} encounter={encounter as MercuryEncounter}
-                    missionName={mission.name} onFlight={onMercuryFlight} />
-                ))}
-                {body === 'venus' && onVenusFlight && encounters.map(encounter => (
-                  <VenusEncounterEntry key={encounter.id} encounter={encounter as VenusEncounter}
-                    missionName={mission.name} onFlight={onVenusFlight} />
-                ))}
+                {body === 'mercury' && onMercuryFlight && (() => {
+                  const labels = numberDuplicateLabels(encounters.map(item => replayLabel(item.kind)))
+                  return encounters.map((encounter, index) => (
+                    <MercuryEncounterEntry key={encounter.id} encounter={encounter as MercuryEncounter}
+                      missionName={mission.name} label={labels[index]!} onFlight={onMercuryFlight} />
+                  ))
+                })()}
+                {body === 'venus' && onVenusFlight && (() => {
+                  const labels = numberDuplicateLabels(encounters.map(item => replayLabel(item.kind)))
+                  return encounters.map((encounter, index) => (
+                    <VenusEncounterEntry key={encounter.id} encounter={encounter as VenusEncounter}
+                      missionName={mission.name} label={labels[index]!} onFlight={onVenusFlight} />
+                  ))
+                })()}
                 {mission.surfacePhotos?.map(photo => (
                   <div key={photo.id}>
                     {body === 'mercury' && onMercuryPhoto && (

@@ -83,6 +83,9 @@ import TelescopeFlightHistory from "./telescopes/TelescopeFlightHistory";
 import BetaCarinaeMovie from "./telescopes/BetaCarinaeMovie";
 import { solarSystemAt } from "./scene/bodies/solarSystem";
 import ViewReadout from "./ui/ViewReadout";
+import TopBarMissionActions from "./ui/TopBarMissionActions";
+import { missionBannerActions } from "./missions/missionBannerActions";
+import type { MissionBannerAction } from "./missions/missionBannerActions";
 import SceneClock from "./ui/SceneClock";
 import Tutorial, { rememberTutorial, tutorialStatus } from "./ui/Tutorial";
 import MissionImage from "./missions/MissionImage";
@@ -175,6 +178,30 @@ const sunMoonViews = [
   { id: "inspect-sun", body: "sun", label: bodyName("sun"), color: sceneColors.sun },
 ] as const;
 
+type SunMoonView = (typeof sunMoonViews)[number];
+
+function moonsForPlanet(planet: (typeof planetOrder)[number]): SunMoonView[] {
+  if (planet === "earth") return sunMoonViews.filter(view => view.body === "moon");
+  if (planet === "mars") return sunMoonViews.filter(view => isMarsMoonId(view.body));
+  if (planet === "jupiter") return sunMoonViews.filter(view => isJupiterMoonId(view.body));
+  if (planet === "saturn") return sunMoonViews.filter(view => isSaturnMoonId(view.body));
+  if (planet === "uranus") return sunMoonViews.filter(view => isUranusMoonId(view.body));
+  if (planet === "neptune") return sunMoonViews.filter(view => isNeptuneMoonId(view.body));
+  if (planet === "pluto") return sunMoonViews.filter(view => isPlutoMoonId(view.body));
+  return [];
+}
+
+function moonMissionLabel(body: SunMoonView["body"]) {
+  if (body === "sun") return "Our Star";
+  if (body === "moon") return "Earth's moon";
+  if (isPlutoMoonId(body)) return "Pluto moon";
+  if (isNeptuneMoonId(body)) return "Neptune moon";
+  if (isUranusMoonId(body)) return "Uranus moon";
+  if (isSaturnMoonId(body)) return "Saturn moon";
+  if (isJupiterMoonId(body)) return "Jupiter moon";
+  return "Mars moon";
+}
+
 const overviewViews = [
   { id: "system", label: "Solar system", color: "#b9c6ff" },
   { id: "solar", label: "Earth & Sun", color: sceneColors.sun },
@@ -225,6 +252,14 @@ function App() {
   const previousShareHash = useRef<string | null>(null);
   const missionsDrawer = useRef<HTMLElement>(null);
   const [missionsOpen, setMissionsOpen] = useBooleanPreference("missions-open");
+  const [topbarPinned, setTopbarPinned] = useBooleanPreference("topbar-pinned", true);
+  const [topbarExpanded, setTopbarExpanded] = useState(true);
+  const topbarCollapseTimer = useRef<number | null>(null);
+  const topbarEdgeHoverOpened = useRef(false);
+  const topbarEdgeHoverDisabled = useRef(false);
+  const topbarPinnedRef = useRef(topbarPinned);
+  topbarPinnedRef.current = topbarPinned;
+  const topbarPlayback = useRef<HTMLDivElement>(null);
   const [showViewHelp, setShowViewHelp] = useState(true);
   const [showViewLabel, setShowViewLabel] = useState(true);
   const [marsFlight, setMarsFlight] = useState<MarsReplay | null>(null);
@@ -307,6 +342,8 @@ function App() {
     return () => window.clearInterval(timer);
   }, [giantPlanetFlightPlaying, giantPlanetFlightId, giantPlanetEnd, giantPlanetSpeed]);
   const [marsOverlay, setMarsOverlay] = useState<MarsOverlay | null>(null);
+  const [focusedInnerPlanetSite, setFocusedInnerPlanetSite] = useState<{ body: InnerPlanetId; missionId: string } | null>(null);
+  const [focusedHuygensSite, setFocusedHuygensSite] = useState(false);
   const [bodyMission, setBodyMission] = useState<BodyId | null>(null);
   const [ringPlanet, setRingPlanet] = useState<RingPlanet | null>(null);
   const [showAllSaturnMoons, setShowAllSaturnMoons] = useState(false);
@@ -817,8 +854,18 @@ function App() {
     setEarthLaunch(null);
     setEarthLaunchPlaying(false);
     if (replay) {
-      if (requested === "earth") changeStage("earth");
-      return;
+      if (!surfaceReplay) {
+        if (requested === "earth") changeStage("earth");
+        return;
+      }
+      // Leave framed photo / EPIC / lunar photo stages so mission actions can take the camera.
+      setEarthPhoto(null);
+      setMoonPhoto(null);
+      setMercuryPhoto(null);
+      setVenusPhoto(null);
+      setMarsReplayPhoto(null);
+      setShowIssCaptureLocation(false);
+      changeStage("earth");
     }
     setLunarPlaying(false);
     setLunarHistory(null);
@@ -827,6 +874,8 @@ function App() {
     const next =
       requested === "inspect-roman" && !currentPosition ? "wide" : requested;
     setMarsOverlay(null);
+    setFocusedInnerPlanetSite(null);
+    setFocusedHuygensSite(false);
     setMarsFlight(null);
     setMarsPlaying(false);
     setMercuryFlight(null);
@@ -1000,17 +1049,24 @@ function App() {
 
   const focusInnerPlanetSite = (body: InnerPlanetId, site: InnerPlanetSite) => {
     const action = `planet-${body}` as const;
+    const mission = innerPlanetMissions[body].find(entry => entry.site === site || entry.site?.label === site.label);
     choosePreset(action);
+    setFocusedInnerPlanetSite(mission ? { body, missionId: mission.id } : null);
+    setFocusedHuygensSite(false);
     setCommand({ action, innerPlanetSite: { body, coordinates: site.coordinates } });
   };
 
   const focusHuygensSite = () => {
     choosePreset("planet-titan", true);
+    setFocusedHuygensSite(true);
+    setFocusedInnerPlanetSite(null);
     setCommand({ action: "planet-titan", huygensSite: true });
   };
 
   const focusMarsSite = (overlay: MarsOverlay) => {
     choosePreset("planet-mars");
+    setFocusedInnerPlanetSite(null);
+    setFocusedHuygensSite(false);
     setMarsOverlay(overlay);
     setCommand({ action: "planet-mars", marsSite: overlay.site, showTraverse: Boolean(overlay.route) });
   };
@@ -1089,6 +1145,8 @@ function App() {
     setMarsPlaying(false);
     setGiantPlanetFlight(null);
     setGiantPlanetPlaying(false);
+    setFocusedInnerPlanetSite(null);
+    setFocusedHuygensSite(false);
     setLunarPlaying(play);
     setLunarHistory(view);
     if (refit) {
@@ -1096,6 +1154,62 @@ function App() {
       setCommand({ action: "lunar-history" });
     }
   };
+
+  const runMissionBannerAction = (action: MissionBannerAction) => {
+    switch (action.type) {
+      case "mars-flight":
+        startMarsFlight(action.flight);
+        return;
+      case "mars-focus":
+        focusMarsSite(action.overlay);
+        return;
+      case "mars-photo":
+        startMarsPhoto(action.photo);
+        return;
+      case "mercury-flight":
+        startMercuryFlight(action.flight);
+        return;
+      case "venus-flight":
+        startVenusFlight(action.flight);
+        return;
+      case "giant-flight":
+        startGiantPlanetFlight(action.flight);
+        return;
+      case "inner-site":
+        focusInnerPlanetSite(action.body, action.site);
+        return;
+      case "mercury-photo":
+        startMercuryPhoto(action.photo);
+        return;
+      case "venus-photo":
+        startVenusPhoto(action.photo);
+        return;
+      case "huygens-site":
+        focusHuygensSite();
+        return;
+      case "lunar-view":
+        showLunarHistory(action.view, true, false);
+        return;
+    }
+  };
+
+  const topBannerMissionActions = useMemo(() => missionBannerActions({
+    marsFlight: marsFlight?.flight,
+    mercuryFlight: mercuryFlight?.flight,
+    venusFlight: venusFlight?.flight,
+    giantFlight: giantPlanetFlight?.flight,
+    marsPhoto: marsPhotoReplay ? marsReplayPhoto : null,
+    mercuryPhoto: mercuryReplay ? mercuryPhoto : null,
+    venusPhoto: venusReplay ? venusPhoto : null,
+    marsOverlay: preset === "planet-mars" ? marsOverlay : null,
+    lunarHistory,
+    focusedInner: focusedInnerPlanetSite,
+    focusedHuygens: focusedHuygensSite,
+  }), [
+    marsFlight, mercuryFlight, venusFlight, giantPlanetFlight,
+    marsPhotoReplay, marsReplayPhoto, mercuryReplay, mercuryPhoto, venusReplay, venusPhoto,
+    preset, marsOverlay, lunarHistory, focusedInnerPlanetSite, focusedHuygensSite,
+  ]);
 
   const startEarthPhoto = (photo: EarthPhoto, immediate = false) => {
     setEarthPhoto(photo);
@@ -1255,8 +1369,60 @@ function App() {
     showLunarHistory({ ...view, follow: true }, !playable.follow, true);
   };
 
+  const clearTopbarCollapseTimer = () => {
+    if (topbarCollapseTimer.current !== null) {
+      window.clearTimeout(topbarCollapseTimer.current);
+      topbarCollapseTimer.current = null;
+    }
+  };
+
+  const scheduleTopbarCollapse = () => {
+    if (topbarPinnedRef.current) return;
+    clearTopbarCollapseTimer();
+    topbarCollapseTimer.current = window.setTimeout(() => {
+      topbarCollapseTimer.current = null;
+      if (topbarPinnedRef.current) return;
+      setTopbarExpanded(false);
+    }, 2300);
+  };
+
+  const toggleTopbarExpanded = () => {
+    clearTopbarCollapseTimer();
+    setTopbarExpanded(open => !open);
+  };
+
+  const toggleTopbarPinned = () => {
+    setTopbarPinned(pinned => {
+      const next = !pinned;
+      if (next) {
+        clearTopbarCollapseTimer();
+        setTopbarExpanded(true);
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => () => {
+    if (topbarCollapseTimer.current !== null) window.clearTimeout(topbarCollapseTimer.current);
+  }, []);
+
+  const topbarHasPlayback = !!(earthLaunch || giantPlanetFlight || marsFlight || mercuryFlight || venusFlight || playable);
+  useEffect(() => {
+    const el = topbarPlayback.current;
+    if (!el) return;
+    const onWheel = (event: WheelEvent) => {
+      if (el.scrollWidth <= el.clientWidth + 1) return;
+      if (event.shiftKey) return;
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      event.preventDefault();
+      el.scrollLeft += event.deltaY;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [topbarHasPlayback]);
+
   return (
-    <div className="app">
+    <div className="app" data-topbar-collapsed={topbarExpanded ? undefined : "true"}>
       {tutorialOpen && (
         <Tutorial
           layoutToken={missionsOpen + "-" + upcomingOpen}
@@ -1273,7 +1439,12 @@ function App() {
         caption="NASA/JSC Crew Earth Observations"
         onClose={() => setIssImageOpen(false)}
       />}
-      <header className={marsFlight || mercuryFlight || venusFlight || giantPlanetFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory || earthLaunch ? "topbar topbar-replay" : "topbar"}>
+      <div className="topbar-slot">
+      <header
+        className={marsFlight || mercuryFlight || venusFlight || giantPlanetFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory || earthLaunch ? "topbar topbar-replay" : "topbar"}
+        onMouseEnter={clearTopbarCollapseTimer}
+        onMouseLeave={scheduleTopbarCollapse}
+      >
         <span className="brand">
           <button type="button" className="brand-mark" aria-label="Animate the SkyFrame logo" onClick={event => {
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1290,6 +1461,8 @@ function App() {
           SkyFrame Observatory
         </span>
         <ViewReadout view={viewFocus} system={bodies} />
+        <div className="topbar-tools">
+        <div className="topbar-trailing">
         <SceneClock
           onSearch={openSearchResult}
           onNow={() => selectMission("earth")}
@@ -1303,6 +1476,9 @@ function App() {
               : replay && !surfaceReplay && !activeVisit
           }
         />
+        </div>
+        {topbarHasPlayback && (
+        <div className="topbar-playback" ref={topbarPlayback}>
         {earthLaunch && (
           <div className="lunar-transport" role="group" aria-label="Earth liftoff replay">
             <button type="button" className="quiet playback-square" title="Restart liftoff" aria-label="Restart liftoff"
@@ -1439,6 +1615,8 @@ function App() {
             </label>
           </div>
         )}
+        </div>
+        )}
         {earthReplay && earthPhoto?.iss && (
           <button type="button" className="quiet replay-frame" disabled={!viewAvailable || slewing}
             onClick={() => setShowIssCaptureLocation(show => !show)}>
@@ -1455,6 +1633,7 @@ function App() {
             Return to frame
           </button>
         )}
+        <TopBarMissionActions actions={topBannerMissionActions} onAction={runMissionBannerAction} />
         {shareHash && !slewing && <ShareReplay hash={shareHash} />}
         {(replay || lunarHistory || marsFlight || mercuryFlight || venusFlight || giantPlanetFlight || earthLaunch || voyagerDate) && (
           <button
@@ -1464,7 +1643,21 @@ function App() {
             Return to Now
           </button>
         )}
+        </div>
+        <button
+          type="button"
+          className="quiet topbar-pin"
+          aria-pressed={topbarPinned}
+          aria-label={topbarPinned ? "Unpin top banner" : "Pin top banner"}
+          title={topbarPinned ? "Pinned open" : "Auto-hide when idle"}
+          onClick={toggleTopbarPinned}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 12V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v8l-2 2v2h5.97v7l1.03 1 1-1v-7H19v-2l-3-2z" />
+          </svg>
+        </button>
       </header>
+      </div>
       <main
         className="workspace"
         onKeyDown={(event) => {
@@ -1480,6 +1673,39 @@ function App() {
           }
         }}
       >
+        <button
+          type="button"
+          className="topbar-edge"
+          hidden={topbarExpanded}
+          aria-label="Expand top banner"
+          aria-expanded={topbarExpanded}
+          title="Expand top banner"
+          onMouseEnter={() => {
+            clearTopbarCollapseTimer();
+            if (topbarEdgeHoverDisabled.current) return;
+            if (!topbarExpanded) {
+              topbarEdgeHoverOpened.current = true;
+              setTopbarExpanded(true);
+            }
+          }}
+          onMouseLeave={() => {
+            topbarEdgeHoverOpened.current = false;
+            scheduleTopbarCollapse();
+          }}
+          onClick={() => {
+            if (topbarEdgeHoverOpened.current) {
+              topbarEdgeHoverOpened.current = false;
+              topbarEdgeHoverDisabled.current = true;
+              return;
+            }
+            topbarEdgeHoverDisabled.current = !topbarEdgeHoverDisabled.current;
+            toggleTopbarExpanded();
+          }}
+        >
+          <span className="topbar-edge-dots" aria-hidden="true">
+            <span /><span /><span />
+          </span>
+        </button>
         <section
           ref={viewport}
           className="viewport"
@@ -2507,31 +2733,57 @@ function App() {
                 </details>
                 <details open className="mission-menu">
                   <summary>Planets &amp; Pluto</summary>
-                  {planetOrder.map((body) => (
-                    <button
-                      key={body}
-                      className="mission"
-                      style={{
-                        color:
-                          body === "earth"
-                            ? sceneColors.earth
-                            : planets[body].color,
-                      }}
-                      onClick={() => selectMission(body)}
-                    >
-                      <span className="mission-dot" aria-hidden="true" />
-                      <span>
-                        <strong>{bodyName(body)}</strong>
-                        {body === "pluto" && <small>Dwarf planet</small>}
-                      </span>
-                    </button>
-                  ))}
+                  {planetOrder.map((body) => {
+                    const moons = moonsForPlanet(body);
+                    return (
+                      <div key={body} className="mission-planet">
+                        <button
+                          type="button"
+                          className="mission"
+                          style={{
+                            color:
+                              body === "earth"
+                                ? sceneColors.earth
+                                : planets[body].color,
+                          }}
+                          onClick={() => selectMission(body)}
+                        >
+                          <span className="mission-dot" aria-hidden="true" />
+                          <span>
+                            <strong>{bodyName(body)}</strong>
+                            {body === "pluto" && <small>Dwarf planet</small>}
+                          </span>
+                        </button>
+                        {moons.length > 0 && (
+                          <details className="mission-planet-moons">
+                            <summary>Moons</summary>
+                            {moons.map(({ body: moon, color }) => (
+                              <button
+                                key={moon}
+                                type="button"
+                                className="mission"
+                                style={{ color }}
+                                onClick={() => selectMission(moon)}
+                              >
+                                <span className="mission-dot" aria-hidden="true" />
+                                <span>
+                                  <strong>{bodyName(moon)}</strong>
+                                  <small>{moonMissionLabel(moon)}</small>
+                                </span>
+                              </button>
+                            ))}
+                          </details>
+                        )}
+                      </div>
+                    );
+                  })}
                 </details>
-                <details open className="mission-menu">
+                <details className="mission-menu">
                   <summary>Sun &amp; Moons</summary>
                   {sunMoonViews.map(({ body, color }) => (
                     <button
                       key={body}
+                      type="button"
                       className="mission"
                       style={{ color }}
                       onClick={() => selectMission(body)}
@@ -2539,9 +2791,7 @@ function App() {
                       <span className="mission-dot" aria-hidden="true" />
                       <span>
                         <strong>{bodyName(body)}</strong>
-                        <small>
-                          {body === "sun" ? "Our Star" : body === "moon" ? "Earth's moon" : isPlutoMoonId(body) ? "Pluto moon" : isNeptuneMoonId(body) ? "Neptune moon" : isUranusMoonId(body) ? "Uranus moon" : isSaturnMoonId(body) ? "Saturn moon" : isJupiterMoonId(body) ? "Jupiter moon" : "Mars moon"}
-                        </small>
+                        <small>{moonMissionLabel(body)}</small>
                       </span>
                     </button>
                   ))}

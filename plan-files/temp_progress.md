@@ -3,7 +3,7 @@
 **Goal (BACKLOG):** Verified rover pose / panorama + orbital framed replay; timed traverses + Ingenuity; earlier/attempted mission audit; Phobos/Deimos encounter links; flight images and videos.
 
 **Started:** 2026-12-14  
-**Status:** Core Mars backlog delivered. Smoke-tested Candor Mensa framed fly-to. Ready for broader manual check before push.
+**Status:** Done. BACKLOG Mars item checked off. Remaining gaps below are optional polish, not blockers.
 
 ---
 
@@ -42,7 +42,6 @@
 - Per-flight Ingenuity animation (path is waypoint sequence, not dense MMGIS track)
 - Extra stills for Hope / Mars Express / Mariner 4 & 9 (no local assets yet)
 - Psyche time-lapse video not hosted (news page only)
-- BACKLOG Mars checkbox: leave until you are happy with the smoke pass
 
 ---
 

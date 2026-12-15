@@ -5,6 +5,7 @@ import type { JupiterMission, JupiterMissionImage } from './jupiterMissions'
 import { trackDuration, trackFor } from '../giantPlanetTracks'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { JupiterMoonId } from '../../scene/bodies/jupiterSystem'
+import { giantPlanetFlightLabel } from '../replayLabels'
 
 const kinds = ['Orbit and flyby', 'En route'] as const
 
@@ -72,7 +73,7 @@ function MissionEntry({ mission, moon, open, onFlight }: {
         {flight && track && (
           <div className="mars-flight-entry">
             <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
-              {flight.kind === 'orbit' ? 'Replay orbit' : 'Replay flyby'}
+              {giantPlanetFlightLabel(flight.kind)}
             </button>
             <p className="muted">{trackDate.format(track.start)} UTC / {archivedSpan(flight.id)} of archived positions</p>
             <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Jupiter-centered</small></p>

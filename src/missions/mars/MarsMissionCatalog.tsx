@@ -10,6 +10,7 @@ import { ingenuityPath } from './ingenuityFlights'
 import type { MarsOverlay } from '../../scene/bodies/MarsObjects'
 import type { MarsSite } from '../../scene/bodies/marsSystem'
 import { missionGroupTone } from '../missionGroupTone'
+import { marsFlightLabel } from '../replayLabels'
 
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
@@ -89,7 +90,7 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
                 {flight && track && (
                   <div className="mars-flight-entry">
                     <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
-                      {flight.kind === 'orbit' ? 'Replay orbit' : flight.kind === 'flyby' ? 'Replay Mars flyby' : 'Replay approach'}
+                      {marsFlightLabel(flight.kind)}
                     </button>
                     <p className="muted">{trackDate.format(track.start)} UTC / {whole.format(trackDuration(flight.id) / 60000)} min of archived positions</p>
                     <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Mars-centered</small></p>
