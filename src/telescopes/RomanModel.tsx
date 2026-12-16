@@ -14,8 +14,11 @@ export const romanCloseDistance = romanLength * 2.8
 export const romanMinDistance = romanLength * 0.95
 const modelVisibilityDistance = 0.045
 
-export default function RomanModel({ position, onReady, id = 'roman' }: { position: Vector3; onReady: (ready: boolean) => void; id?: TelescopeId }) {
-  const file = id === 'roman' ? 'roman.glb' : 'telescopes/' + id + '.glb'
+export default function RomanModel({ position, onReady, id = 'roman', issPreview = false }: {
+  position: Vector3; onReady: (ready: boolean) => void; id?: TelescopeId; issPreview?: boolean
+}) {
+  const modelId = id === 'iss' && issPreview ? 'iss-preview' : id
+  const file = id === 'roman' ? 'roman.glb' : 'telescopes/' + modelId + '.glb'
   const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + file, loader => {
     loader.setMeshoptDecoder(MeshoptDecoder)
     if (id !== 'roman' && !loader.dracoLoader) loader.setDRACOLoader(

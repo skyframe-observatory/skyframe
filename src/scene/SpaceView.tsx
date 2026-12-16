@@ -114,6 +114,7 @@ type Props = {
   observation: Observation | null
   observationPosition: number[] | null
   otherTelescopes: Record<AdditionalTelescope, number[] | null>
+  issPreview: boolean
   issOrbit: IssOrbit | null
   telescopeMarkers: Record<AdditionalTelescope, RefObject<HTMLDivElement | null>>
   trackedTelescope: AdditionalTelescope | null
@@ -262,9 +263,6 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   useLayoutEffect(() => { launchReplay.current = earthLaunch }, [earthLaunch])
   const launchControlsActive = earthLaunch !== null
   useEffect(() => {
-    // Pan is available in every free view: right-drag / two-finger on orbits,
-    // and one-finger drag in the Planet sizes museum lineup.
-    controls.enablePan = true
     controls.screenSpacePanning = true
     if (sizeCompare) {
       controls.mouseButtons.LEFT = MOUSE.PAN
@@ -290,7 +288,6 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   const trackedMarsSite = useRef<MarsSite | null>(null)
   const trackedInnerPlanetSite = useRef<CameraCommand['innerPlanetSite']>(undefined)
   const trackingOffset = useMemo(() => new Vector3(), [])
-  const previousTrackingTarget = useRef<Vector3 | null>(null)
   useLayoutEffect(() => { system.current = bodies; romanPosition.current = roman; otherPositions.current = other; historicalView.current = lunarHistory; historicalMarsFlight.current = marsFlight; historicalMercuryFlight.current = mercuryFlight; historicalVenusFlight.current = venusFlight; historicalGiantPlanetFlight.current = giantPlanetFlight; roadsterTarget.current = roadsterPosition; voyagerTargets.current = voyagerPositions }, [bodies, roman, other, lunarHistory, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, roadsterPosition, voyagerPositions])
   const destination = useMemo(() => origin && aim ? origin.clone().addScaledVector(aim, -orbitRadius) : null, [origin, aim, orbitRadius])
   const replay = origin !== null
@@ -311,7 +308,9 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
       zoomGoal.current = MathUtils.clamp(zoomGoal.current * factor, minReplayFov, replayZoomLimit)
     }
     const touches = new Map<number, Vector2>()
-    const startTouch = (event: PointerEvent) => {
+    const startPointer = (event: PointerEvent) => {
+      // Leave OrbitControls' two-finger dolly active without enabling touch pan.
+      controls.enablePan = event.pointerType !== 'touch' || sizeCompareActive.current
       if (event.pointerType === 'touch') touches.set(event.pointerId, new Vector2(event.clientX, event.clientY))
     }
     const moveTouch = (event: PointerEvent) => {
@@ -328,14 +327,14 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
     }
     const endTouch = (event: PointerEvent) => { touches.delete(event.pointerId) }
     canvas.addEventListener('wheel', zoomSky, { passive: false })
-    canvas.addEventListener('pointerdown', startTouch)
+    canvas.addEventListener('pointerdown', startPointer, true)
     canvas.addEventListener('pointermove', moveTouch)
     canvas.addEventListener('lostpointercapture', endTouch)
     window.addEventListener('pointerup', endTouch)
     window.addEventListener('pointercancel', endTouch)
     return () => {
       canvas.removeEventListener('wheel', zoomSky)
-      canvas.removeEventListener('pointerdown', startTouch)
+      canvas.removeEventListener('pointerdown', startPointer, true)
       canvas.removeEventListener('pointermove', moveTouch)
       canvas.removeEventListener('lostpointercapture', endTouch)
       window.removeEventListener('pointerup', endTouch)
@@ -345,7 +344,6 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   }, [controls, gl, replayZoomLimit, view])
 
   const clearInertia = useMemo(() => () => {
-    previousTrackingTarget.current = null
     const damped = controls.enableDamping
     controls.enableDamping = false
     controls.update()
@@ -797,14 +795,10 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
             : tracked && isJupiterMoonId(tracked) ? system.current.jupiterMoons[tracked]
             : tracked === 'mars' && trackedMarsSite.current ? marsSiteVector(trackedMarsSite.current, system.current)
               : surfaceTarget ?? (tracked && isPlanetId(tracked) ? system.current.planets[tracked].position : null)
-      if (!target) previousTrackingTarget.current = null
       if (target) {
-        // Follow the object's movement without replacing the user's pan offset.
-        const previous = previousTrackingTarget.current ??= controls.target.clone()
-        trackingOffset.copy(target).sub(previous)
+        trackingOffset.copy(target).sub(controls.target)
         view.position.add(trackingOffset)
-        controls.target.add(trackingOffset)
-        previous.copy(target)
+        controls.target.copy(target)
       } else if (craftInspectActive.current) {
         // Keep the floating Inspect pivot fixed — do not fall through to Earth home.
         trackedBody.current = 'craft-inspect'
@@ -1002,7 +996,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, issPreview, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
@@ -1185,7 +1179,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
           showPath={(id === 'iss' ? showIssOrbit : showTelescopeOrbits) && !lunarHistory} issOrbit={issOrbit} modelReady={Boolean(modelReady[id])} marker={telescopeMarkers[id]} />
       ))}
       {trackedTelescope && telescopeModel && <Suspense key={trackedTelescope} fallback={<SceneAssetPending asset={trackedTelescope} report={reportSceneLoading} />}>
-        <RomanModel key={trackedTelescope} id={trackedTelescope} position={telescopeModel} onReady={setModelReady[trackedTelescope]} />
+        <RomanModel key={trackedTelescope} id={trackedTelescope} issPreview={issPreview} position={telescopeModel} onReady={setModelReady[trackedTelescope]} />
       </Suspense>}
       {trackRoman && roman && <Suspense fallback={<SceneAssetPending asset="roman" report={reportSceneLoading} />}><RomanModel position={roman} onReady={setRomanModelReady} /></Suspense>}
       {observation && origin && geometry && !slewing && (

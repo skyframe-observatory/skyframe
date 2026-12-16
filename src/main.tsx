@@ -715,6 +715,7 @@ function App() {
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
+  const issPreview = window.matchMedia("(pointer: coarse)").matches;
   const releasePhotos = telescopeGalleryImages.filter(photo => photo.telescope === selectedTelescope);
   const hiddenPhotoCount = Math.max(0, (stationGallery ? issPhotos.length : telescopePhotos.length) - telescopePhotoLimit)
     + Math.max(0, releasePhotos.length - telescopePhotoLimit);
@@ -2047,6 +2048,7 @@ function App() {
               observationPosition={replay && !surfaceReplay ? originVisit.position : null}
               otherTelescopes={otherTelescopes}
               issOrbit={issOrbit}
+              issPreview={issPreview}
               telescopeMarkers={telescopeMarkers}
               trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
               issCapture={earthReplay ? earthPhoto?.iss : undefined}
@@ -2406,7 +2408,7 @@ function App() {
                     <>
                       <span className="pointer-view-help">Drag or use arrow keys &middot; Scroll or use + / &minus; to
                         zoom &middot; Flashlight (F)</span>
-                      <span className="touch-view-help">Drag to look &middot; Pinch to zoom &middot; Two-finger drag to pan</span>
+                      <span className="touch-view-help">Drag to look &middot; Pinch to zoom</span>
                     </>
                   )}
                 </span>
@@ -3239,6 +3241,9 @@ function App() {
                     </button>
                   )}
                 </div>
+                {stationGallery && issPreview && (
+                  <p className="muted">This device uses a lightweight 3D model of the ISS. For the most detailed view, open SkyFrame on a desktop.</p>
+                )}
                 <small className="model-credit">
                   <a href={featuredTelescope.modelSource}>
                     {telescopeModelCredits[selectedTelescope] ?? "3D model / NASA"}
