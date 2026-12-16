@@ -732,7 +732,7 @@ export default function BodyMission({
           </>
         )}
         <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
-        <PlanetCloseups body={body} initialPhotoId={initialPhotoId} />
+        <PlanetCloseups body={body} initialPhotoId={initialPhotoId} onMarsPhoto={body === 'mars' ? onMarsPhoto : undefined} />
         <p className="sources">
           {body === "pluto" || body === "uranus" ? (
             <>

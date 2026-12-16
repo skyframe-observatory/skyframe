@@ -26,7 +26,7 @@ export type MarsMission = {
   facts: MarsFact[]
   flight?: Omit<MarsFlight, 'name'>
   landing?: { name: string; site: MarsSite }
-  sites?: { name: string; site: MarsSite }[]
+  sites?: { name: string; site: MarsSite; photoId?: string }[]
   survey?: RoverSurvey
   pictures?: MarsPicture[]
   surfacePhotos?: MarsPhoto[]
@@ -137,7 +137,7 @@ export const marsMissions: MarsMission[] = [
       { label: 'First photo', value: 'The first photo from the surface of Mars showed one of its own footpads.', source: 'https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/' },
       { label: 'Largest volcano', value: 'Its orbiter mosaiced Olympus Mons, the tallest and widest known volcano in the Solar System (~22 km high, ~600 km across).', source: 'https://science.nasa.gov/photojournal/olympus-mons/' },
     ], kind: 'Surface', agency: 'NASA', year: 1976, source: nasa + 'viking/', description: 'Returned the first images from a long-lived Mars lander. Its orbiter mapped giant volcanoes, including Olympus Mons.', landing: { name: 'Chryse Planitia', site: [-47.95, 22.27] },
-    sites: [{ name: 'Olympus Mons', site: [226.2, 18.65] }],
+    sites: [{ name: 'Olympus Mons', site: [226.2, 18.65], photoId: 'mars-olympus-mons' }],
     pictures: [picture('viking-1', 'First close-up from the surface of Mars', 'photojournal/first-photograph-taken-on-mars-surface', 'NASA/JPL'), picture('viking-color', 'First color image from Viking 1', 'photojournal/first-color-image-from-viking-lander-1', 'NASA/JPL')],
     surfacePhotos: [marsPhotoById['mars-viking-first'], marsPhotoById['mars-olympus-mons']] },
   { name: 'Psyche', kind: 'Orbit and flyby', agency: 'NASA', year: 2026,
@@ -208,7 +208,7 @@ export const marsMissions: MarsMission[] = [
       { label: 'Images returned', value: '7,329, including views of Phobos and Deimos', source: 'https://nssdc.gsfc.nasa.gov/planetary/mars/mariner.html' },
       { label: 'Giant volcanoes', value: 'After a global dust storm cleared, its cameras revealed Olympus Mons and the Tharsis volcanoes — far larger than any volcano on Earth.', source: 'https://science.nasa.gov/photojournal/olympus-mons/' },
     ], kind: 'Orbit and flyby', agency: 'NASA', year: 1971, source: timeline, description: 'The first spacecraft to orbit another planet. Its images revealed volcanoes and giant canyons.',
-    sites: [{ name: 'Olympus Mons', site: [226.2, 18.65] }] },
+    sites: [{ name: 'Olympus Mons', site: [226.2, 18.65], photoId: 'mars-olympus-mons' }] },
   { name: 'Mariner 4', facts: [{ label: 'Flyby images', value: '21 complete images and part of a 22nd', source: nasa + 'mariner-4/' }], kind: 'Orbit and flyby', agency: 'NASA', year: 1965, source: timeline, description: 'Returned the first close-up pictures of Mars during a flyby.' },
   { name: 'Mariner 3', kind: 'Orbit and flyby', agency: 'NASA', year: 1964, source: 'https://nssdc.gsfc.nasa.gov/planetary/mars/mariner.html',
     description: 'The first of the twin 1964 Mars flyby probes. Its shroud failed to separate and the spacecraft never reached Mars.',

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import MissionImage from '../MissionImage'
 import MissionVideo from '../MissionVideo'
 import { marsMissions, marsPhoto } from './marsMissions'
+import { marsPhotoById } from './marsPhotos'
 import { marsProbeModel, trackDuration, trackFor } from './marsTracks'
 import type { MarsFlight } from './marsTracks'
 import type { MarsFact } from './marsMissions'
@@ -119,14 +120,24 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
                   </button>
                   <p className="muted">{landing.name} · {coordinates(landing.site)}</p>
                 </>}
-                {mission.sites?.map(landmark => (
-                  <div key={landmark.name}>
-                    <button type="button" className="quiet" onClick={() => onFocus({ name: landmark.name, site: landmark.site, showLocator: true })}>
-                      View {landmark.name}
-                    </button>
-                    <p className="muted">{landmark.name} · {coordinates(landmark.site)}</p>
-                  </div>
-                ))}
+                {mission.sites?.map(landmark => {
+                  const framed = landmark.photoId ? marsPhotoById[landmark.photoId] : undefined
+                  return (
+                    <div key={landmark.name}>
+                      <button
+                        type="button"
+                        className="quiet"
+                        onClick={() => {
+                          if (framed && onMarsPhoto) onMarsPhoto(framed)
+                          else onFocus({ name: landmark.name, site: landmark.site, showLocator: true })
+                        }}
+                      >
+                        View {landmark.name}
+                      </button>
+                      <p className="muted">{landmark.name} · {coordinates(landmark.site)}</p>
+                    </div>
+                  )
+                })}
                 {mission.name === 'Ingenuity' && ingenuityEnd && (
                   <button type="button" className="quiet" onClick={() => onFocus({ name: mission.name, site: ingenuityEnd, route: [ingenuityPath], showLocator: true })}>
                     Show Ingenuity flight path

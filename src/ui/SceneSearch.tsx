@@ -174,10 +174,18 @@ const results: Result[] = [
   })),
   ...marsMissions.flatMap((mission): Result[] => [
     { id: 'mars-mission-' + mission.name, title: mission.name, context: 'Mars mission', keywords: mission.agency + ' ' + mission.description + ' ' + (mission.landing?.name ?? '') + ' ' + (mission.sites?.map(site => site.name).join(' ') ?? ''), target: { kind: 'mars-mission', mission } },
-    ...(mission.sites ?? []).map(site => ({
-      id: 'mars-site-' + mission.name + '-' + site.name, title: site.name, context: 'Mars · ' + mission.name,
-      keywords: 'volcano landmark Olympus Mons Tharsis', target: { kind: 'mars-mission' as const, mission },
-    })),
+    ...(mission.sites ?? []).map(site => {
+      const framed = site.photoId ? marsPhotoById[site.photoId] : undefined
+      return {
+        id: 'mars-site-' + mission.name + '-' + site.name,
+        title: site.name,
+        context: framed ? 'Mars · Photo replay' : 'Mars · ' + mission.name,
+        keywords: 'volcano landmark Olympus Mons Tharsis ' + (site.photoId ?? ''),
+        target: framed
+          ? { kind: 'mars-frame' as const, photo: framed }
+          : { kind: 'mars-mission' as const, mission },
+      }
+    }),
     ...(mission.pictures ?? []).filter(photo => !Object.hasOwn(marsPhotoById, photo.id)).map(photo => ({
       id: 'mars-photo-' + photo.id, title: photo.title, context: 'Mars / ' + mission.name,
       target: { kind: 'mars-mission' as const, mission, photo },

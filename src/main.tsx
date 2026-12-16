@@ -1538,10 +1538,16 @@ function App() {
       case "venus-photo": startVenusPhoto(target.photo); break;
       case "mars-frame": startMarsPhoto(target.photo); break;
       case "sun-photo":
-      case "closeup":
-        selectMission(target.kind === "sun-photo" ? "sun" : target.body);
+      case "closeup": {
+        const framedMars = Object.hasOwn(marsPhotoById, target.photoId) ? marsPhotoById[target.photoId] : undefined
+        if (framedMars) {
+          startMarsPhoto(framedMars);
+          break;
+        }
+        selectMission(target.body === "earth" ? "earth" : target.body);
         setSearchedPhoto({ id: target.photoId, selection: ++searchSelection.current });
         break;
+      }
       case "mission-milestone":
         selectMission(target.body);
         setSearchedPhoto({ id: target.missionId, selection: ++searchSelection.current });

@@ -3,6 +3,8 @@ import MissionImage from './MissionImage'
 import closeups from './planet-closeups.json'
 import type { PlanetId } from '../scene/bodies/planets'
 import { earthObservationPhotoById } from './earth/earthPhotos'
+import { marsPhotoById } from './mars/marsPhotos'
+import type { MarsPhoto } from './mars/marsPhotos'
 
 export type Closeup = {
   id: string
@@ -33,7 +35,11 @@ export function CloseupViewer({ photo, onClose }: { photo: Closeup; onClose: () 
   )
 }
 
-export default function PlanetCloseups({ body, initialPhotoId }: { body: PlanetId | 'earth'; initialPhotoId?: string }) {
+export default function PlanetCloseups({ body, initialPhotoId, onMarsPhoto }: {
+  body: PlanetId | 'earth'
+  initialPhotoId?: string
+  onMarsPhoto?: (photo: MarsPhoto) => void
+}) {
   const [selected, setSelected] = useState<Closeup | null>(() =>
     closeups[body].find(photo => photo.id === initialPhotoId) ?? null,
   )
@@ -47,12 +53,33 @@ export default function PlanetCloseups({ body, initialPhotoId }: { body: PlanetI
   return <>
     <h2 className="mission-subheading">{body === "earth" ? "Earth close-ups and crew photos" : "Planet close-ups"}</h2>
     <div className="featured-list">
-      {photos.slice(0, visible).map(photo => (
-        <button key={photo.id} type="button" className="featured" aria-haspopup="dialog" onClick={() => setSelected(photo)}>
-          <img src={closeupDirectory + photo.id + '-thumb.webp'} alt="" loading="lazy" />
-          <span><strong>{photo.title}</strong><small>{photo.mission}{photo.capture && <> &middot; <time dateTime={photo.capture.date}>{photo.capture.date}</time></>}</small></span>
-        </button>
-      ))}
+    {photos.slice(0, visible).map(photo => {
+        const framedMars = body === 'mars' && onMarsPhoto && Object.hasOwn(marsPhotoById, photo.id)
+          ? marsPhotoById[photo.id]
+          : undefined
+        return (
+          <button
+            key={photo.id}
+            type="button"
+            className="featured"
+            aria-haspopup={framedMars ? undefined : 'dialog'}
+            onClick={() => {
+              if (framedMars && onMarsPhoto) onMarsPhoto(framedMars)
+              else setSelected(photo)
+            }}
+          >
+            <img src={closeupDirectory + photo.id + '-thumb.webp'} alt="" loading="lazy" />
+            <span>
+              <strong>{photo.title}</strong>
+              <small>
+                {photo.mission}
+                {photo.capture && <> &middot; <time dateTime={photo.capture.date}>{photo.capture.date}</time></>}
+                {framedMars && <> &middot; Framed viewpoint</>}
+              </small>
+            </span>
+          </button>
+        )
+      })}
     </div>
     {visible < photos.length && (
       <button type="button" className="quiet gallery-more" aria-label={body === "earth" ? "Load more Earth close-ups" : undefined} onClick={() => setVisible(count => count + 6)}>Load More</button>
