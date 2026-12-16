@@ -88,6 +88,8 @@ import type { PlanetMarkers } from "./scene/bodies/PlanetBodies";
 import ObjectPopover from "./ui/ObjectPopover";
 import { roadsterColor, roadsterDistanceTraveled, roadsterName, roadsterOffset } from "./scene/bodies/roadsterTrajectory";
 import RoadsterMission from "./scene/bodies/RoadsterMission";
+import ShuttleMissions from "./missions/shuttle/ShuttleMissions";
+import { shuttleColor } from "./missions/shuttle/shuttleCatalog";
 import VoyagerMission from "./scene/bodies/VoyagerMission";
 import { voyagerCraft, voyagerIds, voyagerOffset, voyagerPhotos, voyagerSpeed } from "./scene/bodies/voyagerTrajectory";
 import type { VoyagerId } from "./scene/bodies/voyagerTrajectory";
@@ -114,6 +116,7 @@ import ShareReplay from "./ui/ShareReplay";
 import UpcomingPanel from "./ui/UpcomingPanel";
 import useBooleanPreference from "./hooks/useBooleanPreference";
 import type { SearchTarget } from "./ui/SceneSearch";
+import { ConstellationSearch } from "./ui/SceneSearch";
 import PlaybackIcon from "./ui/PlaybackIcon";
 import { overviewScale, OverviewScaleLabel } from "./scene/OverviewScale";
 import { sizeCompareBodies, sizeCompareDiameterKm } from "./scene/sizeCompareCatalog";
@@ -130,6 +133,7 @@ import "./style.css";
 
 type Stage =
   | "earth"
+  | "shuttle"
   | "telescope"
   | "slew"
   | "replay"
@@ -195,6 +199,7 @@ const spacecraftViews = [
   { id: "inspect-voyager-1", label: voyagerCraft["voyager-1"].name, color: voyagerCraft["voyager-1"].color },
   { id: "inspect-voyager-2", label: voyagerCraft["voyager-2"].name, color: voyagerCraft["voyager-2"].color },
   { id: "inspect-roadster", label: roadsterName, color: roadsterColor },
+  { id: "space-shuttle", label: "Space Shuttle", color: shuttleColor },
 ] as const;
 const telescopeOptions = telescopeIds.filter(id => id !== "iss");
 const telescopeModelCredits: Partial<Record<TelescopeId, string>> = {
@@ -1000,6 +1005,7 @@ function App() {
   }, [romanPosition, preset, replay]);
 
   const choosePreset = (requested: CameraPreset, closest = false) => {
+    if (stage === "shuttle") changeStage("earth");
     setMobileViewsOpen(false);
     setInspectedCraft(null);
     searchFlight.current?.abort();
@@ -1046,6 +1052,13 @@ function App() {
     setPreset(next);
     setInspected(closest ? next : null);
     setCommand({ action: next === "earth" ? "reset" : next, closest, frameRings: ringPlanet !== null && next === bodyPreset(ringPlanet) });
+  };
+
+  const selectShuttle = () => {
+    changeStage("shuttle");
+    setPreset("earth");
+    setCommand({ action: "reset" });
+    showMissions();
   };
 
   const viewConstellation = (constellation: Constellation) => {
@@ -1390,7 +1403,7 @@ function App() {
     setSelectedVoyagerPhoto(photoId);
     setVoyagerMoment(photoId ? voyagerPhotos.find(photo => photo.id === photoId)?.epoch ?? null : null);
     if (!photoId && mode !== "path" && id !== voyagerId) hideVoyagerPaths();
-    // Spacecraft-menu / mission "Inspect" opens the floating museum model (same as Inspect Craft elsewhere).
+    // Inspect opens the floating museum model.
     if (mode === "inspect" && !photoId) {
       setInspectedCraft("voyager");
       setCommand({ action: "inspect-craft", craftId: "voyager" });
@@ -1398,6 +1411,11 @@ function App() {
     }
     setInspectedCraft(null);
     setCommand(photoId ? { action, voyagerPhoto: photoId } : { action });
+  };
+
+  const selectVoyagerOverview = (id: VoyagerId) => {
+    selectVoyager(id, "path");
+    setVoyagerPaths({ "voyager-1": id === "voyager-1", "voyager-2": id === "voyager-2" });
   };
 
   const selectRoadster = (mode: "inspect-roadster" | "roadster-orbit" | "roadster-earth-launch" = "inspect-roadster") => {
@@ -2634,7 +2652,9 @@ function App() {
                     );
                   })}
                 {!replay && (() => {
-                  const activeSpacecraft = preset === "roadster-earth-launch"
+                  const activeSpacecraft = stage === "shuttle"
+                    ? spacecraftViews.find((view) => view.id === "space-shuttle")
+                    : preset === "roadster-earth-launch"
                     ? spacecraftViews.find((view) => view.id === "inspect-roadster")
                     : spacecraftViews.find((view) => view.id === preset);
                   const activeTelescope = telescopeOptions.find((id) => preset === `inspect-${id}`);
@@ -2672,6 +2692,7 @@ function App() {
                         else if (value === "inspect-voyager-1") selectVoyager("voyager-1");
                         else if (value === "inspect-voyager-2") selectVoyager("voyager-2");
                         else if (value === "inspect-roadster") selectRoadster();
+                        else if (value === "space-shuttle") selectShuttle();
                       }}
                     >
                       <option value="" disabled hidden>
@@ -2772,9 +2793,7 @@ function App() {
                           return;
                         }
                         if (view.id === "voyager-1-path" || view.id === "voyager-2-path") {
-                          const id = view.id === "voyager-1-path" ? "voyager-1" : "voyager-2";
-                          selectVoyager(id, "path");
-                          setVoyagerPaths({ "voyager-1": id === "voyager-1", "voyager-2": id === "voyager-2" });
+                          selectVoyagerOverview(view.id === "voyager-1-path" ? "voyager-1" : "voyager-2");
                           return;
                         }
                         if (view.id === "size-compare") {
@@ -3068,10 +3087,7 @@ function App() {
                 selectedPhoto={selectedVoyagerPhoto}
                 onBack={() => { setSelectedVoyagerPhoto(null); choosePreset("earth"); openBodyMission(null); }}
                 onInspectCraft={inspectCraft}
-                onPath={() => {
-                  selectVoyager(voyagerId, "path");
-                  setVoyagerPaths({ "voyager-1": voyagerId === "voyager-1", "voyager-2": voyagerId === "voyager-2" });
-                }}
+                onPath={() => selectVoyagerOverview(voyagerId)}
                 onPhoto={photoId => {
                   const photo = voyagerPhotos.find(item => item.id === photoId);
                   if (!photo) return;
@@ -3150,6 +3166,11 @@ function App() {
                   setSelectedLunarMission(mission);
                 }}
               />
+            ) : stage === "shuttle" ? (
+              <ShuttleMissions heading={heading} onBack={() => {
+                setBodyMission(null);
+                changeStage("earth");
+              }} />
             ) : stage === "earth" ? (
               <>
                 <h1 ref={heading} tabIndex={-1}>
@@ -3159,11 +3180,14 @@ function App() {
                   <summary>Constellations</summary>
                   <div className="visit-picker">
                     <label htmlFor="constellation-select">Constellation</label>
-                    <select id="constellation-select" value={constellationSelection}
-                      onChange={event => setConstellationSelection(event.currentTarget.value)}>
-                      <option value="" disabled>Choose a constellation</option>
-                      {constellations.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-                    </select>
+                    <div className="constellation-picker">
+                      <select id="constellation-select" value={constellationSelection}
+                        onChange={event => setConstellationSelection(event.currentTarget.value)}>
+                        <option value="" disabled>Choose a constellation</option>
+                        {constellations.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+                      </select>
+                      <ConstellationSearch onSelect={setConstellationSelection} />
+                    </div>
                     {constellationPointing && <p>Right ascension {constellationPointing.ra} · Declination {constellationPointing.dec} · J2000</p>}
                     <button type="button" className="quiet" disabled={!constellationChoice || !viewAvailable}
                       onClick={() => { if (constellationChoice) viewConstellation(constellationChoice); }}>
@@ -3202,12 +3226,16 @@ function App() {
                 </details>
                 <details open className="mission-menu">
                   <summary>Spacecraft</summary>
+                  <button type="button" className="mission" style={{ color: shuttleColor }} onClick={selectShuttle}>
+                    <span className="mission-dot" aria-hidden="true" />
+                    <span><strong>Space Shuttle</strong><small>Fleet and launch archive</small></span>
+                  </button>
                   <button type="button" className="mission" style={{ color: sceneColors.iss }} onClick={() => selectTelescopeMission("iss")}>
                     <span className="mission-dot" aria-hidden="true" />
                     <span><strong>{telescopes.iss.name}</strong><small>{telescopes.iss.fullName}</small></span>
                   </button>
                   {voyagerIds.map(id => (
-                    <button key={id} type="button" className="mission" style={{ color: voyagerCraft[id].color }} onClick={() => selectVoyager(id)}>
+                    <button key={id} type="button" className="mission" style={{ color: voyagerCraft[id].color }} onClick={() => selectVoyagerOverview(id)}>
                       <span className="mission-dot" aria-hidden="true" />
                       <span><strong>{voyagerCraft[id].name}</strong><small>Interstellar probe</small></span>
                     </button>

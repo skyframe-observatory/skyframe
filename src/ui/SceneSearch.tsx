@@ -51,6 +51,7 @@ import { missionMilestoneGroups, missionMilestoneKey } from '../missions/Mission
 import closeups from '../missions/planet-closeups.json'
 import photos from '../missions/solar-photos.json'
 import moonGallery from '../missions/moon-selected-photos.json'
+import { constellations } from '../scene/constellations'
 
 export type SearchTarget =
   | { kind: 'body'; body: BodyId }
@@ -77,7 +78,9 @@ export type SearchTarget =
   | { kind: 'inner-planet-mission'; body: InnerPlanetId; missionId: string }
   | { kind: 'mission-milestone'; body: BodyId; missionId: string }
 
-type Result = { id: string; title: string; context: string; keywords?: string; target: SearchTarget }
+type Result<T = SearchTarget> = {
+  id: string; title: string; context: string; keywords?: string; target: T; searchOnly?: boolean
+}
 
 const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds, ...jupiterMoonIds, ...saturnMoonIds, ...uranusMoonIds, ...neptuneMoonIds, ...plutoMoonIds]
 const galleryBodies = ['earth', ...planetIds] as const
@@ -233,10 +236,33 @@ const results: Result[] = [
 ]
 
 function normalize(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim()
 }
 
 export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTarget) => void }) {
+  return <SearchDialog items={results} onSelect={onSelect} title="Search missions and images"
+    inputLabel="Mission or image name" emptyMessage="No matching missions or images." shortcut />
+}
+
+const constellationResults: Result<string>[] = constellations.flatMap(item => [
+  { id: item.id, title: item.name, context: 'Constellation', keywords: item.id, target: item.id },
+  ...item.stars.map(star => ({
+    id: item.id + '-' + star,
+    title: star,
+    context: 'Connected star · ' + item.name,
+    target: item.id,
+    searchOnly: true,
+  })),
+])
+
+export function ConstellationSearch({ onSelect }: { onSelect: (id: string) => void }) {
+  return <SearchDialog items={constellationResults} onSelect={onSelect} title="Search constellations"
+    inputLabel="Constellation or star name" emptyMessage="No matching constellations or stars." />
+}
+
+function SearchDialog<T>({ items, onSelect, title, inputLabel, emptyMessage, shortcut = false }: {
+  items: Result<T>[]; onSelect: (target: T) => void; title: string; inputLabel: string; emptyMessage: string; shortcut?: boolean
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -248,6 +274,7 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
   }
 
   useEffect(() => {
+    if (!shortcut) return
     const onShortcut = (event: KeyboardEvent) => {
       if (event.key !== '/' || event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
       const target = event.target
@@ -258,17 +285,17 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
     }
     window.addEventListener('keydown', onShortcut)
     return () => window.removeEventListener('keydown', onShortcut)
-  }, [])
+  }, [shortcut])
 
   const [query, setQuery] = useState('')
   const words = normalize(query).split(' ').filter(Boolean)
-  const matches = words.length ? results.filter(item => {
+  const matches = words.length ? items.filter(item => {
     const text = normalize([item.title, item.context, item.keywords].join(' '))
     return words.every(word => text.includes(word))
-  }) : results
+  }) : items.filter(item => !item.searchOnly)
   const titleQuery = normalize(query)
   const ranked = [...matches].sort((left, right) => {
-    const score = (item: Result) => {
+    const score = (item: Result<T>) => {
       const title = normalize(item.title)
       return title === titleQuery ? 0 : title.startsWith(titleQuery) ? 1 : title.includes(titleQuery) ? 2 : 3
     }
@@ -276,8 +303,8 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
   })
 
   return <>
-    <button type="button" className="quiet scene-search-toggle" data-tour="search" aria-label="Search missions and images"
-      title="Search missions and images (/)" aria-haspopup="dialog" aria-keyshortcuts="/" onClick={open}>
+    <button type="button" className="quiet scene-search-toggle" data-tour={shortcut ? 'search' : undefined} aria-label={title}
+      title={shortcut ? title + ' (/)' : title} aria-haspopup="dialog" aria-keyshortcuts={shortcut ? '/' : undefined} onClick={open}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="10.5" cy="10.5" r="5.5" />
         <path d="m15 15 5 5" strokeLinecap="round" />
@@ -302,11 +329,11 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
         else buttons[Math.min(buttons.length - 1, index + 1)].focus()
       }}>
       <header className="help-header">
-        <h2 id={titleId}>Search missions and images</h2>
+        <h2 id={titleId}>{title}</h2>
         <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
       </header>
       <label className="help-search">
-        Mission or image name
+        {inputLabel}
         <input ref={input} type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} />
       </label>
       <div ref={resultList} className="scene-search-results">
@@ -317,7 +344,7 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
           }}>
             <strong>{item.title}</strong><small>{item.context}</small>
           </button>
-        )) : <p role="status">No matching missions or images.</p>}
+        )) : <p role="status">{emptyMessage}</p>}
       </div>
     </dialog>
   </>

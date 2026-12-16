@@ -1,0 +1,398 @@
+{
+  "STS-1": [
+    {
+      "file": "sts-1-1.webp",
+      "type": "Launch",
+      "caption": "Columbia lifts off on the first Space Shuttle flight.",
+      "source": "https://www.nasa.gov/image-detail/amf-s81-30500/"
+    },
+    {
+      "file": "sts-1-2.webp",
+      "type": "Launch",
+      "caption": "Columbia climbs away from Kennedy Space Center on April 12, 1981.",
+      "source": "https://www.nasa.gov/image-detail/amf-s81-30498/"
+    }
+  ],
+  "STS-6": [
+    {
+      "file": "sts-6-30.webp",
+      "type": "In orbit",
+      "caption": "The first Tracking and Data Relay Satellite leaves Challenger?s payload bay.",
+      "source": "https://www.nasa.gov/image-detail/amf-s06-38-894/"
+    },
+    {
+      "file": "sts-6-31.webp",
+      "type": "In orbit",
+      "caption": "Story Musgrave and Don Peterson carry out the first Shuttle spacewalk.",
+      "source": "https://www.nasa.gov/image-detail/8-sts-6_musgrave_peterson_challenger_cargo_bay-1/"
+    }
+  ],
+  "STS-7": [
+    {
+      "file": "sts-7-32.webp",
+      "type": "Launch",
+      "caption": "Challenger lifts off with the STS-7 crew.",
+      "source": "https://www.nasa.gov/image-detail/amf-s83-35702/"
+    },
+    {
+      "file": "sts-7-33.webp",
+      "type": "In orbit",
+      "caption": "The Shuttle Pallet Satellite photographs Challenger above Earth with its payload bay open.",
+      "source": "https://www.nasa.gov/image-detail/amf-s83-35802/"
+    }
+  ],
+  "STS-41-B": [
+    {
+      "file": "sts-41-b-22.webp",
+      "type": "Launch",
+      "caption": "Challenger lifts off on STS-41B.",
+      "source": "https://www.nasa.gov/image-detail/amf-s84-26327/"
+    },
+    {
+      "file": "sts-41-b-23.webp",
+      "type": "In orbit",
+      "caption": "Bruce McCandless flies untethered above Earth using the Manned Maneuvering Unit.",
+      "source": "https://www.nasa.gov/image-detail/nasa-celebrates-50-years-of-spacewalking/"
+    },
+    {
+      "file": "sts-41-b-24.webp",
+      "type": "In orbit",
+      "caption": "Bruce McCandless photographs Challenger from his untethered maneuvering unit.",
+      "source": "https://www.nasa.gov/image-detail/amf-s84-27022/"
+    },
+    {
+      "file": "sts-41-b-25.webp",
+      "type": "In orbit",
+      "caption": "Robert Stewart tests the Manned Maneuvering Unit above Earth.",
+      "source": "https://www.nasa.gov/image-detail/amf-s84-27035/"
+    }
+  ],
+  "STS-41-C": [
+    {
+      "file": "sts-41-c-26.webp",
+      "type": "Launch",
+      "caption": "Challenger lifts off on the Solar Maximum Mission repair flight.",
+      "source": "https://www.nasa.gov/image-detail/amf-41c-3056/"
+    },
+    {
+      "file": "sts-41-c-27.webp",
+      "type": "In orbit",
+      "caption": "Challenger above Earth during STS-41C.",
+      "source": "https://www.nasa.gov/image-detail/this-week-nasa-history-sts-41c-launches-april-6-1984-3/"
+    },
+    {
+      "file": "sts-41-c-41c-34-1380.webp",
+      "type": "In orbit",
+      "caption": "George Nelson approaches the Solar Maximum Mission satellite using his maneuvering unit during Challenger?s STS-41C repair mission.",
+      "source": "https://www.nasa.gov/image-detail/amf-41c-34-1380/"
+    },
+    {
+      "file": "sts-41-c-8898996.webp",
+      "type": "In orbit",
+      "caption": "The Long Duration Exposure Facility rises out of Challenger?s cargo bay for a long-term study of how materials weather in space.",
+      "source": "https://www.nasa.gov/image-detail/amf-8898996/"
+    }
+  ],
+  "STS-51-L": [
+    {
+      "file": "sts-51-l-29.webp",
+      "type": "Launch",
+      "caption": "Challenger lifts off from Pad 39B on January 28, 1986.",
+      "source": "https://www.nasa.gov/image-detail/amf-51l-s-156/"
+    }
+  ],
+  "STS-26": [
+    {
+      "file": "sts-26-13.webp",
+      "type": "Launch",
+      "caption": "Discovery lifts off on the first Shuttle flight after Challenger.",
+      "source": "https://www.nasa.gov/image-detail/amf-9022272/"
+    },
+    {
+      "file": "sts-26-14.webp",
+      "type": "In orbit",
+      "caption": "A Tracking and Data Relay Satellite departs Discovery on its upper stage.",
+      "source": "https://www.nasa.gov/image-detail/amf-s26-31-071/"
+    }
+  ],
+  "STS-30": [
+    {
+      "file": "sts-30-15.webp",
+      "type": "In orbit",
+      "caption": "Magellan in Atlantis?s payload bay before it was released for its journey to Venus.",
+      "source": "https://www.nasa.gov/image-detail/amf-s30-72-047/"
+    }
+  ],
+  "STS-34": [
+    {
+      "file": "sts-34-18.webp",
+      "type": "Launch",
+      "caption": "Atlantis lifts off carrying the Galileo spacecraft.",
+      "source": "https://www.nasa.gov/image-detail/amf-pia00726/"
+    },
+    {
+      "file": "sts-34-19.webp",
+      "type": "In orbit",
+      "caption": "Galileo departs Atlantis, photographed through a Shuttle window.",
+      "source": "https://www.nasa.gov/image-detail/amf-s89-48714/"
+    }
+  ],
+  "STS-31": [
+    {
+      "file": "sts-31-16.webp",
+      "type": "Launch",
+      "caption": "Discovery lifts off on STS-31 while Columbia stands on the neighboring pad.",
+      "source": "https://www.nasa.gov/image-detail/discovery-launches-with-hubble-space-telescope-3/"
+    },
+    {
+      "file": "sts-31-17.webp",
+      "type": "In orbit",
+      "caption": "Hubble clears Discovery?s payload bay during deployment.",
+      "source": "https://www.nasa.gov/image-detail/amf-9012885/"
+    }
+  ],
+  "STS-37": [
+    {
+      "file": "sts-37-20.webp",
+      "type": "Launch",
+      "caption": "Atlantis rises beside the launch tower carrying the Compton Gamma Ray Observatory.",
+      "source": "https://www.nasa.gov/image-detail/amf-s37-s-008/"
+    },
+    {
+      "file": "sts-37-21.webp",
+      "type": "In orbit",
+      "caption": "Atlantis?s robotic arm deploys the Compton Gamma Ray Observatory.",
+      "source": "https://www.nasa.gov/image-detail/amf-0003356/"
+    }
+  ],
+  "STS-49": [
+    {
+      "file": "sts-49-28.webp",
+      "type": "In orbit",
+      "caption": "A spacewalker works with the stranded Intelsat VI communications satellite.",
+      "source": "https://www.nasa.gov/image-detail/amf-9257756/"
+    }
+  ],
+  "STS-61": [
+    {
+      "file": "sts-61-38.webp",
+      "type": "Launch",
+      "caption": "Endeavour lifts off on the first Hubble servicing mission.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts061-s-089/"
+    },
+    {
+      "file": "sts-61-39.webp",
+      "type": "In orbit",
+      "caption": "Hubble sits in Endeavour?s payload bay after capture for repairs.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts061-86-030/"
+    }
+  ],
+  "STS-71": [
+    {
+      "file": "sts-71-34.webp",
+      "type": "In orbit",
+      "caption": "Atlantis docked to Russia?s Mir space station on the first Shuttle?Mir docking mission.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts071-741-004/"
+    }
+  ],
+  "STS-88": [
+    {
+      "file": "sts-88-40.webp",
+      "type": "In orbit",
+      "caption": "Jerry Ross and James Newman work outside the station during its first assembly mission.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts088-702-024/"
+    }
+  ],
+  "STS-93": [
+    {
+      "file": "sts-93-35.webp",
+      "type": "Launch",
+      "caption": "Columbia?s liftoff lights up the night sky on its way to deploy Chandra.",
+      "source": "https://www.nasa.gov/image-detail/amf-ksc-99pp0956/"
+    },
+    {
+      "file": "sts-93-36.webp",
+      "type": "In orbit",
+      "caption": "The Chandra X-ray Observatory is released from Columbia.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts093-703-011/"
+    }
+  ],
+  "STS-99": [
+    {
+      "file": "sts-99-37.webp",
+      "type": "In orbit",
+      "caption": "Endeavour?s crew photographs the Moon above Earth?s atmospheric limb.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts099-752-073/"
+    }
+  ],
+  "STS-109": [
+    {
+      "file": "sts-109-0201795.webp",
+      "type": "In orbit",
+      "caption": "John Grunsfeld takes part in the third spacewalk of Columbia?s Hubble servicing mission.",
+      "source": "https://www.nasa.gov/image-detail/amf-0201795/"
+    },
+    {
+      "file": "sts-109-0302435.webp",
+      "type": "In orbit",
+      "caption": "Hubble approaches Columbia before the crew captures it for servicing.",
+      "source": "https://www.nasa.gov/image-detail/amf-0302435/"
+    }
+  ],
+  "STS-114": [
+    {
+      "file": "sts-114-41.webp",
+      "type": "Launch",
+      "caption": "Discovery lifts off on the first Shuttle flight after Columbia.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts114-s-028/"
+    },
+    {
+      "file": "sts-114-iss011e11263.webp",
+      "type": "In orbit",
+      "caption": "The ISS crew photographed Discovery?s underside as Eileen Collins flew a slow backflip before docking.",
+      "source": "https://images.nasa.gov/details/iss011e11263"
+    }
+  ],
+  "STS-123": [
+    {
+      "file": "sts-123-iss016e032590.webp",
+      "type": "In orbit",
+      "caption": "The station crew photographs Endeavour approaching the ISS on STS-123.",
+      "source": "https://www.nasa.gov/image-detail/amf-iss016e032590/"
+    }
+  ],
+  "STS-125": [
+    {
+      "file": "sts-125-3.webp",
+      "type": "Launch",
+      "caption": "Atlantis lifts off for the final Hubble servicing mission.",
+      "source": "https://www.nasa.gov/image-detail/up-up-away-3/"
+    },
+    {
+      "file": "sts-125-4.webp",
+      "type": "In orbit",
+      "caption": "Atlantis?s open payload bay and robotic arm above Earth?s thin atmosphere.",
+      "source": "https://www.nasa.gov/image-detail/mission-accomplished/"
+    },
+    {
+      "file": "sts-125-5.webp",
+      "type": "In orbit",
+      "caption": "Michael Good and Mike Massimino work outside Atlantis during the fourth Hubble servicing spacewalk.",
+      "source": "https://www.nasa.gov/image-detail/fourth-spacewalk-progress/"
+    },
+    {
+      "file": "sts-125-6.webp",
+      "type": "In orbit",
+      "caption": "Andrew Feustel and John Grunsfeld work on Hubble during the third servicing spacewalk.",
+      "source": "https://www.nasa.gov/image-detail/third-spacewalk-completed/"
+    }
+  ],
+  "STS-127": [
+    {
+      "file": "sts-127-iss020e023362.webp",
+      "type": "In orbit",
+      "caption": "Shuttle astronaut Chris Cassidy waves to fellow spacewalker Dave Wolf during STS-127.",
+      "source": "https://www.nasa.gov/image-detail/amf-iss020e023362/"
+    },
+    {
+      "file": "sts-127-s127e006262.webp",
+      "type": "In orbit",
+      "caption": "The STS-127 crew photographed part of Endeavour?s open payload bay with Earth below.",
+      "source": "https://www.nasa.gov/image-detail/amf-s127e006262/"
+    }
+  ],
+  "STS-129": [
+    {
+      "file": "sts-129-sts129-s-079.webp",
+      "type": "Launch",
+      "caption": "Atlantis climbs toward orbit with the STS-129 crew.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts129-s-079/"
+    },
+    {
+      "file": "sts-129-iss021e032066.webp",
+      "type": "In orbit",
+      "caption": "Shuttle astronaut Robert Satcher works outside the ISS during the last STS-129 spacewalk.",
+      "source": "https://www.nasa.gov/image-detail/amf-iss021e032066/"
+    }
+  ],
+  "STS-130": [
+    {
+      "file": "sts-130-7.webp",
+      "type": "In orbit",
+      "caption": "The Tranquility module sits in Endeavour?s payload bay before installation on the ISS.",
+      "source": "https://www.nasa.gov/image-detail/amf-s130e005334/"
+    },
+    {
+      "file": "sts-130-8.webp",
+      "type": "In orbit",
+      "caption": "Nicholas Patrick works outside the International Space Station during the final STS-130 spacewalk.",
+      "source": "https://www.nasa.gov/image-detail/amf-iss022e066886/"
+    },
+    {
+      "file": "sts-130-iss022e068723.webp",
+      "type": "In orbit",
+      "caption": "STS-130 commander George Zamka looks out of the newly installed Cupola.",
+      "source": "https://www.nasa.gov/image-detail/amf-iss022e068723/"
+    },
+    {
+      "file": "sts-130-s130e009730.webp",
+      "type": "In orbit",
+      "caption": "The STS-130 crew photographed part of Endeavour against Earth?s atmosphere and the darkness of space.",
+      "source": "https://www.nasa.gov/image-detail/amf-s130e009730/"
+    }
+  ],
+  "STS-132": [
+    {
+      "file": "sts-132-sts132-s-044.webp",
+      "type": "Launch",
+      "caption": "Atlantis heads to orbit on STS-132, carrying the Rassvet module for the ISS.",
+      "source": "https://www.nasa.gov/image-detail/amf-sts132-s-044/"
+    },
+    {
+      "file": "sts-132-s132e007567.webp",
+      "type": "In orbit",
+      "caption": "Atlantis?s open payload bay and docking hardware are visible against Earth?s horizon during STS-132.",
+      "source": "https://www.nasa.gov/image-detail/amf-s132e007567/"
+    },
+    {
+      "file": "sts-132-s132e011670.webp",
+      "type": "In orbit",
+      "caption": "Atlantis?s tail is framed by Michigan and Ontario in a photograph taken during STS-132.",
+      "source": "https://www.nasa.gov/image-detail/amf-s132e011670/"
+    }
+  ],
+  "STS-134": [
+    {
+      "file": "sts-134-9.webp",
+      "type": "Launch",
+      "caption": "Endeavour?s engines ignite for its final liftoff.",
+      "source": "https://www.nasa.gov/image-detail/amf-ksc-2011-3689/"
+    },
+    {
+      "file": "sts-134-10.webp",
+      "type": "In orbit",
+      "caption": "Michael Fincke works outside the International Space Station during the fourth STS-134 spacewalk.",
+      "source": "https://www.nasa.gov/image-detail/amf-s134e009652/"
+    }
+  ],
+  "STS-135": [
+    {
+      "file": "sts-135-12.webp",
+      "type": "Launch",
+      "caption": "Atlantis lifts off from Pad 39A on the final flight of the Space Shuttle program.",
+      "source": "https://www.nasa.gov/image-detail/amf-201107080028hq/"
+    },
+    {
+      "file": "sts-135-11.webp",
+      "type": "In orbit",
+      "caption": "Atlantis docked to the International Space Station on its final mission.",
+      "source": "https://www.nasa.gov/image-detail/amf-iss028e017500/"
+    },
+    {
+      "file": "sts-135-iss028e016227.webp",
+      "type": "In orbit",
+      "caption": "The station?s Cupola is photographed from above during Atlantis?s final visit.",
+      "source": "https://www.nasa.gov/image-detail/amf-iss028e016227/"
+    }
+  ]
+}

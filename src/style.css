@@ -1042,6 +1042,30 @@ dd {
   margin: 0;
   font-size: 0.83rem;
 }
+.constellation-picker {
+  --picker-control-size: 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+.constellation-picker > :is(select, .scene-search-toggle) {
+  min-inline-size: 0;
+  block-size: var(--picker-control-size);
+}
+.constellation-picker > .scene-search-toggle {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--picker-control-size);
+  padding: 0;
+}
+@media (pointer: coarse) {
+  .constellation-picker {
+    --picker-control-size: 44px;
+  }
+  .constellation-picker > select {
+    font-size: 1rem;
+  }
+}
 .constellation-stars {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2532,8 +2556,9 @@ dd {
   min-height: 0;
   overflow: auto;
 }
-.scene-search-result {
+.scene-search-results > .scene-search-result {
   display: grid;
+  justify-self: stretch;
   gap: 0.18rem;
   text-align: start;
 }
@@ -2601,6 +2626,35 @@ dd {
   width: 100%;
   height: 100%;
   border: 0;
+}
+.shuttle-archive-image {
+  margin: 0.7rem 0;
+}
+.shuttle-orbiter > summary small {
+  margin-inline-start: 0.4rem;
+  white-space: nowrap;
+}
+.shuttle-archive-image figcaption {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 0.3rem;
+}
+.shuttle-flight-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.65rem;
+}
+.shuttle-flight-photos .shuttle-archive-image {
+  min-width: 0;
+  margin: 0;
+}
+.shuttle-flight-photos .replay-photo-trigger img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+.shuttle-visual-status {
+  margin: 1rem;
 }
 .roadster-launch-timeline {
   margin-block-start: 0.7rem;
