@@ -1,6 +1,8 @@
 import type { RefObject, ReactNode } from 'react'
 import type { Vector3 } from 'three'
 import { KM_PER_AU } from 'astronomy-engine'
+import InspectCraftButton from '../../missions/InspectCraftButton'
+import type { CraftId } from '../../missions/craftModels'
 import MissionImage from '../../missions/MissionImage'
 import { missionGroupTone } from '../../missions/missionGroupTone'
 import { EARTH_RADIUS_KM, skyCoordinates } from '../skyGeometry'
@@ -32,7 +34,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   return <p><span className="eyebrow">{label}</span><br />{children}</p>
 }
 
-export default function VoyagerMission({ id, heading, position, sun, speed, available, selectedPhoto, onBack, onInspect, onPath, onPhoto }: {
+export default function VoyagerMission({ id, heading, position, sun, speed, available, selectedPhoto, onBack, onInspectCraft, onPath, onPhoto }: {
   id: VoyagerId
   heading: RefObject<HTMLHeadingElement | null>
   position: Vector3 | null
@@ -41,7 +43,7 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
   available: boolean
   selectedPhoto: string | null
   onBack: () => void
-  onInspect: () => void
+  onInspectCraft: (id: CraftId) => void
   onPath: () => void
   onPhoto: (photoId: string) => void
 }) {
@@ -63,7 +65,7 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
       <p>A NASA instrument table updated April 17, 2026 lists the cosmic-ray subsystem, the magnetometer, and the plasma-wave subsystem as on. The cameras were turned off in late 1989.</p>
     </>}
     <div className="roadster-launch-chapters">
-      <button type="button" className="quiet" onClick={onInspect}>Inspect spacecraft</button>
+      <InspectCraftButton craftId="voyager" onInspect={onInspectCraft} />
       <button type="button" className="quiet" onClick={onPath} disabled={!available}>View path</button>
     </div>
     <h2 className="mission-subheading">Where it is</h2>

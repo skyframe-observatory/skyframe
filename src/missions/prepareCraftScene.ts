@@ -46,7 +46,10 @@ export function prepareCraftScene(scene: Object3D, sceneScale: number, options?:
     object.frustumCulled = false
     if (!(object instanceof Mesh)) return
     if (options?.hidePlaceholderCubes && isPlaceholderCube(object)) {
-      object.visible = false
+      // Hide materials only — many NASA GLBs parent real meshes under a root
+      // placeholder cube; object.visible = false would hide the whole craft.
+      const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
+      materials.forEach(material => { material.visible = false })
       return
     }
     if (options?.unlit) {

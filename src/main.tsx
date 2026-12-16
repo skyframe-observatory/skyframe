@@ -1304,17 +1304,23 @@ function App() {
   };
 
   const selectVoyager = (id: VoyagerId, mode: "inspect" | "path" = "inspect", photoId: string | null = null) => {
-    setInspectedCraft(null);
     const action = (mode === "inspect" ? `inspect-${id}` : `${id}-path`) as ViewAction;
     changeStage("earth");
     setBodyMission(null);
     setSearchedPhoto(null);
     showMissions();
     setPreset(action as CameraPreset);
-    setCommand(photoId ? { action, voyagerPhoto: photoId } : { action });
     setSelectedVoyagerPhoto(photoId);
     setVoyagerMoment(photoId ? voyagerPhotos.find(photo => photo.id === photoId)?.epoch ?? null : null);
     if (!photoId && mode !== "path" && id !== voyagerId) hideVoyagerPaths();
+    // Spacecraft-menu / mission "Inspect" opens the floating museum model (same as Inspect Craft elsewhere).
+    if (mode === "inspect" && !photoId) {
+      setInspectedCraft("voyager");
+      setCommand({ action: "inspect-craft", craftId: "voyager" });
+      return;
+    }
+    setInspectedCraft(null);
+    setCommand(photoId ? { action, voyagerPhoto: photoId } : { action });
   };
 
   const selectRoadster = (mode: "inspect-roadster" | "roadster-orbit" | "roadster-earth-launch" = "inspect-roadster") => {
@@ -2914,7 +2920,7 @@ function App() {
                 speed={voyagerSpeeds[voyagerId]} available={viewAvailable && Boolean(voyagerPositions[voyagerId])}
                 selectedPhoto={selectedVoyagerPhoto}
                 onBack={() => { setSelectedVoyagerPhoto(null); choosePreset("earth"); openBodyMission(null); }}
-                onInspect={() => inspectCraft("voyager")}
+                onInspectCraft={inspectCraft}
                 onPath={() => {
                   selectVoyager(voyagerId, "path");
                   setVoyagerPaths({ "voyager-1": voyagerId === "voyager-1", "voyager-2": voyagerId === "voyager-2" });
