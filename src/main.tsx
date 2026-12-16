@@ -260,8 +260,7 @@ class ViewBoundary extends Component<
   render() {
     return this.state.failed ? (
       <p className="canvas-fallback">
-        3D is unavailable. Telescope observations are still available in the side
-        panel.
+        3D is unavailable. Open Missions to browse mission details and images.
       </p>
     ) : (
       this.props.children
@@ -295,6 +294,8 @@ function App() {
   topbarPinnedRef.current = topbarPinned;
   const topbarPlayback = useRef<HTMLDivElement>(null);
   const [showViewHelp, setShowViewHelp] = useState(true);
+  const [mobileViewsOpen, setMobileViewsOpen] = useState(false);
+  const [mobileReadoutOpen, setMobileReadoutOpen] = useState(false);
   const [showViewLabel, setShowViewLabel] = useState(true);
   const [marsFlight, setMarsFlight] = useState<MarsReplay | null>(null);
   const [mercuryFlight, setMercuryFlight] = useState<MercuryReplay | null>(null);
@@ -328,7 +329,7 @@ function App() {
     let previous = performance.now();
     const timer = window.setInterval(() => {
       const now = performance.now();
-      const advance = (now - previous) * marsEnd * marsSpeed / probeReplayDurationMs;
+      const advance = Math.min(now - previous, 250) * marsEnd * marsSpeed / probeReplayDurationMs;
       previous = now;
       setMarsFlight(current => current?.flight.id === marsFlightId
         ? { ...current, elapsed: Math.min(marsEnd, current.elapsed + advance) }
@@ -344,7 +345,7 @@ function App() {
     let previous = performance.now();
     const timer = window.setInterval(() => {
       const now = performance.now();
-      const advance = (now - previous) * mercuryEnd * mercurySpeed / probeReplayDurationMs;
+      const advance = Math.min(now - previous, 250) * mercuryEnd * mercurySpeed / probeReplayDurationMs;
       previous = now;
       setMercuryFlight(current => current?.flight.id === mercuryFlightId
         ? { ...current, elapsed: Math.min(mercuryEnd, current.elapsed + advance) }
@@ -360,7 +361,7 @@ function App() {
     let previous = performance.now();
     const timer = window.setInterval(() => {
       const now = performance.now();
-      const advance = (now - previous) * venusEnd * venusSpeed / probeReplayDurationMs;
+      const advance = Math.min(now - previous, 250) * venusEnd * venusSpeed / probeReplayDurationMs;
       previous = now;
       setVenusFlight(current => current?.flight.id === venusFlightId
         ? { ...current, elapsed: Math.min(venusEnd, current.elapsed + advance) }
@@ -374,7 +375,7 @@ function App() {
     const timer = window.setInterval(() => {
       const now = performance.now();
       const duration = giantPlanetFlightId === "juno" ? junoOrbitReplayDurationMs : probeReplayDurationMs;
-      const advance = (now - previous) * giantPlanetEnd * giantPlanetSpeed / duration;
+      const advance = Math.min(now - previous, 250) * giantPlanetEnd * giantPlanetSpeed / duration;
       previous = now;
       setGiantPlanetFlight(current => current?.flight.id === giantPlanetFlightId
         ? { ...current, elapsed: Math.min(giantPlanetEnd, current.elapsed + advance) }
@@ -517,6 +518,20 @@ function App() {
   );
   const [visitIndex, setVisitIndex] = useState<number | null>(null);
   const [visitsPlaying, setVisitsPlaying] = useState(false);
+  useEffect(() => {
+    const pauseHiddenReplays = () => {
+      if (!document.hidden) return;
+      setMarsPlaying(false);
+      setMercuryPlaying(false);
+      setVenusPlaying(false);
+      setGiantPlanetPlaying(false);
+      setLunarPlaying(false);
+      setEarthLaunchPlaying(false);
+      setVisitsPlaying(false);
+    };
+    document.addEventListener("visibilitychange", pauseHiddenReplays);
+    return () => document.removeEventListener("visibilitychange", pauseHiddenReplays);
+  }, []);
   const viewport = useRef<HTMLElement>(null);
   const overviewAnchor = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -527,6 +542,7 @@ function App() {
   const tutorialPanels = useRef({ missions: false, upcoming: false });
   const offeredTutorial = useRef(false);
   const showMissions = () => {
+    setMobileViewsOpen(false);
     setUpcomingOpen(false);
     setMissionsOpen(true);
   };
@@ -536,11 +552,15 @@ function App() {
   }, [missionsOpen, upcomingOpen]);
   const closeTutorial = useCallback((status: "done" | "skipped") => {
     rememberTutorial(status);
+    setMobileViewsOpen(false);
+    setMobileReadoutOpen(false);
     setMissionsOpen(tutorialPanels.current.missions);
     setUpcomingOpen(tutorialPanels.current.upcoming);
     setTutorialOpen(false);
   }, [setMissionsOpen]);
   const showTutorialStep = useCallback((id: string) => {
+    setMobileReadoutOpen(id === "readout");
+    setMobileViewsOpen(id === "orbits" || id === "cameras" || id === "menus");
     if (id === "missions") {
       setUpcomingOpen(false);
       setMissionsOpen(true);
@@ -891,6 +911,7 @@ function App() {
   }, []);
 
   const changeStage = (next: Stage) => {
+    setMobileViewsOpen(false);
     setInspectedCraft(null);
     setTelescopeImage(null);
     searchFlight.current?.abort();
@@ -965,6 +986,7 @@ function App() {
   }, [romanPosition, preset, replay]);
 
   const choosePreset = (requested: CameraPreset, closest = false) => {
+    setMobileViewsOpen(false);
     setInspectedCraft(null);
     searchFlight.current?.abort();
     setEarthLaunch(null);
@@ -1538,6 +1560,9 @@ function App() {
       case "venus-photo": startVenusPhoto(target.photo); break;
       case "mars-frame": startMarsPhoto(target.photo); break;
       case "sun-photo":
+        selectMission("sun");
+        setSearchedPhoto({ id: target.photoId, selection: ++searchSelection.current });
+        break;
       case "closeup": {
         const framedMars = Object.hasOwn(marsPhotoById, target.photoId) ? marsPhotoById[target.photoId] : undefined
         if (framedMars) {
@@ -1712,6 +1737,7 @@ function App() {
       <div className="topbar-slot">
       <header
         className={marsFlight || mercuryFlight || venusFlight || giantPlanetFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory || earthLaunch ? "topbar topbar-replay" : "topbar"}
+        data-mobile-readout={mobileReadoutOpen}
         onMouseEnter={clearTopbarCollapseTimer}
         onMouseLeave={scheduleTopbarCollapse}
       >
@@ -1730,6 +1756,9 @@ function App() {
           </button>
           SkyFrame Observatory
         </span>
+        <button type="button" className="quiet mobile-readout-toggle"
+          aria-expanded={mobileReadoutOpen} aria-controls="view-readout"
+          onClick={() => setMobileReadoutOpen(open => !open)}>Info</button>
         <ViewReadout view={viewFocus} system={bodies} />
         <div className="topbar-tools">
         <div className="topbar-trailing">
@@ -1748,6 +1777,7 @@ function App() {
           }
         />
         </div>
+        <div className="topbar-secondary">
         {topbarHasPlayback && (
         <div className="topbar-playback" ref={topbarPlayback}>
         {earthLaunch && (
@@ -1906,6 +1936,7 @@ function App() {
         )}
         <TopBarMissionActions actions={topBannerMissionActions} onAction={runMissionBannerAction} />
         {shareHash && !slewing && <ShareReplay hash={shareHash} />}
+        </div>
         {(replay || lunarHistory || marsFlight || mercuryFlight || venusFlight || giantPlanetFlight || earthLaunch || voyagerDate) && (
           <button
             className="quiet replay-return"
@@ -1931,6 +1962,7 @@ function App() {
       </div>
       <main
         className="workspace"
+        data-drawer-open={missionsOpen || upcomingOpen}
         onKeyDown={(event) => {
           if (
             event.key === "Escape" &&
@@ -2365,8 +2397,18 @@ function App() {
                 onClick={() => setShowViewHelp((visible) => !visible)}
               >
                 <span id="view-help" hidden={!showViewHelp}>
-                  Drag or use arrow keys &middot; Scroll or use + / &minus; to
-                  zoom &middot; Flashlight (F)
+                  {preset === "size-compare" ? (
+                    <>
+                      <span className="pointer-view-help">Drag to pan &middot; Right-drag to orbit &middot; Scroll to zoom &middot; Flashlight (F)</span>
+                      <span className="touch-view-help">Drag to pan &middot; Pinch to zoom &middot; Two-finger twist to orbit</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="pointer-view-help">Drag or use arrow keys &middot; Scroll or use + / &minus; to
+                        zoom &middot; Flashlight (F)</span>
+                      <span className="touch-view-help">Drag to look &middot; Pinch to zoom &middot; Two-finger drag to pan</span>
+                    </>
+                  )}
                 </span>
               </button>
               <div
@@ -2391,7 +2433,12 @@ function App() {
                   onClick={() => setFlashlight(enabled => !enabled)}>Flashlight</button>
               </div>
             </div>
-            <div className="view-options">
+            <button type="button" className="quiet mobile-views-toggle"
+              aria-expanded={mobileViewsOpen} aria-controls="view-options"
+              onClick={() => setMobileViewsOpen(open => !open)}>
+              {replay ? "Views" : "Views & orbits"}
+            </button>
+            <div className="view-options" id="view-options" data-mobile-open={mobileViewsOpen}>
               {!replay && (
                 <details className="orbit-dropdown" data-tour="orbits">
                   <summary className="quiet">Orbits</summary>
@@ -2743,6 +2790,7 @@ function App() {
             aria-controls="upcoming-drawer"
             aria-expanded={upcomingOpen}
             onClick={() => {
+                setMobileViewsOpen(false);
               setMissionsOpen(false);
               setUpcomingOpen(open => !open);
             }}

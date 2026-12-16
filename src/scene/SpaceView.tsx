@@ -1,8 +1,8 @@
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
-  BackSide, BufferGeometry, DoubleSide, LineBasicMaterial, LineLoop, MOUSE,
-  MathUtils, Object3D, PerspectiveCamera, Quaternion, RepeatWrapping, SRGBColorSpace, Spherical, TextureLoader, Vector3,
+  BackSide, BufferGeometry, DoubleSide, LineBasicMaterial, LineLoop, MOUSE, TOUCH,
+  MathUtils, Object3D, PerspectiveCamera, Quaternion, RepeatWrapping, SRGBColorSpace, Spherical, TextureLoader, Vector2, Vector3,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { sceneColors } from './sceneColors'
@@ -262,11 +262,23 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   useLayoutEffect(() => { launchReplay.current = earthLaunch }, [earthLaunch])
   const launchControlsActive = earthLaunch !== null
   useEffect(() => {
-    controls.enablePan = launchControlsActive || sizeCompare
+    // Pan is available in every free view: right-drag / two-finger on orbits,
+    // and one-finger drag in the Planet sizes museum lineup.
+    controls.enablePan = true
     controls.screenSpacePanning = true
-    // Museum lineup: left-drag pans along the row; right-drag still orbits.
-    controls.mouseButtons.LEFT = sizeCompare ? MOUSE.PAN : MOUSE.ROTATE
-    controls.mouseButtons.RIGHT = sizeCompare ? MOUSE.ROTATE : MOUSE.PAN
+    if (sizeCompare) {
+      controls.mouseButtons.LEFT = MOUSE.PAN
+      controls.mouseButtons.RIGHT = MOUSE.ROTATE
+      controls.touches.ONE = TOUCH.PAN
+      controls.touches.TWO = TOUCH.DOLLY_ROTATE
+      controls.panSpeed = 1.45
+    } else {
+      controls.mouseButtons.LEFT = MOUSE.ROTATE
+      controls.mouseButtons.RIGHT = MOUSE.PAN
+      controls.touches.ONE = TOUCH.ROTATE
+      controls.touches.TWO = TOUCH.DOLLY_PAN
+      controls.panSpeed = launchControlsActive ? 1.25 : 1.1
+    }
   }, [controls, launchControlsActive, sizeCompare])
   const trackedBody = useRef<'roman' | AdditionalTelescope | 'roadster' | 'roadster-launch' | 'craft-inspect' | 'size-compare' | 'moon' | 'sun' | VoyagerId | PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId | null>(null)
   const craftInspectActive = useRef(false)
@@ -278,13 +290,14 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   const trackedMarsSite = useRef<MarsSite | null>(null)
   const trackedInnerPlanetSite = useRef<CameraCommand['innerPlanetSite']>(undefined)
   const trackingOffset = useMemo(() => new Vector3(), [])
+  const previousTrackingTarget = useRef<Vector3 | null>(null)
   useLayoutEffect(() => { system.current = bodies; romanPosition.current = roman; otherPositions.current = other; historicalView.current = lunarHistory; historicalMarsFlight.current = marsFlight; historicalMercuryFlight.current = mercuryFlight; historicalVenusFlight.current = venusFlight; historicalGiantPlanetFlight.current = giantPlanetFlight; roadsterTarget.current = roadsterPosition; voyagerTargets.current = voyagerPositions }, [bodies, roman, other, lunarHistory, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, roadsterPosition, voyagerPositions])
   const destination = useMemo(() => origin && aim ? origin.clone().addScaledVector(aim, -orbitRadius) : null, [origin, aim, orbitRadius])
   const replay = origin !== null
 
   useEffect(() => {
     const canvas = gl.domElement
-    controls.enablePan = launchReplay.current !== null || sizeCompareActive.current
+    controls.enablePan = true
     controls.screenSpacePanning = true
     controls.enableDamping = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     controls.dampingFactor = 0.17
@@ -297,14 +310,42 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
       const factor = Math.exp(MathUtils.clamp(pixels, -135, 135) * 0.00075)
       zoomGoal.current = MathUtils.clamp(zoomGoal.current * factor, minReplayFov, replayZoomLimit)
     }
+    const touches = new Map<number, Vector2>()
+    const startTouch = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') touches.set(event.pointerId, new Vector2(event.clientX, event.clientY))
+    }
+    const moveTouch = (event: PointerEvent) => {
+      const point = touches.get(event.pointerId)
+      if (!point) return
+      const other = touches.size === 2 ? [...touches.values()].find(touch => touch !== point) : undefined
+      const previousDistance = other?.distanceTo(point) ?? 0
+      point.set(event.clientX, event.clientY)
+      if (!other || !previousDistance || controls.enableZoom || !controls.enabled) return
+      const distance = other.distanceTo(point)
+      if (distance > 0) {
+        zoomGoal.current = MathUtils.clamp(zoomGoal.current * previousDistance / distance, minReplayFov, replayZoomLimit)
+      }
+    }
+    const endTouch = (event: PointerEvent) => { touches.delete(event.pointerId) }
     canvas.addEventListener('wheel', zoomSky, { passive: false })
+    canvas.addEventListener('pointerdown', startTouch)
+    canvas.addEventListener('pointermove', moveTouch)
+    canvas.addEventListener('lostpointercapture', endTouch)
+    window.addEventListener('pointerup', endTouch)
+    window.addEventListener('pointercancel', endTouch)
     return () => {
       canvas.removeEventListener('wheel', zoomSky)
+      canvas.removeEventListener('pointerdown', startTouch)
+      canvas.removeEventListener('pointermove', moveTouch)
+      canvas.removeEventListener('lostpointercapture', endTouch)
+      window.removeEventListener('pointerup', endTouch)
+      window.removeEventListener('pointercancel', endTouch)
       controls.dispose()
     }
   }, [controls, gl, replayZoomLimit, view])
 
   const clearInertia = useMemo(() => () => {
+    previousTrackingTarget.current = null
     const damped = controls.enableDamping
     controls.enableDamping = false
     controls.update()
@@ -656,6 +697,8 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
         controls.minDistance = 1.2
         controls.maxDistance = maxEarthDistance
         controls.target.set(0, 0, 0)
+      } else {
+        controls.target.copy(origin ?? earthCenter)
       }
       view.position.copy(destination ?? earthHome(system.current.sun))
       if (closest && !replay) view.position.setLength(controls.minDistance)
@@ -690,7 +733,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
     }
     view.updateProjectionMatrix()
     controls.update()
-  }, [command, controls, destination, offset, position, replay, surfaceDistanceZoom, slewing, view, clearInertia, initialFov, replayZoomLimit])
+  }, [command, controls, destination, offset, origin, position, replay, surfaceDistanceZoom, slewing, view, clearInertia, initialFov, replayZoomLimit])
 
   useFrame((_, dt) => {
     if (!slewing) {
@@ -754,10 +797,14 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
             : tracked && isJupiterMoonId(tracked) ? system.current.jupiterMoons[tracked]
             : tracked === 'mars' && trackedMarsSite.current ? marsSiteVector(trackedMarsSite.current, system.current)
               : surfaceTarget ?? (tracked && isPlanetId(tracked) ? system.current.planets[tracked].position : null)
+      if (!target) previousTrackingTarget.current = null
       if (target) {
-        trackingOffset.copy(target).sub(controls.target)
+        // Follow the object's movement without replacing the user's pan offset.
+        const previous = previousTrackingTarget.current ??= controls.target.clone()
+        trackingOffset.copy(target).sub(previous)
         view.position.add(trackingOffset)
-        controls.target.copy(target)
+        controls.target.add(trackingOffset)
+        previous.copy(target)
       } else if (craftInspectActive.current) {
         // Keep the floating Inspect pivot fixed — do not fall through to Earth home.
         trackedBody.current = 'craft-inspect'
@@ -829,9 +876,9 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   return null
 }
 
-function MilkyWay() {
+function MilkyWay({ compact }: { compact: boolean }) {
   const maxTextureSize = useThree(({ gl }) => gl.capabilities.maxTextureSize)
-  const resolution = maxTextureSize >= 8192 ? '8k' : '4k'
+  const resolution = !compact && maxTextureSize >= 8192 ? '8k' : '4k'
   const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'milky-way-' + resolution + '.webp')
   const uniforms = useMemo(() => ({ skyMap: { value: map } }), [map])
 
@@ -1065,22 +1112,23 @@ export default function SpaceView({ observation, observationPosition, otherTeles
   const cameraObserver = observer ?? archiveObserver
   const cameraOrigin = useMemo(() => cameraObserver && aim ? cameraObserver.clone().addScaledVector(aim, orbitRadius) : origin,
     [cameraObserver, aim, orbitRadius, origin])
+  const compact = window.matchMedia('(pointer: coarse) and (max-width: 950px)').matches
   return (
     <Canvas
       camera={{ position: [0, 0, 3.75], far: 40_000_000, fov: 39 }}
       gl={{ logarithmicDepthBuffer: true }}
-      dpr={[1, 1.65]}
+      dpr={[1, compact ? 1.25 : 1.65]}
       onCreated={({ gl }) => gl.domElement.setAttribute('aria-hidden', 'true')}
       fallback={<p className="canvas-fallback">3D is unavailable. You can still explore the observation.</p>}
     >
       <FlashlightContext.Provider value={flashlightUniform}>
       <color attach="background" args={['#070b15']} />
-      <Suspense fallback={null}><MilkyWay /></Suspense>
+      <Suspense fallback={null}><MilkyWay compact={compact} /></Suspense>
       {sizeCompare ? (
         <SizeCompareOverlay labelAnchors={sizeCompareLabels} reportSceneLoading={reportSceneLoading} />
       ) : (
       <>
-      <SolarBodies system={bodies} reportSceneLoading={reportSceneLoading} />
+      <SolarBodies system={bodies} reportSceneLoading={reportSceneLoading} compact={compact} />
       {overviewScale && <OverviewScaleLine scale={overviewScale} anchor={overviewAnchor} />}
       <MarsObjects system={bodies} overlay={marsOverlay} markers={cameraOrigin ? null : marsMoonMarkers} marsActive={marsActive}
         hideMoonOrbits={hideMoonOrbits} reportSceneLoading={reportSceneLoading} />
@@ -1099,7 +1147,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
         center={bodies.planets.saturn.position} radius={planetRadius('saturn')} sites={cassiniEntryOffset} />}
       <JupiterObjects system={bodies} markers={cameraOrigin ? null : jupiterMoonMarkers} showAllMoons={showAllJupiterMoons}
         hideMoonOrbits={hideMoonOrbits} date={date} jupiterActive={jupiterActive} reportSceneLoading={reportSceneLoading} />
-      <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive}
+      <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive} compact={compact}
         forceDetailedPlanet={marsPhoto ? 'mars' : venusPhoto ? 'venus' : mercuryPhoto ? 'mercury' : saturnPhoto?.body === 'saturn' ? 'saturn' : uranusPhoto?.body === 'uranus' ? 'uranus' : neptunePhoto?.body === 'neptune' ? 'neptune' : plutoPhoto?.body === 'pluto' ? 'pluto' : null}
         ringPlanet={ringPlanet} reportSceneLoading={reportSceneLoading} />
       {!lunarHistory && !cameraOrigin && (

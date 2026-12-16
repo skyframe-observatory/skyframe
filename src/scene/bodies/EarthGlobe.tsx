@@ -5,9 +5,11 @@ import type { ReportSceneLoading } from '../SceneAssetPending'
 import { Suspense, useMemo } from 'react'
 import { RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import type { SolarSystemState } from './solarSystem'
+import { useCloseView } from '../useCloseView'
 
 const base = import.meta.env.BASE_URL
 const atmosphereRadius = 1.018
+const earthCenter = new Vector3()
 
 const globeVertex = flashlightVertex + `
   #include <common>
@@ -121,13 +123,16 @@ function EarthLayers({ sun }: { sun: Vector3 }) {
   )
 }
 
-export default function EarthGlobe({ system, reportSceneLoading }: { system: SolarSystemState; reportSceneLoading: ReportSceneLoading }) {
+export default function EarthGlobe({ system, reportSceneLoading, compact }: {
+  system: SolarSystemState; reportSceneLoading: ReportSceneLoading; compact: boolean
+}) {
   const pending = <SceneAssetPending asset="earth" report={reportSceneLoading} />
+  const close = useCloseView(earthCenter, 1)
   return (
     <group quaternion={system.earthRotation}>
       <Suspense fallback={<><mesh><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color="#293954" /></mesh>{pending}</>}>
         <Suspense fallback={<><OverviewEarth />{pending}</>}>
-          <EarthLayers sun={system.sun} />
+          {compact && !close ? <OverviewEarth /> : <EarthLayers sun={system.sun} />}
         </Suspense>
       </Suspense>
     </group>

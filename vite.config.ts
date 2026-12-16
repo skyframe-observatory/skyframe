@@ -1,19 +1,23 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-// Vite rewrites its own env helper to /node_modules/vite/dist/client/env.mjs.
-// That URL is then served as the raw file, so __DEFINES__ is never replaced and
-// the app fails before React mounts. /@vite/env is the transformed entry.
-function serveViteEnv(): Plugin {
+const roadsterGeometry = 'three/addons/geometries/RoundedBoxGeometry.js'
+const roadsterGeometryUrl = '/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js'
+
+function transformDevDependencies(): Plugin {
   return {
-    name: 'serve-vite-env',
+    name: 'transform-dev-dependencies',
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const request = req as { url?: string }
-        const url = request.url ?? ''
-        if (url === '/node_modules/vite/dist/client/env.mjs' || url.startsWith('/node_modules/vite/dist/client/env.mjs?')) {
-          const query = url.includes('?') ? url.slice(url.indexOf('?')) : ''
-          request.url = `/@vite/env${query}`
+        const [path, query = ''] = (request.url ?? '').split('?', 2)
+        if (path === '/node_modules/vite/dist/client/env.mjs') {
+          // The raw helper contains an unresolved __DEFINES__ placeholder.
+          request.url = query ? `/@vite/env?${query}` : '/@vite/env'
+        } else if (path === roadsterGeometryUrl) {
+          // Force Vite to resolve the addon's bare Three.js import instead of serving it raw.
+          const params = new URLSearchParams(query)
+          if (!params.has('import')) request.url = `${path}?import${query ? '&' + query : ''}`
         }
         next()
       })
@@ -23,5 +27,13 @@ function serveViteEnv(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [serveViteEnv(), react()],
+  plugins: [transformDevDependencies(), react()],
+  resolve: {
+    // Keep a single Three.js runtime so addons + R3F share the same module instance.
+    dedupe: ['three'],
+  },
+  optimizeDeps: {
+    // This addon can otherwise load the shared optimized Three.js chunk under a second URL.
+    exclude: [roadsterGeometry],
+  },
 })

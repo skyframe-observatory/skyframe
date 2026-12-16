@@ -85,12 +85,12 @@ function Sun({ system, reportSceneLoading }: BodyProps) {
   )
 }
 
-export default function SolarBodies({ system, reportSceneLoading }: BodyProps) {
+export default function SolarBodies({ system, reportSceneLoading, compact }: BodyProps & { compact: boolean }) {
   return (
     <>
       <ambientLight intensity={0.085} />
       <directionalLight color="#fff3df" position={system.sun} intensity={2.65} />
-      <EarthGlobe system={system} reportSceneLoading={reportSceneLoading} />
+      <EarthGlobe system={system} reportSceneLoading={reportSceneLoading} compact={compact} />
       <Moon system={system} reportSceneLoading={reportSceneLoading} />
       <Sun system={system} reportSceneLoading={reportSceneLoading} />
     </>

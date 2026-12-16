@@ -40,8 +40,9 @@ export function prepareCraftScene(scene: Object3D, sceneScale: number, options?:
   const bounds = new Box3().setFromObject(copy)
   const size = bounds.getSize(new Vector3())
   const scale = sceneScale / Math.max(size.x, size.y, size.z, 1e-9)
-  const depthBias = options?.inspectDepth ? 0.02 : 0.004
-  const depthGain = options?.inspectDepth ? 8191.0 : 2047.0
+  // Keep a decimal in the GLSL source — `${2047.0}` stringifies to "2047" and fails as float*int.
+  const depthBias = options?.inspectDepth ? '0.02' : '0.004'
+  const depthGain = options?.inspectDepth ? '8191.0' : '2047.0'
   copy.traverse(object => {
     object.frustumCulled = false
     if (!(object instanceof Mesh)) return

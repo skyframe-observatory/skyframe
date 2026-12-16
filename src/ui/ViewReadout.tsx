@@ -429,7 +429,7 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
     else setFromSun(value => !value)
   }
   return (
-    <div className={'view-readout' + (compactReplay ? ' view-readout--replay' : '') + (surfacePhoto ? ' view-readout--surface-photo' : '')} data-tour="readout" role="group" aria-label="Current view information">
+    <div id="view-readout" className={'view-readout' + (compactReplay ? ' view-readout--replay' : '') + (surfacePhoto ? ' view-readout--surface-photo' : '')} data-tour="readout" role="group" aria-label="Current view information">
       {!compactReplay && <strong>{title}</strong>}
       <dl>{metrics.map(({ label, value, detail, switchable }, index) => (
         <div key={switchable ? 'range' : label} className={compactReplay && switchable ? 'replay-range' : undefined}>

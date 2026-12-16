@@ -42,7 +42,7 @@ const romanObservations = [
   {
     id: 'fornax', name: 'Fornax A', window: 'November 10–11, 2026 UTC', program: '1060 · CAR-169.2',
     description: 'Roman captured Fornax A and the nearby spiral galaxy NGC 1317 in the same field. Faint shells around Fornax A trace its merger history.',
-    image: asset('fornax-a.jpg'), source: 'https://science.nasa.gov/asset/roman/fornax-a/',
+    image: asset('fornax-a.jpg'), thumb: asset('fornax-a-thumb.webp'), source: 'https://science.nasa.gov/asset/roman/fornax-a/',
     wcs: data.wcs.fornax, visits: data.visits.fornax, filters: 'F062, F146, F158, F213',
     color: 'F062 blue · F158 green · F213 red · F146 luminance',
     distanceLy: 60_000_000,
@@ -50,14 +50,14 @@ const romanObservations = [
   {
     id: 'carina', name: 'Carina Nebula Complex', window: 'October 23, 2026 UTC', program: '1059 · CAR-169.1',
     description: 'This mosaic takes in three regions of a stellar nursery, including Gum 31, where young stars have carved a bubble in the surrounding gas.',
-    image: asset('carina.jpg'), source: 'https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164',
+    image: asset('carina.jpg'), thumb: asset('carina-thumb.webp'), source: 'https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164',
     wcs: data.wcs.carina, visits: data.visits.carina, filters: 'F062, F087, F106, F129, F146, F158, F184, F213 (observing program)',
     distanceLy: 7600,
   },
   {
     id: 'lmc', name: 'Large Magellanic Cloud', window: 'November 9–10, 2026 UTC', program: '1006 · CAR-138',
     description: 'Roman imaged the dense stellar bar of this neighboring galaxy, including stars that regularly brighten and fade.',
-    image: asset('lmc.jpg'), source: 'https://science.nasa.gov/asset/roman/large-magellanic-cloud/',
+    image: asset('lmc.jpg'), thumb: asset('lmc-thumb.webp'), source: 'https://science.nasa.gov/asset/roman/large-magellanic-cloud/',
     wcs: data.wcs.lmc, visits: data.visits.lmc, filters: 'F062, F087, F106, F146, F158, F184, F213',
     color: 'F062 blue · F087 + F106 cyan · F146 + F158 green · F184 orange · F213 red',
     distanceLy: 163_000,

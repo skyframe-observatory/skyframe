@@ -7,11 +7,11 @@
 
 ## Mobile optimization
 
-- [ ] Start with the Earth view, Missions drawer, and one telescope replay on iOS Safari and Android Chrome. Check portrait and landscape at 320–430 CSS pixels wide. Record clipped controls, overlapping panels, accidental taps, and lost camera or replay state after rotation.
-- [ ] Make the first mobile pass a layout and touch update. Keep the 3D view visible with a collapsible Missions panel, allow galleries to scroll independently, and keep the clock and Return to Now within reach. Give controls at least 44 × 44 CSS pixels of tappable area and account for notches and browser chrome.
-- [ ] Verify one-finger camera movement, pinch-to-zoom, and normal scrolling inside drawers and galleries. Test opening a moon or telescope from the scene, replaying an image, and closing its details without moving the camera accidentally.
-- [ ] Measure time to first interaction, asset transfer, and camera smoothness on a midrange phone and a throttled connection. Use the measurements to tune render resolution, defer detailed meshes and textures until needed, and load gallery thumbnails before full images. Keep mission details and image browsing available if WebGL fails.
-- [ ] Before wider rollout, repeat the mobile walkthrough for a planetary flyby, an ISS image, and a shared replay link. Check large text, screen-reader labels, reduced motion, and recovery after backgrounding the browser.
+Chrome mobile lab smoke (390 × 844, DPR 3, coarse pointer) covered Earth + Missions, Roman Fornax A replay, portrait/landscape rotation, search + share with a shortened “keyboard” viewport, and visit Next/scrub. Fixed: expand-banner control staying clickable over Upcoming, cramped “Replay reference” chip, and search field under 44 CSS px.
+
+- [ ] Confirm the same flows on physical iOS Safari and Android Chrome (portrait and landscape, 320–430 CSS px). Record anything the lab miss: notch/browser chrome clearance, accidental taps, and camera or replay state lost after rotation.
+- [ ] Repeat the performance run on a physical midrange phone. Record first successful Missions interaction, bytes transferred through first scene load, and frame times while dragging. For comparison, the Chrome lab run used 390 × 844 CSS pixels at device pixel ratio 3, 3× CPU throttling, 5 Mb/s down, and 150 ms latency. After the tuning pass it recorded a 7.3 s first interaction, 7.76 MB transferred approximately 15 s later, and a 487 × 928 render buffer. Use the phone results to set performance budgets and measure the cold-start JavaScript separately.
+- [ ] Before rollout, repeat Voyager 1 Jupiter flyby, ISS Alpenglow in the Himalayas, and a shared Roman Fornax A link on physical iOS and Android. Check system text scaling, VoiceOver and TalkBack, reduced motion, and returning from the app switcher.
 
 ## Telescope galleries and replay
 
