@@ -89,6 +89,7 @@ import ObjectPopover from "./ui/ObjectPopover";
 import { roadsterColor, roadsterDistanceTraveled, roadsterName, roadsterOffset } from "./scene/bodies/roadsterTrajectory";
 import RoadsterMission from "./scene/bodies/RoadsterMission";
 import ShuttleMissions from "./missions/shuttle/ShuttleMissions";
+import ModelPartsButton from "./missions/ModelPartsButton";
 import { shuttleColor } from "./missions/shuttle/shuttleCatalog";
 import VoyagerMission from "./scene/bodies/VoyagerMission";
 import { voyagerCraft, voyagerIds, voyagerOffset, voyagerPhotos, voyagerSpeed } from "./scene/bodies/voyagerTrajectory";
@@ -3344,6 +3345,7 @@ function App() {
                   >
                     {stationGallery ? "Inspect ISS" : "Inspect telescope"}
                   </button>
+                  <ModelPartsButton key={selectedTelescope} id={selectedTelescope} name={featuredTelescope.name} issPreview={issPreview} />
                   {(selectedTelescope === "webb" || selectedTelescope === "roman" || selectedTelescope === "euclid") && (
                     <button
                       type="button"

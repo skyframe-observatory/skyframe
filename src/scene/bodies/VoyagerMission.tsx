@@ -4,6 +4,7 @@ import { KM_PER_AU } from 'astronomy-engine'
 import InspectCraftButton from '../../missions/InspectCraftButton'
 import type { CraftId } from '../../missions/craftModels'
 import MissionImage from '../../missions/MissionImage'
+import ModelPartsButton from '../../missions/ModelPartsButton'
 import { missionGroupTone } from '../../missions/missionGroupTone'
 import { EARTH_RADIUS_KM, skyCoordinates } from '../skyGeometry'
 import {
@@ -66,6 +67,7 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
     </>}
     <div className="roadster-launch-chapters">
       <InspectCraftButton craftId="voyager" onInspect={onInspectCraft} />
+      <ModelPartsButton key={id} id={id} name={craft.name} />
       <button type="button" className="quiet" onClick={onPath} disabled={!available}>View path</button>
     </div>
     <h2 className="mission-subheading">Where it is</h2>
