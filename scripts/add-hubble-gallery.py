@@ -1,0 +1,501 @@
+"""Add curated ESA/Hubble Top 100 releases that carry verified sky alignment."""
+from __future__ import annotations
+
+import argparse
+import csv
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from io import BytesIO
+from math import cos, degrees, hypot, isfinite, radians, sin
+from pathlib import Path
+import json
+import re
+from urllib.parse import urlencode, urljoin
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree
+
+from PIL import Image
+
+Image.MAX_IMAGE_PIXELS = 200_000_000
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / "src" / "telescopes" / "telescope-observations.json"
+ASSETS = ROOT / "public" / "telescopes"
+NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?"
+
+# Iconic Top 100 releases that are not already in the catalog.
+CANDIDATES = [
+    "heic0406a",  # Hubble Ultra Deep Field
+    "heic0707a",  # Carina Nebula
+    "heic1105a",  # Tarantula Nebula
+    "heic1509a",  # Westerlund 2
+    "heic1502a",  # Andromeda mosaic
+    "heic1110a",  # Centaurus A
+    "heic0604a",  # Messier 82
+    "heic0109a",  # Red Spider Nebula
+    "heic1518a",  # Twin Jet Nebula
+    "heic1302a",  # Messier 106
+    "heic0817a",  # NGC 1275
+    "heic0206b",  # merging galaxies
+]
+
+# Wide mosaics overwhelm anonymous cone searches; pin the published HST program.
+KNOWN_PROGRAMS = {
+    "heic0406a": "9978",   # Hubble Ultra Deep Field
+    "heic0707a": "10475",  # Carina Nebula mosaic
+    "heic1105a": "12499",  # Tarantula Nebula / 30 Doradus
+    "heic1509a": "14039",  # Westerlund 2 anniversary
+    "heic1502a": "13710",  # Andromeda / M31 mosaic contribution
+}
+
+INSTRUMENT_ALIASES = {
+    "WFC3": ("WFC3/UVIS", "WFC3/IR", "WFC3"),
+    "ACS": ("ACS/WFC", "ACS/HRC", "ACS/SBC", "ACS"),
+    "WFPC2": ("WFPC2",),
+    "NICMOS": ("NICMOS",),
+    "STIS": ("STIS",),
+}
+
+
+class ReviewRequired(ValueError):
+    pass
+
+
+from html.parser import HTMLParser
+
+
+class Page(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.links = []
+        self.meta = {}
+        self.text = []
+        self.feed(source)
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
+        if tag == "meta" and attrs.get("content"):
+            key = attrs.get("property") or attrs.get("name")
+            if key:
+                self.meta[key] = attrs["content"]
+
+    def handle_data(self, data):
+        if data.strip():
+            self.text.append(data.strip())
+
+
+def download(url, data=None, content_type=None, limit=120 * 1024 ** 2):
+    headers = {"User-Agent": "SkyFrameObservatory/catalog-refresh"}
+    if content_type:
+        headers["Content-Type"] = content_type
+    with urlopen(Request(url, data=data, headers=headers), timeout=180) as response:
+        blob = response.read(limit + 1)
+    if len(blob) > limit:
+        raise ReviewRequired("Source exceeded the download size limit")
+    return blob
+
+
+def xmp_tags(blob, xmp=None):
+    if not xmp:
+        match = re.search(rb"<x:xmpmeta\b.*?</x:xmpmeta>", blob, re.S)
+        xmp = match[0] if match else None
+    if not xmp:
+        return {}
+    tags = {}
+    for node in ElementTree.fromstring(xmp).iter():
+        tags.update((key.split("}")[-1], value) for key, value in node.attrib.items())
+        values = [item.text.strip() for item in node.iter() if not len(item) and item.text and item.text.strip()]
+        if values:
+            tags[node.tag.split("}")[-1]] = " ".join(values)
+    return tags
+
+
+def image_metadata(image, tags):
+    def numbers(field):
+        return [float(x) for x in re.findall(NUMBER, tags.get("Spatial." + field, ""))]
+
+    dimension, pixel, sky, cd = (numbers(key) for key in ("ReferenceDimension", "ReferencePixel", "ReferenceValue", "CDMatrix"))
+    frame = tags.get("Spatial.CoordinateFrame", "").upper()
+    equinox = tags.get("Spatial.Equinox", "").upper().removeprefix("J")
+    if (tags.get("Spatial.CoordsystemProjection", "").upper() != "TAN" or
+            frame not in {"ICRS", "FK5", "J2000"} or equinox not in {"", "2000", "2000.0"} or
+            not all(len(pair) == 2 for pair in (dimension, pixel, sky))):
+        raise ReviewRequired("No verified J2000/ICRS sky alignment")
+    if not cd:
+        scale = numbers("Scale")
+        rotation = numbers("Rotation")
+        if len(scale) != 2 or len(rotation) != 1:
+            raise ReviewRequired("Sky pixel scale or orientation is missing")
+        sx, sy = scale
+        angle = radians(-rotation[0])
+        cd = [sx * cos(angle), sy * sin(angle), -sx * sin(angle), sy * cos(angle)]
+    if (len(cd) != 4 or not all(map(isfinite, dimension + pixel + sky + cd))
+            or min(dimension) <= 0 or not (0 <= sky[0] < 360 and abs(sky[1]) <= 90)
+            or abs(cd[0] * cd[3] - cd[1] * cd[2]) < 1e-15
+            or abs((image.width / image.height) / (dimension[0] / dimension[1]) - 1) > .015):
+        raise ReviewRequired("Image dimensions and sky alignment did not agree")
+    # Rescale WCS when using a smaller published JPEG of the same crop.
+    if abs(image.width / dimension[0] - 1) > .002 or abs(image.height / dimension[1] - 1) > .002:
+        sx = image.width / dimension[0]
+        sy = image.height / dimension[1]
+        pixel = [pixel[0] * sx, pixel[1] * sy]
+        cd = [cd[0] / sx, cd[1] / sy, cd[2] / sx, cd[3] / sy]
+        dimension = [float(image.width), float(image.height)]
+    return dict(dimension=dimension, pixel=pixel, sky=sky, cd=cd)
+
+
+def angular_offset(ra, dec, center):
+    return hypot(((ra - center[0] + 180) % 360 - 180) * cos(radians(center[1])), dec - center[1])
+
+
+def inside_footprint(ra, dec, wcs):
+    w, h = wcs["dimension"]
+    x0, y0 = wcs["pixel"]
+    a, b, c, d = wcs["cd"]
+    ra0, dec0 = map(radians, wcs["sky"])
+    ra, dec = radians(ra), radians(dec)
+    cos_delta = cos(ra - ra0)
+    dot = sin(dec) * sin(dec0) + cos(dec) * cos(dec0) * cos_delta
+    if dot <= 0:
+        return False
+    east = degrees(cos(dec) * sin(ra - ra0) / dot)
+    north = degrees((sin(dec) * cos(dec0) - cos(dec) * sin(dec0) * cos_delta) / dot)
+    det = a * d - b * c
+    x = x0 + (d * east - b * north) / det
+    y = y0 + (a * north - c * east) / det
+    return .5 <= x <= w + .5 and .5 <= y <= h + .5
+
+
+def table_value(text, label):
+    match = re.search(rf"{re.escape(label)}:\s*(.+?)(?:\s+(?:Name|Type|Distance|Constellation|Category|Position|Field of view|Orientation|Id|Release date|Coordinates)|$)", text, re.I)
+    return match.group(1).strip() if match else None
+
+
+def parse_release_date(text):
+    match = re.search(r"Release date:\s*(\d{1,2} [A-Za-z]+ \d{4})", text)
+    if not match:
+        raise ReviewRequired("Release date missing")
+    return datetime.strptime(match.group(1), "%d %B %Y").replace(tzinfo=timezone.utc)
+
+
+def parse_distance_ly(text):
+    match = re.search(r"Distance:\s*([\d,.]+)\s*(million|billion)?\s*light years", text, re.I)
+    if not match:
+        return None
+    value = float(match.group(1).replace(",", ""))
+    unit = (match.group(2) or "").lower()
+    if unit == "million":
+        value *= 1_000_000
+    elif unit == "billion":
+        value *= 1_000_000_000
+    return int(round(value))
+
+
+def clean_name(title, object_name):
+    name = re.sub(r"\s*\([^)]*\)\s*", " ", title)
+    name = re.sub(r"\s+", " ", name).split(":")[0].strip(" -")
+    name = re.sub(
+        r"^(?:Hubble (?:sees|view of|snaps(?: close-up of)?|image of|studies sequences of)|"
+        r"The magnificent starburst galaxy|Dramatically backlit dust lanes in|Sharpest ever view of|"
+        r"close-up of(?: the)?)\s+",
+        "",
+        name,
+        flags=re.I,
+    ).strip()
+    name = re.sub(r"\s*[—-]\s*Hubble.*$", "", name, flags=re.I).strip()
+    # Prefer the public title when it carries a common name.
+    if re.search(r"\b(Nebula|Galaxy|Cluster|Field|Pillars|Spider|Tarantula|Andromeda|Carina|Messier|Westerlund)\b", name, re.I):
+        return name[:90] or title
+    if object_name:
+        primary = re.split(r"\s*,\s*", object_name)[0]
+        primary = re.sub(r"\s+", " ", primary).strip(" .")
+        # Prefer a titled common name over a catalog-only object label.
+        if primary and len(primary) < 80 and not re.fullmatch(r"(?:NGC|IC|Gum|ESO)[\s-]?\d+[A-Z]?", primary, re.I):
+            return primary
+    return name[:90] or title
+
+
+def short_description(meta_description, name):
+    text = " ".join((meta_description or name).split())
+    if len(text) > 160:
+        text = text[:157].rsplit(" ", 1)[0] + "…"
+    return text
+
+
+def load_release(slug):
+    url = f"https://esahubble.org/images/{slug}/"
+    raw = download(url).decode("utf-8", "replace")
+    page = Page(raw)
+    text = " ".join(page.text)
+    title = (page.meta.get("og:title") or slug).strip()
+    candidates = []
+    for link in page.links:
+        full = urljoin(url, link)
+        if not full.lower().endswith((".jpg", ".jpeg")):
+            continue
+        if any(token in full for token in ("/large/", "/publicationjpg/", "/screen/")):
+            candidates.append(full)
+    og = page.meta.get("og:image")
+    if og:
+        candidates.append(urljoin(url, og))
+    # Prefer publication JPEGs. Skip giant "large" mosaics when a publication JPEG exists.
+    unique = list(dict.fromkeys(candidates))
+    if any("/publicationjpg/" in link for link in unique):
+        unique = [link for link in unique if "/large/" not in link]
+    order = {"/publicationjpg/": 0, "/large/": 1, "/screen/": 2}
+    candidates = sorted(unique, key=lambda link: next((rank for token, rank in order.items() if token in link), 9))
+    last_error = ReviewRequired("No downloadable JPEG with credit and verified sky alignment")
+    for image_url in candidates:
+        try:
+            blob = download(image_url)
+            with Image.open(BytesIO(blob)) as image:
+                xmp = image.info.get("xmp") or image.info.get("XML:com.adobe.xmp")
+                tags = xmp_tags(blob, xmp)
+                if not tags.get("Credit"):
+                    continue
+                wcs = image_metadata(image, tags)
+                preview = image.convert("RGB")
+                preview.thumbnail((2200, 2200), Image.Resampling.LANCZOS)
+                return dict(
+                    url=url,
+                    title=title,
+                    object_name=table_value(text, "Name") or table_value(text, "Object Name"),
+                    description=page.meta.get("og:description") or title,
+                    released=parse_release_date(text),
+                    distance_ly=parse_distance_ly(text),
+                    tags=tags,
+                    wcs=wcs,
+                    image=preview,
+                )
+        except (ReviewRequired, OSError, ValueError, ElementTree.ParseError, Image.DecompressionBombError) as error:
+            last_error = error if isinstance(error, ReviewRequired) else ReviewRequired(f"{type(error).__name__}: {error}")
+            continue
+    raise last_error
+
+
+def instrument_names(tags):
+    raw = tags.get("Instrument", "").upper()
+    names = set()
+    for key, aliases in INSTRUMENT_ALIASES.items():
+        if key in raw:
+            names.update(aliases)
+    return names
+
+
+def mast_invoke(payload, limit=24 * 1024 ** 2):
+    body = urlencode({"request": json.dumps(payload)}).encode()
+    data = json.loads(download(
+        "https://mast.stsci.edu/api/v0/invoke",
+        body,
+        "application/x-www-form-urlencoded",
+        limit=limit,
+    ))
+    if data.get("status") not in {None, "COMPLETE"} and not data.get("data"):
+        raise ReviewRequired("MAST search failed")
+    return data.get("data") or []
+
+
+def mast_cone(ra, dec, radius_deg):
+    return mast_invoke(dict(
+        service="Mast.Caom.Cone",
+        format="json",
+        pagesize=2000,
+        params=dict(ra=ra, dec=dec, radius=radius_deg),
+    ), limit=24 * 1024 ** 2)
+
+
+def mast_program(program):
+    return mast_invoke(dict(
+        service="Mast.Caom.Filtered",
+        format="json",
+        pagesize=2000,
+        params=dict(
+            columns="*",
+            filters=[
+                {"paramName": "proposal_id", "values": [program]},
+                {"paramName": "obs_collection", "values": ["HST"]},
+            ],
+        ),
+    ))
+
+
+def archive_rows_for(slug, wcs, tags):
+    allowed = instrument_names(tags)
+    if slug in KNOWN_PROGRAMS:
+        source_rows = mast_program(KNOWN_PROGRAMS[slug])
+    else:
+        width, height = wcs["dimension"]
+        a, b, c, d = wcs["cd"]
+        span = hypot(width * a, width * b) + hypot(height * c, height * d)
+        radius = max(0.04, min(0.2, span * 1.2))
+        source_rows = mast_cone(*wcs["sky"], radius)
+    rows = []
+    for row in source_rows:
+        try:
+            if row.get("obs_collection") != "HST" or row.get("dataproduct_type") != "image":
+                continue
+            mode = (row.get("instrument_name") or "").upper()
+            if allowed:
+                tokens = {alias.split("/")[0].upper() for alias in allowed}
+                if not any(token in mode for token in tokens):
+                    continue
+            band = row.get("filters") or ""
+            if not band or band == "detection":
+                continue
+            ra, dec = float(row["s_ra"]), float(row["s_dec"])
+            time = datetime(1858, 11, 17, tzinfo=timezone.utc) + timedelta(days=float(row["t_min"]))
+            proposal = str(row.get("proposal_id") or "").strip()
+            obs = row.get("obs_id")
+            if not proposal or not obs or not inside_footprint(ra, dec, wcs):
+                continue
+            rows.append((angular_offset(ra, dec, wcs["sky"]), time, obs, band, row.get("instrument_name") or "HST", proposal))
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+    return rows
+
+
+def archive_reference(slug, wcs, tags, released):
+    rows = [
+        row for row in archive_rows_for(slug, wcs, tags)
+        if row[1] <= released + timedelta(days=30)
+    ]
+    if not rows and slug in KNOWN_PROGRAMS:
+        # Commissioning/anniversary mosaics sometimes publish after the last exposure.
+        rows = archive_rows_for(slug, wcs, tags)
+    if not rows:
+        raise ReviewRequired("No public HST archive exposure matches the release footprint")
+    counts = Counter(row[5] for row in rows)
+    program, count = counts.most_common(1)[0]
+    if slug not in KNOWN_PROGRAMS and len(counts) > 1 and count < max(2, int(len(rows) * 0.18)):
+        raise ReviewRequired("Archive footprint matches span multiple programs without a clear primary")
+    chosen = [row for row in rows if row[5] == program]
+    latest = max(row[1] for row in chosen)
+    chosen = [row for row in chosen if abs((latest - row[1]).total_seconds()) < 40 * 86400]
+    return min(chosen, key=lambda row: (round(row[0], 4), abs((latest - row[1]).total_seconds()), row[2])), program
+
+
+def telescope_vector(time):
+    target = "-48"
+    jd = time.timestamp() / 86400 + 2440587.5
+    params = dict(
+        format="json", COMMAND=f"'{target}'", CENTER="'500@399'", TLIST=f"'{jd:.10f}'",
+        TLIST_TYPE="'JD'", EPHEM_TYPE="'VECTORS'", OBJ_DATA="'NO'", VEC_TABLE="'2'",
+        REF_PLANE="'FRAME'", REF_SYSTEM="'ICRF'", TIME_TYPE="'UT'", OUT_UNITS="'KM-S'",
+        CSV_FORMAT="'YES'", VEC_CORR="'NONE'",
+    )
+    result = json.loads(download("https://ssd.jpl.nasa.gov/api/horizons.api?" + urlencode(params))).get("result", "")
+    header, marker, table = result.partition("$$SOE")
+    if not marker or "$$EOE" not in table or not all(value in header for value in ("Earth (399)", "ICRF", "KM-S", "JDUT", f"({target})")):
+        raise ReviewRequired("JPL Horizons does not have the expected Hubble position")
+    row = next(csv.reader(table.partition("$$EOE")[0].strip().splitlines()))
+    position = [round(float(value), 7) for value in row[2:5]]
+    distance = hypot(*position)
+    if (len(position) != 3 or not all(map(isfinite, position)) or
+            abs(float(row[0]) - jd) * 86400 > .1 or not 6000 < distance < 8000):
+        raise ReviewRequired("JPL Hubble position did not pass time and distance checks")
+    return position
+
+
+def format_window(time):
+    return time.strftime("%B %Y UTC")
+
+
+def duplicate(candidate, current):
+    def title(value):
+        return re.sub(r"[^a-z0-9]", "", value.lower())
+
+    for row in current:
+        if row["telescope"] != "hubble":
+            continue
+        if row["id"] == candidate["id"] or row["source"].rstrip("/") == candidate["source"].rstrip("/"):
+            return True
+        if (row.get("reference") or {}).get("id") == candidate["reference"]["id"]:
+            return True
+        if title(row["name"]) == title(candidate["name"]) and angular_offset(*row["wcs"]["sky"], candidate["wcs"]["sky"]) < .02:
+            return True
+    return False
+
+
+def prepare(slug, current):
+    if any(row["id"] == slug for row in current):
+        return None
+    release = load_release(slug)
+    (separation, time, obs, band, instrument, program), program_id = archive_reference(
+        slug, release["wcs"], release["tags"], release["released"]
+    )
+    del separation
+    bands = release["tags"].get("Spectral.Bandpass", "")
+    filters = bands if bands and "None" not in bands else band
+    name = clean_name(release["title"], release["object_name"])
+    row = dict(
+        id=slug,
+        telescope="hubble",
+        name=name,
+        program=program_id,
+        description=short_description(release["description"], name),
+        source=release["url"],
+        window=format_window(time),
+        instrument=instrument,
+        filters=filters,
+        credit=release["tags"]["Credit"].replace("\xa0", " "),
+        wcs=release["wcs"],
+        reference=dict(
+            id=obs,
+            start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+            position=telescope_vector(time),
+        ),
+    )
+    if release["distance_ly"]:
+        row["distanceLy"] = release["distance_ly"]
+    if duplicate(row, current):
+        return None
+    assets = {}
+    for suffix, size, quality in ((".webp", 2200, 88), ("-thumb.webp", 420, 81)):
+        output = BytesIO()
+        copy = release["image"].copy()
+        copy.thumbnail((size, size), Image.Resampling.LANCZOS)
+        copy.save(output, "WEBP", quality=quality)
+        assets[ASSETS / (slug + suffix)] = output.getvalue()
+    return row, assets
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--slug", action="append", dest="slugs")
+    parser.add_argument("--limit", type=int, default=12)
+    args = parser.parse_args()
+    current = json.loads(CATALOG.read_text(encoding="utf-8"))
+    review, additions, staged = [], [], {}
+    for slug in args.slugs or CANDIDATES:
+        if len(additions) >= args.limit:
+            break
+        try:
+            result = prepare(slug, [*current, *additions])
+            if not result:
+                review.append(f"- [{slug}](https://esahubble.org/images/{slug}/) — already present or duplicate.")
+                continue
+            row, assets = result
+            if any(path.exists() for path in assets) and not args.dry_run:
+                raise ReviewRequired("An asset already exists without a matching catalog entry")
+            additions.append(row)
+            staged.update(assets)
+            print(f"READY {slug}: {row['name']} · program {row['program']} · {row['reference']['id']}")
+        except (ReviewRequired, OSError, ValueError, KeyError, TypeError, ElementTree.ParseError, Image.DecompressionBombError) as error:
+            reason = str(error) if isinstance(error, ReviewRequired) else f"{type(error).__name__}: {error}"
+            review.append(f"- [{slug}](https://esahubble.org/images/{slug}/) — {reason}.")
+            print(f"SKIP {slug}: {reason}")
+    if additions and not args.dry_run:
+        for path, content in staged.items():
+            path.write_bytes(content)
+        CATALOG.write_text(json.dumps([*current, *additions], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"\nAdded {len(additions)} Hubble images" + (" (dry-run)" if args.dry_run else ""))
+    if review:
+        print("\nNeeds review:")
+        print("\n".join(review))
+
+
+if __name__ == "__main__":
+    main()

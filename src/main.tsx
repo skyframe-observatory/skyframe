@@ -13,6 +13,9 @@ import type { KeyboardEvent, ReactNode, RefObject } from "react";
 import { createRoot } from "react-dom/client";
 import SpaceView from "./scene/SpaceView";
 import type { CameraCommand, ViewAction } from "./scene/SpaceView";
+import { constellations, constellationCoordinates, constellationSource } from "./scene/constellations";
+import type { Constellation } from "./scene/constellations";
+import { constellationNamesSource, constellationOrigins, constellationOriginsSource } from "./scene/constellationOrigins";
 import {
   archiveSource,
   currentCoverage,
@@ -105,6 +108,7 @@ import type { MissionBannerAction } from "./missions/missionBannerActions";
 import SceneClock from "./ui/SceneClock";
 import Tutorial, { rememberTutorial, tutorialStatus } from "./ui/Tutorial";
 import MissionImage from "./missions/MissionImage";
+import ConstellationArtwork from "./missions/ConstellationArtwork";
 import { replayHash, resolveReplayLink } from "./missions/replayLinks";
 import ShareReplay from "./ui/ShareReplay";
 import UpcomingPanel from "./ui/UpcomingPanel";
@@ -452,7 +456,7 @@ function App() {
   }, [earthLaunch?.progress]);
 
   const [time, setTime] = useState(() => new Date());
-  const [preset, setPreset] = useState<CameraPreset>("earth");
+  const [preset, setPreset] = useState<CameraPreset | "constellation">("earth");
   const [command, setCommand] = useState<CameraCommand | null>(null);
   const [inspected, setInspected] = useState<CameraPreset | null>(null);
   const [viewAvailable, setViewAvailable] = useState(true);
@@ -484,6 +488,12 @@ function App() {
   const [selectedVoyagerPhoto, setSelectedVoyagerPhoto] = useState<string | null>(null);
   const [voyagerMoment, setVoyagerMoment] = useState<number | null>(null);
   const [showPlanetOrbits, setShowPlanetOrbits] = useState(true);
+  const [showConstellations, setShowConstellations] = useState(false);
+  const [constellationSelection, setConstellationSelection] = useState("");
+  const [selectedConstellation, setSelectedConstellation] = useState<Constellation | null>(null);
+  const constellationView = preset === "constellation";
+  const constellationChoice = constellations.find(item => item.id === constellationSelection);
+  const constellationPointing = constellationChoice ? constellationCoordinates(constellationChoice) : null;
   const romanMarker = useRef<HTMLDivElement>(null);
   const l2Marker = useRef<HTMLDivElement>(null);
   const roadsterMarker = useRef<HTMLDivElement>(null);
@@ -535,6 +545,7 @@ function App() {
   const viewport = useRef<HTMLElement>(null);
   const overviewAnchor = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const constellationMenu = useRef<HTMLDetailsElement>(null);
   const missionsToggle = useRef<HTMLButtonElement>(null);
   const upcomingToggle = useRef<HTMLButtonElement>(null);
   const [upcomingOpen, setUpcomingOpen] = useState(false);
@@ -774,6 +785,7 @@ function App() {
   const visibleRings = ringPlanet === ringSystem ? ringPlanet : null;
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
   const bodyView =
+    (preset === "constellation" ? selectedConstellation?.name : undefined) ??
     (voyagerId ? voyagerCraft[voyagerId].name : undefined) ??
     (roadsterView ? roadsterName : undefined) ??
     (preset === "planet-mars" ? marsOverlay?.name : undefined) ?? viewedPlanet?.name ?? (isMarsMoonId(viewedId) ? marsMoons[viewedId].name : undefined) ??
@@ -840,6 +852,7 @@ function App() {
     } as const;
     if (roadsterView) return { kind: "roadster", position: roadsterPosition, distance: roadsterDistance, label: roadsterName } as const;
     if (preset === "size-compare") return { kind: "size-compare" } as const;
+    if (preset === "constellation" && selectedConstellation) return { kind: "constellation", constellation: selectedConstellation } as const;
     if (preset === "system") return { kind: "system" } as const;
     if (preset === "wide" || preset === "inspect-roman") {
       return {
@@ -1033,6 +1046,29 @@ function App() {
     setPreset(next);
     setInspected(closest ? next : null);
     setCommand({ action: next === "earth" ? "reset" : next, closest, frameRings: ringPlanet !== null && next === bodyPreset(ringPlanet) });
+  };
+
+  const viewConstellation = (constellation: Constellation) => {
+    choosePreset("earth");
+    setPreset("constellation");
+    setSelectedConstellation(constellation);
+    setShowConstellations(true);
+    setCommand({ action: "constellation", constellation });
+    setMissionsOpen(false);
+    viewport.current?.focus({ preventScroll: true });
+  };
+
+  const selectConstellationFromSky = (figure: number) => {
+    const constellation = constellations[figure];
+    setSelectedConstellation(constellation);
+    setConstellationSelection(constellation.id);
+    setBodyMission(null);
+    setStage("earth");
+    showMissions();
+    requestAnimationFrame(() => {
+      if (constellationMenu.current) constellationMenu.current.open = true;
+      missionsDrawer.current?.querySelector(".mission-content")?.scrollTo({ top: 0 });
+    });
   };
 
   const jumpToBody = (body: BodyId) => {
@@ -2013,6 +2049,7 @@ function App() {
         <section
           ref={viewport}
           className="viewport"
+          data-constellation-view={constellationView}
           aria-label={
             lunarHistory
               ? lunarHistory.mission.name + " " + historyViewLabel(lunarHistory)
@@ -2069,21 +2106,25 @@ function App() {
               selectedVisit={replay && !surfaceReplay ? activeVisit : null}
               currentRoman={romanPosition}
               trackRoman={trackRoman}
-              showTelescopeOrbits={showTelescopeOrbits}
-              showIssOrbit={showIssOrbit}
-              showPlanetOrbits={showPlanetOrbits}
+              showTelescopeOrbits={showTelescopeOrbits && !constellationView}
+              showIssOrbit={showIssOrbit && !constellationView}
+              showPlanetOrbits={showPlanetOrbits && !constellationView}
+              showConstellations={showConstellations}
+              highlightedConstellation={selectedConstellation?.id}
+              onSelectConstellation={replay || missionDate || voyagerId || roadsterView || inspectedCraft
+                ? undefined : selectConstellationFromSky}
               showL2Region={l2RegionActive}
               earthMoonActive={earthMoonActive}
-              hideMoonOrbits={hideMoonOrbits}
+              hideMoonOrbits={hideMoonOrbits || constellationView}
               romanMarker={romanMarker}
               l2Marker={l2Marker}
               roadsterPosition={roadsterPosition}
               roadsterMarker={roadsterMarker}
-              showRoadsterOrbit={showRoadsterOrbit}
+              showRoadsterOrbit={showRoadsterOrbit && !constellationView}
               inspectRoadster={preset === "inspect-roadster"}
               voyagerPositions={voyagerPositions}
               voyagerMarkers={voyagerMarkers}
-              showVoyagerPath={voyagerPaths}
+              showVoyagerPath={constellationView ? { "voyager-1": false, "voyager-2": false } : voyagerPaths}
               inspectVoyager={preset === "inspect-voyager-1" ? "voyager-1" : preset === "inspect-voyager-2" ? "voyager-2" : null}
               inspectedCraft={inspectedCraft}
               sizeCompare={preset === "size-compare"}
@@ -2445,6 +2486,14 @@ function App() {
                 <details className="orbit-dropdown" data-tour="orbits">
                   <summary className="quiet">Orbits</summary>
                   <div className="orbit-dropdown-panel">
+                    <div className="orbit-group" data-orbit-group="sky">
+                      <span className="orbit-group-title">Sky</span>
+                      <label>
+                        <input type="checkbox" checked={showConstellations} disabled={!viewAvailable}
+                          onChange={event => setShowConstellations(event.currentTarget.checked)} />
+                        Constellations
+                      </label>
+                    </div>
                     <div className="orbit-group">
                       <span className="orbit-group-title">Telescopes</span>
                       <label style={{ color: sceneColors.roman }}>
@@ -3106,6 +3155,42 @@ function App() {
                 <h1 ref={heading} tabIndex={-1}>
                   Missions
                 </h1>
+                <details ref={constellationMenu} className="mission-menu" open={selectedConstellation ? true : undefined}>
+                  <summary>Constellations</summary>
+                  <div className="visit-picker">
+                    <label htmlFor="constellation-select">Constellation</label>
+                    <select id="constellation-select" value={constellationSelection}
+                      onChange={event => setConstellationSelection(event.currentTarget.value)}>
+                      <option value="" disabled>Choose a constellation</option>
+                      {constellations.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+                    </select>
+                    {constellationPointing && <p>Right ascension {constellationPointing.ra} · Declination {constellationPointing.dec} · J2000</p>}
+                    <button type="button" className="quiet" disabled={!constellationChoice || !viewAvailable}
+                      onClick={() => { if (constellationChoice) viewConstellation(constellationChoice); }}>
+                      View constellation
+                    </button>
+                    {constellationChoice && (
+                      <>
+                        <ConstellationArtwork constellation={constellationChoice} />
+                        <section aria-label="Constellation origin">
+                          <strong>Origin</strong>
+                          <p>{constellationOrigins[constellationChoice.id]}</p>
+                          <p><a href={constellationOriginsSource}>History · Princeton University Press</a>{" · "}
+                            <a href={constellationNamesSource}>Constellation names · IAU</a></p>
+                        </section>
+                        <section aria-label="Connected stars">
+                          <strong>Connected stars</strong>
+                          <ul className="constellation-stars">
+                            {constellationChoice.stars.map(name => <li key={name}>{name}</li>)}
+                          </ul>
+                        </section>
+                      </>
+                    )}
+                    <p>Constellations are patterns on the sky. Look around and zoom from the constellation’s reference direction.</p>
+                    <p><a href={constellationSource}>Line figures, coordinates, and star names · d3-celestial</a>{" · "}
+                      <a href={import.meta.env.BASE_URL + "constellations/LICENSE.txt"}>BSD 3-Clause license</a></p>
+                  </div>
+                </details>
                 <details open className="mission-menu">
                   <summary>Telescopes</summary>
                   {telescopeIds.filter(id => id !== "iss").map(id => (

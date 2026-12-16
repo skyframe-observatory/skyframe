@@ -24,10 +24,10 @@
         -23.074174172687133
       ],
       "cd": [
-        -0.000007793543965022792,
-        -0.000007771810615965073,
-        -0.000007771810615965073,
-        0.000007793543965022792
+        -7.793543965022792e-06,
+        -7.771810615965073e-06,
+        -7.771810615965073e-06,
+        7.793543965022792e-06
       ]
     },
     "reference": {
@@ -66,10 +66,10 @@
         22.015225537845847
       ],
       "cd": [
-        -0.000027599890648131325,
-        2.890254846508268e-8,
-        2.890254846508268e-8,
-        0.000027599890648131325
+        -2.7599890648131325e-05,
+        2.890254846508268e-08,
+        2.890254846508268e-08,
+        2.7599890648131325e-05
       ]
     },
     "reference": {
@@ -107,10 +107,10 @@
         -11.4265939516
       ],
       "cd": [
-        0.000005043851925762205,
-        0.000009797444113493,
-        0.000009797444113493,
-        -0.000005043851925762205
+        5.043851925762205e-06,
+        9.797444113493e-06,
+        9.797444113493e-06,
+        -5.043851925762205e-06
       ]
     },
     "reference": {
@@ -148,10 +148,10 @@
         -13.8347924699
       ],
       "cd": [
-        -0.00001821194376722222,
-        -0.000012780583259066175,
-        -0.000012780583259066175,
-        0.00001821194376722222
+        -1.821194376722222e-05,
+        -1.2780583259066175e-05,
+        -1.2780583259066175e-05,
+        1.821194376722222e-05
       ]
     },
     "reference": {
@@ -190,10 +190,10 @@
         -43.0122585324
       ],
       "cd": [
-        -0.0000039048615977518985,
-        0.000007753972814156018,
-        -0.000007757426695585382,
-        -0.000003903123014909165
+        -3.9048615977518985e-06,
+        7.753972814156018e-06,
+        -7.757426695585382e-06,
+        -3.903123014909165e-06
       ]
     },
     "reference": {
@@ -231,10 +231,10 @@
         30.06056750882
       ],
       "cd": [
-        -0.00000437373,
-        -0.00000748453,
-        -0.00000748453,
-        0.00000437373
+        -4.37373e-06,
+        -7.48453e-06,
+        -7.48453e-06,
+        4.37373e-06
       ]
     },
     "reference": {
@@ -272,10 +272,10 @@
         30.80336755646
       ],
       "cd": [
-        -0.00000362338,
-        0.00000787859,
-        0.00000787859,
-        0.00000362338
+        -3.62338e-06,
+        7.87859e-06,
+        7.87859e-06,
+        3.62338e-06
       ]
     },
     "reference": {
@@ -313,10 +313,10 @@
         30.783631023085647
       ],
       "cd": [
-        -0.0000024874291113222947,
-        0.000008322688125631025,
-        0.000008322688125631025,
-        0.0000024874291113222947
+        -2.4874291113222947e-06,
+        8.322688125631025e-06,
+        8.322688125631025e-06,
+        2.4874291113222947e-06
       ]
     },
     "reference": {
@@ -354,10 +354,10 @@
         58.8150609894
       ],
       "cd": [
-        -0.00000771701,
-        0.00000396385,
-        0.00000396385,
-        0.00000771701
+        -7.71701e-06,
+        3.96385e-06,
+        3.96385e-06,
+        7.71701e-06
       ]
     },
     "reference": {
@@ -395,10 +395,10 @@
         -30.379029389256004
       ],
       "cd": [
-        -0.0000041046953700589634,
-        0.0000037428503133054204,
-        0.0000037428503133054204,
-        0.0000041046953700589634
+        -4.1046953700589634e-06,
+        3.7428503133054204e-06,
+        3.7428503133054204e-06,
+        4.1046953700589634e-06
       ]
     },
     "reference": {
@@ -437,10 +437,10 @@
         15.78343966718043
       ],
       "cd": [
-        0.0000031051915869181673,
-        -0.000010688139547056061,
-        -0.000010688139547056061,
-        -0.0000031051915869181673
+        3.1051915869181673e-06,
+        -1.0688139547056061e-05,
+        -1.0688139547056061e-05,
+        -3.1051915869181673e-06
       ]
     },
     "reference": {
@@ -2324,10 +2324,10 @@
         -69.717194444
       ],
       "cd": [
-        -1.92155934e-7,
+        -1.92155934e-07,
         0.0,
         0.0,
-        1.92155934e-7
+        1.92155934e-07
       ]
     },
     "filters": "1A + 1B + 1C composite",
@@ -3705,5 +3705,590 @@
         78786.0849143
       ]
     }
+  },
+  {
+    "id": "webb-dust-in-cassiopeia-a-miri-image",
+    "telescope": "webb",
+    "name": "Dust In Cassiopeia A (MIRI Image)",
+    "program": "1947",
+    "source": "https://science.nasa.gov/asset/webb/dust-in-cassiopeia-a-miri-image/",
+    "description": "NASA’s James Webb Space Telescope reveals the hot dust that makes up Cassiopeia A. The composition of its dust provides clues to the structure of",
+    "wcs": {
+      "dimension": [
+        2898.0,
+        2645.0
+      ],
+      "pixel": [
+        1639.33235625752,
+        1368.46683025562
+      ],
+      "sky": [
+        350.85118169296,
+        58.8222659808
+      ],
+      "cd": [
+        -2.3282282350015806e-05,
+        2.0587530375599753e-05,
+        2.0587530375599753e-05,
+        2.3282282350015806e-05
+      ]
+    },
+    "window": "2022-08-04 UTC (archive reference observation)",
+    "filters": "-",
+    "instrument": "MIRI",
+    "credit": "Image: NASA, ESA, CSA, STScI, T. Temim (Columbia), D. Milisavljevic (Purdue); Image Processing: J. DePasquale (STScI)",
+    "reference": {
+      "id": "jw01947-o001_t010_miri_f560w",
+      "start": "2022-08-04T13:09:12.376Z",
+      "position": [
+        585228.0344316,
+        -1290441.123252,
+        -934968.1441407
+      ]
+    }
+  },
+  {
+    "id": "heic1110a",
+    "telescope": "hubble",
+    "name": "Centaurus A",
+    "program": "11360",
+    "description": "Spectacular Hubble view of Centaurus A",
+    "source": "https://esahubble.org/images/heic1110a/",
+    "window": "July 2010 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "B B V V 673 657 I",
+    "credit": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgment: R. O’Connell (University of Virginia) and the WFC3 Scientific Oversight Committee",
+    "wcs": {
+      "dimension": [
+        4027.0,
+        4174.0
+      ],
+      "pixel": [
+        2013.5,
+        2087.0
+      ],
+      "sky": [
+        201.343949958,
+        -43.0066222858
+      ],
+      "cd": [
+        -3.9245885391051216e-06,
+        1.027748145724202e-05,
+        1.027748145724202e-05,
+        3.9245885391051216e-06
+      ]
+    },
+    "reference": {
+      "id": "ib6wra0a0",
+      "start": "2010-07-17T12:27:50.290Z",
+      "position": [
+        -4912.3263392,
+        3655.05188,
+        3256.2192226
+      ]
+    },
+    "distanceLy": 11000000
+  },
+  {
+    "id": "heic0604a",
+    "telescope": "hubble",
+    "name": "Messier 82",
+    "program": "10776",
+    "description": "The magnificent starburst galaxy Messier 82",
+    "source": "https://esahubble.org/images/heic0604a/",
+    "window": "March 2006 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "B V H-alpha I",
+    "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF).",
+    "wcs": {
+      "dimension": [
+        9500.0,
+        7400.0
+      ],
+      "pixel": [
+        4751.0,
+        3701.0
+      ],
+      "sky": [
+        148.9791469,
+        69.681713
+      ],
+      "cd": [
+        -8.903677691511152e-06,
+        -1.0658975414339062e-05,
+        -1.064867904158459e-05,
+        8.912286795423427e-06
+      ]
+    },
+    "reference": {
+      "id": "hst_10776_24_acs_wfc_f658n_j9l024",
+      "start": "2006-03-27T22:26:37.895Z",
+      "position": [
+        1155.20745,
+        -6160.3284712,
+        2973.7036177
+      ]
+    },
+    "distanceLy": 13000000
+  },
+  {
+    "id": "heic0109a",
+    "telescope": "hubble",
+    "name": "The Red Spider Nebula",
+    "program": "6502",
+    "description": "The Red Spider Nebula: surfing in Sagittarius - not for the faint-hearted!",
+    "source": "https://esahubble.org/images/heic0109a/",
+    "window": "September 1997 UTC",
+    "instrument": "WFPC2/PC",
+    "filters": "Sii Nii H-alpha Oii Oiii",
+    "credit": "ESA & Garrelt Mellema (Leiden University, the Netherlands)",
+    "wcs": {
+      "dimension": [
+        3206.0,
+        1785.0
+      ],
+      "pixel": [
+        1603.0,
+        892.5
+      ],
+      "sky": [
+        271.305783065,
+        -19.8423777465
+      ],
+      "cd": [
+        -7.270835512217981e-06,
+        -8.708168647779122e-06,
+        -8.708168647779122e-06,
+        7.270835512217981e-06
+      ]
+    },
+    "reference": {
+      "id": "hst_6502_04_wfpc2_pc_f547m_u42i04",
+      "start": "1997-09-12T09:33:13.689Z",
+      "position": [
+        6831.125292,
+        -241.1857356,
+        1463.7181974
+      ]
+    },
+    "distanceLy": 6000
+  },
+  {
+    "id": "heic1518a",
+    "telescope": "hubble",
+    "name": "The Twin Jet Nebula",
+    "program": "9050",
+    "description": "The Twin Jet Nebula",
+    "source": "https://esahubble.org/images/heic1518a/",
+    "window": "June 2002 UTC",
+    "instrument": "STIS/CCD",
+    "filters": "OIII V SII",
+    "credit": "ESA/Hubble & NASA Acknowledgement: Judy Schmidt",
+    "wcs": {
+      "dimension": [
+        988.0,
+        826.0
+      ],
+      "pixel": [
+        494.0,
+        413.0
+      ],
+      "sky": [
+        256.408100454,
+        -10.1423793652
+      ],
+      "cd": [
+        7.016139456325064e-07,
+        -1.385006342211172e-05,
+        -1.385006342211172e-05,
+        -7.016139456325064e-07
+      ]
+    },
+    "reference": {
+      "id": "o6ci11p0q",
+      "start": "2002-06-20T17:53:49.557Z",
+      "position": [
+        -5224.9835506,
+        -3901.6362508,
+        2417.073388
+      ]
+    },
+    "distanceLy": 4000
+  },
+  {
+    "id": "heic1302a",
+    "telescope": "hubble",
+    "name": "Messier 106",
+    "program": "9810",
+    "description": "Hubble view of Messier 106",
+    "source": "https://esahubble.org/images/heic1302a/",
+    "window": "January 2004 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "H-alpha V V V B I I",
+    "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), and R. Gendler (for the Hubble Heritage Team). Acknowledgment: J. GaBany",
+    "wcs": {
+      "dimension": [
+        7910.0,
+        6178.0
+      ],
+      "pixel": [
+        4351.07523348,
+        3706.36541494
+      ],
+      "sky": [
+        184.73738099,
+        47.3113148087
+      ],
+      "cd": [
+        -1.1466566010724342e-05,
+        7.847646407433332e-06,
+        7.847646407433332e-06,
+        1.1466566010724342e-05
+      ]
+    },
+    "reference": {
+      "id": "hst_9810_12_acs_wfc_f555w_j8r012",
+      "start": "2004-01-18T19:29:51.597Z",
+      "position": [
+        -6558.4310969,
+        -2249.2110925,
+        385.2043829
+      ]
+    },
+    "distanceLy": 20000000
+  },
+  {
+    "id": "heic0817a",
+    "telescope": "hubble",
+    "name": "NGC 1275",
+    "program": "10546",
+    "description": "Magnetic monster NGC 1275",
+    "source": "https://esahubble.org/images/heic0817a/",
+    "window": "August 2006 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "R V B",
+    "credit": "NASA, ESA and Andy Fabian (University of Cambridge, UK)",
+    "wcs": {
+      "dimension": [
+        4633.0,
+        3590.0
+      ],
+      "pixel": [
+        2317.5,
+        1796.0
+      ],
+      "sky": [
+        49.9516191,
+        41.5113889
+      ],
+      "cd": [
+        -1.3716067599448407e-05,
+        -2.0498856540675148e-06,
+        -2.049880037309892e-06,
+        1.3716105182051215e-05
+      ]
+    },
+    "reference": {
+      "id": "j9bb04060",
+      "start": "2006-08-05T04:30:37.070Z",
+      "position": [
+        4654.1041137,
+        4482.3185615,
+        -2541.5726746
+      ]
+    },
+    "distanceLy": 250000000
+  },
+  {
+    "id": "heic0206b",
+    "telescope": "hubble",
+    "name": "Mice Galaxies",
+    "program": "8992",
+    "description": "Hubble's newest camera takes a deep look at two merging galaxies",
+    "source": "https://esahubble.org/images/heic0206b/",
+    "window": "April 2002 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "I V B",
+    "credit": "NASA, Holland Ford (JHU), the ACS Science Team and ESA",
+    "wcs": {
+      "dimension": [
+        3857.0,
+        2893.0
+      ],
+      "pixel": [
+        1928.5,
+        1446.5
+      ],
+      "sky": [
+        191.54334581,
+        30.727436513
+      ],
+      "cd": [
+        -5.962836046954123e-06,
+        1.2535110803444498e-05,
+        1.2535110803444498e-05,
+        5.962836046954123e-06
+      ]
+    },
+    "reference": {
+      "id": "j8cw51020",
+      "start": "2002-04-07T09:14:07.633Z",
+      "position": [
+        -1104.6081581,
+        6785.6170289,
+        1034.3990543
+      ]
+    },
+    "distanceLy": 300000000
+  },
+  {
+    "id": "heic0814a",
+    "telescope": "hubble",
+    "name": "Abell 2218",
+    "program": "8500",
+    "description": "Abell 2218",
+    "source": "https://esahubble.org/images/heic0814a/",
+    "window": "January 2000 UTC",
+    "instrument": "WFPC2/PC",
+    "filters": "R V B",
+    "credit": "NASA, ESA, and Johan Richard (Caltech, USA)Acknowledgement: Davide de Martin & James Long (ESA/Hubble)",
+    "wcs": {
+      "dimension": [
+        4739.0,
+        4504.0
+      ],
+      "pixel": [
+        2369.5,
+        2252.0
+      ],
+      "sky": [
+        248.966207444,
+        66.2107540416
+      ],
+      "cd": [
+        -1.0975436321891084e-05,
+        1.6990873120127306e-06,
+        1.6990873120127306e-06,
+        1.0975436321891084e-05
+      ]
+    },
+    "reference": {
+      "id": "u60x0208r",
+      "start": "2000-01-13T06:40:14.797Z",
+      "position": [
+        -2823.3170416,
+        -5451.435152,
+        3324.5063809
+      ]
+    }
+  },
+  {
+    "id": "heic1712a",
+    "telescope": "hubble",
+    "name": "NGC 1512 and NGC 1510",
+    "program": "13364",
+    "description": "NGC 1512 and NGC 1510",
+    "source": "https://esahubble.org/images/heic1712a/",
+    "window": "September 2013 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "UV B u V I",
+    "credit": "ESA/Hubble, NASA",
+    "wcs": {
+      "dimension": [
+        11423.0,
+        4177.0
+      ],
+      "pixel": [
+        5711.5,
+        2088.5
+      ],
+      "sky": [
+        60.9369743689,
+        -43.3704864493
+      ],
+      "cd": [
+        -8.732665322530347e-06,
+        -6.69112882066992e-06,
+        -6.69112882066992e-06,
+        8.732665322530347e-06
+      ]
+    },
+    "reference": {
+      "id": "hst_13364_0b_wfc3_uvis_f814w_icdm0b",
+      "start": "2013-09-12T01:17:38.480Z",
+      "position": [
+        4214.3198173,
+        5461.0994277,
+        -701.8236451
+      ]
+    },
+    "distanceLy": 30000000
+  },
+  {
+    "id": "heic0406a",
+    "telescope": "hubble",
+    "name": "Hubble Ultra Deep Field",
+    "program": "9978",
+    "description": "Hubble sees galaxies galore",
+    "source": "https://esahubble.org/images/heic0406a/",
+    "window": "January 2004 UTC",
+    "instrument": "ACS/HRC",
+    "filters": "I V B",
+    "credit": "NASA, ESA, and S. Beckwith (STScI) and the HUDF Team",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        4000.0
+      ],
+      "pixel": [
+        2000.0,
+        2000.0
+      ],
+      "sky": [
+        53.162124144,
+        -27.7913917575
+      ],
+      "cd": [
+        -8.893479710379544e-06,
+        -9.384885232767372e-06,
+        -9.384885232767372e-06,
+        8.893479710379544e-06
+      ]
+    },
+    "reference": {
+      "id": "hst_9978_8e_acs_hrc_f220w_j8m88e",
+      "start": "2004-01-15T05:43:25.613Z",
+      "position": [
+        5891.0932069,
+        -1999.4675385,
+        -3100.5081707
+      ]
+    }
+  },
+  {
+    "id": "heic0707a",
+    "telescope": "hubble",
+    "name": "Carina Nebula",
+    "program": "10475",
+    "description": "Star birth in the extreme",
+    "source": "https://esahubble.org/images/heic0707a/",
+    "window": "November 2006 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "H-alpha + Nii Sii H-alpha + Nii Oiii",
+    "credit": "NASA, ESA, N. Smith (University of California, Berkeley), and The Hubble Heritage Team (STScI/AURA)",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        1937.0
+      ],
+      "pixel": [
+        2000.0000000000002,
+        968.5000000000001
+      ],
+      "sky": [
+        161.120000825,
+        -59.5965242562
+      ],
+      "cd": [
+        0.00016642014048773751,
+        0.00012028560460191571,
+        0.00012025440591388752,
+        -0.00016646359912436627
+      ]
+    },
+    "reference": {
+      "id": "j9dka0010",
+      "start": "2006-11-26T13:36:16.217Z",
+      "position": [
+        2093.1138586,
+        6620.1560983,
+        81.2628918
+      ]
+    },
+    "distanceLy": 7500
+  },
+  {
+    "id": "heic1105a",
+    "telescope": "hubble",
+    "name": "Tarantula Nebula",
+    "program": "12499",
+    "description": "Hubble snaps close-up of the Tarantula",
+    "source": "https://esahubble.org/images/heic1105a/",
+    "window": "October 2011 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "I V B",
+    "credit": "NASA, ESA",
+    "wcs": {
+      "dimension": [
+        3868.0,
+        3952.0
+      ],
+      "pixel": [
+        1934.0,
+        1976.0
+      ],
+      "sky": [
+        84.4345275465,
+        -69.186705502
+      ],
+      "cd": [
+        -1.3382859028306194e-05,
+        3.7768782615152747e-06,
+        3.7768782615152747e-06,
+        1.3382859028306194e-05
+      ]
+    },
+    "reference": {
+      "id": "jbsf15010",
+      "start": "2011-10-07T21:19:05.140Z",
+      "position": [
+        -6790.1561932,
+        -1252.6864874,
+        -670.8295004
+      ]
+    },
+    "distanceLy": 170000
+  },
+  {
+    "id": "heic1509a",
+    "telescope": "hubble",
+    "name": "Westerlund 2",
+    "program": "14039",
+    "description": "Westerlund 2 — Hubble’s 25th anniversary image",
+    "source": "https://esahubble.org/images/heic1509a/",
+    "window": "November 2014 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "V I J",
+    "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team The original observations of Westerlund 2 were obtained by the science team: Antonella Nota (ESA/STScI), Elena Sabbi (STScI), Eva Grebel and Peter Zeidler (Astronomisches Rechen-Institut Heidelberg), Monica Tosi (INAF, Osservatorio Astronomico di Bologna), Alceste Bonanos (National Observatory of Athens, Astronomical Institute), Carol Christian (STScI/AURA) and Selma de Mink (University of Amsterdam). Follow-up observations were made by the Hubble Heritage team: Zoltan Levay (STScI), Max Mutchler, Jennifer Mack, Lisa Frattare, Shelly Meyett, Mario Livio, Carol Christian (STScI/AURA), and Keith Noll (NASA/GSFC).",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        2997.0
+      ],
+      "pixel": [
+        2000.0,
+        1498.5
+      ],
+      "sky": [
+        156.027101218,
+        -57.763449935
+      ],
+      "cd": [
+        -3.061712954314738e-05,
+        -4.729149971724911e-06,
+        -4.7288391413904686e-06,
+        3.0619142031272065e-05
+      ]
+    },
+    "reference": {
+      "id": "hst_14039_19_acs_wfc_f555w_jcs719",
+      "start": "2014-11-30T22:03:18.688Z",
+      "position": [
+        624.7833297,
+        -6099.2241352,
+        -3219.1991351
+      ]
+    },
+    "distanceLy": 20000
   }
 ]

@@ -43,6 +43,9 @@ import type { SolarSystemState } from '../scene/bodies/solarSystem'
 import { departurePoint, historyViewLabel, isPlayable, spacecraftPosition } from '../missions/lunar/LunarHistory'
 import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
+import { constellationCoordinates } from '../scene/constellations'
+import type { Constellation } from '../scene/constellations'
+
 type Equatorial = { ra: number; dec: number }
 export type CurrentView =
   | { kind: 'body'; id: PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId | 'earth' | 'sun' | 'moon'; label?: string }
@@ -60,6 +63,7 @@ export type CurrentView =
   | { kind: 'neptune-photo'; photo: NeptunePhoto }
   | { kind: 'pluto-photo'; photo: PlutoPhoto }
   | { kind: 'system' }
+  | { kind: 'constellation'; constellation: Constellation }
   | { kind: 'size-compare' }
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
   | { kind: 'voyager'; id: 'voyager-1' | 'voyager-2'; position: Vector3 | null; speed: number | null; label: string }
@@ -145,6 +149,13 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
   }
 
   switch (view.kind) {
+    case 'constellation': {
+      const { ra, dec } = constellationCoordinates(view.constellation)
+      return { title: view.constellation.name, metrics: [
+        { label: 'Right ascension', value: ra },
+        { label: 'Declination', value: dec, detail: 'J2000' },
+      ] }
+    }
     case 'giant-planet-flight': {
       const { flight, elapsed } = view.replay
       const offset = encounterTrackPosition(flight.id, elapsed)
