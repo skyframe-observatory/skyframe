@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+import BodyConditions from './BodyConditions'
 import { isPlutoMoonId, plutoMoonRecord } from "../scene/bodies/plutoSystem"
 import type { PlutoMoonId } from "../scene/bodies/plutoSystem"
 import { isNeptuneMoonId, neptuneMoonRecord } from "../scene/bodies/neptuneSystem"
@@ -443,18 +445,24 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
     <div id="view-readout" className={'view-readout' + (compactReplay ? ' view-readout--replay' : '') + (surfacePhoto ? ' view-readout--surface-photo' : '')} data-tour="readout" role="group" aria-label="Current view information">
       {!compactReplay && <strong>{title}</strong>}
       <dl>{metrics.map(({ label, value, detail, switchable }, index) => (
-        <div key={switchable ? 'range' : label} className={compactReplay && switchable ? 'replay-range' : undefined}>
-          {compactReplay && index === 0 && <strong title={title}>{title}</strong>}
-          <dt className={mission && !switchable ? 'replay-phase-label' : undefined}>{switchable ? (
-            <button type="button" className="range-origin" title={switchLabel}
-              aria-label={label + '. ' + switchLabel} onClick={toggleOrigin}>
-              {label}<span aria-hidden="true">{" \u2194"}</span>
-            </button>
-          ) : label}</dt>
-          <dd title={mission && switchable ? [value, detail].filter(Boolean).join(' / ') : undefined}>
-            {value}{detail && <small>{detail}</small>}
-          </dd>
-        </div>
+        <Fragment key={switchable ? 'range' : label}>
+          <div className={compactReplay && switchable ? 'replay-range' : undefined}>
+            {compactReplay && index === 0 && <strong title={title}>{title}</strong>}
+            <dt className={mission && !switchable ? 'replay-phase-label' : undefined}>{switchable ? (
+              <button type="button" className="range-origin" title={switchLabel}
+                aria-label={label + '. ' + switchLabel} onClick={toggleOrigin}>
+                {label}<span aria-hidden="true">{" \u2194"}</span>
+              </button>
+            ) : label}</dt>
+            <dd title={mission && switchable ? [value, detail].filter(Boolean).join(' / ') : undefined}>
+              {value}{detail && <small>{detail}</small>}
+            </dd>
+          </div>
+          {view.kind === 'body' && /gravity/i.test(label) && (
+            <BodyConditions key={view.id} body={view.id}
+              name={view.id === 'mars' ? 'Mars' : view.id === 'moon' ? 'Moon (Luna)' : title} />
+          )}
+        </Fragment>
       ))}</dl>
     </div>
   )
