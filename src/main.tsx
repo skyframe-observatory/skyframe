@@ -2809,6 +2809,14 @@ function App() {
           aria-label="Missions"
           hidden={!missionsOpen}
         >
+          <button type="button" className="quiet mobile-missions-close"
+            aria-label="Close Missions and show the full viewer"
+            onClick={() => {
+              setMissionsOpen(false);
+              missionsToggle.current?.focus();
+            }}>
+            <span aria-hidden="true">×</span> Close
+          </button>
           <div className="mission-content">
             {lunarReplay && moonPhoto ? (
               <>

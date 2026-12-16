@@ -2605,6 +2605,7 @@ dd {
 }
 .touch-view-help,
 .mobile-readout-toggle,
+.mobile-missions-close,
 .view-footer .mobile-views-toggle {
   display: none;
 }
@@ -2781,6 +2782,20 @@ dd {
   .drawer-toggles .missions-toggle {
     gap: 0.35rem;
     padding-inline: 0.55rem;
+  }
+  .panel .mobile-missions-close {
+    position: absolute;
+    inset: 0.4rem 0.5rem auto auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: 44px;
+    border-color: #8195be;
+    padding-inline: 0.55rem;
+  }
+  .mobile-missions-close span {
+    font-size: 1.2em;
+    line-height: 1;
   }
   .panel {
     inset-block: 0 auto;
