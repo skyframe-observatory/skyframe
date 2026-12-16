@@ -106,6 +106,7 @@ type Rect = { top: number; left: number; width: number; height: number }
 
 function targetRect(selector: string): Rect | null {
   const rects = [...document.querySelectorAll(selector)]
+    .filter(element => getComputedStyle(element).visibility === 'visible')
     .map(element => element.getBoundingClientRect())
     .filter(rect => rect.width > 0 && rect.height > 0)
   if (!rects.length) return null
@@ -131,7 +132,9 @@ function placeCard(rect: Rect, card: HTMLElement) {
     && left < rect.left + rect.width && left + width > rect.left
   if ((!fitsBelow && !fitsAbove) || coversTarget) {
     const right = rect.left + rect.width + gap
+    const leftOfTarget = rect.left - width - gap
     if (right + width <= window.innerWidth - margin) left = right
+    else if (leftOfTarget >= margin) left = leftOfTarget
     top = Math.min(Math.max(margin, rect.top), window.innerHeight - height - margin)
   }
   left = Math.min(Math.max(margin, left), window.innerWidth - width - margin)
@@ -155,24 +158,14 @@ export default function Tutorial({ layoutToken, onStep, onClose }: {
   useLayoutEffect(() => { onStep(step.id) }, [onStep, step.id])
 
   useLayoutEffect(() => {
-    const rect = targetRect(step.target)
     const node = card.current
-    if (!rect || !node) return
-    const pad = 6
-    setFrame({
-      top: rect.top - pad,
-      left: rect.left - pad,
-      width: rect.width + pad * 2,
-      height: rect.height + pad * 2,
-    })
-    setCardPosition(placeCard(rect, node))
-  }, [step, layoutToken])
-
-  useEffect(() => {
+    if (!node) return
     const measure = () => {
       const rect = targetRect(step.target)
-      const node = card.current
-      if (!rect || !node) return
+      if (!rect) {
+        setFrame(null)
+        return
+      }
       const pad = 6
       setFrame({
         top: rect.top - pad,
@@ -182,12 +175,19 @@ export default function Tutorial({ layoutToken, onStep, onClose }: {
       })
       setCardPosition(placeCard(rect, node))
     }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    for (const element of document.querySelectorAll(`.topbar, .workspace, ${step.target}`)) observer.observe(element)
     window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [step])
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [step, layoutToken])
 
   useEffect(() => {
-    heading.current?.focus()
+    heading.current?.focus({ preventScroll: true })
   }, [step])
 
   useEffect(() => {

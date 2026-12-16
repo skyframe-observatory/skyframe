@@ -1721,7 +1721,7 @@ function App() {
     <div className="app" data-topbar-collapsed={topbarExpanded ? undefined : "true"}>
       {tutorialOpen && (
         <Tutorial
-          layoutToken={missionsOpen + "-" + upcomingOpen}
+          layoutToken={`${missionsOpen}-${upcomingOpen}-${mobileReadoutOpen}-${mobileViewsOpen}`}
           onStep={showTutorialStep}
           onClose={closeTutorial}
         />
