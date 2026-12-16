@@ -6,8 +6,8 @@ import type { SearchTarget } from './SceneSearch'
 
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
-export default function SceneClock({ date, replay, reference, showDate = false, onSearch, onNow, onStartTutorial }: {
-  date: Date; replay: boolean; reference: boolean; showDate?: boolean; onNow: () => void; onSearch: (target: SearchTarget) => void; onStartTutorial: () => void
+export default function SceneClock({ date, replay, reference, showDate = false, onSearch, onNow, onStartTutorial, onSizeCompare }: {
+  date: Date; replay: boolean; reference: boolean; showDate?: boolean; onNow: () => void; onSearch: (target: SearchTarget) => void; onStartTutorial: () => void; onSizeCompare?: () => void
 }) {
   const [local, setLocal] = useBooleanPreference('local-time')
   const timeZone = local ? localZone : 'UTC'
@@ -43,7 +43,7 @@ export default function SceneClock({ date, replay, reference, showDate = false, 
 
   return (
     <div className="clock">
-      {!replay && <><SceneSearch onSelect={onSearch} /><HelpDialog onStartTutorial={onStartTutorial} /></>}
+      {!replay && <><SceneSearch onSelect={onSearch} /><HelpDialog onStartTutorial={onStartTutorial} onSizeCompare={onSizeCompare} /></>}
       {replay ? <span className="mode replay">{reference ? 'Replay reference' : 'Replay'}</span>
         : <button type="button" className="mode quiet" data-tour="now" onClick={onNow} title="Go to Earth">Now</button>}
       <time dateTime={date.toISOString()} data-tour="clock">

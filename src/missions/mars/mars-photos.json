@@ -426,5 +426,60 @@
     ],
     "notes": "The HiRISE label provides the UTC image start and end. The frame uses the crater center, a nadir look, and a representative MRO altitude. The image size and roll in the scene are illustrative.",
     "timing": "2006-10-03: 12:44:13.425 to 12:44:16.011 UTC"
+  },
+  {
+    "id": "mars-olympus-mons",
+    "title": "Olympus Mons",
+    "file": "planet-gallery/mars-olympus-mons.webp",
+    "mission": "Viking 1",
+    "alt": "Orbital mosaic of Olympus Mons, a vast shield volcano with a complex summit caldera and surrounding aureole plains.",
+    "caption": "Olympus Mons is the largest known volcano in the Solar System — a shield about 600 km across and roughly 22 km high. Viking Orbiter 1 built this mosaic; ridged aureole deposits surround much of the edifice.",
+    "credit": "NASA / JPL",
+    "source": "https://science.nasa.gov/photojournal/olympus-mons/",
+    "date": "1978-06-15T12:00:00Z",
+    "start": "1978-06-15T12:00:00Z",
+    "end": "1978-06-15T12:00:00Z",
+    "target": [
+      18.65,
+      226.2
+    ],
+    "observer": [
+      18.65,
+      226.2,
+      5196
+    ],
+    "altitude": 1800,
+    "footprints": [
+      [
+        [
+          24.65,
+          220.2
+        ],
+        [
+          24.65,
+          232.2
+        ],
+        [
+          12.65,
+          232.2
+        ],
+        [
+          12.65,
+          220.2
+        ]
+      ]
+    ],
+    "observationLinks": [
+      {
+        "id": "PIA00300 Olympus Mons",
+        "url": "https://science.nasa.gov/photojournal/olympus-mons/"
+      },
+      {
+        "id": "USGS Olympus Mons",
+        "url": "https://planetarynames.wr.usgs.gov/Feature/4396"
+      }
+    ],
+    "notes": "Viking Orbiter 1 digital mosaic (PIA00300). Target is the IAU feature center (18.65°N, 226.2°E). The frame uses a nadir look from about 1,800 km altitude with a coverage box spanning the ~600 km shield and nearby aureole. Mosaic timing and spacecraft roll are illustrative.",
+    "timing": "1976–1980: Viking Orbiter 1 mosaic (PIA00300 release product)"
   }
 ]

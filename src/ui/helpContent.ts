@@ -37,7 +37,7 @@ export const guide = [
     title: 'Move around the 3D view',
     paragraphs: [
       'Drag to rotate the view and scroll to zoom. With the 3D view focused, use the arrow keys to rotate, + or − to zoom, and Home to reset. The lower-left buttons also zoom. Click the navigation tip to tuck it into a dot and click the dot to bring it back.',
-      'Use the lower-right Earth button or pick an object from the Spacecraft, Telescopes, Planets, and Sun & Moons menus. Overview includes wider views such as Earth & Moon, Roman orbit, and Voyager paths. When an object marker is visible, hover over it or focus it with the keyboard to open its shortcuts.',
+      'Use the lower-right Earth button or pick an object from the Spacecraft, Telescopes, Planets, and Sun & Moons menus. Overview includes wider views such as Earth & Moon, Planet sizes, Roman orbit, and Voyager paths. Planet sizes lines up the Sun, planets, and main moons at true diameter—pan freely and scroll in to compare them. When an object marker is visible, hover over it or focus it with the keyboard to open its shortcuts.',
     ],
   },
   {

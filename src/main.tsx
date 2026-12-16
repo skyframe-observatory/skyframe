@@ -112,6 +112,7 @@ import useBooleanPreference from "./hooks/useBooleanPreference";
 import type { SearchTarget } from "./ui/SceneSearch";
 import PlaybackIcon from "./ui/PlaybackIcon";
 import { overviewScale, OverviewScaleLabel } from "./scene/OverviewScale";
+import { sizeCompareBodies, sizeCompareDiameterKm } from "./scene/sizeCompareCatalog";
 import { LandingSiteButton } from "./missions/LandingSites";
 import { MarsSiteButtons } from "./missions/mars/MarsExplore";
 import { InnerPlanetSiteButtons } from "./missions/InnerPlanetSites";
@@ -169,6 +170,7 @@ type CameraPreset =
   | "inspect-voyager-2"
   | "voyager-1-path"
   | "voyager-2-path"
+  | "size-compare"
   | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`;
 
 const nearBodyPresets = {
@@ -235,6 +237,7 @@ function moonMissionLabel(body: SunMoonView["body"]) {
 
 const overviewViews = [
   { id: "system", label: "Solar system", color: "#b9c6ff" },
+  { id: "size-compare", label: "Planet sizes", color: "#9ad7ff" },
   { id: "solar", label: "Earth & Sun", color: sceneColors.sun },
   { id: "moon", label: "Earth & Moon", color: sceneColors.moon },
   { id: "wide", label: "Roman orbit", color: sceneColors.roman },
@@ -488,6 +491,7 @@ function App() {
     "voyager-2": createRef<HTMLDivElement>(),
   }).current;
   const voyagerPhotoAnchors = useRef(Object.fromEntries(voyagerPhotos.map(photo => [photo.id, createRef<HTMLDivElement>()]))).current;
+  const sizeCompareLabels = useRef(Object.fromEntries(sizeCompareBodies.map(body => [body.id, createRef<HTMLDivElement>()]))).current;
   const [telescopeMarkers] = useState(() => Object.fromEntries(additionalTelescopes.map(id => [id, createRef<HTMLDivElement>()])) as Record<typeof additionalTelescopes[number], ReturnType<typeof createRef<HTMLDivElement>>>);
   const earthMarker = useRef<HTMLDivElement>(null);
   const moonMarker = useRef<HTMLDivElement>(null);
@@ -814,6 +818,7 @@ function App() {
       kind: "voyager", id: voyagerId, position: voyagerPositions[voyagerId], speed: voyagerSpeeds[voyagerId], label: voyagerCraft[voyagerId].name,
     } as const;
     if (roadsterView) return { kind: "roadster", position: roadsterPosition, distance: roadsterDistance, label: roadsterName } as const;
+    if (preset === "size-compare") return { kind: "size-compare" } as const;
     if (preset === "system") return { kind: "system" } as const;
     if (preset === "wide" || preset === "inspect-roman") {
       return {
@@ -1106,6 +1111,19 @@ function App() {
     setLunarHistory(null);
     setLunarPlaying(false);
     setCommand({ action: "inspect-craft", craftId: id });
+  };
+
+  const openSizeCompare = () => {
+    setInspectedCraft(null);
+    hideVoyagerPaths();
+    changeStage("earth");
+    setBodyMission(null);
+    setSearchedPhoto(null);
+    setSelectedLunarMission(null);
+    setSelectedVoyagerPhoto(null);
+    showMissions();
+    setPreset("size-compare");
+    setCommand({ action: "size-compare" });
   };
 
   // Any camera command that isn't Inspect (or a nudge/zoom) despawns the floating craft.
@@ -1713,6 +1731,7 @@ function App() {
           onSearch={openSearchResult}
           onNow={() => selectMission("earth")}
           onStartTutorial={openTutorial}
+          onSizeCompare={openSizeCompare}
           date={sceneDate}
           showDate={voyagerDate !== null}
           replay={replay || lunarHistory !== null || marsFlight !== null || mercuryFlight !== null || venusFlight !== null || giantPlanetFlight !== null || earthLaunch !== null || voyagerDate !== null}
@@ -1969,7 +1988,9 @@ function App() {
                     : trackRoman
                       ? "Roman spacecraft view"
                       : extraTelescope ? telescopes[extraTelescope].name + " spacecraft view"
-                      : (preset === "system"
+                      : (preset === "size-compare"
+                          ? "Planet size comparison"
+                          : preset === "system"
                           ? "Solar system"
                           : (bodyView ?? "Earth")) + " view"
           }
@@ -2025,6 +2046,8 @@ function App() {
               showVoyagerPath={voyagerPaths}
               inspectVoyager={preset === "inspect-voyager-1" ? "voyager-1" : preset === "inspect-voyager-2" ? "voyager-2" : null}
               inspectedCraft={inspectedCraft}
+              sizeCompare={preset === "size-compare"}
+              sizeCompareLabels={sizeCompareLabels}
               voyagerPhotoAnchors={voyagerPhotoAnchors}
               selectedVoyagerPhoto={selectedVoyagerPhoto}
               earthLaunch={earthLaunch}
@@ -2096,6 +2119,13 @@ function App() {
             </p>
           )}
           {scale && <OverviewScaleLabel scale={scale} anchor={overviewAnchor} />}
+          {preset === "size-compare" && sizeCompareBodies.map(body => (
+            <div key={body.id} ref={sizeCompareLabels[body.id]} className="size-compare-label" hidden>
+              <strong>{body.label}</strong>
+              <span>{Math.round(sizeCompareDiameterKm(body)).toLocaleString("en-US")} km across</span>
+              {body.group && <small>{body.group} moon</small>}
+            </div>
+          ))}
           {!replay && !lunarHistory && (
             <>
               {(preset === "moon" || preset === "inspect-moon" || bodyMission === "moon") && (
@@ -2643,6 +2673,10 @@ function App() {
                           setVoyagerPaths({ "voyager-1": id === "voyager-1", "voyager-2": id === "voyager-2" });
                           return;
                         }
+                        if (view.id === "size-compare") {
+                          openSizeCompare();
+                          return;
+                        }
                         setSelectedLunarMission(null);
                         if (view.id === "wide") {
                           selectTelescopeMission("roman", true);
@@ -2940,6 +2974,16 @@ function App() {
                   openBodyMission(null);
                 }}
                 onInspect={() => selectRoadster()} onOrbit={() => selectRoadster("roadster-orbit")} />
+            ) : stage === "earth" && preset === "size-compare" ? (
+              <>
+                <button type="button" className="quiet back" onClick={() => { choosePreset("earth"); openBodyMission(null); }}>← Missions</button>
+                <p className="eyebrow">True scale</p>
+                <h1 ref={heading} tabIndex={-1}>Planet sizes</h1>
+                <p>
+                  The Sun, planets, and main moons sit side by side at their published diameters. Start at the Sun–Jupiter end, then drag to pan in any direction (or use the arrow keys) and scroll to zoom all the way in on the smaller worlds.
+                </p>
+                <p className="muted">Diameters use the same values as the rest of SkyFrame. Moon models reuse the NASA meshes already loaded for each system.</p>
+              </>
             ) : stage === "earth" && bodyMission ? (
               <BodyMission
                 key={searchedPhoto ? bodyMission + "-" + searchedPhoto.selection : bodyMission}

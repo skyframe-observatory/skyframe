@@ -416,6 +416,21 @@
   ],
   "mars": [
     {
+      "id": "mars-olympus-mons",
+      "title": "Olympus Mons",
+      "mission": "Viking Orbiter 1",
+      "alt": "Orbital mosaic of Olympus Mons, a vast shield volcano with a complex summit caldera and surrounding aureole plains.",
+      "caption": "Olympus Mons is the largest known volcano in the Solar System — about 600 km across and roughly 22 km high. Viking Orbiter 1 mosaicked the shield and its ridged aureole deposits.",
+      "credit": "NASA / JPL",
+      "source": "https://science.nasa.gov/photojournal/olympus-mons/",
+      "capture": {
+        "date": "1978",
+        "instrument": "Visual Imaging Subsystem",
+        "region": "Olympus Mons · 18.65°N, 226.2°E",
+        "detail": "Largest known volcano in the Solar System"
+      }
+    },
+    {
       "id": "mars-dune",
       "title": "Once in a Blue Dune",
       "mission": "Mars Reconnaissance Orbiter / HiRISE",

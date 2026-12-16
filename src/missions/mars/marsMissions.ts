@@ -26,6 +26,7 @@ export type MarsMission = {
   facts: MarsFact[]
   flight?: Omit<MarsFlight, 'name'>
   landing?: { name: string; site: MarsSite }
+  sites?: { name: string; site: MarsSite }[]
   survey?: RoverSurvey
   pictures?: MarsPicture[]
   surfacePhotos?: MarsPhoto[]
@@ -132,8 +133,13 @@ export const marsMissions: MarsMission[] = [
   { name: 'Spirit', facts: [{ label: 'Total distance driven', meters: 7730 }, { label: 'Climbing record', value: 'First robot to summit a hill on another planet, climbing slopes up to 30 degrees.', source: 'https://science.nasa.gov/3d-resources/mars-spirit-rover-path/' }], kind: 'Surface', agency: 'NASA', year: 2004, source: nasa + 'mer-spirit/', description: 'Investigated Gusev Crater and climbed the Columbia Hills.', landing: { name: 'Columbia Memorial Station', site: [175.4729, -14.5692] } },
   { name: 'Pathfinder and Sojourner', facts: [{ label: 'Total distance driven', meters: 100, source: pathfinderFacts }, { label: 'Time on Mars', value: '83 sols for a rover planned for seven', source: pathfinderFacts }], kind: 'Surface', agency: 'NASA', year: 1997, source: 'https://science.nasa.gov/resource/mars-pathfinder-landing-site/', description: 'Delivered the first rover to operate on Mars.', landing: { name: 'Ares Vallis', site: [-33.21, 19.17] }, pictures: [picture('pathfinder', 'Pathfinder landing site from orbit', 'resource/mars-pathfinder-landing-site', 'NASA/JPL')] },
   { name: 'Viking 2', facts: [{ label: 'First photo', value: 'Its first surface image was taken within minutes of touchdown.', source: 'https://science.nasa.gov/photojournal/viking-lander-2s-first-picture-on-the-surface-of-mars/' }], kind: 'Surface', agency: 'NASA', year: 1976, source: nasa + 'viking/', description: 'Returned surface panoramas and searched for signs of life in the soil.', landing: { name: 'Utopia Planitia', site: [134.28, 47.67] }, pictures: [picture('viking-2', "Viking 2's first surface image", 'photojournal/viking-lander-2s-first-picture-on-the-surface-of-mars', 'NASA/JPL')] },
-  { name: 'Viking 1', facts: [{ label: 'First photo', value: 'The first photo from the surface of Mars showed one of its own footpads.', source: 'https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/' }], kind: 'Surface', agency: 'NASA', year: 1976, source: nasa + 'viking/', description: 'Returned the first images from a long-lived Mars lander.', landing: { name: 'Chryse Planitia', site: [-47.95, 22.27] }, pictures: [picture('viking-1', 'First close-up from the surface of Mars', 'photojournal/first-photograph-taken-on-mars-surface', 'NASA/JPL'), picture('viking-color', 'First color image from Viking 1', 'photojournal/first-color-image-from-viking-lander-1', 'NASA/JPL')],
-    surfacePhotos: [marsPhotoById['mars-viking-first']] },
+  { name: 'Viking 1', facts: [
+      { label: 'First photo', value: 'The first photo from the surface of Mars showed one of its own footpads.', source: 'https://science.nasa.gov/photojournal/first-photograph-taken-on-mars-surface/' },
+      { label: 'Largest volcano', value: 'Its orbiter mosaiced Olympus Mons, the tallest and widest known volcano in the Solar System (~22 km high, ~600 km across).', source: 'https://science.nasa.gov/photojournal/olympus-mons/' },
+    ], kind: 'Surface', agency: 'NASA', year: 1976, source: nasa + 'viking/', description: 'Returned the first images from a long-lived Mars lander. Its orbiter mapped giant volcanoes, including Olympus Mons.', landing: { name: 'Chryse Planitia', site: [-47.95, 22.27] },
+    sites: [{ name: 'Olympus Mons', site: [226.2, 18.65] }],
+    pictures: [picture('viking-1', 'First close-up from the surface of Mars', 'photojournal/first-photograph-taken-on-mars-surface', 'NASA/JPL'), picture('viking-color', 'First color image from Viking 1', 'photojournal/first-color-image-from-viking-lander-1', 'NASA/JPL')],
+    surfacePhotos: [marsPhotoById['mars-viking-first'], marsPhotoById['mars-olympus-mons']] },
   { name: 'Psyche', kind: 'Orbit and flyby', agency: 'NASA', year: 2026,
     source: 'https://www.jpl.nasa.gov/news/nasas-psyche-mission-delivers-mars-flyby-data-time-lapse-video/',
     description: 'Launched on a SpaceX Falcon Heavy. Psyche flew past Mars on May 15, 2026, using a gravity assist on its way to the metal-rich asteroid Psyche.',
@@ -198,7 +204,11 @@ export const marsMissions: MarsMission[] = [
     description: 'An orbiter, two landers, and two penetrators were lost when the Proton upper stage failed after launch.',
     facts: [] },
   { name: 'Mars Global Surveyor', facts: [{ label: 'Instrument legacy', value: 'The MOLA laser altimeter measured the elevations used to shade the Mars globe in SkyFrame.', source: 'https://pds-geosciences.wustl.edu/missions/mgs/megdr.html' }], kind: 'Orbit and flyby', agency: 'NASA', year: 1997, source: timeline, description: 'Mapped Mars with cameras, a laser altimeter, and other instruments.' },
-  { name: 'Mariner 9', facts: [{ label: 'Images returned', value: '7,329, including views of Phobos and Deimos', source: 'https://nssdc.gsfc.nasa.gov/planetary/mars/mariner.html' }], kind: 'Orbit and flyby', agency: 'NASA', year: 1971, source: timeline, description: 'The first spacecraft to orbit another planet. Its images revealed volcanoes and giant canyons.' },
+  { name: 'Mariner 9', facts: [
+      { label: 'Images returned', value: '7,329, including views of Phobos and Deimos', source: 'https://nssdc.gsfc.nasa.gov/planetary/mars/mariner.html' },
+      { label: 'Giant volcanoes', value: 'After a global dust storm cleared, its cameras revealed Olympus Mons and the Tharsis volcanoes — far larger than any volcano on Earth.', source: 'https://science.nasa.gov/photojournal/olympus-mons/' },
+    ], kind: 'Orbit and flyby', agency: 'NASA', year: 1971, source: timeline, description: 'The first spacecraft to orbit another planet. Its images revealed volcanoes and giant canyons.',
+    sites: [{ name: 'Olympus Mons', site: [226.2, 18.65] }] },
   { name: 'Mariner 4', facts: [{ label: 'Flyby images', value: '21 complete images and part of a 22nd', source: nasa + 'mariner-4/' }], kind: 'Orbit and flyby', agency: 'NASA', year: 1965, source: timeline, description: 'Returned the first close-up pictures of Mars during a flyby.' },
   { name: 'Mariner 3', kind: 'Orbit and flyby', agency: 'NASA', year: 1964, source: 'https://nssdc.gsfc.nasa.gov/planetary/mars/mariner.html',
     description: 'The first of the twin 1964 Mars flyby probes. Its shroud failed to separate and the spacecraft never reached Mars.',

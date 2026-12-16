@@ -60,6 +60,7 @@ export type CurrentView =
   | { kind: 'neptune-photo'; photo: NeptunePhoto }
   | { kind: 'pluto-photo'; photo: PlutoPhoto }
   | { kind: 'system' }
+  | { kind: 'size-compare' }
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
   | { kind: 'voyager'; id: 'voyager-1' | 'voyager-2'; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'roadster-launch'; progress: number }
@@ -226,6 +227,15 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       ] }
     case 'system':
       return { title: 'Solar system', metrics: [{ label: 'Planets', value: '8' }] }
+    case 'size-compare':
+      return {
+        title: 'Planet sizes',
+        metrics: [
+          { label: 'Scale', value: 'True diameters' },
+          { label: 'Bodies', value: 'Sun, planets, and main moons' },
+          { label: 'Controls', value: 'Pan freely · scroll to zoom in' },
+        ],
+      }
     case 'sky':
       return { title: view.label, metrics: [
         { label: view.visit ? 'Visit pointing (J2000)' : 'Image center (J2000)', value: equatorial(view.pointing) },

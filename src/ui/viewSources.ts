@@ -26,6 +26,7 @@ export function viewLabel(view: CurrentView): string {
   switch (view.kind) {
     case 'body': return view.label ?? bodyName(view.id)
     case 'system': return 'Solar system'
+    case 'size-compare': return 'Planet sizes'
     case 'telescope':
     case 'voyager':
     case 'roadster': return view.label
@@ -115,6 +116,11 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
     }
     case 'system':
       return [{ label: 'Solar System · NASA', url: 'https://science.nasa.gov/solar-system/' }]
+    case 'size-compare':
+      return [
+        { label: 'Planetary sizes · NASA', url: 'https://science.nasa.gov/solar-system/' },
+        { label: 'Physical parameters · JPL', url: 'https://ssd.jpl.nasa.gov/planets/phys_par.html' },
+      ]
     case 'body': {
       const { id } = view
       if (isJupiterMoonId(id)) return [{ label: 'Moon model · NASA', url: galileanMoons[id].model }, moonElements]

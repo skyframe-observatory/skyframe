@@ -10,7 +10,10 @@ const pages = [
   { id: 'glossary', label: 'Abbreviations' },
 ] as const
 
-export default function HelpDialog({ onStartTutorial }: { onStartTutorial: () => void }) {
+export default function HelpDialog({ onStartTutorial, onSizeCompare }: {
+  onStartTutorial: () => void
+  onSizeCompare?: () => void
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const content = useRef<HTMLDivElement>(null)
   const [page, setPage] = useState<typeof pages[number]['id']>('about')
@@ -28,6 +31,12 @@ export default function HelpDialog({ onStartTutorial }: { onStartTutorial: () =>
         <header className="help-header">
           <h2 id="skyframe-help-title">SkyFrame Observatory Help</h2>
           <div className="help-header-actions">
+            {onSizeCompare && (
+              <button type="button" className="quiet" onClick={() => {
+                dialog.current?.close()
+                onSizeCompare()
+              }}>Compare planet sizes</button>
+            )}
             <button type="button" className="quiet" onClick={() => {
               dialog.current?.close()
               onStartTutorial()

@@ -119,6 +119,14 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
                   </button>
                   <p className="muted">{landing.name} · {coordinates(landing.site)}</p>
                 </>}
+                {mission.sites?.map(landmark => (
+                  <div key={landmark.name}>
+                    <button type="button" className="quiet" onClick={() => onFocus({ name: landmark.name, site: landmark.site, showLocator: true })}>
+                      View {landmark.name}
+                    </button>
+                    <p className="muted">{landmark.name} · {coordinates(landmark.site)}</p>
+                  </div>
+                ))}
                 {mission.name === 'Ingenuity' && ingenuityEnd && (
                   <button type="button" className="quiet" onClick={() => onFocus({ name: mission.name, site: ingenuityEnd, route: [ingenuityPath], showLocator: true })}>
                     Show Ingenuity flight path

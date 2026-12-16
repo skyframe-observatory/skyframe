@@ -3,7 +3,7 @@ import { useLayoutEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import { MathUtils, Vector3 } from 'three'
 
-export default function SceneMarker({ anchor, position, minDistance = 0, maxDistance = Infinity, maxObjectDistance = Infinity, fadeWorldSize = 0, offset = false, avoid }: {
+export default function SceneMarker({ anchor, position, minDistance = 0, maxDistance = Infinity, maxObjectDistance = Infinity, fadeWorldSize = 0, offset = false, avoid, occludeEarth = true }: {
   anchor: RefObject<HTMLElement | null>
   position: Vector3 | null
   minDistance?: number
@@ -12,6 +12,8 @@ export default function SceneMarker({ anchor, position, minDistance = 0, maxDist
   fadeWorldSize?: number
   offset?: boolean
   avoid?: Vector3[]
+  /** When false, skip the Earth-radius occlusion test (museum / size-compare layouts). */
+  occludeEarth?: boolean
 }) {
   const projected = useMemo(() => new Vector3(), [])
   const segment = useMemo(() => new Vector3(), [])
@@ -38,7 +40,7 @@ export default function SceneMarker({ anchor, position, minDistance = 0, maxDist
       return
     }
     const t = -camera.position.dot(segment) / segment.lengthSq()
-    const occluded = position.lengthSq() > 1 && t > 0 && t < 1 && closest.copy(camera.position).addScaledVector(segment, t).lengthSq() < 1
+    const occluded = occludeEarth && position.lengthSq() > 1 && t > 0 && t < 1 && closest.copy(camera.position).addScaledVector(segment, t).lengthSq() < 1
     const depth = -projected.copy(position).applyMatrix4(camera.matrixWorldInverse).z
     const apparentPixels = depth > 0 ? fadeWorldSize * camera.projectionMatrix.elements[5] * size.height / (2 * depth) : 0
     const opacity = 1 - MathUtils.smoothstep(apparentPixels, 10, 26)

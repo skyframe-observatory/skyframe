@@ -2270,6 +2270,34 @@ dd {
   font-size: 0.75rem;
 }
 
+.size-compare-label {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 0.08rem;
+  transform: translate(-50%, 0.35rem);
+  padding: 0.28rem 0.45rem;
+  border: 1px solid #9ad7ff55;
+  background: #0a101ced;
+  color: #edf2ff;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.size-compare-label[hidden] {
+  display: none;
+}
+.size-compare-label strong {
+  color: #9ad7ff;
+  font-size: 0.78rem;
+}
+.size-compare-label small {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
 .replay-photo-trigger {
   display: block;
   width: 100%;
