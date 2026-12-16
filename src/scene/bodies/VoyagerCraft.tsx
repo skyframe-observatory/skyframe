@@ -8,6 +8,8 @@ import { EARTH_RADIUS_KM } from '../skyGeometry'
 import { orbitLine } from '../orbitLine'
 import { au } from './solarSystem'
 import SceneMarker from '../SceneMarker'
+import ModelPartMarkers from '../ModelPartMarkers'
+import type { ModelPartLayer } from '../ModelPartMarkers'
 import {
   voyagerCraft, voyagerIds, voyagerOffset, voyagerPath, voyagerPhotos, voyagerSceneLength,
 } from './voyagerTrajectory'
@@ -58,7 +60,7 @@ function isPlaceholderCube(mesh: Mesh) {
   return !!size && Math.abs(size.x - 1) < 0.02 && Math.abs(size.y - 1) < 0.02 && Math.abs(size.z - 1) < 0.02
 }
 
-function VoyagerModel() {
+function VoyagerModel({ modelParts }: { modelParts?: ModelPartLayer }) {
   const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'jupiter/probes/voyager.glb')
   const model = useMemo(() => {
     const copy = scene.clone(true)
@@ -81,9 +83,12 @@ function VoyagerModel() {
     const bounds = new Box3().setFromObject(copy)
     copy.position.copy(bounds.getCenter(new Vector3())).multiplyScalar(-scale)
     copy.scale.setScalar(scale)
-    return copy
+    return { object: copy, anchorScale: Math.max(...bounds.getSize(new Vector3()).toArray()) * scale / 2 }
   }, [scene])
-  return <primitive object={model} />
+  return <>
+    <primitive object={model.object} />
+    {modelParts && <ModelPartMarkers layer={modelParts} scale={model.anchorScale} />}
+  </>
 }
 
 function earthPointing(position: Vector3) {
@@ -93,11 +98,11 @@ function earthPointing(position: Vector3) {
   return attitude
 }
 
-function VoyagerBody({ position }: { position: Vector3 }) {
+function VoyagerBody({ position, modelParts }: { position: Vector3; modelParts?: ModelPartLayer }) {
   const attitude = useMemo(() => earthPointing(position), [position])
   return <>
     <group position={position} quaternion={attitude}>
-      <Suspense fallback={null}><VoyagerModel /></Suspense>
+      <Suspense fallback={null}><VoyagerModel modelParts={modelParts} /></Suspense>
     </group>
     <VoyagerHalo point={position} />
   </>
@@ -137,7 +142,7 @@ function PhotoMarker({ position, anchor, selected }: {
   return null
 }
 
-export default function VoyagerCraft({ sun, positions, showPath, showModel, markers, photoAnchors, selectedPhoto }: {
+export default function VoyagerCraft({ sun, positions, showPath, showModel, markers, photoAnchors, selectedPhoto, modelParts }: {
   sun: Vector3
   positions: Record<VoyagerId, Vector3 | null>
   showPath: Record<VoyagerId, boolean>
@@ -145,6 +150,7 @@ export default function VoyagerCraft({ sun, positions, showPath, showModel, mark
   markers: Record<VoyagerId, RefObject<HTMLDivElement | null>>
   photoAnchors: Record<string, RefObject<HTMLDivElement | null>>
   selectedPhoto: string | null
+  modelParts?: ModelPartLayer
 }) {
   return <>
     {voyagerIds.map(id => {
@@ -153,7 +159,7 @@ export default function VoyagerCraft({ sun, positions, showPath, showModel, mark
       const model = path || showModel === id
       return <group key={id}>
         {position && path && <VoyagerPath id={id} sun={sun} />}
-        {position && model && <VoyagerBody position={position} />}
+        {position && model && <VoyagerBody position={position} modelParts={modelParts?.id === id ? modelParts : undefined} />}
         <SceneMarker anchor={markers[id]} position={position} fadeWorldSize={model ? voyagerSceneLength * 4 : 0} offset />
         {path && voyagerPhotos.filter(photo => photo.craft === id).map(photo => {
           const offset = voyagerOffset(id, photo.epoch)

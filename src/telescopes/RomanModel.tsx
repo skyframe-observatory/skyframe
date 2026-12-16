@@ -8,14 +8,16 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { telescopes } from './observation'
 import type { TelescopeId } from './observation'
 import { EARTH_RADIUS_KM } from '../scene/skyGeometry'
+import ModelPartMarkers from '../scene/ModelPartMarkers'
+import type { ModelPartLayer } from '../scene/ModelPartMarkers'
 
 export const romanLength = 0.0127 / EARTH_RADIUS_KM
 export const romanCloseDistance = romanLength * 2.8
 export const romanMinDistance = romanLength * 0.95
 const modelVisibilityDistance = 0.045
 
-export default function RomanModel({ position, onReady, id = 'roman', issPreview = false }: {
-  position: Vector3; onReady: (ready: boolean) => void; id?: TelescopeId; issPreview?: boolean
+export default function RomanModel({ position, onReady, id = 'roman', issPreview = false, modelParts }: {
+  position: Vector3; onReady: (ready: boolean) => void; id?: TelescopeId; issPreview?: boolean; modelParts?: ModelPartLayer
 }) {
   const modelId = id === 'iss' && issPreview ? 'iss-preview' : id
   const file = id === 'roman' ? 'roman.glb' : 'telescopes/' + modelId + '.glb'
@@ -32,6 +34,11 @@ export default function RomanModel({ position, onReady, id = 'roman', issPreview
   }, [onReady])
   const model = useMemo(() => {
     const copy = scene.clone(true)
+    if (modelId === 'iss-preview') {
+      // The preview asset includes detached geometry outside the station.
+      const extras = copy.children.flatMap(node => [node, ...node.children])
+      extras.filter(node => /^(bendedtru|pCylinder)/.test(node.name)).forEach(node => node.removeFromParent())
+    }
     const bounds = new Box3().setFromObject(copy)
     const size = bounds.getSize(new Vector3())
     const center = bounds.getCenter(new Vector3())
@@ -49,7 +56,7 @@ export default function RomanModel({ position, onReady, id = 'roman', issPreview
       }
     })
     return { object: copy, position: center.multiplyScalar(-scale), scale }
-  }, [scene, id])
+  }, [scene, id, modelId])
 
   useFrame(({ camera }) => {
     if (group.current) group.current.visible = camera.position.distanceTo(position) < modelVisibilityDistance
@@ -59,6 +66,8 @@ export default function RomanModel({ position, onReady, id = 'roman', issPreview
     <group ref={group} position={position} visible={false}>
       <group rotation={[0, 0, id === 'roman' ? Math.PI / 2 : 0]}>
         <primitive object={model.object} position={model.position} scale={model.scale} />
+        {modelParts?.id === id && <ModelPartMarkers layer={modelParts} scale={telescopes[id].lengthKm / EARTH_RADIUS_KM / 2}
+          preview={modelId === 'iss-preview'} />}
       </group>
     </group>
   )

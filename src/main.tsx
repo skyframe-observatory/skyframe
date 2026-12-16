@@ -89,7 +89,9 @@ import ObjectPopover from "./ui/ObjectPopover";
 import { roadsterColor, roadsterDistanceTraveled, roadsterName, roadsterOffset } from "./scene/bodies/roadsterTrajectory";
 import RoadsterMission from "./scene/bodies/RoadsterMission";
 import ShuttleMissions from "./missions/shuttle/ShuttleMissions";
-import ModelPartsButton from "./missions/ModelPartsButton";
+import ModelPartDetails from "./missions/ModelPartDetails";
+import { modelGuides } from "./missions/modelParts";
+import type { ModelPartsId } from "./missions/modelParts";
 import { shuttleColor } from "./missions/shuttle/shuttleCatalog";
 import VoyagerMission from "./scene/bodies/VoyagerMission";
 import { voyagerCraft, voyagerIds, voyagerOffset, voyagerPhotos, voyagerSpeed } from "./scene/bodies/voyagerTrajectory";
@@ -421,7 +423,9 @@ function App() {
   const [lunarPlaying, setLunarPlaying] = useState(false);
   const [lunarSpeed, setLunarSpeed] = useState(1);
   const [inspectedCraft, setInspectedCraft] = useState<CraftId | null>(null);
-  const [modelGuideActive, setModelGuideActive] = useState(false);
+  const [modelGuide, setModelGuide] = useState<ModelPartsId | null>(null);
+  const [modelPartIndex, setModelPartIndex] = useState<number | null>(null);
+  const modelPartButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const [detailedIss, setDetailedIss] = useState(false);
   const playable = isPlayable(lunarHistory) ? lunarHistory : null;
   const playbackEnd = playable ? playbackDuration(playable) : 0;
@@ -887,6 +891,17 @@ function App() {
             : "earth",
     } as const;
   })();
+  const activeModelGuide = !replay && !inspectedCraft && modelGuide && preset === `inspect-${modelGuide}`
+    ? modelGuide : null;
+  const guide = activeModelGuide ? modelGuides[activeModelGuide] : null;
+  const guideName = activeModelGuide === "voyager-1" || activeModelGuide === "voyager-2"
+    ? voyagerCraft[activeModelGuide].name : activeModelGuide ? telescopes[activeModelGuide].name : "";
+  const openModelPart = modelPartIndex === null ? null : guide?.parts[modelPartIndex] ?? null;
+  useEffect(() => {
+    if (activeModelGuide) return;
+    setModelGuide(null);
+    setModelPartIndex(null);
+  }, [activeModelGuide]);
   const loadingMarsAssets = [sceneLoading.mars && "Mars textures",
     ...marsMoonIds.map(id => sceneLoading[id] && marsMoons[id].name + " model")].filter(Boolean);
   const loadingJupiterAssets = jupiterMoonIds.map(id => sceneLoading[id] && jupiterMoonRecord(id).name + " model").filter(Boolean);
@@ -1008,7 +1023,7 @@ function App() {
     }
   }, [romanPosition, preset, replay]);
 
-  const choosePreset = (requested: CameraPreset, closest = false) => {
+  const choosePreset = (requested: CameraPreset, closest = false, modelParts?: CameraCommand["modelParts"]) => {
     if (stage === "shuttle") changeStage("earth");
     setMobileViewsOpen(false);
     setInspectedCraft(null);
@@ -1055,7 +1070,8 @@ function App() {
     if (!stayingOnL2) setShowL2Region(false);
     setPreset(next);
     setInspected(closest ? next : null);
-    setCommand({ action: next === "earth" ? "reset" : next, closest, frameRings: ringPlanet !== null && next === bodyPreset(ringPlanet) });
+    setCommand({ action: next === "earth" ? "reset" : next, closest, modelParts,
+      frameRings: ringPlanet !== null && next === bodyPreset(ringPlanet) });
   };
 
   const selectShuttle = () => {
@@ -1397,8 +1413,8 @@ function App() {
     setCommand({ action: next === "earth" ? "reset" : next });
   };
 
-  const selectVoyager = (id: VoyagerId, mode: "inspect" | "path" = "inspect", photoId: string | null = null) => {
-    const action = (mode === "inspect" ? `inspect-${id}` : `${id}-path`) as ViewAction;
+  const selectVoyager = (id: VoyagerId, mode: "inspect" | "path" | "in-place" = "inspect", photoId: string | null = null) => {
+    const action = (mode === "path" ? `${id}-path` : `inspect-${id}`) as ViewAction;
     changeStage("earth");
     setBodyMission(null);
     setSearchedPhoto(null);
@@ -1420,6 +1436,18 @@ function App() {
   const selectVoyagerOverview = (id: VoyagerId) => {
     selectVoyager(id, "path");
     setVoyagerPaths({ "voyager-1": id === "voyager-1", "voyager-2": id === "voyager-2" });
+  };
+
+  const toggleModelGuide = (id: ModelPartsId) => {
+    setModelPartIndex(null);
+    if (activeModelGuide === id) {
+      setModelGuide(null);
+      return;
+    }
+    if (id === "voyager-1" || id === "voyager-2") selectVoyager(id, "in-place");
+    else choosePreset(`inspect-${id}`, true, id === "iss" && issPreview ? "preview" : "full");
+    setModelGuide(id);
+    if (coarsePointer) setMissionsOpen(false);
   };
 
   const selectRoadster = (mode: "inspect-roadster" | "roadster-orbit" | "roadster-earth-launch" = "inspect-roadster") => {
@@ -2108,7 +2136,8 @@ function App() {
               otherTelescopes={otherTelescopes}
               issOrbit={issOrbit}
               issPreview={issPreview}
-              renderPaused={modelGuideActive}
+              renderPaused={Boolean(openModelPart)}
+              modelParts={activeModelGuide ? { id: activeModelGuide, buttons: modelPartButtons } : undefined}
               telescopeMarkers={telescopeMarkers}
               trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
               issCapture={earthReplay ? earthPhoto?.iss : undefined}
@@ -2216,6 +2245,33 @@ function App() {
               }}
             />
           </ViewBoundary>
+          {guide && activeModelGuide && (
+            <div key={activeModelGuide + (activeModelGuide === "iss" && issPreview ? "-preview" : "")}
+              className="scene-model-parts" role="group" aria-label={guideName + " model parts"}>
+              {guide.parts.map((part, index) => (
+                <button type="button" key={part.name} className="model-part-marker" hidden
+                  ref={element => { modelPartButtons.current[index] = element; }}
+                  aria-label={part.name} aria-haspopup="dialog" title={part.name}
+                  onClick={() => setModelPartIndex(index)}>{index + 1}</button>
+              ))}
+              <div className="scene-model-parts-controls">
+                <details>
+                  <summary className="quiet">Parts list</summary>
+                  <ul aria-label={guideName + " parts"}>
+                    {guide.parts.map((part, index) => (
+                      <li key={part.name}><button type="button" className="quiet" aria-haspopup="dialog"
+                        onClick={() => setModelPartIndex(index)}>{index + 1} · {part.name}</button></li>
+                    ))}
+                  </ul>
+                </details>
+                <button type="button" className="quiet scene-model-parts-close" onClick={() => toggleModelGuide(activeModelGuide)}>
+                  Hide model parts
+                </button>
+              </div>
+            </div>
+          )}
+          {guide && openModelPart && <ModelPartDetails name={guideName} part={openModelPart} source={guide.source}
+            onClose={() => setModelPartIndex(null)} />}
           {loadingMessage && (
             <p className="scene-asset-loading" role="status">
               <span aria-hidden="true" />
@@ -3092,7 +3148,7 @@ function App() {
                 selectedPhoto={selectedVoyagerPhoto}
                 onBack={() => { setSelectedVoyagerPhoto(null); choosePreset("earth"); openBodyMission(null); }}
                 onInspectCraft={inspectCraft}
-                onModelGuideActive={setModelGuideActive}
+                modelGuideActive={activeModelGuide === voyagerId} onModelGuide={() => toggleModelGuide(voyagerId)}
                 onPath={() => selectVoyagerOverview(voyagerId)}
                 onPhoto={photoId => {
                   const photo = voyagerPhotos.find(item => item.id === photoId);
@@ -3350,13 +3406,16 @@ function App() {
                   >
                     {stationGallery ? "Inspect ISS" : "Inspect telescope"}
                   </button>
-                  <ModelPartsButton key={selectedTelescope} id={selectedTelescope} name={featuredTelescope.name}
-                    compact={coarsePointer} onActiveChange={setModelGuideActive} />
+                  <button type="button" className="quiet" aria-pressed={activeModelGuide === selectedTelescope}
+                    disabled={!viewAvailable || !featuredPosition} onClick={() => toggleModelGuide(selectedTelescope)}>
+                    Explore model parts
+                  </button>
                   {stationGallery && !coarsePointer && (
-                    <button type="button" className="quiet" disabled={!viewAvailable || !featuredPosition}
+                    <button type="button" className={"quiet" + (detailedIss ? "" : " model-detail-upgrade")}
+                      disabled={!viewAvailable || !featuredPosition}
                       onClick={() => {
                         setDetailedIss(value => !value);
-                        choosePreset("inspect-iss", true);
+                        choosePreset("inspect-iss", true, activeModelGuide === "iss" ? (detailedIss ? "preview" : "full") : undefined);
                       }}>
                       {detailedIss ? "Use lightweight ISS model" : "Load detailed ISS model"}
                     </button>

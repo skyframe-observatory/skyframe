@@ -2642,27 +2642,72 @@ dd {
   height: 100%;
   border: 0;
 }
-.model-parts-dialog {
-  width: min(48rem, calc(100% - 1rem));
+.quiet.model-detail-upgrade:enabled {
+  border-color: #d3aa55;
+  background: #3b2c14;
+  color: #ffe5a5;
+  font-weight: 650;
 }
-.model-parts-viewport {
-  position: relative;
-  height: clamp(11rem, 42dvh, 25rem);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: #151e30;
+.quiet.model-detail-upgrade:enabled:is(:hover, :focus-visible) {
+  border-color: #ffe5a5;
+  background: #543d19;
 }
-.model-parts-viewport canvas {
-  touch-action: none;
-}
-.model-parts-quality {
-  margin-block-end: 0.65rem;
-}
-.model-parts-status {
+.scene-model-parts {
   position: absolute;
-  inset: 35% 0 auto;
-  text-align: center;
+  inset: 0;
+  z-index: 3;
   pointer-events: none;
+}
+.scene-model-parts-controls {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 50%;
+  display: flex;
+  align-items: start;
+  gap: 0.4rem;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.scene-model-parts-controls :is(summary, button) {
+  white-space: nowrap;
+}
+.scene-model-parts-controls > details {
+  margin: 0;
+  border: 0;
+}
+.scene-model-parts-controls :is(details > summary, .scene-model-parts-close) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2.25rem;
+  block-size: 2.25rem;
+  margin: 0;
+  padding-block: 0;
+  font: 500 0.82rem/1 system-ui, sans-serif;
+}
+.scene-model-parts-controls summary::before {
+  content: "▸";
+}
+.scene-model-parts-controls details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.scene-model-parts-controls ul {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: 2;
+  padding: 0.35rem;
+  margin: 0.25rem 0 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  background: #101827;
+}
+.scene-model-parts-controls li + li {
+  margin-block-start: 0.25rem;
+}
+.scene-model-parts-controls li button {
+  inline-size: 100%;
+  text-align: start;
 }
 .model-part-marker {
   position: absolute;
@@ -2678,6 +2723,7 @@ dd {
   background: #14120ee6;
   font-weight: 700;
   cursor: pointer;
+  pointer-events: auto;
 }
 .model-part-marker[hidden] {
   display: none;
@@ -2688,36 +2734,51 @@ dd {
   background: #ffe371;
   box-shadow: 0 0 0.75rem #ffe37180;
 }
-.model-part-details {
-  min-height: 6rem;
-  margin-block: 0.7rem;
-  padding: 0.65rem;
-  border-inline-start: 2px solid #ffe371;
-  background: #151e30;
+.model-part-popup {
+  width: min(30rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  color: #e6edfc;
+  background: #101827;
+  border: 1px solid var(--border);
+  box-shadow: 0 1rem 3rem #0009;
 }
-.model-part-details h3,
-.model-part-details p {
-  margin: 0;
+.model-part-popup::backdrop {
+  background: #03050a70;
 }
-.model-part-details p {
-  margin-block-start: 0.25rem;
+.model-part-popup-close {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  font-size: 1.35rem;
 }
-.model-part-options {
+.model-part-article {
+  max-width: 44rem;
+  margin-inline: auto;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.6;
+}
+.model-part-article header {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
 }
-.model-part-option[aria-pressed="true"] {
-  border-color: #ffe371;
-  color: #fff1a6;
+.model-part-article h2 {
+  color: #ffe371;
 }
 @media (pointer: coarse) {
   .model-part-marker {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 1.9rem;
+    height: 1.9rem;
   }
-  .model-part-option {
+  .scene-model-parts-controls :is(summary, button) {
     min-height: 2.75rem;
+  }
+  .scene-model-parts-controls :is(details > summary, .scene-model-parts-close) {
+    block-size: 2.75rem;
   }
 }
 .shuttle-archive-image {
