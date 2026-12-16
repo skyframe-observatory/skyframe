@@ -2,14 +2,13 @@
 
 ## Release checks and performance
 
-- [ ] Measure startup bytes and time to first interaction, frame times during camera motion, and gallery and replay loading on representative hardware and a slower connection. Include Earth, the Milky Way, the ISS preview and detailed models, and a Roman mosaic. Set budgets, then optimize asset and bundle loading against them.
-- [ ] Evaluate deep-zoom links, tiles, and separate media or catalog storage if measurements justify them. Compare bandwidth, storage, deployment, and maintenance costs before moving off the current setup.
+- [ ] Repeat the Earth, Milky Way, ISS preview and detailed model, and Roman Fornax A checks on a physical midrange phone and a representative desktop. Compare cold startup, camera drag p95, and replay transfer against the [lab baseline and budgets](PERFORMANCE.md).
+- [ ] Reduce the cold JavaScript transfer by deferring planetary encounter data where the initial scene does not need it. Profile a lower-polygon detailed ISS model and compare transfer, drill-down coverage, and drag performance.
 
 ## Mobile optimization
 
 Chrome mobile lab smoke (390 × 844, DPR 3, coarse pointer) covered Earth + Missions, Roman Fornax A replay, portrait/landscape rotation, search + share with a shortened “keyboard” viewport, and visit Next/scrub. Fixed: expand-banner control staying clickable over Upcoming, cramped “Replay reference” chip, and search field under 44 CSS px. Physical mobile smoke also looked good (controls, camera, and replay held up in normal use).
 
-- [ ] Repeat the performance run on a physical midrange phone. Record first successful Missions interaction, bytes transferred through first scene load, and frame times while dragging. For comparison, the Chrome lab run used 390 × 844 CSS pixels at device pixel ratio 3, 3× CPU throttling, 5 Mb/s down, and 150 ms latency. After the tuning pass it recorded a 7.3 s first interaction, 7.76 MB transferred approximately 15 s later, and a 487 × 928 render buffer. Use the phone results to set performance budgets and measure the cold-start JavaScript separately.
 - [ ] Before rollout, repeat Voyager 1 Jupiter flyby, ISS Alpenglow in the Himalayas, and a shared Roman Fornax A link on physical iOS and Android. Check system text scaling, VoiceOver and TalkBack, reduced motion, and returning from the app switcher.
 
 ## Telescope galleries and replay

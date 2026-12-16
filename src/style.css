@@ -2640,6 +2640,9 @@ dd {
 .model-parts-viewport canvas {
   touch-action: none;
 }
+.model-parts-quality {
+  margin-block-end: 0.65rem;
+}
 .model-parts-status {
   position: absolute;
   inset: 35% 0 auto;

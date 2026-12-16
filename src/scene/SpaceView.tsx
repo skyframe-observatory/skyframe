@@ -118,6 +118,7 @@ type Props = {
   observationPosition: number[] | null
   otherTelescopes: Record<AdditionalTelescope, number[] | null>
   issPreview: boolean
+  renderPaused: boolean
   issOrbit: IssOrbit | null
   telescopeMarkers: Record<AdditionalTelescope, RefObject<HTMLDivElement | null>>
   trackedTelescope: AdditionalTelescope | null
@@ -898,10 +899,8 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   return null
 }
 
-function MilkyWay({ compact }: { compact: boolean }) {
-  const maxTextureSize = useThree(({ gl }) => gl.capabilities.maxTextureSize)
-  const resolution = !compact && maxTextureSize >= 8192 ? '8k' : '4k'
-  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'milky-way-' + resolution + '.webp')
+function MilkyWay() {
+  const map = useLoader(TextureLoader, import.meta.env.BASE_URL + 'milky-way-4k.webp')
   const uniforms = useMemo(() => ({ skyMap: { value: map } }), [map])
 
   useLayoutEffect(() => {
@@ -1024,7 +1023,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, issPreview, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showConstellations, highlightedConstellation, onSelectConstellation, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, issPreview, renderPaused, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showConstellations, highlightedConstellation, onSelectConstellation, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
@@ -1138,6 +1137,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
   return (
     <Canvas
       camera={{ position: [0, 0, 3.75], far: 40_000_000, fov: 39 }}
+      frameloop={renderPaused ? 'never' : 'always'}
       gl={{ logarithmicDepthBuffer: true }}
       dpr={[1, compact ? 1.25 : 1.65]}
       onCreated={({ gl }) => gl.domElement.setAttribute('aria-hidden', 'true')}
@@ -1145,7 +1145,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
     >
       <FlashlightContext.Provider value={flashlightUniform}>
       <color attach="background" args={['#070b15']} />
-      <Suspense fallback={null}><MilkyWay compact={compact} /></Suspense>
+      <Suspense fallback={null}><MilkyWay /></Suspense>
       {showConstellations && !sizeCompare && (
         <ConstellationOverlay bodies={bodies} selectedId={highlightedConstellation} onSelect={onSelectConstellation} />
       )}

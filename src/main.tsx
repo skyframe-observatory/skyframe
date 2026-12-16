@@ -421,6 +421,8 @@ function App() {
   const [lunarPlaying, setLunarPlaying] = useState(false);
   const [lunarSpeed, setLunarSpeed] = useState(1);
   const [inspectedCraft, setInspectedCraft] = useState<CraftId | null>(null);
+  const [modelGuideActive, setModelGuideActive] = useState(false);
+  const [detailedIss, setDetailedIss] = useState(false);
   const playable = isPlayable(lunarHistory) ? lunarHistory : null;
   const playbackEnd = playable ? playbackDuration(playable) : 0;
   const playbackTime = playable ? playbackElapsed(playable) : 0;
@@ -732,7 +734,8 @@ function App() {
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
-  const issPreview = window.matchMedia("(pointer: coarse)").matches;
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const issPreview = coarsePointer || !detailedIss;
   const releasePhotos = telescopeGalleryImages.filter(photo => photo.telescope === selectedTelescope);
   const hiddenPhotoCount = Math.max(0, (stationGallery ? issPhotos.length : telescopePhotos.length) - telescopePhotoLimit)
     + Math.max(0, releasePhotos.length - telescopePhotoLimit);
@@ -2105,6 +2108,7 @@ function App() {
               otherTelescopes={otherTelescopes}
               issOrbit={issOrbit}
               issPreview={issPreview}
+              renderPaused={modelGuideActive}
               telescopeMarkers={telescopeMarkers}
               trackedTelescope={!replay && !lunarHistory ? extraTelescope : null}
               issCapture={earthReplay ? earthPhoto?.iss : undefined}
@@ -3088,6 +3092,7 @@ function App() {
                 selectedPhoto={selectedVoyagerPhoto}
                 onBack={() => { setSelectedVoyagerPhoto(null); choosePreset("earth"); openBodyMission(null); }}
                 onInspectCraft={inspectCraft}
+                onModelGuideActive={setModelGuideActive}
                 onPath={() => selectVoyagerOverview(voyagerId)}
                 onPhoto={photoId => {
                   const photo = voyagerPhotos.find(item => item.id === photoId);
@@ -3345,7 +3350,17 @@ function App() {
                   >
                     {stationGallery ? "Inspect ISS" : "Inspect telescope"}
                   </button>
-                  <ModelPartsButton key={selectedTelescope} id={selectedTelescope} name={featuredTelescope.name} issPreview={issPreview} />
+                  <ModelPartsButton key={selectedTelescope} id={selectedTelescope} name={featuredTelescope.name}
+                    compact={coarsePointer} onActiveChange={setModelGuideActive} />
+                  {stationGallery && !coarsePointer && (
+                    <button type="button" className="quiet" disabled={!viewAvailable || !featuredPosition}
+                      onClick={() => {
+                        setDetailedIss(value => !value);
+                        choosePreset("inspect-iss", true);
+                      }}>
+                      {detailedIss ? "Use lightweight ISS model" : "Load detailed ISS model"}
+                    </button>
+                  )}
                   {(selectedTelescope === "webb" || selectedTelescope === "roman" || selectedTelescope === "euclid") && (
                     <button
                       type="button"
@@ -3364,7 +3379,7 @@ function App() {
                     </button>
                   )}
                 </div>
-                {stationGallery && issPreview && (
+                {stationGallery && coarsePointer && (
                   <p className="muted">This device uses a lightweight 3D model of the ISS. For the most detailed view, open SkyFrame on a desktop.</p>
                 )}
                 <small className="model-credit">

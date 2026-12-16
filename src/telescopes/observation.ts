@@ -42,7 +42,7 @@ const romanObservations = [
   {
     id: 'fornax', name: 'Fornax A', window: 'November 10–11, 2026 UTC', program: '1060 · CAR-169.2',
     description: 'Roman captured Fornax A and the nearby spiral galaxy NGC 1317 in the same field. Faint shells around Fornax A trace its merger history.',
-    image: asset('fornax-a.jpg'), thumb: asset('fornax-a-thumb.webp'), source: 'https://science.nasa.gov/asset/roman/fornax-a/',
+    image: asset('fornax-a-replay.webp'), thumb: asset('fornax-a-thumb.webp'), source: 'https://science.nasa.gov/asset/roman/fornax-a/',
     wcs: data.wcs.fornax, visits: data.visits.fornax, filters: 'F062, F146, F158, F213',
     color: 'F062 blue · F158 green · F213 red · F146 luminance',
     distanceLy: 60_000_000,
