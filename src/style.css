@@ -2658,54 +2658,60 @@ dd {
   z-index: 3;
   pointer-events: none;
 }
-.scene-model-parts-controls {
-  position: absolute;
-  inset-block-start: 0.75rem;
-  inset-inline-start: 50%;
+.topbar-slot:has(.topbar[data-model-guide="true"]),
+.topbar[data-model-guide="true"] {
+  overflow: visible;
+}
+.topbar-slot:has(.topbar[data-model-guide="true"]) {
+  position: relative;
+  z-index: 10;
+}
+.topbar-model-parts {
+  --parts-control-height: 2.25rem;
+  position: relative;
   display: flex;
-  align-items: start;
+  flex: 0 0 auto;
+  align-items: center;
   gap: 0.4rem;
-  transform: translateX(-50%);
-  pointer-events: auto;
+  margin-inline-end: 0.35rem;
+  min-inline-size: 0;
 }
-.scene-model-parts-controls :is(summary, button) {
-  white-space: nowrap;
-}
-.scene-model-parts-controls > details {
+.topbar-model-parts > details {
   margin: 0;
   border: 0;
 }
-.scene-model-parts-controls :is(details > summary, .scene-model-parts-close) {
+.topbar-model-parts :is(details > summary, .quiet) {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-block-size: 2.25rem;
-  block-size: 2.25rem;
+  min-block-size: var(--parts-control-height);
   margin: 0;
   padding-block: 0;
   font: 500 0.82rem/1 system-ui, sans-serif;
 }
-.scene-model-parts-controls summary::before {
-  content: "▸";
+.topbar-model-parts summary::before {
+  content: "\25B8";
 }
-.scene-model-parts-controls details[open] > summary::before {
+.topbar-model-parts details[open] > summary::before {
   transform: rotate(90deg);
 }
-.scene-model-parts-controls ul {
+.topbar-model-parts ul {
   position: absolute;
   inset-block-start: 100%;
   inset-inline-start: 0;
-  z-index: 2;
-  padding: 0.35rem;
+  z-index: 1;
+  display: grid;
+  gap: 0.25rem;
+  inline-size: min(17rem, calc(100vw - 1rem));
+  max-block-size: min(10rem, 35dvh);
+  overflow-y: auto;
+  padding: 0.25rem;
   margin: 0.25rem 0 0;
   list-style: none;
   border: 1px solid var(--border);
   background: #101827;
 }
-.scene-model-parts-controls li + li {
-  margin-block-start: 0.25rem;
-}
-.scene-model-parts-controls li button {
+.topbar-model-parts li button {
   inline-size: 100%;
   text-align: start;
 }
@@ -2774,11 +2780,8 @@ dd {
     width: 1.9rem;
     height: 1.9rem;
   }
-  .scene-model-parts-controls :is(summary, button) {
-    min-height: 2.75rem;
-  }
-  .scene-model-parts-controls :is(details > summary, .scene-model-parts-close) {
-    block-size: 2.75rem;
+  .topbar-model-parts {
+    --parts-control-height: 2.75rem;
   }
 }
 .shuttle-archive-image {
@@ -2915,6 +2918,12 @@ dd {
   }
   .topbar-trailing {
     flex: 1 0 auto;
+  }
+  .topbar[data-model-guide="true"] .topbar-trailing {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
   }
   .clock {
     gap: 0.25rem;

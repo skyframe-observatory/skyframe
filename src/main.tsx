@@ -1413,7 +1413,7 @@ function App() {
     setCommand({ action: next === "earth" ? "reset" : next });
   };
 
-  const selectVoyager = (id: VoyagerId, mode: "inspect" | "path" | "in-place" = "inspect", photoId: string | null = null) => {
+  const selectVoyager = (id: VoyagerId, mode: "inspect" | "path" = "inspect", photoId: string | null = null, modelParts?: CameraCommand["modelParts"]) => {
     const action = (mode === "path" ? `${id}-path` : `inspect-${id}`) as ViewAction;
     changeStage("earth");
     setBodyMission(null);
@@ -1422,15 +1422,10 @@ function App() {
     setPreset(action as CameraPreset);
     setSelectedVoyagerPhoto(photoId);
     setVoyagerMoment(photoId ? voyagerPhotos.find(photo => photo.id === photoId)?.epoch ?? null : null);
-    if (!photoId && mode !== "path" && id !== voyagerId) hideVoyagerPaths();
-    // Inspect opens the floating museum model.
-    if (mode === "inspect" && !photoId) {
-      setInspectedCraft("voyager");
-      setCommand({ action: "inspect-craft", craftId: "voyager" });
-      return;
-    }
+    if (mode === "inspect") hideVoyagerPaths();
     setInspectedCraft(null);
-    setCommand(photoId ? { action, voyagerPhoto: photoId } : { action });
+    if (!modelParts) setModelGuide(null);
+    setCommand(photoId ? { action, voyagerPhoto: photoId } : { action, modelParts });
   };
 
   const selectVoyagerOverview = (id: VoyagerId) => {
@@ -1444,7 +1439,7 @@ function App() {
       setModelGuide(null);
       return;
     }
-    if (id === "voyager-1" || id === "voyager-2") selectVoyager(id, "in-place");
+    if (id === "voyager-1" || id === "voyager-2") selectVoyager(id, "inspect", null, "full");
     else choosePreset(`inspect-${id}`, true, id === "iss" && issPreview ? "preview" : "full");
     setModelGuide(id);
     if (coarsePointer) setMissionsOpen(false);
@@ -1804,7 +1799,7 @@ function App() {
   }, [topbarHasPlayback]);
 
   return (
-    <div className="app" data-topbar-collapsed={topbarExpanded ? undefined : "true"}>
+    <div className="app" data-topbar-collapsed={topbarExpanded || activeModelGuide ? undefined : "true"}>
       {tutorialOpen && (
         <Tutorial
           layoutToken={`${missionsOpen}-${upcomingOpen}-${mobileReadoutOpen}-${mobileViewsOpen}`}
@@ -1825,6 +1820,7 @@ function App() {
       <header
         className={marsFlight || mercuryFlight || venusFlight || giantPlanetFlight ? "topbar topbar-replay topbar-mars-replay" : replay || lunarHistory || earthLaunch ? "topbar topbar-replay" : "topbar"}
         data-mobile-readout={mobileReadoutOpen}
+        data-model-guide={Boolean(activeModelGuide)}
         onMouseEnter={clearTopbarCollapseTimer}
         onMouseLeave={scheduleTopbarCollapse}
       >
@@ -1849,6 +1845,20 @@ function App() {
         <ViewReadout view={viewFocus} system={bodies} />
         <div className="topbar-tools">
         <div className="topbar-trailing">
+        {guide && activeModelGuide && (
+          <div key={activeModelGuide} className="topbar-model-parts" role="group" aria-label={guideName + " model parts"}>
+            <details>
+              <summary className="quiet">Parts list</summary>
+              <ul aria-label={guideName + " parts"}>
+                {guide.parts.map((part, index) => (
+                  <li key={part.name}><button type="button" className="quiet" aria-haspopup="dialog"
+                    onClick={() => setModelPartIndex(index)}>{index + 1} · {part.name}</button></li>
+                ))}
+              </ul>
+            </details>
+            <button type="button" className="quiet" onClick={() => toggleModelGuide(activeModelGuide)}>Hide model parts</button>
+          </div>
+        )}
         <SceneClock
           onSearch={openSearchResult}
           onNow={() => selectMission("earth")}
@@ -2066,7 +2076,7 @@ function App() {
         <button
           type="button"
           className="topbar-edge"
-          hidden={topbarExpanded}
+          hidden={topbarExpanded || Boolean(activeModelGuide)}
           aria-label="Expand top banner"
           aria-expanded={topbarExpanded}
           title="Expand top banner"
@@ -2254,20 +2264,6 @@ function App() {
                   aria-label={part.name} aria-haspopup="dialog" title={part.name}
                   onClick={() => setModelPartIndex(index)}>{index + 1}</button>
               ))}
-              <div className="scene-model-parts-controls">
-                <details>
-                  <summary className="quiet">Parts list</summary>
-                  <ul aria-label={guideName + " parts"}>
-                    {guide.parts.map((part, index) => (
-                      <li key={part.name}><button type="button" className="quiet" aria-haspopup="dialog"
-                        onClick={() => setModelPartIndex(index)}>{index + 1} · {part.name}</button></li>
-                    ))}
-                  </ul>
-                </details>
-                <button type="button" className="quiet scene-model-parts-close" onClick={() => toggleModelGuide(activeModelGuide)}>
-                  Hide model parts
-                </button>
-              </div>
             </div>
           )}
           {guide && openModelPart && <ModelPartDetails name={guideName} part={openModelPart} source={guide.source}
@@ -3147,7 +3143,7 @@ function App() {
                 speed={voyagerSpeeds[voyagerId]} available={viewAvailable && Boolean(voyagerPositions[voyagerId])}
                 selectedPhoto={selectedVoyagerPhoto}
                 onBack={() => { setSelectedVoyagerPhoto(null); choosePreset("earth"); openBodyMission(null); }}
-                onInspectCraft={inspectCraft}
+                onInspect={() => selectVoyager(voyagerId, "inspect", null, activeModelGuide === voyagerId ? "full" : undefined)}
                 modelGuideActive={activeModelGuide === voyagerId} onModelGuide={() => toggleModelGuide(voyagerId)}
                 onPath={() => selectVoyagerOverview(voyagerId)}
                 onPhoto={photoId => {

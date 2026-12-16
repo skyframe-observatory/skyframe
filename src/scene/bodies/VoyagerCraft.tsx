@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import { useFrame, useLoader, useThree } from '@react-three/fiber'
-import { Box3, BufferGeometry, Mesh, Quaternion, Vector3 } from 'three'
+import { Box3, BufferGeometry, Mesh, Vector3 } from 'three'
 import type { Material } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { EARTH_RADIUS_KM } from '../skyGeometry'
@@ -11,7 +11,7 @@ import SceneMarker from '../SceneMarker'
 import ModelPartMarkers from '../ModelPartMarkers'
 import type { ModelPartLayer } from '../ModelPartMarkers'
 import {
-  voyagerCraft, voyagerIds, voyagerOffset, voyagerPath, voyagerPhotos, voyagerSceneLength,
+  voyagerAttitude, voyagerCraft, voyagerIds, voyagerOffset, voyagerPath, voyagerPhotos, voyagerSceneLength,
 } from './voyagerTrajectory'
 import type { VoyagerId } from './voyagerTrajectory'
 
@@ -64,6 +64,7 @@ function VoyagerModel({ modelParts }: { modelParts?: ModelPartLayer }) {
   const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'jupiter/probes/voyager.glb')
   const model = useMemo(() => {
     const copy = scene.clone(true)
+    // The NASA asset is already in meters. Convert to Earth radii without enlarging it.
     const scale = 0.001 / EARTH_RADIUS_KM
     copy.traverse(object => {
       if (!(object instanceof Mesh)) return
@@ -91,15 +92,8 @@ function VoyagerModel({ modelParts }: { modelParts?: ModelPartLayer }) {
   </>
 }
 
-function earthPointing(position: Vector3) {
-  const towardEarth = position.clone().negate()
-  const attitude = new Quaternion()
-  if (towardEarth.lengthSq() > 0) attitude.setFromUnitVectors(new Vector3(0, 1, 0), towardEarth.normalize())
-  return attitude
-}
-
 function VoyagerBody({ position, modelParts }: { position: Vector3; modelParts?: ModelPartLayer }) {
-  const attitude = useMemo(() => earthPointing(position), [position])
+  const attitude = useMemo(() => voyagerAttitude(position), [position])
   return <>
     <group position={position} quaternion={attitude}>
       <Suspense fallback={null}><VoyagerModel modelParts={modelParts} /></Suspense>

@@ -29,7 +29,7 @@ import { earthLaunchCamera, earthLaunchPosition } from './bodies/earthLaunchPath
 import type { EarthLaunchReplay } from './bodies/earthLaunchPath'
 import { roadsterMeter } from './bodies/roadsterTrajectory'
 import VoyagerCraft from './bodies/VoyagerCraft'
-import { voyagerOffset, voyagerPath, voyagerPhoto, voyagerSceneLength } from './bodies/voyagerTrajectory'
+import { voyagerAttitude, voyagerOffset, voyagerPath, voyagerPhoto, voyagerSceneLength } from './bodies/voyagerTrajectory'
 import type { VoyagerId } from './bodies/voyagerTrajectory'
 import { OverviewScaleLine } from './OverviewScale'
 import type { overviewScale } from './OverviewScale'
@@ -528,15 +528,20 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
         controls.target.copy(frame.target)
         view.position.copy(frame.camera)
       } else if (inspect && target) {
-        const toEarth = target.clone().normalize().negate()
-        const side = new Vector3(0, 1, 0).cross(toEarth)
-        if (side.lengthSq() < 1e-8) side.set(1, 0, 0)
-        const direction = side.normalize().addScaledVector(toEarth, 0.35).add(new Vector3(0, 0.45, 0)).normalize()
+        const parts = command.modelParts ? new Vector3(...modelGuides[id].camera) : null
+        const direction = parts
+          ? parts.applyQuaternion(voyagerAttitude(target)).normalize()
+          : (() => {
+            const toEarth = target.clone().normalize().negate()
+            const side = new Vector3(0, 1, 0).cross(toEarth)
+            if (side.lengthSq() < 1e-8) side.set(1, 0, 0)
+            return side.normalize().addScaledVector(toEarth, 0.35).add(new Vector3(0, 0.45, 0)).normalize()
+          })()
         trackedBody.current = id
         controls.minDistance = voyagerSceneLength * 1.4
         controls.maxDistance = 25_000_000
         controls.target.copy(target)
-        view.position.copy(target).addScaledVector(direction, voyagerSceneLength * 3.2)
+        view.position.copy(target).addScaledVector(direction, voyagerSceneLength * (parts ? 4.6 : 3.2))
       } else if (!inspect) {
         const frame = frameBodies(voyagerPath(id).map(offset => offset.clone().add(system.current.sun)), view.aspect, 39)
         trackedBody.current = null

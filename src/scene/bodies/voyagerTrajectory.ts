@@ -1,4 +1,4 @@
-import { Vector3 } from 'three'
+import { Quaternion, Vector3 } from 'three'
 import { KM_PER_AU } from 'astronomy-engine'
 import { EARTH_RADIUS_KM, geocentricScenePosition } from '../skyGeometry'
 import { interpolateTrajectory, orbitSampleIndex } from '../../telescopes/trajectory'
@@ -39,6 +39,14 @@ export const voyagerStatusSource = 'https://science.nasa.gov/blogs/voyager/2026/
 // Longest dimension of the shared NASA model, in meters.
 export const voyagerMeters = 17
 export const voyagerSceneLength = voyagerMeters * 0.001 / EARTH_RADIUS_KM
+
+/** High-gain antenna (model +Y) aimed at Earth. */
+export function voyagerAttitude(position: Vector3) {
+  const towardEarth = position.clone().negate()
+  const attitude = new Quaternion()
+  if (towardEarth.lengthSq() > 0) attitude.setFromUnitVectors(new Vector3(0, 1, 0), towardEarth.normalize())
+  return attitude
+}
 
 export type VoyagerSubject = 'earth' | 'moon' | 'io' | 'triton' | 'jupiter' | 'saturn' | 'uranus' | 'neptune'
 
