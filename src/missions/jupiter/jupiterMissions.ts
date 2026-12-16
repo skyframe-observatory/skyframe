@@ -101,12 +101,14 @@ export const jupiterMissions: JupiterMission[] = [
   },
   {
     id: 'ulysses', name: 'Ulysses', year: 1992, agency: 'ESA / NASA', kind: 'Orbit and flyby',
+    flight: { id: 'ulysses', label: 'February 1992 Jupiter gravity assist', kind: 'flyby' },
     description: 'A joint ESA and NASA solar mission. It used Jupiter’s gravity to leave the ecliptic and survey the space above and below the Sun’s poles.',
     source: ulysses,
     facts: [{ label: 'Jupiter flyby', value: 'Feb. 8, 1992, within about 235,000 miles', source: ulysses }],
   },
   {
     id: 'galileo', name: 'Galileo', year: 1995, agency: 'NASA', kind: 'Orbit and flyby',
+    flight: { id: 'galileo', label: 'December 1995 Jupiter arrival', kind: 'flyby' },
     description: 'An orbiter and an atmospheric probe. Launched from Space Shuttle Atlantis on Oct. 18, 1989, it orbited Jupiter for almost eight years and made close passes by all four large moons. The probe went into Jupiter’s atmosphere. The orbiter was deliberately destroyed in that atmosphere on Sept. 21, 2003.',
     source: exploration,
     facts: [

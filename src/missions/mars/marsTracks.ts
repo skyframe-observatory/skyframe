@@ -11,6 +11,25 @@ export const trackDuration = (id: MarsTrackId) => {
   return (track.samples.length - 1) * track.stepMs
 }
 
+const probeModels: Partial<Record<MarsTrackId, { file: string; meters: number; source: string }>> = {
+  'perseverance-arrival': { file: 'mars/probes/perseverance.glb', meters: 3, source: 'https://science.nasa.gov/3d-resources/mars-2020-perseverance-rover/' },
+  'curiosity-arrival': { file: 'mars/probes/curiosity.glb', meters: 3, source: 'https://science.nasa.gov/resource/curiosity-rover-3d-model/' },
+  maven: { file: 'mars/probes/maven.glb', meters: 11.4, source: 'https://science.nasa.gov/3d-resources/mars-atmosphere-and-volatile-evolution-maven-b/' },
+  mro: { file: 'mars/probes/mro.glb', meters: 15, source: 'https://science.nasa.gov/3d-resources/' },
+  odyssey: { file: 'mars/probes/odyssey.glb', meters: 6.5, source: 'https://science.nasa.gov/3d-resources/' },
+  dawn: { file: 'mars/probes/dawn.glb', meters: 20, source: 'https://science.nasa.gov/3d-resources/dawn/' },
+  rosetta: { file: 'mars/probes/rosetta.glb', meters: 32, source: 'https://science.nasa.gov/3d-resources/rosetta/' },
+}
+
+export function marsProbeModel(id: MarsTrackId) {
+  return probeModels[id]
+}
+
+export const marsProbeSceneLength = (id: MarsTrackId) => {
+  const model = marsProbeModel(id)
+  return model ? model.meters * 0.001 / EARTH_RADIUS_KM : 0
+}
+
 export function marsTrackPosition(id: MarsTrackId, elapsed: number) {
   const track = trackFor(id)
   const sample = MathUtils.clamp(elapsed / track.stepMs, 0, track.samples.length - 1)

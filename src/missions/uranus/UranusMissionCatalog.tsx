@@ -1,4 +1,5 @@
 import OuterSystemMissionCatalog from '../OuterSystemMissionCatalog'
+import type { CraftId } from '../craftModels'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { UranusMoonId } from '../../scene/bodies/uranusSystem'
 import { uranusEncounters, uranusMissions, uranusMoonPhotos, uranusVoyagerGallery } from './uranusMissions'
@@ -13,11 +14,12 @@ const voyager = {
   planetPhotoIds: ['uranus-voyager-portrait', 'uranus-voyager-true-false', 'uranus-voyager-ring-plane', 'uranus-epsilon-color', 'pia00143'],
 }
 
-export default function UranusMissionCatalog({ moon, initialSelection, onFlight, onPhoto }: {
+export default function UranusMissionCatalog({ moon, initialSelection, onFlight, onPhoto, onInspectCraft }: {
   moon?: UranusMoonId
   initialSelection?: string
   onFlight: (flight: GiantPlanetFlight) => void
   onPhoto: (photo: UranusPhoto) => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   return <OuterSystemMissionCatalog
     planet="uranus"
@@ -31,5 +33,6 @@ export default function UranusMissionCatalog({ moon, initialSelection, onFlight,
       const match = uranusPhotos.find(item => item.id === photo.id)
       if (match) onPhoto(match)
     }}
+    onInspectCraft={onInspectCraft}
   />
 }

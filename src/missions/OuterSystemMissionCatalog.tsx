@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 import MissionImage from './MissionImage'
 import closeups from './planet-closeups.json'
+import InspectCraftButton from './InspectCraftButton'
+import { craftForMission } from './craftModels'
+import type { CraftId } from './craftModels'
 import { missionGroupTone } from './missionGroupTone'
 import { encounterCenter, encounterCenterName, trackFor } from './giantPlanetTracks'
 import type { GiantPlanetFlight } from './giantPlanetTracks'
@@ -52,7 +55,7 @@ export function EncounterImage({ photo }: { photo: EncounterPhoto }) {
   </figure>
 }
 
-export default function OuterSystemMissionCatalog({ planet, missions, flyby, moon, initialSelection, onFlight, framedPhotos, onPhoto }: {
+export default function OuterSystemMissionCatalog({ planet, missions, flyby, moon, initialSelection, onFlight, framedPhotos, onPhoto, onInspectCraft }: {
   planet: OuterSystem
   missions: OuterSystemMission[]
   flyby: EncounterGallery
@@ -61,6 +64,7 @@ export default function OuterSystemMissionCatalog({ planet, missions, flyby, moo
   onFlight: (flight: GiantPlanetFlight) => void
   framedPhotos?: OuterSystemFramedPhoto[]
   onPhoto?: (photo: OuterSystemFramedPhoto) => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   const anchor = useRef<HTMLElement>(null)
   useEffect(() => { anchor.current?.scrollIntoView({ block: 'nearest' }) }, [initialSelection])
@@ -88,6 +92,9 @@ export default function OuterSystemMissionCatalog({ planet, missions, flyby, moo
                   <p className="muted">{dates.format(new Date(photo.date))} UTC · {photo.instrument}</p>
                 </div>)}
                 {mission.id === flyby.missionId && <FlybyEncounters planet={planet} flyby={flyby} moon={moon} onFlight={onFlight} />}
+                {onInspectCraft && craftForMission({ missionId: mission.id }) && (
+                  <InspectCraftButton craftId={craftForMission({ missionId: mission.id })!} onInspect={onInspectCraft} />
+                )}
                 {[...photosFromGallery(planet, mission.galleryIds ?? []), ...(mission.photos ?? [])].map(photo => <EncounterImage key={photo.file} photo={photo} />)}
                 <p className="sources">
                   <a href={mission.source}>Mission source</a>

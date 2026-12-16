@@ -4,6 +4,9 @@ import type { RefObject } from 'react'
 import { missionGroupTone } from '../missionGroupTone'
 import MissionImage from '../MissionImage'
 import MissionVideo from '../MissionVideo'
+import InspectCraftButton from '../InspectCraftButton'
+import { craftForMission } from '../craftModels'
+import type { CraftId } from '../craftModels'
 import { huygensLanding } from '../../scene/bodies/saturnSystem'
 import type { SaturnMoonId } from '../../scene/bodies/saturnSystem'
 import { encounterCenter, encounterCenterName, trackDuration, trackFor } from '../giantPlanetTracks'
@@ -46,13 +49,14 @@ function HuygensSite({ onFocus }: { onFocus: () => void }) {
   )
 }
 
-export default function SaturnMissionCatalog({ moon, initialSelection, onFlight, onHuygensSite, onPhoto, onEntry }: {
+export default function SaturnMissionCatalog({ moon, initialSelection, onFlight, onHuygensSite, onPhoto, onEntry, onInspectCraft }: {
   moon?: SaturnMoonId
   initialSelection?: string
   onFlight: (flight: GiantPlanetFlight) => void
   onHuygensSite: () => void
   onPhoto: (photo: SaturnPhoto) => void
   onEntry: () => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   const missions = moon ? saturnMissions.filter(mission => mission.moons.includes(moon)) : saturnMissions
   const selection = useRef<HTMLElement>(null)
@@ -71,7 +75,7 @@ export default function SaturnMissionCatalog({ moon, initialSelection, onFlight,
             <div className="mission-group-list">
               {entries.map(mission => <MissionEntry key={mission.id} mission={mission} moon={moon}
                 selection={mission.id === initialSelection ? selection : undefined} onFlight={onFlight}
-                onHuygensSite={onHuygensSite} onPhoto={onPhoto} onEntry={onEntry} />)}
+                onHuygensSite={onHuygensSite} onPhoto={onPhoto} onEntry={onEntry} onInspectCraft={onInspectCraft} />)}
             </div>
           </details>
         )
@@ -80,7 +84,7 @@ export default function SaturnMissionCatalog({ moon, initialSelection, onFlight,
   )
 }
 
-function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPhoto, onEntry }: {
+function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPhoto, onEntry, onInspectCraft }: {
   mission: SaturnMission
   moon?: SaturnMoonId
   selection?: RefObject<HTMLElement | null>
@@ -88,6 +92,7 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPho
   onHuygensSite: () => void
   onPhoto: (photo: SaturnPhoto) => void
   onEntry: () => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   const encounters = mission.encounters.filter(encounter => !moon || encounterCenter(encounter.id) === moon)
   const photos = saturnPhotos.filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
@@ -98,6 +103,9 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPho
       <div className="mission-entry-body">
         <p>{mission.agency} · {mission.description}</p>
         {mission.id === 'huygens' && <HuygensSite onFocus={onHuygensSite} />}
+        {onInspectCraft && craftForMission({ missionId: mission.id }) && (
+          <InspectCraftButton craftId={craftForMission({ missionId: mission.id })!} onInspect={onInspectCraft} />
+        )}
         {mission.videos?.map(video => (
           <MissionVideo key={video.id}
             src={import.meta.env.BASE_URL + video.file}

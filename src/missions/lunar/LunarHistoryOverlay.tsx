@@ -1,14 +1,21 @@
-import { useEffect, useMemo } from 'react'
-import { useThree } from '@react-three/fiber'
+import { Suspense, useEffect, useMemo } from 'react'
+import { useLoader, useThree } from '@react-three/fiber'
 import { BufferGeometry, Quaternion, Vector3 } from 'three'
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { orbitLine } from '../../scene/orbitLine'
 import { departurePoint, historyEpoch, orbitPoints, siteDirection, trackRotation, spacecraftPosition, seekPlayback, playbackElapsed, illustrativeMilestone, milestoneOrbit } from './LunarHistory'
 import type { LunarHistory, PlayableHistory } from './LunarHistory'
 import { EARTH_RADIUS_KM } from '../../scene/skyGeometry'
 import { moonRadius } from '../../scene/bodies/solarSystem'
 import type { SolarSystemState } from '../../scene/bodies/solarSystem'
+import CraftFillLights from '../CraftFillLights'
+import { prepareCraftScene } from '../prepareCraftScene'
+import { craftModel } from '../craftModels'
+import type { CraftId } from '../craftModels'
 
 const color = '#8ef3d9'
+const dracoLoader = new DRACOLoader().setDecoderPath(import.meta.env.BASE_URL + 'saturn/probes/draco/')
 
 function HistoryLines({ paths }: { paths: Vector3[][] }) {
   const lines = useMemo(() => paths.map(points =>
@@ -78,7 +85,14 @@ function OrbitShape({ view, system }: { view: Extract<LunarHistory, { kind: 'orb
   )
 }
 
-// Display models are enlarged so they remain visible against the full-scale scene.
+function LunarCraftModel({ craftId }: { craftId: CraftId }) {
+  const craft = craftModel(craftId)
+  const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + craft.file, loader => loader.setDRACOLoader(dracoLoader))
+  // Enlarged so the craft stays visible against Earth–Moon distances.
+  const model = useMemo(() => prepareCraftScene(scene, 0.001 * craft.meters), [scene, craft.meters])
+  return <primitive object={model} />
+}
+
 function Spacecraft({ view, system, locator = true }: {
   view: PlayableHistory; system: SolarSystemState; locator?: boolean
 }) {
@@ -88,36 +102,27 @@ function Spacecraft({ view, system, locator = true }: {
   const heading = future.sub(past)
   const attitude = new Quaternion()
   if (heading.lengthSq() > 0) attitude.setFromUnitVectors(new Vector3(0, 1, 0), heading.normalize())
-  const orion = view.mission.id.startsWith('artemis')
+  const craftId: CraftId | null = view.mission.id.startsWith('artemis') ? 'orion'
+    : view.mission.id.startsWith('apollo') ? 'apollo-lm'
+      : null
   return (
     <>
-    <group position={position} quaternion={attitude} scale={0.001}>
-      <mesh position={[0, 0.85, 0]}>
-        <cylinderGeometry args={[0.35, 1, 1.05, 32]} />
-        <meshStandardMaterial color={orion ? '#e4e8ee' : '#acb2bd'} metalness={0.32} roughness={0.53} />
-      </mesh>
-      <mesh position={[0, -0.52, 0]}>
-        <cylinderGeometry args={[0.94, 0.88, 1.85, 32]} />
-        <meshStandardMaterial color={orion ? '#f2f3f5' : '#d5d0bb'} metalness={0.18} roughness={0.65} />
-      </mesh>
-      <mesh position={[0, -1.55, 0]}>
-        <cylinderGeometry args={[0.3, 0.55, 0.45, 24, 1, true]} />
-        <meshStandardMaterial color="#555763" side={2} />
-      </mesh>
-      {orion && [0, 1, 2, 3].map(wing => (
-        <group key={wing} rotation={[0, wing * Math.PI / 2, 0]}>
-          <mesh position={[2.1, -0.66, 0]} rotation={[0, 0, 0.21]}>
-            <boxGeometry args={[2.45, 0.42, 0.075]} />
-            <meshStandardMaterial color="#416ab8" metalness={0.28} roughness={0.58} />
+      <group position={position} quaternion={attitude}>
+        {craftId ? (
+          <>
+            <CraftFillLights size={craftId === 'orion' ? 0.0067 : 0.0045} color="#d7e6ff" />
+            <Suspense fallback={null}>
+              <LunarCraftModel craftId={craftId} />
+            </Suspense>
+          </>
+        ) : (
+          <mesh frustumCulled={false}>
+            <sphereGeometry args={[0.00035, 12, 12]} />
+            <meshBasicMaterial color="#acb2bd" toneMapped={false} />
           </mesh>
-        </group>
-      ))}
-      {!orion && <mesh position={[0.6, 0.72, 0.55]} rotation={[0.48, 0, -0.52]}>
-        <boxGeometry args={[0.28, 0.27, 0.08]} />
-        <meshBasicMaterial color="#3b5973" />
-      </mesh>}
-    </group>
-    {locator && <MilestoneHalo point={position} modelSize={orion ? 0.0067 : 0.0029} />}
+        )}
+      </group>
+      {locator && <MilestoneHalo point={position} modelSize={craftId === 'orion' ? 0.0067 : 0.0045} />}
     </>
   )
 }
@@ -149,7 +154,7 @@ export default function LunarHistoryOverlay({ view, system }: { view: LunarHisto
       const point = system.moon.clone().addScaledVector(direction, moonRadius + 1 / EARTH_RADIUS_KM)
       const rotation = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), direction)
       return (
-        <mesh position={point} quaternion={rotation}>
+        <mesh position={point} quaternion={rotation} frustumCulled={false}>
           <ringGeometry args={[4 / EARTH_RADIUS_KM, 6 / EARTH_RADIUS_KM, 36]} />
           <meshBasicMaterial color="#fff4b1" toneMapped={false} />
         </mesh>

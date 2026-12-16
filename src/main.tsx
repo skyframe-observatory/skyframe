@@ -32,6 +32,7 @@ import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./te
 import { sceneColors } from "./scene/sceneColors";
 import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMission";
 import type { BodyId, EarthPhoto, MoonPhoto } from "./missions/BodyMission";
+import type { CraftId } from "./missions/craftModels";
 import { isNeptuneMoonId, neptuneMoonIds, neptuneMoonProfiles, neptuneMoonRecord } from "./scene/bodies/neptuneSystem";
 import { isPlutoMoonId, plutoMoonIds, plutoMoonProfiles, plutoMoonRecord } from "./scene/bodies/plutoSystem";
 import type { NeptuneMoonId } from "./scene/bodies/neptuneSystem";
@@ -405,6 +406,7 @@ function App() {
   const [lunarHistory, setLunarHistory] = useState<LunarHistory | null>(null);
   const [lunarPlaying, setLunarPlaying] = useState(false);
   const [lunarSpeed, setLunarSpeed] = useState(1);
+  const [inspectedCraft, setInspectedCraft] = useState<CraftId | null>(null);
   const playable = isPlayable(lunarHistory) ? lunarHistory : null;
   const playbackEnd = playable ? playbackDuration(playable) : 0;
   const playbackTime = playable ? playbackElapsed(playable) : 0;
@@ -884,6 +886,7 @@ function App() {
   }, []);
 
   const changeStage = (next: Stage) => {
+    setInspectedCraft(null);
     setTelescopeImage(null);
     searchFlight.current?.abort();
     setEarthLaunch(null);
@@ -957,6 +960,7 @@ function App() {
   }, [romanPosition, preset, replay]);
 
   const choosePreset = (requested: CameraPreset, closest = false) => {
+    setInspectedCraft(null);
     searchFlight.current?.abort();
     setEarthLaunch(null);
     setEarthLaunchPlaying(false);
@@ -1013,6 +1017,14 @@ function App() {
     searchFlight.current?.abort();
     setSearchedPhoto(null);
     setShowL2Region(false);
+    // Leaving a mission / opening another always despawns craft Inspect.
+    if (inspectedCraft !== null) {
+      setInspectedCraft(null);
+      if (body === null) {
+        setPreset("earth");
+        setCommand({ action: "reset" });
+      }
+    }
     if (lunarHistory && body !== "moon") {
       setLunarPlaying(false);
       setLunarHistory(null);
@@ -1085,7 +1097,28 @@ function App() {
     changeStage("earth");
   };
 
+  const inspectCraft = (id: CraftId) => {
+    setInspectedCraft(id);
+    setMarsFlight(null);
+    setMercuryFlight(null);
+    setVenusFlight(null);
+    setGiantPlanetFlight(null);
+    setLunarHistory(null);
+    setLunarPlaying(false);
+    setCommand({ action: "inspect-craft", craftId: id });
+  };
+
+  // Any camera command that isn't Inspect (or a nudge/zoom) despawns the floating craft.
+  useEffect(() => {
+    if (!command) return;
+    const { action } = command;
+    if (action === "inspect-craft" || action === "zoom-in" || action === "zoom-out"
+      || action === "left" || action === "right" || action === "up" || action === "down") return;
+    setInspectedCraft(null);
+  }, [command]);
+
   const startMarsFlight = (flight: MarsFlight) => {
+    setInspectedCraft(null);
     choosePreset("planet-mars");
     setMarsFlight({ flight, elapsed: 0, follow: true });
     setMarsPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1093,6 +1126,7 @@ function App() {
   };
 
   const startMercuryFlight = (flight: MercuryFlight) => {
+    setInspectedCraft(null);
     choosePreset("planet-mercury");
     setMercuryFlight({ flight, elapsed: 0, follow: true });
     setMercuryPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1127,6 +1161,7 @@ function App() {
   };
 
   const startVenusFlight = (flight: VenusFlight) => {
+    setInspectedCraft(null);
     choosePreset("planet-venus");
     setVenusFlight({ flight, elapsed: 0, follow: true });
     setVenusPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1210,6 +1245,7 @@ function App() {
   };
 
   const startGiantPlanetFlight = (flight: GiantPlanetFlight) => {
+    setInspectedCraft(null);
     const action = encounterAction(flight.id);
     choosePreset(action);
     setGiantPlanetFlight({ flight, elapsed: 0, follow: true });
@@ -1252,6 +1288,7 @@ function App() {
   };
 
   const selectTelescopeMission = (id: TelescopeId, wide = false) => {
+    setInspectedCraft(null);
     showMissions();
     setSelectedTelescope(id);
     changeStage("telescope");
@@ -1267,6 +1304,7 @@ function App() {
   };
 
   const selectVoyager = (id: VoyagerId, mode: "inspect" | "path" = "inspect", photoId: string | null = null) => {
+    setInspectedCraft(null);
     const action = (mode === "inspect" ? `inspect-${id}` : `${id}-path`) as ViewAction;
     changeStage("earth");
     setBodyMission(null);
@@ -1280,6 +1318,7 @@ function App() {
   };
 
   const selectRoadster = (mode: "inspect-roadster" | "roadster-orbit" | "roadster-earth-launch" = "inspect-roadster") => {
+    setInspectedCraft(null);
     hideVoyagerPaths();
     changeStage("earth");
     setBodyMission(null);
@@ -1323,6 +1362,7 @@ function App() {
 
   const showLunarHistory = (view: LunarHistory, refit = true, play = false) => {
     searchFlight.current?.abort();
+    setInspectedCraft(null);
     setMarsFlight(null);
     setMarsPlaying(false);
     setGiantPlanetFlight(null);
@@ -1978,6 +2018,7 @@ function App() {
               voyagerMarkers={voyagerMarkers}
               showVoyagerPath={voyagerPaths}
               inspectVoyager={preset === "inspect-voyager-1" ? "voyager-1" : preset === "inspect-voyager-2" ? "voyager-2" : null}
+              inspectedCraft={inspectedCraft}
               voyagerPhotoAnchors={voyagerPhotoAnchors}
               selectedVoyagerPhoto={selectedVoyagerPhoto}
               earthLaunch={earthLaunch}
@@ -2873,7 +2914,7 @@ function App() {
                 speed={voyagerSpeeds[voyagerId]} available={viewAvailable && Boolean(voyagerPositions[voyagerId])}
                 selectedPhoto={selectedVoyagerPhoto}
                 onBack={() => { setSelectedVoyagerPhoto(null); choosePreset("earth"); openBodyMission(null); }}
-                onInspect={() => selectVoyager(voyagerId)}
+                onInspect={() => inspectCraft("voyager")}
                 onPath={() => {
                   selectVoyager(voyagerId, "path");
                   setVoyagerPaths({ "voyager-1": voyagerId === "voyager-1", "voyager-2": voyagerId === "voyager-2" });
@@ -2919,6 +2960,7 @@ function App() {
                 onNeptunePhoto={startNeptunePhoto}
                 onPlutoPhoto={startPlutoPhoto}
                 onGiantPlanetFlight={startGiantPlanetFlight}
+                onInspectCraft={inspectCraft}
                 showAllSaturnMoons={showAllSaturnMoons}
                 onToggleAllSaturnMoons={() => setShowAllSaturnMoons(shown => !shown)}
                 showAllUranusMoons={showAllUranusMoons}

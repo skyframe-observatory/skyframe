@@ -1,4 +1,5 @@
 ﻿import OuterSystemMissionCatalog from '../OuterSystemMissionCatalog'
+import type { CraftId } from '../craftModels'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { PlutoMoonId } from '../../scene/bodies/plutoSystem'
 import { plutoEncounters, plutoMissions, plutoMoonPhotos, plutoPhotoIds } from './plutoMissions'
@@ -10,11 +11,12 @@ const flyby = {
   encounters: plutoEncounters, moonPhotos: plutoMoonPhotos, planetPhotoIds: plutoPhotoIds, portraits: [],
 }
 
-export default function PlutoMissionCatalog({ moon, initialSelection, onFlight, onPhoto }: {
+export default function PlutoMissionCatalog({ moon, initialSelection, onFlight, onPhoto, onInspectCraft }: {
   moon?: PlutoMoonId
   initialSelection?: string
   onFlight: (flight: GiantPlanetFlight) => void
   onPhoto: (photo: PlutoPhoto) => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   return <OuterSystemMissionCatalog
     planet="pluto"
@@ -28,5 +30,6 @@ export default function PlutoMissionCatalog({ moon, initialSelection, onFlight, 
       const match = plutoPhotos.find(item => item.id === photo.id)
       if (match) onPhoto(match)
     }}
+    onInspectCraft={onInspectCraft}
   />
 }

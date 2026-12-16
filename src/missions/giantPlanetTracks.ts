@@ -65,6 +65,8 @@ const probeModels = {
   voyager: { file: 'jupiter/probes/voyager.glb', meters: 17 },
   cassini: { file: 'jupiter/probes/cassini.glb', meters: 18 },
   'new-horizons': { file: 'jupiter/probes/new-horizons.glb', meters: 3.5 },
+  galileo: { file: 'jupiter/probes/galileo.glb', meters: 10 },
+  ulysses: { file: 'jupiter/probes/ulysses.glb', meters: 5 },
   pioneer: { file: 'saturn/probes/pioneer.glb', meters: 6 },
   huygens: { file: 'saturn/probes/huygens.glb', meters: 2.7 },
 }
@@ -74,6 +76,8 @@ export function probeModel(id: GiantPlanetTrackId) {
   if (id.includes('cassini')) return probeModels.cassini
   if (id.includes('pioneer')) return probeModels.pioneer
   if (id.includes('huygens')) return probeModels.huygens
+  if (id.includes('galileo')) return probeModels.galileo
+  if (id.includes('ulysses')) return probeModels.ulysses
   return id === 'juno' ? probeModels.juno : probeModels['new-horizons']
 }
 

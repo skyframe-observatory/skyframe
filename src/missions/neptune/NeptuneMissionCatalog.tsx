@@ -1,4 +1,5 @@
 ﻿import OuterSystemMissionCatalog from '../OuterSystemMissionCatalog'
+import type { CraftId } from '../craftModels'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { NeptuneMoonId } from '../../scene/bodies/neptuneSystem'
 import { neptuneEncounters, neptuneMissions, neptuneMoonPhotos, neptuneVoyagerGallery } from './neptuneMissions'
@@ -16,11 +17,12 @@ const voyager = {
   ],
 }
 
-export default function NeptuneMissionCatalog({ moon, initialSelection, onFlight, onPhoto }: {
+export default function NeptuneMissionCatalog({ moon, initialSelection, onFlight, onPhoto, onInspectCraft }: {
   moon?: NeptuneMoonId
   initialSelection?: string
   onFlight: (flight: GiantPlanetFlight) => void
   onPhoto: (photo: NeptunePhoto) => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   return <OuterSystemMissionCatalog
     planet="neptune"
@@ -34,5 +36,6 @@ export default function NeptuneMissionCatalog({ moon, initialSelection, onFlight
       const match = neptunePhotos.find(item => item.id === photo.id)
       if (match) onPhoto(match)
     }}
+    onInspectCraft={onInspectCraft}
   />
 }

@@ -191,7 +191,9 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         : history.kind === 'departure' ? departurePoint(history.departure, system) : null
       if (!position) return { title: history.mission.name, metrics: [phase] }
 
-      const craft = history.kind === 'track' ? 'Orion' : 'Spacecraft'
+      const craft = history.mission.id.startsWith('artemis') ? 'Orion'
+        : history.mission.id.startsWith('apollo') ? 'Lunar module'
+        : 'Spacecraft'
       const origin = missionFromEarth ? 'Earth' : 'Moon'
       const distance = missionFromEarth ? position.length() : position.distanceTo(system.moon)
       return { title: history.mission.name, metrics: [

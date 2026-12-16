@@ -63,7 +63,7 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
       <p>A NASA instrument table updated April 17, 2026 lists the cosmic-ray subsystem, the magnetometer, and the plasma-wave subsystem as on. The cameras were turned off in late 1989.</p>
     </>}
     <div className="roadster-launch-chapters">
-      <button type="button" className="quiet" onClick={onInspect} disabled={!available}>Inspect spacecraft</button>
+      <button type="button" className="quiet" onClick={onInspect}>Inspect spacecraft</button>
       <button type="button" className="quiet" onClick={onPath} disabled={!available}>View path</button>
     </div>
     <h2 className="mission-subheading">Where it is</h2>

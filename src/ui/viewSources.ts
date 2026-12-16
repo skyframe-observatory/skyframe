@@ -103,8 +103,16 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
       const slug = id === 'juno' ? 'juno' : id.includes('cassini') ? 'cassini' : 'new-horizons'
       return [{ label: 'Probe model · NASA', url: `https://science.nasa.gov/resource/${slug}-3d-model/` }, horizons]
     }
-    case 'lunar-history':
-      return [{ label: 'Mission source', url: view.history.mission.source }]
+    case 'lunar-history': {
+      const sources = [{ label: 'Mission source', url: view.history.mission.source }]
+      if (view.history.mission.id.startsWith('artemis')) {
+        sources.push({ label: 'Orion capsule model · NASA', url: 'https://science.nasa.gov/3d-resources/orion-capsule/' })
+      }
+      if (view.history.mission.id.startsWith('apollo')) {
+        sources.push({ label: 'Apollo lunar module · NASA', url: 'https://science.nasa.gov/3d-resources/apollo-lunar-module/' })
+      }
+      return sources
+    }
     case 'system':
       return [{ label: 'Solar System · NASA', url: 'https://science.nasa.gov/solar-system/' }]
     case 'body': {

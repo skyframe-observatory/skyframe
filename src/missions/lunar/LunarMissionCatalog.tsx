@@ -7,6 +7,9 @@ import type { LunarMission } from './lunarMissions'
 import { historyEpoch, loadFlightTrack, playbackDuration, playbackElapsed, seekPlayback } from './LunarHistory'
 import type { FlightTrack, LunarHistory, PlayableHistory } from './LunarHistory'
 import { missionGroupTone } from '../missionGroupTone'
+import InspectCraftButton from '../InspectCraftButton'
+import { craftForMission } from '../craftModels'
+import type { CraftId } from '../craftModels'
 
 type SetView = (view: LunarHistory, refit?: boolean, play?: boolean) => void
 type Playback = { playing: boolean; onTogglePlayback: () => void }
@@ -16,8 +19,8 @@ const kilometers = (value: number) => Math.round(value).toLocaleString('en-US') 
 const coordinate = (value: number, positive: string, negative: string) =>
   Math.abs(value).toFixed(5) + '° ' + (value < 0 ? negative : positive)
 
-function FlightControls({ mission, history, onView, playing, onTogglePlayback }: {
-  mission: LunarMission; history: LunarHistory | null; onView: SetView
+function FlightControls({ mission, history, onView, playing, onTogglePlayback, onInspectCraft }: {
+  mission: LunarMission; history: LunarHistory | null; onView: SetView; onInspectCraft?: (id: CraftId) => void
 } & Playback) {
   const [track, setTrack] = useState<FlightTrack | null>(null)
   const [error, setError] = useState(false)
@@ -61,6 +64,9 @@ function FlightControls({ mission, history, onView, playing, onTogglePlayback }:
         </button>
         <button type="button" className="quiet" onClick={fitPath}>{active ? 'Fit flight path' : 'View recorded flight path'}</button>
         <button type="button" className="quiet" onClick={zoomClosest}>Zoom to closest approach</button>
+        {onInspectCraft && craftForMission({ missionId: mission.id }) && (
+          <InspectCraftButton craftId={craftForMission({ missionId: mission.id })!} onInspect={onInspectCraft} />
+        )}
       </div>
       <fieldset className="visit-picker">
         <legend>Recorded flight positions</legend>
@@ -77,18 +83,19 @@ function FlightControls({ mission, history, onView, playing, onTogglePlayback }:
         {mission.track?.events && <a className="replay-event-source" href={mission.track.events.source}>Mission event times</a>}
         <p>{dateLabel(historyEpoch(view))} · {kilometers(sample.moonRange)} from the Moon’s center</p>
       </fieldset>
-      <p className="muted">The path is shown in a moving Earth–Moon frame, scaled to the separation at the selected time. The Orion model is enlarged for visibility. Playback begins at the first archived position, after launch.</p>
+      <p className="muted">The path is shown in a moving Earth–Moon frame, scaled to the separation at the selected time. Use Inspect Craft for the NASA spacecraft model. Playback begins at the first archived position, after launch.</p>
     </>
   )
 }
 
-function MissionDetails({ mission, history, onView, onBack, playing, onTogglePlayback }: {
-  mission: LunarMission; history: LunarHistory | null; onView: SetView; onBack: () => void
+function MissionDetails({ mission, history, onView, onBack, playing, onTogglePlayback, onInspectCraft }: {
+  mission: LunarMission; history: LunarHistory | null; onView: SetView; onBack: () => void; onInspectCraft?: (id: CraftId) => void
 } & Playback) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [])
   const { departure, landing, orbits } = mission
   const robotic = roboticLunarMissions.includes(mission)
+  const craftId = craftForMission({ missionId: mission.id })
 
   return (
     <section className="lunar-mission-detail" aria-label={mission.name}>
@@ -96,7 +103,8 @@ function MissionDetails({ mission, history, onView, onBack, playing, onTogglePla
       <h2 ref={heading} tabIndex={-1} className="mission-subheading">{mission.name}</h2>
       <p className="muted">{mission.period} · {mission.status}</p>
       <p>{mission.description}</p>
-      {mission.track && <FlightControls mission={mission} history={history} onView={onView} playing={playing} onTogglePlayback={onTogglePlayback} />}
+      {!mission.track && craftId && onInspectCraft && <InspectCraftButton craftId={craftId} onInspect={onInspectCraft} />}
+      {mission.track && <FlightControls mission={mission} history={history} onView={onView} playing={playing} onTogglePlayback={onTogglePlayback} onInspectCraft={onInspectCraft} />}
       {departure && <>
         <h3>Mission events</h3>
         <div className="lunar-actions">
@@ -163,11 +171,12 @@ function MissionDetails({ mission, history, onView, onBack, playing, onTogglePla
   )
 }
 
-export default function LunarMissionCatalog({ history, onView, selected, onSelect, playing, onTogglePlayback }: {
+export default function LunarMissionCatalog({ history, onView, selected, onSelect, playing, onTogglePlayback, onInspectCraft }: {
   history: LunarHistory | null
   onView: SetView
   selected: LunarMission | null
   onSelect: (mission: LunarMission | null) => void
+  onInspectCraft?: (id: CraftId) => void
 } & Playback) {
   const openedFrom = useRef<HTMLButtonElement | null>(null)
   const [visible, setVisible] = useState({ Apollo: 8, Artemis: 8, 'Robotic missions': 8 })
@@ -202,7 +211,7 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
         ))}
       </section>
       {selected && <MissionDetails key={selected.id} mission={selected} history={history} onView={onView}
-        onBack={() => onSelect(null)} playing={playing} onTogglePlayback={onTogglePlayback} />}
+        onBack={() => onSelect(null)} playing={playing} onTogglePlayback={onTogglePlayback} onInspectCraft={onInspectCraft} />}
     </>
   )
 }

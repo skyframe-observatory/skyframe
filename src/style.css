@@ -2281,6 +2281,42 @@ dd {
 .beta-carinae-movie-trigger {
   margin-block-end: 0.6rem;
 }
+.inspect-craft {
+  --craft-color: #7ec8ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.45rem 0.35rem 0.45rem 0;
+  padding: 0.48rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--craft-color) 55%, #ffffff33);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--craft-color) 28%, #101827) 0%,
+      color-mix(in srgb, var(--craft-color) 12%, #0b1220) 100%);
+  color: color-mix(in srgb, var(--craft-color) 72%, #ffffff);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--craft-color) 18%, transparent),
+    0 0 16px color-mix(in srgb, var(--craft-color) 22%, transparent);
+  cursor: pointer;
+}
+.inspect-craft:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--craft-color) 80%, white);
+  color: #fff;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--craft-color) 35%, transparent),
+    0 0 22px color-mix(in srgb, var(--craft-color) 38%, transparent);
+}
+.inspect-craft-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--craft-color);
+  box-shadow: 0 0 10px var(--craft-color);
+  flex: 0 0 auto;
+}
 .mission-video {
   margin: 0.75rem 0;
 }

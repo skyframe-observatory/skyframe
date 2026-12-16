@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 import MissionImage from './MissionImage'
 import { closeupDirectory } from './PlanetCloseups'
 import closeups from './planet-closeups.json'
+import InspectCraftButton from './InspectCraftButton'
+import { craftForMission } from './craftModels'
+import type { CraftId } from './craftModels'
 import { innerMissionGroups, innerMissionKey, innerPlanetMissions } from './innerPlanetMissions'
 import type { InnerPlanetId, InnerPlanetSite, MercuryEncounter, VenusEncounter } from './innerPlanetMissions'
 import { missionGroupTone } from './missionGroupTone'
@@ -89,7 +92,7 @@ function VenusEncounterEntry({ encounter, missionName, label, onFlight }: {
   )
 }
 
-export default function InnerPlanetMissionCatalog({ body, initialSelection, onViewSite, onMercuryFlight, onMercuryPhoto, onVenusFlight, onVenusPhoto }: {
+export default function InnerPlanetMissionCatalog({ body, initialSelection, onViewSite, onMercuryFlight, onMercuryPhoto, onVenusFlight, onVenusPhoto, onInspectCraft }: {
   body: InnerPlanetId
   initialSelection?: string
   onViewSite: (body: InnerPlanetId, site: InnerPlanetSite) => void
@@ -97,6 +100,7 @@ export default function InnerPlanetMissionCatalog({ body, initialSelection, onVi
   onMercuryPhoto?: (photo: MercuryPhoto) => void
   onVenusFlight?: (flight: VenusFlight) => void
   onVenusPhoto?: (photo: VenusPhoto) => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   const selectedSummary = useRef<HTMLElement>(null)
   const missions = innerPlanetMissions[body]
@@ -148,6 +152,11 @@ export default function InnerPlanetMissionCatalog({ body, initialSelection, onVi
                       missionName={mission.name} label={labels[index]!} onFlight={onVenusFlight} />
                   ))
                 })()}
+                {onInspectCraft && craftForMission({ missionId: mission.id, missionName: mission.name }) && (
+                  <InspectCraftButton
+                    craftId={craftForMission({ missionId: mission.id, missionName: mission.name })!}
+                    onInspect={onInspectCraft} />
+                )}
                 {mission.surfacePhotos?.map(photo => (
                   <div key={photo.id}>
                     {body === 'mercury' && onMercuryPhoto && (

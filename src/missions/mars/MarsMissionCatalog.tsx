@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import MissionImage from '../MissionImage'
 import MissionVideo from '../MissionVideo'
 import { marsMissions, marsPhoto } from './marsMissions'
-import { trackDuration, trackFor } from './marsTracks'
+import { marsProbeModel, trackDuration, trackFor } from './marsTracks'
 import type { MarsFlight } from './marsTracks'
 import type { MarsFact } from './marsMissions'
 import type { MarsPhoto } from './marsPhotos'
@@ -11,6 +11,9 @@ import type { MarsOverlay } from '../../scene/bodies/MarsObjects'
 import type { MarsSite } from '../../scene/bodies/marsSystem'
 import { missionGroupTone } from '../missionGroupTone'
 import { marsFlightLabel } from '../replayLabels'
+import InspectCraftButton from '../InspectCraftButton'
+import { craftForMission } from '../craftModels'
+import type { CraftId } from '../craftModels'
 
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 })
@@ -37,9 +40,10 @@ function siteAlongRoute(route: MarsSite[][], percent: number): MarsSite {
   return vertices[Math.max(0, Math.min(vertices.length - 1, index))]
 }
 
-export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, initialSelection }: {
+export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, initialSelection, onInspectCraft }: {
   onFocus: (overlay: MarsOverlay) => void; onFlight: (flight: MarsFlight) => void
   onMarsPhoto?: (photo: MarsPhoto) => void; initialSelection?: string
+  onInspectCraft?: (id: CraftId) => void
 }) {
   const selectedSummary = useRef<HTMLElement>(null)
   const selectedPhoto = useRef<HTMLElement>(null)
@@ -92,9 +96,22 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
                     <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
                       {marsFlightLabel(flight.kind)}
                     </button>
+                    {onInspectCraft && craftForMission({ missionName: mission.name, flightId: flight.id }) && (
+                      <InspectCraftButton
+                        craftId={craftForMission({ missionName: mission.name, flightId: flight.id })!}
+                        onInspect={onInspectCraft} />
+                    )}
                     <p className="muted">{trackDate.format(track.start)} UTC / {whole.format(trackDuration(flight.id) / 60000)} min of archived positions</p>
                     <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Mars-centered</small></p>
+                    {marsProbeModel(flight.id) && (
+                      <p><a href={marsProbeModel(flight.id)!.source}>NASA 3D model</a></p>
+                    )}
                   </div>
+                )}
+                {!flight && onInspectCraft && craftForMission({ missionName: mission.name }) && (
+                  <InspectCraftButton
+                    craftId={craftForMission({ missionName: mission.name })!}
+                    onInspect={onInspectCraft} />
                 )}
                 {landing && <>
                   <button type="button" className="quiet" onClick={() => onFocus({ name: landing.name, site: landing.site, route: survey?.route })}>

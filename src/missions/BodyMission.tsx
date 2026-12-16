@@ -49,6 +49,7 @@ import PlanetCloseups, { CloseupViewer, closeupDirectory } from "./PlanetCloseup
 import MissionImage from "./MissionImage";
 import { oceanWorldNotes } from "./oceanWorlds";
 import LunarMissionCatalog from "./lunar/LunarMissionCatalog";
+import type { CraftId } from "./craftModels";
 import type { LunarMission } from "./lunar/lunarMissions";
 import type { LunarHistory } from "./lunar/LunarHistory";
 import EarthMissionCatalog from "./earth/EarthMissionCatalog";
@@ -292,6 +293,7 @@ export default function BodyMission({
   onNeptunePhoto,
   onPlutoPhoto,
   onGiantPlanetFlight,
+  onInspectCraft,
   ringPlanet,
   onToggleRings,
   showAllNeptuneMoons,
@@ -338,6 +340,7 @@ export default function BodyMission({
   onNeptunePhoto: (photo: import("./neptune/neptunePhotos").NeptunePhoto) => void;
   onPlutoPhoto: (photo: import("./pluto/plutoPhotos").PlutoPhoto) => void;
   onGiantPlanetFlight: (flight: GiantPlanetFlight) => void;
+  onInspectCraft: (id: CraftId) => void;
   ringPlanet: RingPlanet | null;
   onToggleRings: (planet: RingPlanet) => void;
   showAllNeptuneMoons: boolean;
@@ -432,7 +435,7 @@ export default function BodyMission({
           </p>
         </details>
         <EncounterImage photo={plutoMoonPhotos[body][0]} />
-        <PlutoMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onPlutoPhoto} />
+        <PlutoMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onPlutoPhoto} onInspectCraft={onInspectCraft} />
       </>
     );
   }
@@ -500,12 +503,12 @@ export default function BodyMission({
         <OceanWorldPanel body={body} />
         {neptune ? <>
           <EncounterImage photo={neptuneMoonPhotos[body][0]} />
-          <NeptuneMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onNeptunePhoto} />
+          <NeptuneMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onNeptunePhoto} onInspectCraft={onInspectCraft} />
         </> : uranus ? <>
           <UranusImage photo={uranusMoonPhotos[body][0]} />
-          <UranusMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onUranusPhoto} />
+          <UranusMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onUranusPhoto} onInspectCraft={onInspectCraft} />
         </> : <SaturnMissionCatalog moon={body} initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight}
-          onHuygensSite={onHuygensSite} onPhoto={onSaturnPhoto} onEntry={onCassiniFinaleEntry} />}
+          onHuygensSite={onHuygensSite} onPhoto={onSaturnPhoto} onEntry={onCassiniFinaleEntry} onInspectCraft={onInspectCraft} />}
       </>
     );
   }
@@ -563,7 +566,7 @@ export default function BodyMission({
             <a href={galileanMoonImages[body].source}>Official image source</a>
           </>} />
         <OceanWorldPanel body={body} />
-        <JupiterMissionCatalog moon={body} onFlight={onGiantPlanetFlight} onPhoto={onJupiterPhoto} onEntry={onGalileoProbeEntry} />
+        <JupiterMissionCatalog moon={body} onFlight={onGiantPlanetFlight} onPhoto={onJupiterPhoto} onEntry={onGalileoProbeEntry} onInspectCraft={onInspectCraft} />
       </>
     );
   }
@@ -684,18 +687,18 @@ export default function BodyMission({
                 <span><strong>{marsMoons[id].name}</strong><small>Mars moon · {marsOrbitDistance.format(marsMoons[id].orbitKm)} km from Mars · {marsSurfaceGravity.format(marsMoonGravity(marsMoons[id]))} m/s²</small></span>
               </button>
             ))}
-            <MarsMissionCatalog onFocus={onMarsFocus} onFlight={onMarsFlight} onMarsPhoto={onMarsPhoto} initialSelection={initialPhotoId} />
+            <MarsMissionCatalog onFocus={onMarsFocus} onFlight={onMarsFlight} onMarsPhoto={onMarsPhoto} initialSelection={initialPhotoId} onInspectCraft={onInspectCraft} />
           </>
         )}
         {(body === "mercury" || body === "venus") && (
           <InnerPlanetMissionCatalog body={body} initialSelection={initialPhotoId} onViewSite={onInnerPlanetSite}
             onMercuryFlight={onMercuryFlight} onMercuryPhoto={onMercuryPhoto}
-            onVenusFlight={onVenusFlight} onVenusPhoto={onVenusPhoto} />
+            onVenusFlight={onVenusFlight} onVenusPhoto={onVenusPhoto} onInspectCraft={onInspectCraft} />
         )}
         {body === "pluto" && (
           <>
             <PlutoMoonCatalog onSelect={onSelectBody} hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <PlutoMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onPlutoPhoto} />
+            <PlutoMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onPlutoPhoto} onInspectCraft={onInspectCraft} />
             <p className="muted">Styx, Nix, Kerberos, and Hydra use Pluto–Charon barycenter offsets from JPL PLU060 mean elements. Charon orbits Pluto; the barycenter lies about 2,130 km toward Charon from Pluto’s center.</p>
           </>
         )}
@@ -703,14 +706,14 @@ export default function BodyMission({
           <>
             <NeptuneMoonCatalog onSelect={onSelectBody} showAllMoons={showAllNeptuneMoons} onToggleAllMoons={onToggleAllNeptuneMoons}
               hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <NeptuneMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onNeptunePhoto} />
+            <NeptuneMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onNeptunePhoto} onInspectCraft={onInspectCraft} />
           </>
         )}
         {body === "uranus" && (
           <>
             <UranusMoonCatalog onSelect={onSelectBody} showAllMoons={showAllUranusMoons} onToggleAllMoons={onToggleAllUranusMoons}
               hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <UranusMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onUranusPhoto} />
+            <UranusMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onUranusPhoto} onInspectCraft={onInspectCraft} />
           </>
         )}
         {body === "saturn" && (
@@ -718,14 +721,14 @@ export default function BodyMission({
             <SaturnMoonCatalog onSelect={onSelectBody} showAllMoons={showAllSaturnMoons} onToggleAllMoons={onToggleAllSaturnMoons}
               hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
             <SaturnMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight}
-              onHuygensSite={onHuygensSite} onPhoto={onSaturnPhoto} onEntry={onCassiniFinaleEntry} />
+              onHuygensSite={onHuygensSite} onPhoto={onSaturnPhoto} onEntry={onCassiniFinaleEntry} onInspectCraft={onInspectCraft} />
           </>
         )}
         {body === "jupiter" && (
           <>
             <JupiterMoonCatalog onSelect={onSelectBody} showAllMoons={showAllJupiterMoons} onToggleAllMoons={onToggleAllJupiterMoons}
               hideMoonOrbits={hideMoonOrbits} onToggleHideMoonOrbits={onToggleHideMoonOrbits} />
-            <JupiterMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onJupiterPhoto} onEntry={onGalileoProbeEntry} />
+            <JupiterMissionCatalog initialSelection={initialPhotoId} onFlight={onGiantPlanetFlight} onPhoto={onJupiterPhoto} onEntry={onGalileoProbeEntry} onInspectCraft={onInspectCraft} />
           </>
         )}
         <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
@@ -820,7 +823,7 @@ export default function BodyMission({
       {body === "moon" && (
         <LunarMissionCatalog history={lunarHistory} onView={onLunarHistory}
           selected={selectedLunarMission} onSelect={onSelectLunarMission}
-          playing={lunarPlaying} onTogglePlayback={onToggleLunarPlayback} />
+          playing={lunarPlaying} onTogglePlayback={onToggleLunarPlayback} onInspectCraft={onInspectCraft} />
       )}
       {(body !== "moon" || !selectedLunarMission) && (
         <>

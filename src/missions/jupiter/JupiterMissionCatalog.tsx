@@ -8,6 +8,9 @@ import type { JupiterMoonId } from '../../scene/bodies/jupiterSystem'
 import { giantPlanetFlightLabel } from '../replayLabels'
 import { galileoProbeEntry, jupiterPhotos } from './jupiterPhotos'
 import type { JupiterPhoto } from './jupiterPhotos'
+import InspectCraftButton from '../InspectCraftButton'
+import { craftForMission } from '../craftModels'
+import type { CraftId } from '../craftModels'
 
 const kinds = ['Orbit and flyby', 'Atmospheric entry', 'En route'] as const
 
@@ -20,12 +23,13 @@ function archivedSpan(id: GiantPlanetFlight['id']) {
   return hours >= 48 ? (hours / 24).toFixed(1) + ' days' : Math.round(hours) + ' hours'
 }
 
-export default function JupiterMissionCatalog({ initialSelection, moon, onFlight, onPhoto, onEntry }: {
+export default function JupiterMissionCatalog({ initialSelection, moon, onFlight, onPhoto, onEntry, onInspectCraft }: {
   initialSelection?: string
   moon?: JupiterMoonId
   onFlight: (flight: GiantPlanetFlight) => void
   onPhoto: (photo: JupiterPhoto) => void
   onEntry: () => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   return (
     <>
@@ -38,7 +42,8 @@ export default function JupiterMissionCatalog({ initialSelection, moon, onFlight
             <summary>{kind === 'En route' ? 'En route' : kind + ' missions'}</summary>
             <div className="mission-group-list">
               {entries.map(mission => <MissionEntry key={mission.id} mission={mission} moon={moon} onFlight={onFlight}
-                onPhoto={onPhoto} onEntry={onEntry} open={mission.id === initialSelection || mission.name === initialSelection} />)}
+                onPhoto={onPhoto} onEntry={onEntry} onInspectCraft={onInspectCraft}
+                open={mission.id === initialSelection || mission.name === initialSelection} />)}
             </div>
           </details>
         )
@@ -51,13 +56,14 @@ function missionImages(mission: JupiterMission, moon?: JupiterMoonId) {
   return (mission.images ?? []).filter(image => !moon || image.moons?.includes(moon))
 }
 
-function MissionEntry({ mission, moon, open, onFlight, onPhoto, onEntry }: {
+function MissionEntry({ mission, moon, open, onFlight, onPhoto, onEntry, onInspectCraft }: {
   mission: JupiterMission
   moon?: JupiterMoonId
   open?: boolean
   onFlight: (flight: GiantPlanetFlight) => void
   onPhoto: (photo: JupiterPhoto) => void
   onEntry: () => void
+  onInspectCraft?: (id: CraftId) => void
 }) {
   const images = missionImages(mission, moon)
   const photos = jupiterPhotos.filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
@@ -83,10 +89,23 @@ function MissionEntry({ mission, moon, open, onFlight, onPhoto, onEntry }: {
             <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
               {giantPlanetFlightLabel(flight.kind)}
             </button>
+            {onInspectCraft && craftForMission({ missionId: mission.id, flightId: flight.id }) && (
+              <InspectCraftButton
+                craftId={craftForMission({ missionId: mission.id, flightId: flight.id })!}
+                onInspect={onInspectCraft} />
+            )}
             <p className="muted">{trackDate.format(track.start)} UTC / {archivedSpan(flight.id)} of archived positions</p>
             <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Jupiter-centered</small></p>
-            <p><a href={flight.id.startsWith('pioneer') ? 'https://science.nasa.gov/3d-resources/pioneer/' : 'https://science.nasa.gov/resource/' + (flight.id.startsWith('voyager') ? 'voyager' : flight.id) + '-3d-model/'}>NASA 3D model</a></p>
+            <p><a href={
+              flight.id.startsWith('pioneer') ? 'https://science.nasa.gov/3d-resources/pioneer/'
+                : flight.id === 'galileo' ? 'https://science.nasa.gov/3d-resources/galileo/'
+                : flight.id === 'ulysses' ? 'https://science.nasa.gov/3d-resources/ulysses/'
+                : 'https://science.nasa.gov/resource/' + (flight.id.startsWith('voyager') ? 'voyager' : flight.id) + '-3d-model/'
+            }>NASA 3D model</a></p>
           </div>
+        )}
+        {!flight && onInspectCraft && craftForMission({ missionId: mission.id }) && (
+          <InspectCraftButton craftId={craftForMission({ missionId: mission.id })!} onInspect={onInspectCraft} />
         )}
         {mission.id === 'galileo-probe' && <p><button type="button" className="quiet" onClick={onEntry}>Show atmospheric entry point</button>
           {' '}<a href={galileoProbeEntry.source}>NASA entry record</a></p>}
