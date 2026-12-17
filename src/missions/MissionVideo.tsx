@@ -1,3 +1,5 @@
+import useMissionVideo from '../ui/useMissionVideo'
+
 type Props = {
   src: string
   title: string
@@ -7,9 +9,10 @@ type Props = {
 
 /** Compact mission clip with NASA credits — public-domain / redistributable agency media. */
 export default function MissionVideo({ src, title, credit, source }: Props) {
+  const playback = useMissionVideo()
   return (
     <figure className="mission-video">
-      <video controls playsInline preload="metadata" aria-label={title}>
+      <video controls playsInline preload="metadata" aria-label={title} {...playback}>
         <source src={src} type="video/mp4" />
         Your browser cannot play this video. <a href={source}>Watch at the source</a>.
       </video>

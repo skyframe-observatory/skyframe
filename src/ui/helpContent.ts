@@ -27,77 +27,108 @@ export const about = [
 
 export const guide = [
   {
-    title: 'Find something to explore',
+    title: "Start exploring",
     paragraphs: [
-      'Open Missions to browse planets, moons, telescopes, spacecraft, and their galleries. Use the magnifying glass or press / to search by object, mission, or image name. Open Upcoming for mission milestones and follow the links for agency updates.',
-      'Choose Start tutorial in Help for a walkthrough of the controls, or use the lower-right menus to jump straight to an object.',
+      "SkyFrame Observatory combines a present-time 3D Solar System with archived observations, spacecraft flights, and mission galleries. Start with Earth, search for an object, or pick a photo or flight to visit its time and viewpoint.",
+      "Missions and Upcoming share the left drawer. Missions contains facts, models, galleries, audio, and replays. Upcoming lists scheduled milestones and links to agency updates or coverage. On a phone, use Close at the top of the drawer to give the viewer more room.",
     ],
   },
   {
-    title: 'Move around the 3D view',
+    title: "Find an object, mission, image, or star",
     paragraphs: [
-      'Drag to rotate the view and scroll to zoom. With the 3D view focused, use the arrow keys to rotate, + or − to zoom, and Home to reset. The lower-left buttons also zoom. Click the navigation tip to tuck it into a dot and click the dot to bring it back.',
-      'Use the lower-right Earth button or pick an object from the Spacecraft, Telescopes, Planets, and Sun & Moons menus. Overview includes wider views such as Earth & Moon, Planet sizes, Roman orbit, and Voyager paths. Planet sizes lines up the Sun, planets, and main moons at true diameter—pan freely and scroll in to compare them. When an object marker is visible, hover over it or focus it with the keyboard to open its shortcuts.',
+      "The top magnifying glass searches objects, missions, and images. Press / to open it with the keyboard. Open a result to jump to its page or replay. Select the current object name in the upper-right scene label to reopen its page without moving the camera, or use the square beside it to hide or restore the label.",
+      "For constellations, use the dedicated search beside the constellation dropdown in Missions. It also matches the names of connected stars.",
     ],
   },
   {
-    title: 'Open a mission or photo',
+    title: "Move around the 3D view",
     paragraphs: [
-      'Open Missions from the upper-left menu. Choose an object to go to its view and see its facts and images. Inspect moves the camera closer. Click the object label in the upper right to open its mission without moving the camera. Use the square beside it to hide or restore the label.',
-      'Planet close-ups open in a larger image viewer with captions, credits, and official release links. Entries labeled “Replay spacecraft viewpoint” reconstruct the view from published spacecraft data. Framed image overlays are the default for dated photos; lunar LROC replays instead outline the source footprint when that area reads on the globe.',
+      "Drag with a mouse or one finger to rotate around the object, and scroll or pinch to zoom. With the viewer focused, use the arrow keys to rotate, + or − to zoom, and Home to reset. The lower-left buttons also zoom. Flashlight or F lights the night side of a planet or moon. Tap the navigation tip to collapse or restore it.",
+      "Choose Inspect for a closer view. Hover or focus an object marker on desktop for its shortcuts. On touch screens, tap the object or use Missions to open its page. Scroll inside a drawer to read without turning the camera.",
     ],
   },
   {
-    title: 'Replay a telescope observation',
+    title: "Quick views and scale comparisons",
     paragraphs: [
-      'Open Roman in Missions and choose a featured image. The camera moves to the recorded observation viewpoint. Skip camera move jumps to the result. The white frame marks where the released image belongs on the sky, and you can zoom into it with the wheel or zoom buttons.',
-      'Full image shows the published mosaic. If visit choices are available, the slider or list selects a visit and marks its pointing center against the full image. A visit can contain several exposures. Open Technical details for the observing window, instrument, filters, and source links.',
-      'During a replay, click the upper-right label to reopen the replay details. Reset image view returns to the starting framing. Return to Now exits the replay and resumes the present-time view.',
+      "The lower-right controls jump to Earth, ISS, Telescopes, Spacecraft, Planets, or Sun & Moons. On smaller screens, open Views & orbits to see the menus. Overview includes wide views such as the Solar System, Earth & Moon, and the Voyager paths.",
+      "Choose Planet sizes in Overview or Compare planet sizes in Help to compare diameters side by side. In Planet sizes, drag to pan, right-drag or twist with two fingers to orbit, and zoom in to inspect smaller moons. Use wide orbit views to compare paths and distances. Models, markers, or paths can be enlarged or simplified for visibility. Check the view notes for its scale.",
     ],
   },
   {
-    title: 'Watch a flyby, landing, or launch',
+    title: "Orbits, moons, rings, and L2",
     paragraphs: [
-      'Start from a planet or moon’s Missions page. Choose a replay where a track is available. Follow probe keeps the craft in view. Path frames the route, and the timeline and playback controls let you revisit parts of the encounter.',
-      'Look for landing-site markers or select a surface image from its mission. Launch replays show ascent and deployment phases. Check the replay notes to see which parts are reconstructed or illustrative.',
-      'Return to Now exits the replay. A planetary flyby returns to its parent planet. If Share replay is available, it copies a link to the selected observation or visit.',
+      "Open Orbits to show or hide paths by category and check the line-style legend. Main moon orbits appear around their parent planet. All moons reveals smaller satellites where offered. Pluto’s five moons are shown together. The moon menu groups moons by planet and lists them from nearest to farthest within each group.",
+      "Jupiter, Uranus, and Neptune have a Rings toggle. Saturn’s rings are part of its usual view. On Webb, Roman, and Euclid, Show Sun–Earth L2 adds the Earth–Sun axis and the region where those telescopes orbit.",
     ],
   },
   {
-    title: 'Browse, compare, and expand images',
+    title: "Constellation lines, stars, and artwork",
     paragraphs: [
-      'Release images open a large viewer with captions and credits. Events with timed geometry offer a replay. When Compare telescope views is available, use the colored buttons to switch instruments while keeping the target.',
-      'Roman’s Beta Carinae movie offers the original starlight cancellation animation and a narrated tour with captions. The Sun’s image gallery opens close-ups without moving the 3D camera.',
+      "Turn on Constellations in Orbits to see lines and names fade in as you look around the sky. On desktop, hover over a constellation to highlight it and click to select it. In Missions, choose a constellation and select View constellation to center its sky direction.",
+      "The selected figure turns yellow. Its page includes right ascension and declination, connected stars, artwork, and the figure’s origin or a fact about it. The view points along the constellation’s direction from the Solar System. Its stars can be at different distances.",
     ],
   },
   {
-    title: 'Read the clock and the top banner',
+    title: "Spacecraft and telescope model parts",
     paragraphs: [
-      'Now displays the current time. Replay uses the capture time or the selected visit time. A full Roman mosaic may span multiple visits, so Replay reference uses the first listed visit as the camera reference.',
-      'The clock shows both 24-hour and AM/PM formats. Click UTC to switch to your browser’s local time zone. Click the zone again to switch back. This changes the displayed time format and zone while keeping the same moment in the scene.',
-      'The banner follows your view. It can show range from Earth, sky direction, diameter, the point directly beneath the Sun, or a photo center and spacecraft altitude. Click a range label with a two-way arrow to switch between Earth and the Sun. Sky directions in RA and Dec use a celestial coordinate system. Surface coordinates use latitude and longitude.',
+      "Inspect a telescope, ISS, or Voyager, then choose Explore model parts. Select a yellow circle on the model to open a part description, or choose it from Parts list in the top banner. Close the description with its X. Hide model parts removes the yellow circles.",
+      "ISS uses a lighter preview for quicker loading. Where available, Load detailed model switches to the higher-detail asset. Phones use the lightweight ISS view. While a model loads, the viewer shows a notice near the bottom.",
     ],
   },
   {
-    title: 'Understand the orbits and image sources',
+    title: "Mission archives, launch footage, and landings",
     paragraphs: [
-      'Orbits toggles orbits by category: Telescopes, Spacecraft, and Planets. Main moon orbits appear automatically when viewing a planet, and giant planets include an All moons button in Missions to show the rest. Legend entries use color plus solid, dashed, or dotted line styles so paths stay distinct without relying on color alone. Webb, Roman, and Euclid include a Show Sun–Earth L2 control that draws the live L2 axis and shared halo band. Spacecraft orbits and markers use the same cached trajectory data. Predictions can change as the source is updated. Phobos and Deimos use approximate orbits.',
-      'The star background uses NASA’s registered all-sky map. Globe textures and planetary photos show imagery from specific observations or historical composites. The current scene time controls the simulation. Image captions and release links identify the original data.',
+      "Browse mission groups in the planet or moon page, then expand an individual mission for its photos, history, and available replays. Look for landing-site markers and surface galleries, including Apollo and the Huygens landing on Titan.",
+      "The Space Shuttle page groups flights by orbiter, with mission objectives, selected photography, and launch replays. Telescope launch histories cover the ascent or deployment where available, and Hubble’s page includes Space Shuttle servicing missions. Voyager’s page shows its path, instrument history, and Golden Record audio.",
     ],
   },
   {
-    title: 'Find model and data credits',
+    title: "Replay a flyby, orbit, or launch",
     paragraphs: [
-      'The upper-right object card points to the sources for the view you are in. Open the object’s Missions page or a replay’s Technical details for additional image, instrument, and trajectory credits.',
-      'While a detailed model loads, a notice appears near the bottom of the view. A spacecraft position may be unavailable outside its published trajectory window. You can still browse its mission and imagery.',
-      'Use the Formulas tab to try a circular-orbit calculation and see how launch burns, orbit transfers, and spacecraft tracking work.',
+      "Use Replay where a trajectory is available. Follow probe or Follow spacecraft keeps the camera with the vehicle. Fit path shows the route from farther away. Use the play and pause controls, speed menu, timeline slider, or named events to revisit a specific part of the flight.",
+      "Check the replay notes for coverage, scale, and whether the path is recorded, reconstructed, planned, or illustrated. Recorded flight timelines may start after liftoff. Return to Now leaves the flight replay and takes you back to the associated planet or view at the present time.",
     ],
   },
   {
-    title: 'Explore moons, rings, and the Sun–Earth L2 region',
+    title: "Replay a photo and read its frame",
     paragraphs: [
-      'Open a planet to find its moons. All moons adds smaller satellites where available. The Rings button reveals rings on Jupiter, Uranus, and Neptune. Saturn’s rings form part of its normal view.',
-      'On Webb, Roman, or Euclid, Show Sun–Earth L2 adds a guide near the region where those observatories orbit. Zoom out or choose the wider view to see the telescope tracks and how far they sit from Earth.',
+      "A replay sets the scene to the capture time or a documented reference observation. For telescope photos, the white frame shows the pointing, orientation, and field of view in the sky. For surface photos it places the textured image along the reconstructed line of sight. Some lunar LROC observations instead draw a footprint on the Moon.",
+      "For ISS imagery, Show capture location gives an exterior view of the camera sightline. A replay can use an approximate photo center when the precise location is unavailable. If offered, Skip camera move jumps straight to the view, Return to frame restores the composition, and Share replay creates a link to that observation or visit.",
+    ],
+  },
+  {
+    title: "Compare telescope views and browse galleries",
+    paragraphs: [
+      "Open a featured image from a telescope’s page. Full image shows the published mosaic. When visits are available, choose a visit to see its pointing within the mosaic. Technical details records the available times, instrument, filters, geometry, and sources. Compare telescope views switches between available instruments for the same subject.",
+      "Planet close-ups and solar images can open in a larger gallery viewer with captions and credits. Solar gallery images open without moving the scene camera. Roman’s Beta Carinae movie includes a narrated tour with captions and a starlight cancellation animation.",
+    ],
+  },
+  {
+    title: "Sound settings, mission audio, and sonifications",
+    paragraphs: [
+      "Use the speaker beside the pin to choose an ambient track, play or pause music, or mute all audio. Separate sliders control music, sound effects, and mission playback. Unmute restores their previous levels. The playlist advances automatically. Drag Track position to move through the current song. Track credits and licenses sit below the sliders.",
+      "Open the audio dropdown on an object’s Missions page to hear recordings or data sonifications. Earth has field recordings, Mars has rover microphone tracks, and Voyager has Golden Record greetings. Pluto’s clip turns measured temperature and pressure into tones. Clip labels and credits describe how each was made. Mission playback quiets the background music.",
+    ],
+  },
+  {
+    title: "Read the clock and the top banner",
+    paragraphs: [
+      "Now returns to Earth at the current time. During a replay the clock follows the pictured observation or the selected point along the flight. Replay reference identifies a viewpoint based on a reference observation, such as one visit in a published mosaic. The time zone button switches between UTC and your local display without changing the moment.",
+      "Info opens the readout on mobile. Depending on the view, the banner can show distance, light time, altitude, sky direction, gravity, or surface conditions. A range label with a two-way arrow switches between Earth and Sun references. The pin keeps the full banner open. When it collapses, the expand button, speaker, and pin remain available.",
+    ],
+  },
+  {
+    title: "Understand data, predictions, and credits",
+    paragraphs: [
+      "The scene clock selects the time used by the viewer. Spacecraft positions use the available mission ephemerides or predictions, and a position can be unavailable outside that coverage. Some natural satellite orbits or spacecraft routes use approximations. A gallery or photo may still be available when the corresponding position is missing.",
+      "Look at the object card, gallery caption, audio player, or replay’s Technical details for image, model, trajectory, and instrument credits. Units and Abbreviations explain the readout. Formulas covers the math behind circular orbits, launch burns, trajectory changes, and tracking.",
+    ],
+  },
+  {
+    title: "Use SkyFrame on phones and without 3D",
+    paragraphs: [
+      "Use one finger to rotate and two fingers to pinch. Collapse the left drawer for extra room and open Info only when you need the top readout. On narrow replay screens, swipe across the playback controls to reach the rest of the row.",
+      "If WebGL is unavailable, browse Missions and supported galleries from the same menus. For large spacecraft models and the widest replay controls, use a desktop browser. The viewer and launch replays respect the device’s reduced-motion preference where supported.",
     ],
   },
 ]

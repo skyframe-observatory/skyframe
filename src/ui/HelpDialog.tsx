@@ -3,22 +3,26 @@ import { about, glossary, guide, units } from './helpContent'
 import HelpFormulas from './HelpFormulas'
 
 const pages = [
-  { id: 'about', label: 'About' },
   { id: 'guide', label: 'Site guide' },
+  { id: 'about', label: 'About' },
   { id: 'formulas', label: 'Formulas' },
   { id: 'units', label: 'Units' },
   { id: 'glossary', label: 'Abbreviations' },
 ] as const
 
 export default function HelpDialog({ onStartTutorial, onSizeCompare }: {
-  onStartTutorial: () => void
+  onStartTutorial?: () => void
   onSizeCompare?: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const content = useRef<HTMLDivElement>(null)
-  const [page, setPage] = useState<typeof pages[number]['id']>('about')
+  const [page, setPage] = useState<typeof pages[number]['id']>('guide')
   const [search, setSearch] = useState('')
   const query = search.trim().toLocaleLowerCase()
+  const guideTopics = guide.filter(section => {
+    const text = [section.title, ...section.paragraphs].join(' ').toLocaleLowerCase()
+    return query.split(/\s+/).every(word => text.includes(word))
+  })
   const entries = (page === 'units' ? units : glossary).filter(entry =>
     (entry.term + ' ' + entry.description).toLocaleLowerCase().includes(query),
   )
@@ -37,10 +41,10 @@ export default function HelpDialog({ onStartTutorial, onSizeCompare }: {
                 onSizeCompare()
               }}>Compare planet sizes</button>
             )}
-            <button type="button" className="quiet" onClick={() => {
+            {onStartTutorial && <button type="button" className="quiet" onClick={() => {
               dialog.current?.close()
               onStartTutorial()
-            }}>Start tutorial</button>
+            }}>Start tutorial</button>}
             <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
           </div>
         </header>
@@ -55,12 +59,27 @@ export default function HelpDialog({ onStartTutorial, onSizeCompare }: {
           ))}
         </nav>
         <div ref={content} className="help-content">
-          {page === 'about' || page === 'guide' ? (
-            (page === 'about' ? about : guide).map(section => (
+          {page === 'guide' ? (
+            <>
+              <label className="help-search">
+                Find a guide topic
+                <input type="search" value={search} onChange={event => setSearch(event.currentTarget.value)}
+                  placeholder="Try flyby, moons, audio, or ISS" />
+              </label>
+              {guideTopics.map(section => (
+                <details key={section.title} className="help-topic" open={query ? true : undefined}>
+                  <summary>{section.title}</summary>
+                  {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                </details>
+              ))}
+              {guideTopics.length === 0 && <p role="status">No matching guide topics.</p>}
+            </>
+          ) : page === 'about' ? (
+            about.map(section => (
               <section key={section.title}>
                 <h3>{section.title}</h3>
                 {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-                {section.title === 'Understand the orbits and image sources' && (
+                {section.title === 'About SkyFrame Observatory' && (
                   <p><a href="https://svs.gsfc.nasa.gov/4851/">Sky map credits · NASA Goddard and ESA/Gaia/DPAC</a></p>
                 )}
               </section>

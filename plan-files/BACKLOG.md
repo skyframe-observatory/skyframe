@@ -22,7 +22,6 @@ Chrome mobile lab smoke (390 × 844, DPR 3, coarse pointer) covered Earth + Miss
 
 - [ ] Consider a toggleable Science Fiction section in Missions for clearly labeled fictional locations or phenomena, such as a cinematic wormhole (interstellar, i think it was out by Saturn as an example of this idea).
 - [ ] Aurora Boralealis need to add somehow, maybe just Pics on all planets that have those.
-- [ ] https://x.com/NASA_Marshall/status/2132936233198174714?a=jgKJgMb-qiCnxaZI-NM&s=20 add Sound videos for images, if nasa has provided sounds for the PLanets, Moons, or pictures like this link, I want to add buttons to play those videos, or play those AUdio clips for Planets. This will coexist with the sound effects with controls. For planet controls, I want a (Hear Planet) or (Hear Moon) button in the missions tab that will play (with volume slider) the audio of whatever object or image a user is viewing. - [ ] Sounds, lets add Music and Sounds to the Website. In the upper right I want controls for this to the right of the Search button, it will be a volume button that when clicked opens a fullscreen menu where sliders exist and users can turn down Music or Sound Effects. Sound Effects I want to happen when users click on something (literally anything) when in the Viewer. Missions on the Left sound effects can be silent, I want to see how the Viewer will handle and do sound effects first. Find appropriate sound effects / music to use that is not copyright.
 
 ## Reference archives
 

@@ -2,6 +2,8 @@ import type { RefObject, ReactNode } from 'react'
 import type { Vector3 } from 'three'
 import { KM_PER_AU } from 'astronomy-engine'
 import MissionImage from '../../missions/MissionImage'
+import MissionMedia from '../../missions/MissionMedia'
+import { goldenRecordClips } from '../../missions/missionAudioCatalog'
 import { missionGroupTone } from '../../missions/missionGroupTone'
 import { EARTH_RADIUS_KM, skyCoordinates } from '../skyGeometry'
 import {
@@ -64,6 +66,12 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
       <p>Voyager 2 launched on August 20, 1977, before its twin, on a path that could continue past Saturn. It flew by Jupiter on July 9, 1979 and Saturn in August 1981, then became the only spacecraft to visit Uranus, on January 24, 1986, and Neptune, on August 25, 1989. It crossed into interstellar space on November 5, 2018.</p>
       <p>A NASA instrument table updated April 17, 2026 lists the cosmic-ray subsystem, the magnetometer, and the plasma-wave subsystem as on. The cameras were turned off in late 1989.</p>
     </>}
+    <MissionMedia key={id} clips={goldenRecordClips} label="Golden Record audio">
+      <p className="sources">
+        <a href="https://science.nasa.gov/mission/voyager/golden-record-contents/greetings/">NASA playlist and translations for all 55 greetings</a>
+        <a href="https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/">NASA Sounds of Earth and music listings</a>
+      </p>
+    </MissionMedia>
     <div className="roadster-launch-chapters">
       <button type="button" className="quiet" disabled={!available} onClick={onInspect}>Inspect Voyager</button>
       <button type="button" className="quiet" disabled={!available} aria-pressed={modelGuideActive} onClick={onModelGuide}>

@@ -1,5 +1,7 @@
 ﻿
 import MissionImage from '../missions/MissionImage'
+import MissionMedia from '../missions/MissionMedia'
+import { imageClips } from '../missions/missionAudioCatalog'
 import { sceneColors } from '../scene/sceneColors'
 import { matchingTelescopeImages, telescopeImageLabel, telescopeOverview } from './telescopeGallery'
 import type { GalleryTelescope, TelescopeImage } from './telescopeGallery'
@@ -18,6 +20,7 @@ export function TelescopeImageViewer({ photo, onSelect, onClose, onReplay }: {
       </nav>}
       <p><strong>{telescopeImageLabel(photo)}</strong>{photo.date && ' · ' + (photo.dateLabel ?? 'Observed') + ' ' + photo.date}</p>
       <p>{photo.caption}</p>
+      <MissionMedia key={photo.id} clips={imageClips(photo.title)} label="Image sonification" />
       {matches.length > 1 && <p>Each telescope’s image keeps its original framing.</p>}
       <p>{photo.credit} · <a href={photo.source}>Official image and credits</a>{photo.licence && <> · {photo.licence} · Resized</>}</p>
       {photo.observation && <button type="button" className="quiet" onClick={() => onReplay(photo.observation!)}>Replay observation</button>}

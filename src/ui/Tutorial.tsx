@@ -50,7 +50,7 @@ const steps = [
     id: 'help',
     target: '[data-tour="help"]',
     title: 'Help',
-    body: 'Help holds a short guide, units, and abbreviations. After you finish or skip, start this tutorial again from that page.',
+    body: 'Help has a searchable site guide, formulas, units, and abbreviations. You can restart this tutorial from Help in the present-time view.',
   },
   {
     id: 'now',

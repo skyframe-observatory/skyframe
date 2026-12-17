@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react'
+import useMissionVideo from '../ui/useMissionVideo'
 
 const assets = import.meta.env.BASE_URL + 'telescopes/'
 const films = [
@@ -9,6 +10,7 @@ const films = [
 ] as const
 
 export default function BetaCarinaeMovie() {
+  const playback = useMissionVideo()
   const viewer = useRef<HTMLDialogElement>(null)
   const title = useId()
   const [selection, setSelection] = useState<number | null>(null)
@@ -27,7 +29,7 @@ export default function BetaCarinaeMovie() {
         <button type="button" className="quiet" onClick={() => viewer.current?.close()}>Close</button>
       </header>
       {film && <>
-        <video key={film.file} controls playsInline preload="metadata" aria-label={film.title}
+        <video key={film.file} controls playsInline preload="metadata" aria-label={film.title} {...playback}
           poster={assets + 'roman-beta-carinae.webp'} src={assets + film.file}>
           {selection === 0 && <track kind="captions" srcLang="en" label="English"
             src={assets + 'beta-carinae-tour.en.vtt'} />}

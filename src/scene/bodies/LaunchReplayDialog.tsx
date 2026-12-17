@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import PlaybackIcon from '../../ui/PlaybackIcon'
+import { useSiteAudio } from '../../ui/SiteAudio'
 
 export type LaunchPhase = { at: number; time: string; title: string; text: string }
 type LaunchClip = { title: string; id: string }
@@ -20,8 +21,17 @@ export default function LaunchReplayDialog({ title, buttonLabel, phases, duratio
   const [position, setPosition] = useState(0)
   const playhead = useRef(0)
   const [clip, setClip] = useState<string | null>(null)
+  const { changeEmbeddedVideoCount, muted, toggleMute } = useSiteAudio()
+  const embeddedVideoOpen = open && clip !== null && !muted
   const phase = phases.reduce((current, next) => next.at <= position ? next : current, phases[0])
   const phaseIndex = phases.indexOf(phase)
+
+  useEffect(() => {
+    // The third-party player controls its own playback. Keep music muted until it is dismissed.
+    if (!embeddedVideoOpen) return
+    changeEmbeddedVideoCount(count => count + 1)
+    return () => changeEmbeddedVideoCount(count => count - 1)
+  }, [embeddedVideoOpen, changeEmbeddedVideoCount])
 
   useEffect(() => {
     if (!playing) return
@@ -65,7 +75,10 @@ export default function LaunchReplayDialog({ title, buttonLabel, phases, duratio
           <button type="button" className="quiet" onClick={() => dialog.current?.close()}>Close</button>
         </header>
         <div className="roadster-launch-screen">
-          {clip ? <iframe src={'https://www.youtube-nocookie.com/embed/' + clips[clip].id}
+          {clip && muted ? <div>
+            <p>Unmute to play the embedded footage.</p>
+            <button type="button" className="quiet" onClick={toggleMute}>Unmute all audio</button>
+          </div> : clip ? <iframe src={'https://www.youtube-nocookie.com/embed/' + clips[clip].id}
             title={clips[clip].title} allow="encrypted-media; picture-in-picture; fullscreen"
             referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
             : renderScene(position)}

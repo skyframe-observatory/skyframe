@@ -90,6 +90,9 @@ import { roadsterColor, roadsterDistanceTraveled, roadsterName, roadsterOffset }
 import RoadsterMission from "./scene/bodies/RoadsterMission";
 import ShuttleMissions from "./missions/shuttle/ShuttleMissions";
 import ModelPartDetails from "./missions/ModelPartDetails";
+import MissionMedia from "./missions/MissionMedia";
+import { imageClips } from "./missions/missionAudioCatalog";
+import { SiteAudioProvider, useSiteAudio } from "./ui/SiteAudio";
 import { modelGuides } from "./missions/modelParts";
 import type { ModelPartsId } from "./missions/modelParts";
 import { shuttleColor } from "./missions/shuttle/shuttleCatalog";
@@ -111,6 +114,7 @@ import TopBarMissionActions from "./ui/TopBarMissionActions";
 import { missionBannerActions } from "./missions/missionBannerActions";
 import type { MissionBannerAction } from "./missions/missionBannerActions";
 import SceneClock from "./ui/SceneClock";
+import AudioSettings from "./ui/AudioSettings";
 import Tutorial, { rememberTutorial, tutorialStatus } from "./ui/Tutorial";
 import MissionImage from "./missions/MissionImage";
 import ConstellationArtwork from "./missions/ConstellationArtwork";
@@ -292,6 +296,8 @@ const keys: Partial<Record<string, ViewAction>> = {
 };
 
 function App() {
+  const { click: viewerClick, missionSignal } = useSiteAudio();
+  const viewerPress = useRef<{ x: number; y: number } | null>(null);
   const [stage, setStage] = useState<Stage>("earth");
   const [replayLinkMessage, setReplayLinkMessage] = useState<string>();
   const previousShareHash = useRef<string | null>(null);
@@ -1413,6 +1419,11 @@ function App() {
     setCommand({ action: next === "earth" ? "reset" : next });
   };
 
+  const selectTelescopeFromMissions = (id: TelescopeId) => {
+    missionSignal(id);
+    selectTelescopeMission(id);
+  };
+
   const selectVoyager = (id: VoyagerId, mode: "inspect" | "path" = "inspect", photoId: string | null = null, modelParts?: CameraCommand["modelParts"]) => {
     const action = (mode === "path" ? `${id}-path` : `inspect-${id}`) as ViewAction;
     changeStage("earth");
@@ -2043,6 +2054,8 @@ function App() {
           </button>
         )}
         </div>
+        <div className="topbar-fixed-actions">
+        <AudioSettings />
         <button
           type="button"
           className="quiet topbar-pin"
@@ -2055,24 +2068,7 @@ function App() {
             <path d="M16 12V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v8l-2 2v2h5.97v7l1.03 1 1-1v-7H19v-2l-3-2z" />
           </svg>
         </button>
-      </header>
-      </div>
-      <main
-        className="workspace"
-        data-drawer-open={missionsOpen || upcomingOpen}
-        onKeyDown={(event) => {
-          if (
-            event.key === "Escape" &&
-            (missionsOpen || upcomingOpen) &&
-            !event.defaultPrevented
-          ) {
-            event.preventDefault();
-            setMissionsOpen(false);
-            setUpcomingOpen(false);
-            (upcomingOpen ? upcomingToggle : missionsToggle).current?.focus();
-          }
-        }}
-      >
+        </div>
         <button
           type="button"
           className="topbar-edge"
@@ -2106,6 +2102,24 @@ function App() {
             <span /><span /><span />
           </span>
         </button>
+      </header>
+      </div>
+      <main
+        className="workspace"
+        data-drawer-open={missionsOpen || upcomingOpen}
+        onKeyDown={(event) => {
+          if (
+            event.key === "Escape" &&
+            (missionsOpen || upcomingOpen) &&
+            !event.defaultPrevented
+          ) {
+            event.preventDefault();
+            setMissionsOpen(false);
+            setUpcomingOpen(false);
+            (upcomingOpen ? upcomingToggle : missionsToggle).current?.focus();
+          }
+        }}
+      >
         <section
           ref={viewport}
           className="viewport"
@@ -2133,6 +2147,13 @@ function App() {
           aria-describedby="view-help"
           tabIndex={0}
           onKeyDown={onViewKey}
+          onPointerDownCapture={event => { viewerPress.current = { x: event.clientX, y: event.clientY }; }}
+          onClickCapture={event => {
+            if (!(event.target instanceof Element) || event.target.closest("dialog")) return;
+            const start = viewerPress.current;
+            viewerPress.current = null;
+            if (event.detail === 0 || !start || Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 8) viewerClick();
+          }}
         >
           <ViewBoundary
             onUnavailable={() => {
@@ -3276,7 +3297,7 @@ function App() {
                 <details open className="mission-menu">
                   <summary>Telescopes</summary>
                   {telescopeIds.filter(id => id !== "iss").map(id => (
-                    <button key={id} className="mission" style={{ color: sceneColors[id] }} onClick={() => selectTelescopeMission(id)}>
+                    <button key={id} className="mission" style={{ color: sceneColors[id] }} onClick={() => selectTelescopeFromMissions(id)}>
                       <span className="mission-dot" aria-hidden="true" />
                       <span><strong>{telescopes[id].name}</strong><small>{telescopes[id].fullName}</small></span>
                     </button>
@@ -3284,21 +3305,30 @@ function App() {
                 </details>
                 <details open className="mission-menu">
                   <summary>Spacecraft</summary>
-                  <button type="button" className="mission" style={{ color: shuttleColor }} onClick={selectShuttle}>
+                  <button type="button" className="mission" style={{ color: shuttleColor }} onClick={() => {
+                    missionSignal("shuttle");
+                    selectShuttle();
+                  }}>
                     <span className="mission-dot" aria-hidden="true" />
                     <span><strong>Space Shuttle</strong><small>Fleet and launch archive</small></span>
                   </button>
-                  <button type="button" className="mission" style={{ color: sceneColors.iss }} onClick={() => selectTelescopeMission("iss")}>
+                  <button type="button" className="mission" style={{ color: sceneColors.iss }} onClick={() => selectTelescopeFromMissions("iss")}>
                     <span className="mission-dot" aria-hidden="true" />
                     <span><strong>{telescopes.iss.name}</strong><small>{telescopes.iss.fullName}</small></span>
                   </button>
                   {voyagerIds.map(id => (
-                    <button key={id} type="button" className="mission" style={{ color: voyagerCraft[id].color }} onClick={() => selectVoyagerOverview(id)}>
+                    <button key={id} type="button" className="mission" style={{ color: voyagerCraft[id].color }} onClick={() => {
+                      missionSignal(id);
+                      selectVoyagerOverview(id);
+                    }}>
                       <span className="mission-dot" aria-hidden="true" />
                       <span><strong>{voyagerCraft[id].name}</strong><small>Interstellar probe</small></span>
                     </button>
                   ))}
-                  <button type="button" className="mission" style={{ color: roadsterColor }} onClick={() => selectRoadster()}>
+                  <button type="button" className="mission" style={{ color: roadsterColor }} onClick={() => {
+                    missionSignal("roadster");
+                    selectRoadster();
+                  }}>
                     <span className="mission-dot" aria-hidden="true" />
                     <span><strong>{roadsterName}</strong><small>Starman / Falcon Heavy</small></span>
                   </button>
@@ -3447,10 +3477,13 @@ function App() {
                     {telescopeOptions.map(id => (
                       <button key={id} type="button" className="quiet" aria-pressed={id === selectedTelescope}
                         style={{ color: sceneColors[id] }}
-                        onClick={() => selectTelescopeMission(id)}>{telescopes[id].name}</button>
+                        onClick={() => selectTelescopeFromMissions(id)}>{telescopes[id].name}</button>
                     ))}
                   </nav>
                 )}
+                <MissionMedia key={selectedTelescope + "-audio"} clips={telescopePhotos.flatMap(item => imageClips(item.name) ?? [])
+                  .filter((clip, index, clips) => clips.findIndex(item => item.src === clip.src) === index)}
+                  label="Observation sonifications" />
                 {hasTelescopeGallery(selectedTelescope) && <TelescopeGalleryFacts telescope={selectedTelescope} />}
                 {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
                 {l2RegionActive && (
@@ -3531,6 +3564,7 @@ function App() {
                     caption={observation.credit} />
                   <figcaption>{observation.credit}</figcaption>
                 </figure>
+                <MissionMedia key={observation.id} clips={imageClips(observation.name)} label="Image sonification" />
                 {observation.id === "roman-beta-carinae" && <BetaCarinaeMovie />}
                 {comparisonImages.length > 1 && (
                   <button type="button" className="quiet" aria-haspopup="dialog"
@@ -3716,6 +3750,6 @@ function App() {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <SiteAudioProvider><App /></SiteAudioProvider>
   </StrictMode>,
 );

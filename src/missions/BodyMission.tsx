@@ -46,6 +46,8 @@ import type { MarsOverlay } from "../scene/bodies/MarsObjects";
 import { isPlanetId, planetFactsSource, planets } from "../scene/bodies/planets";
 import type { PlanetId } from "../scene/bodies/planets";
 import PlanetCloseups, { CloseupViewer, closeupDirectory } from "./PlanetCloseups";
+import MissionMedia from "./MissionMedia";
+import { bodyClips } from "./missionAudioCatalog";
 import MissionImage from "./MissionImage";
 import { oceanWorldNotes } from "./oceanWorlds";
 import LunarMissionCatalog from "./lunar/LunarMissionCatalog";
@@ -462,6 +464,7 @@ export default function BodyMission({
         {moonNavigation}
         <p className="eyebrow">{host} moon</p>
         <h1 ref={heading} tabIndex={-1} style={{ color: profile.color }}>{moon.name}</h1>
+        <MissionMedia key={body} clips={bodyClips[body]} label="Moon audio" />
         <p>{profile.summary}</p>
         {"visits" in profile && <p>{profile.visits}</p>}
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
@@ -530,6 +533,7 @@ export default function BodyMission({
         {moonNavigation}
         <p className="eyebrow">Jupiter moon</p>
         <h1 ref={heading} tabIndex={-1} style={{ color: profile.color }}>{moon.name}</h1>
+        <MissionMedia key={body} clips={bodyClips[body]} label="Moon audio" />
         <p>{profile.summary}</p>
         <p>{profile.visits}</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
@@ -642,6 +646,7 @@ export default function BodyMission({
           {planet.name}
         </h1>
         <p>{planet.fact}</p>
+        <MissionMedia key={body} clips={bodyClips[body]} label={body === "pluto" ? "Pluto audio" : "Planet audio"} />
         {(body === "mercury" || body === "venus") && <p className="muted">{planet.name} has no natural moons.</p>}
         <button className="quiet" onClick={onInspect}>
           Inspect {planet.name}
@@ -789,6 +794,8 @@ export default function BodyMission({
         {bodyNames[body]}
       </h1>
       <p>{mission.description}</p>
+      <MissionMedia key={body} clips={bodyClips[body]}
+        label={body === "moon" ? "Moon audio" : body === "sun" ? "Solar audio" : "Earth audio"} />
       <button className="quiet" onClick={onInspect}>
         Inspect {bodyNames[body]}
       </button>

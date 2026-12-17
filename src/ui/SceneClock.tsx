@@ -43,7 +43,8 @@ export default function SceneClock({ date, replay, reference, showDate = false, 
 
   return (
     <div className="clock">
-      {!replay && <><SceneSearch onSelect={onSearch} /><HelpDialog onStartTutorial={onStartTutorial} onSizeCompare={onSizeCompare} /></>}
+      {!replay && <SceneSearch onSelect={onSearch} />}
+      <HelpDialog onStartTutorial={replay ? undefined : onStartTutorial} onSizeCompare={onSizeCompare} />
       {replay ? <span className="mode replay">{reference ? 'Replay reference' : 'Replay'}</span>
         : <button type="button" className="mode quiet" data-tour="now" onClick={onNow} title="Go to Earth">Now</button>}
       <time dateTime={date.toISOString()} data-tour="clock">
