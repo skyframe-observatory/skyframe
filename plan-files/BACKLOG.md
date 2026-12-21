@@ -3,7 +3,8 @@
 ## Release checks and performance
 
 - [ ] Repeat the Earth, Milky Way, ISS preview and detailed model, and Roman Fornax A checks on a physical midrange phone and a representative desktop. Compare cold startup, camera drag p95, and replay transfer against the [lab baseline and budgets](PERFORMANCE.md).
-- [ ] Reduce the cold JavaScript transfer by deferring planetary encounter data where the initial scene does not need it. Profile a lower-polygon detailed ISS model and compare transfer, drill-down coverage, and drag performance.
+- [x] Reduce the cold JavaScript transfer by deferring planetary encounter data where the initial scene does not need it. Voyager, Jupiter through Pluto, and telescope ephemerides now load as separate chunks (main script 3.47 MB to 1.13 MB gzip). Details are in [PERFORMANCE.md](PERFORMANCE.md).
+- [ ] Profile a lower-polygon detailed ISS model and compare transfer, drill-down coverage, and drag performance. Optionally defer the Mars, Mercury, and Roadster data too (about 1 MB raw).
 
 ## Mobile optimization
 

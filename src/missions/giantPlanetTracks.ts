@@ -1,19 +1,36 @@
 import { MathUtils, Vector3 } from 'three'
 import { EARTH_RADIUS_KM, geocentricScenePosition } from '../scene/skyGeometry'
-import jupiterArchive from './jupiter/jupiter-tracks.json'
-import plutoArchive from './pluto/pluto-tracks.json'
+import { lazyDataset, useDataset } from '../lazyDataset'
+import type jupiterArchive from './jupiter/jupiter-tracks.json'
+import type plutoArchive from './pluto/pluto-tracks.json'
 import { isPlutoMoonId, plutoMoonIds, plutoMoonRecord } from '../scene/bodies/plutoSystem'
-import neptuneArchive from './neptune/neptune-tracks.json'
+import type neptuneArchive from './neptune/neptune-tracks.json'
 import { isNeptuneMoonId, neptuneMoonIds, neptuneMoonRecord } from '../scene/bodies/neptuneSystem'
-import uranusArchive from './uranus/uranus-tracks.json'
+import type uranusArchive from './uranus/uranus-tracks.json'
 import { isUranusMoonId, uranusMoonIds, uranusMoonRecord } from '../scene/bodies/uranusSystem'
-import saturnArchive from './saturn/saturn-tracks.json'
+import type saturnArchive from './saturn/saturn-tracks.json'
 import { isSaturnMoonId, saturnMoonRecord } from '../scene/bodies/saturnSystem'
 import type { SolarSystemState } from '../scene/bodies/solarSystem'
 
-const archive = { ...jupiterArchive, ...saturnArchive, ...uranusArchive, ...neptuneArchive, ...plutoArchive }
+type Archive = typeof jupiterArchive & typeof saturnArchive & typeof uranusArchive & typeof neptuneArchive & typeof plutoArchive
+export type GiantPlanetTrackId = keyof Archive
+type GiantPlanetTrack = Archive[GiantPlanetTrackId]
 
-export type GiantPlanetTrackId = keyof typeof archive
+// About 2 MB of Horizons encounter vectors, so it loads as its own chunk. Until it arrives, tracks
+// are empty: durations are zero and positions sit at the origin.
+export const giantPlanetArchive = lazyDataset(() => Promise.all([
+  import('./jupiter/jupiter-tracks.json'),
+  import('./saturn/saturn-tracks.json'),
+  import('./uranus/uranus-tracks.json'),
+  import('./neptune/neptune-tracks.json'),
+  import('./pluto/pluto-tracks.json'),
+]).then(modules => Object.assign({}, ...modules.map(module => module.default)) as Archive))
+
+/** Call from any component that reads track durations or positions. Loads the chunk and re-renders on arrival. */
+export const useGiantPlanetTracks = () => useDataset(giantPlanetArchive)
+export const giantPlanetTracksReady = () => giantPlanetArchive.get() !== null
+
+const emptyTrack = { target: 0, solution: '', start: 0, stepMs: 1, nearest: 0, samples: [] as number[][] } as unknown as GiantPlanetTrack
 export type GiantPlanetFlight = { id: GiantPlanetTrackId; name: string; label: string; kind: 'orbit' | 'flyby' | 'descent' }
 export type GiantPlanetReplay = { flight: GiantPlanetFlight; elapsed: number; follow: boolean }
 
@@ -83,14 +100,15 @@ export function probeModel(id: GiantPlanetTrackId) {
 
 export const probeSceneLength = (id: GiantPlanetTrackId) => probeModel(id).meters * 0.001 / EARTH_RADIUS_KM
 
-export const trackFor = (id: GiantPlanetTrackId) => archive[id]
+export const trackFor = (id: GiantPlanetTrackId): GiantPlanetTrack => giantPlanetArchive.get()?.[id] ?? emptyTrack
 export const trackDuration = (id: GiantPlanetTrackId) => {
   const track = trackFor(id)
-  return (track.samples.length - 1) * track.stepMs
+  return Math.max(0, track.samples.length - 1) * track.stepMs
 }
 
 export function encounterTrackPosition(id: GiantPlanetTrackId, elapsed: number) {
   const track = trackFor(id)
+  if (track.samples.length < 2) return new Vector3()
   const sample = MathUtils.clamp(elapsed / track.stepMs, 0, track.samples.length - 1)
   const index = Math.min(Math.floor(sample), track.samples.length - 2)
   const t = sample - index
@@ -144,6 +162,7 @@ export function plutoEncounterPositions(system: SolarSystemState, epoch: number)
 
 export function encounterTrackFrame(id: GiantPlanetTrackId, center: Vector3, aspect: number, fov: number) {
   const track = trackFor(id)
+  if (!track.samples.length) return center.clone()
   const extent = Math.max(...track.samples.map(sample => Math.hypot(...sample.slice(0, 3)))) / EARTH_RADIUS_KM
   const middle = track.samples[track.nearest]
   const normal = geocentricScenePosition(middle.slice(0, 3)).cross(geocentricScenePosition(middle.slice(3))).normalize()

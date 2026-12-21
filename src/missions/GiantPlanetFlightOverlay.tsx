@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { orbitLine } from '../scene/orbitLine'
 import CraftFillLights from './CraftFillLights'
 import { prepareCraftScene } from './prepareCraftScene'
-import { encounterTrackPosition, probeModel, probeSceneLength, trackFor } from './giantPlanetTracks'
+import { encounterTrackPosition, probeModel, probeSceneLength, trackFor, useGiantPlanetTracks } from './giantPlanetTracks'
 import type { GiantPlanetReplay, GiantPlanetTrackId } from './giantPlanetTracks'
 
 function ProbeHalo({ point, modelSize }: { point: Vector3; modelSize: number }) {
@@ -72,13 +72,14 @@ function ProbeModel({ id }: { id: GiantPlanetTrackId }) {
 }
 
 export default function GiantPlanetFlightOverlay({ replay, center }: { replay: GiantPlanetReplay; center: Vector3 }) {
+  const tracks = useGiantPlanetTracks()
   const { flight, elapsed } = replay
   const line = useMemo(() => {
     const track = trackFor(flight.id)
     const points = Array.from({ length: track.samples.length * 2 - 1 }, (_, index) =>
       encounterTrackPosition(flight.id, index * track.stepMs / 2))
     return orbitLine(points, '#9ad7ff', { opacity: 1, fadeNear: 0.4 })
-  }, [flight.id])
+  }, [flight.id, tracks])
   useEffect(() => () => {
     line.geometry.dispose()
     line.material.dispose()

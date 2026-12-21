@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import closeups from '../planet-closeups.json'
 import type { RefObject } from 'react'
 import { missionGroupTone } from '../missionGroupTone'
@@ -9,7 +9,7 @@ import { craftForMission } from '../craftModels'
 import type { CraftId } from '../craftModels'
 import { huygensLanding } from '../../scene/bodies/saturnSystem'
 import type { SaturnMoonId } from '../../scene/bodies/saturnSystem'
-import { encounterCenter, encounterCenterName, trackDuration, trackFor } from '../giantPlanetTracks'
+import { encounterCenter, encounterCenterName, giantPlanetTracksReady, trackDuration, trackFor, useGiantPlanetTracks } from '../giantPlanetTracks'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import { dragonflyImage, encounterNotes, saturnEncounterImages, saturnPhoto, plumeImage } from './saturnEncounterImages'
 import type { SaturnEncounterImage } from './saturnEncounterImages'
@@ -58,6 +58,7 @@ export default function SaturnMissionCatalog({ moon, initialSelection, onFlight,
   onEntry: () => void
   onInspectCraft?: (id: CraftId) => void
 }) {
+  useGiantPlanetTracks()
   const missions = moon ? saturnMissions.filter(mission => mission.moons.includes(moon)) : saturnMissions
   const selection = useRef<HTMLElement>(null)
   useEffect(() => { selection.current?.scrollIntoView({ block: 'nearest' }) }, [initialSelection])
@@ -131,6 +132,7 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPho
         {(() => {
           const replayButtons = numberDuplicateLabels(encounters.map(item => giantPlanetFlightLabel(item.kind)))
           return encounters.map((encounter, index) => {
+          if (!giantPlanetTracksReady()) return <p key={encounter.id} className="muted">Loading {encounter.label} flight data…</p>
           const track = trackFor(encounter.id)
           const hours = trackDuration(encounter.id) / 3_600_000
           const duration = hours >= 48 ? (hours / 24).toFixed(1) + ' days' : hours.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' hours'

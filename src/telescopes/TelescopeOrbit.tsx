@@ -7,14 +7,21 @@ import SceneMarker from '../scene/SceneMarker'
 import { EARTH_RADIUS_KM, geocentricScenePosition } from '../scene/skyGeometry'
 import { orbitLine } from '../scene/orbitLine'
 import { interpolateTrajectory, orbitSampleIndex } from './trajectory'
-import tracks from './telescope-ephemerides.json'
+import { lazyDataset, useDataset } from '../lazyDataset'
 import type { IssOrbit } from './useIssOrbit'
 
 export type AdditionalTelescope = Exclude<TelescopeId, 'roman'>
 export const additionalTelescopes = ['hubble', 'webb', 'chandra', 'euclid', 'tess', 'iss'] as const
 
+// Sampled ephemerides for the other observatories. The file is large, so it loads as its own chunk.
+export const telescopeTracks = lazyDataset(() => import('./telescope-ephemerides.json').then(module => module.default))
+
+function samplesFor(id: AdditionalTelescope, issOrbit: IssOrbit | null) {
+  return id === 'iss' ? issOrbit : telescopeTracks.get()?.[id]
+}
+
 export function telescopePosition(id: AdditionalTelescope, epoch: number, issOrbit: IssOrbit | null = null) {
-  const samples = id === 'iss' ? issOrbit : tracks[id]
+  const samples = samplesFor(id, issOrbit)
   if (!samples?.length || epoch < samples[0][0] || epoch > samples.at(-1)![0]) return null
   const index = orbitSampleIndex(samples, epoch)
   if (index === 0 || samples[index][0] === epoch) return samples[index].slice(1, 4)
@@ -24,7 +31,7 @@ export function telescopePosition(id: AdditionalTelescope, epoch: number, issOrb
 }
 
 export function telescopeCoverage(id: AdditionalTelescope, issOrbit: IssOrbit | null = null) {
-  const rows = id === 'iss' ? issOrbit : tracks[id]
+  const rows = samplesFor(id, issOrbit)
   if (!rows?.length) return null
   const format = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', dateStyle: 'medium' })
   return format.formatRange(new Date(rows[0][0]), new Date(rows.at(-1)![0])) + ' UTC'
@@ -66,7 +73,8 @@ export default function TelescopeOrbit({ id, position, date, showPath, modelRead
   id: AdditionalTelescope; position: number[] | null; date: Date; showPath: boolean; modelReady: boolean
   marker: RefObject<HTMLDivElement | null>; issOrbit: IssOrbit | null
 }) {
-  const samples = id === 'iss' ? issOrbit : tracks[id]
+  const tracks = useDataset(telescopeTracks)
+  const samples = id === 'iss' ? issOrbit : tracks?.[id]
   const world = useMemo(() => position ? geocentricScenePosition(position) : null, [position])
   return <>
     {showPath && world && samples && samples.length > 1 && <TelescopePath id={id} samples={samples} epoch={date.getTime()} />}

@@ -2,18 +2,24 @@ import { Quaternion, Vector3 } from 'three'
 import { KM_PER_AU } from 'astronomy-engine'
 import { EARTH_RADIUS_KM, geocentricScenePosition } from '../skyGeometry'
 import { interpolateTrajectory, orbitSampleIndex } from '../../telescopes/trajectory'
-import voyager1Samples from './voyager-1-ephemeris.json'
-import voyager2Samples from './voyager-2-ephemeris.json'
-
-// Horizons Sun-centered ICRF vectors, daily, from just after launch through 2032.
-// Each row is Unix milliseconds, kilometers, and kilometers per second.
-const samples = {
-  'voyager-1': voyager1Samples as number[][],
-  'voyager-2': voyager2Samples as number[][],
-}
+import { lazyDataset } from '../../lazyDataset'
 
 export const voyagerIds = ['voyager-1', 'voyager-2'] as const
 export type VoyagerId = typeof voyagerIds[number]
+
+// Horizons Sun-centered ICRF vectors, daily, from just after launch through 2032.
+// Each row is Unix milliseconds, kilometers, and kilometers per second.
+// About 3 MB of JSON, so it loads as its own chunk. Until it arrives every lookup reports no data.
+export const voyagerEphemerides = lazyDataset(() => Promise.all([
+  import('./voyager-1-ephemeris.json'),
+  import('./voyager-2-ephemeris.json'),
+]).then(([first, second]): Record<VoyagerId, number[][]> => ({
+  'voyager-1': first.default as number[][],
+  'voyager-2': second.default as number[][],
+})))
+
+const noRows: number[][] = []
+const rowsFor = (id: VoyagerId) => voyagerEphemerides.get()?.[id] ?? noRows
 
 export const voyagerCraft = {
   'voyager-1': {
@@ -153,13 +159,14 @@ export const voyagerPhotos: VoyagerPhoto[] = [
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 
 export function voyagerCoverage(id: VoyagerId) {
-  const rows = samples[id]
+  const rows = rowsFor(id)
+  if (!rows.length) return null
   return dateFormat.formatRange(new Date(rows[0][0]), new Date(rows[rows.length - 1][0])) + ' UTC'
 }
 
 function fraction(id: VoyagerId, epoch: number) {
-  const rows = samples[id]
-  if (epoch < rows[0][0] || epoch > rows[rows.length - 1][0]) return null
+  const rows = rowsFor(id)
+  if (!rows.length || epoch < rows[0][0] || epoch > rows[rows.length - 1][0]) return null
   const index = orbitSampleIndex(rows, epoch)
   const next = rows[index]
   if (index === 0 || next[0] === epoch) return { index, t: 0 }
@@ -169,7 +176,7 @@ function fraction(id: VoyagerId, epoch: number) {
 export function voyagerOffset(id: VoyagerId, epoch: number) {
   const place = fraction(id, epoch)
   if (!place) return null
-  const rows = samples[id]
+  const rows = rowsFor(id)
   const next = rows[place.index]
   if (place.t === 0) return geocentricScenePosition(next.slice(1, 4))
   return geocentricScenePosition(interpolateTrajectory(rows[place.index - 1], next, place.t))
@@ -178,7 +185,7 @@ export function voyagerOffset(id: VoyagerId, epoch: number) {
 export function voyagerSpeed(id: VoyagerId, epoch: number) {
   const place = fraction(id, epoch)
   if (!place) return null
-  const rows = samples[id]
+  const rows = rowsFor(id)
   const next = rows[place.index]
   const velocity = place.t === 0 ? next.slice(4, 7) : [4, 5, 6].map(axis => {
     const previous = rows[place.index - 1]
@@ -188,7 +195,7 @@ export function voyagerSpeed(id: VoyagerId, epoch: number) {
 }
 
 export function voyagerPath(id: VoyagerId) {
-  return samples[id].map(sample => geocentricScenePosition(sample.slice(1, 4)))
+  return rowsFor(id).map(sample => geocentricScenePosition(sample.slice(1, 4)))
 }
 
 export function voyagerPhoto(id: string) {

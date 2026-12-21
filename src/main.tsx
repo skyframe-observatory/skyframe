@@ -31,7 +31,8 @@ import {
 import type { Observation, TelescopeId } from "./telescopes/observation";
 import { issPhotos } from "./telescopes/issPhotos";
 import { useIssOrbit } from "./telescopes/useIssOrbit";
-import { additionalTelescopes, telescopeCoverage, telescopePosition } from "./telescopes/TelescopeOrbit";
+import { additionalTelescopes, telescopeCoverage, telescopePosition, telescopeTracks } from "./telescopes/TelescopeOrbit";
+import { prefetchWhenIdle, useDataset } from "./lazyDataset";
 import { sceneColors } from "./scene/sceneColors";
 import BodyMission, { bodyName, EpicPhoto, LunarPhoto } from "./missions/BodyMission";
 import type { BodyId, EarthPhoto, MoonPhoto } from "./missions/BodyMission";
@@ -62,7 +63,7 @@ import type { NeptunePhoto } from "./missions/neptune/neptunePhotos";
 import PlutoPhotoDetails from "./missions/pluto/PlutoPhotoDetails";
 import type { PlutoPhoto } from "./missions/pluto/plutoPhotos";
 import GiantPlanetFlightControls from "./missions/GiantPlanetFlightControls";
-import { encounterCenter, encounterCenterName, encounterPlanet, trackDuration as giantPlanetTrackDuration, trackFor as giantPlanetTrackFor, uranusEncounterPositions, neptuneEncounterPositions, plutoEncounterPositions } from "./missions/giantPlanetTracks";
+import { encounterCenter, encounterCenterName, encounterPlanet, trackDuration as giantPlanetTrackDuration, trackFor as giantPlanetTrackFor, giantPlanetArchive, uranusEncounterPositions, neptuneEncounterPositions, plutoEncounterPositions } from "./missions/giantPlanetTracks";
 import type { GiantPlanetFlight, GiantPlanetReplay, GiantPlanetTrackId } from "./missions/giantPlanetTracks";
 import MarsFlightControls from "./missions/mars/MarsFlightControls";
 import { trackDuration, trackFor } from "./missions/mars/marsTracks";
@@ -97,7 +98,7 @@ import { modelGuides } from "./missions/modelParts";
 import type { ModelPartsId } from "./missions/modelParts";
 import { shuttleColor } from "./missions/shuttle/shuttleCatalog";
 import VoyagerMission from "./scene/bodies/VoyagerMission";
-import { voyagerCraft, voyagerIds, voyagerOffset, voyagerPhotos, voyagerSpeed } from "./scene/bodies/voyagerTrajectory";
+import { voyagerCraft, voyagerEphemerides, voyagerIds, voyagerOffset, voyagerPhotos, voyagerSpeed } from "./scene/bodies/voyagerTrajectory";
 import type { VoyagerId } from "./scene/bodies/voyagerTrajectory";
 import { earthLaunchDuration, earthLaunchPhase, earthLaunchTime } from "./scene/bodies/earthLaunchPath";
 import type { EarthLaunchReplay } from "./scene/bodies/earthLaunchPath";
@@ -691,6 +692,11 @@ function App() {
     [voyagerMoment],
   );
   const sceneDate = missionDate ?? (replay ? replayDate : voyagerDate ?? time);
+  // Large ephemeris chunks load on demand. The values are memo dependencies so positions refresh on arrival.
+  const voyagerRows = useDataset(voyagerEphemerides, preset.includes("voyager") || voyagerPaths["voyager-1"] || voyagerPaths["voyager-2"]);
+  const giantTracks = useDataset(giantPlanetArchive, giantPlanetFlight !== null);
+  const telescopeData = useDataset(telescopeTracks);
+  useEffect(() => prefetchWhenIdle([voyagerEphemerides, giantPlanetArchive], 12000), []);
   const bodies = useMemo(() => {
     const system = solarSystemAt(sceneDate);
     system.uranusMoons = uranusEncounterPositions(system, sceneDate.getTime());
@@ -712,7 +718,7 @@ function App() {
       system.plutoMoons.charon = geocentricScenePosition(plutoPhoto.moonOffsetKm).add(system.planets.pluto.position);
     }
     return system;
-  }, [jupiterPhoto, jupiterReplay, saturnPhoto, saturnReplay, uranusPhoto, uranusReplay, neptunePhoto, neptuneReplay, plutoPhoto, plutoReplay, sceneDate]);
+  }, [giantTracks, jupiterPhoto, jupiterReplay, saturnPhoto, saturnReplay, uranusPhoto, uranusReplay, neptunePhoto, neptuneReplay, plutoPhoto, plutoReplay, sceneDate]);
   const roadsterPosition = useMemo(() => roadsterOffset(sceneDate.getTime())?.add(bodies.sun) ?? null, [sceneDate, bodies.sun]);
   const voyagerPositions = useMemo(() => {
     const epoch = sceneDate.getTime();
@@ -720,11 +726,11 @@ function App() {
       "voyager-1": voyagerOffset("voyager-1", epoch)?.add(bodies.sun) ?? null,
       "voyager-2": voyagerOffset("voyager-2", epoch)?.add(bodies.sun) ?? null,
     };
-  }, [sceneDate, bodies.sun]);
+  }, [sceneDate, bodies.sun, voyagerRows]);
   const voyagerSpeeds = useMemo(() => {
     const epoch = sceneDate.getTime();
     return { "voyager-1": voyagerSpeed("voyager-1", epoch), "voyager-2": voyagerSpeed("voyager-2", epoch) };
-  }, [sceneDate]);
+  }, [sceneDate, voyagerRows]);
   const roadsterView = preset === "inspect-roadster" || preset === "roadster-orbit" || earthLaunch !== null;
   const voyagerId: VoyagerId | null = preset === "inspect-voyager-1" || preset === "voyager-1-path" ? "voyager-1"
     : preset === "inspect-voyager-2" || preset === "voyager-2-path" ? "voyager-2" : null;
@@ -736,7 +742,7 @@ function App() {
   );
   const { samples: issOrbit, failed: issOrbitFailed } = useIssOrbit(!replay);
   const otherTelescopes = useMemo(() => Object.fromEntries(additionalTelescopes.map(id =>
-    [id, telescopePosition(id, sceneDate.getTime(), issOrbit)])) as Record<typeof additionalTelescopes[number], number[] | null>, [sceneDate, issOrbit]);
+    [id, telescopePosition(id, sceneDate.getTime(), issOrbit)])) as Record<typeof additionalTelescopes[number], number[] | null>, [sceneDate, issOrbit, telescopeData]);
   const telescopePositions = { roman: romanPosition, ...otherTelescopes };
   const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
@@ -1436,7 +1442,10 @@ function App() {
     if (mode === "inspect") hideVoyagerPaths();
     setInspectedCraft(null);
     if (!modelParts) setModelGuide(null);
-    setCommand(photoId ? { action, voyagerPhoto: photoId } : { action, modelParts });
+    // Framing the path or the craft needs the ephemeris, which loads as a separate chunk.
+    const frame = () => setCommand(photoId ? { action, voyagerPhoto: photoId } : { action, modelParts });
+    if (voyagerEphemerides.get()) frame();
+    else void voyagerEphemerides.load().then(frame);
   };
 
   const selectVoyagerOverview = (id: VoyagerId) => {
@@ -3161,7 +3170,7 @@ function App() {
               </>
             ) : stage === "earth" && voyagerId ? (
               <VoyagerMission id={voyagerId} heading={heading} position={voyagerPositions[voyagerId]} sun={bodies.sun}
-                speed={voyagerSpeeds[voyagerId]} available={viewAvailable && Boolean(voyagerPositions[voyagerId])}
+                speed={voyagerSpeeds[voyagerId]} available={viewAvailable && (Boolean(voyagerPositions[voyagerId]) || !voyagerRows)}
                 selectedPhoto={selectedVoyagerPhoto}
                 onBack={() => { setSelectedVoyagerPhoto(null); choosePreset("earth"); openBodyMission(null); }}
                 onInspect={() => selectVoyager(voyagerId, "inspect", null, activeModelGuide === voyagerId ? "full" : undefined)}

@@ -2,7 +2,7 @@ import MissionImage from '../MissionImage'
 import { missionGroupTone } from '../missionGroupTone'
 import { jupiterMissions } from './jupiterMissions'
 import type { JupiterMission, JupiterMissionImage } from './jupiterMissions'
-import { trackDuration, trackFor } from '../giantPlanetTracks'
+import { giantPlanetTracksReady, trackDuration, trackFor, useGiantPlanetTracks } from '../giantPlanetTracks'
 import type { GiantPlanetFlight } from '../giantPlanetTracks'
 import type { JupiterMoonId } from '../../scene/bodies/jupiterSystem'
 import { giantPlanetFlightLabel } from '../replayLabels'
@@ -31,6 +31,7 @@ export default function JupiterMissionCatalog({ initialSelection, moon, onFlight
   onEntry: () => void
   onInspectCraft?: (id: CraftId) => void
 }) {
+  useGiantPlanetTracks()
   return (
     <>
       <h2 className="mission-subheading">Jupiter missions</h2>
@@ -68,7 +69,7 @@ function MissionEntry({ mission, moon, open, onFlight, onPhoto, onEntry, onInspe
   const images = missionImages(mission, moon)
   const photos = jupiterPhotos.filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
   const flight = mission.flight
-  const track = flight ? trackFor(flight.id) : null
+  const track = flight && giantPlanetTracksReady() ? trackFor(flight.id) : null
   return (
     <details className="mission-entry" open={open || images.length > 0 || undefined}>
       <summary><strong>{mission.name}</strong> <small>{mission.year}</small></summary>

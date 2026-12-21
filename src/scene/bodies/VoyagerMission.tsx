@@ -7,8 +7,9 @@ import { goldenRecordClips } from '../../missions/missionAudioCatalog'
 import { missionGroupTone } from '../../missions/missionGroupTone'
 import { EARTH_RADIUS_KM, skyCoordinates } from '../skyGeometry'
 import {
-  voyagerCraft, voyagerCoverage, voyagerHorizonsSource, voyagerMissionSource, voyagerPhotos, voyagerStatusSource,
+  voyagerCraft, voyagerCoverage, voyagerEphemerides, voyagerHorizonsSource, voyagerMissionSource, voyagerPhotos, voyagerStatusSource,
 } from './voyagerTrajectory'
+import { useDataset } from '../../lazyDataset'
 import type { VoyagerId } from './voyagerTrajectory'
 
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
@@ -50,6 +51,7 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
   onPhoto: (photoId: string) => void
 }) {
   const craft = voyagerCraft[id]
+  const ephemeris = useDataset(voyagerEphemerides)
   const photos = voyagerPhotos.filter(photo => photo.craft === id)
   const open = photos.find(photo => photo.id === selectedPhoto) ?? null
   const earthKm = position ? position.length() * EARTH_RADIUS_KM : null
@@ -80,13 +82,13 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
       <button type="button" className="quiet" onClick={onPath} disabled={!available}>View path</button>
     </div>
     <h2 className="mission-subheading">Where it is</h2>
-    {earthKm === null || sunKm === null || speed === null ? <p>Position unavailable at this clock time.</p> : <>
+    {!ephemeris ? <p>Loading the trajectory…</p> : earthKm === null || sunKm === null || speed === null ? <p>Position unavailable at this clock time.</p> : <>
       <Fact label="Distance from Earth">{distance(earthKm)} · {units.format(earthKm / KM_PER_AU)} AU · {lightTime(earthKm)} one-way light time</Fact>
       <Fact label="Distance from the Sun">{distance(sunKm)} · {units.format(sunKm / KM_PER_AU)} AU</Fact>
       <Fact label="Speed relative to the Sun">{decimal.format(speed)} km/s · {whole.format(speed * 3600)} km/h · {whole.format(speed * 3600 / 1.609344)} mph</Fact>
       {sky && <Fact label="Direction from Earth (J2000)">RA {sky.ra.toFixed(2)}° / Dec {sky.dec >= 0 ? '+' : ''}{sky.dec.toFixed(2)}°</Fact>}
     </>}
-    <p className="muted">These follow the clock at the top of the screen. The path is a daily JPL Horizons sample, {voyagerCoverage(id)}, interpolated between samples. It leaves the solar system. It is not an orbit.</p>
+    <p className="muted">These follow the clock at the top of the screen. The path is a daily JPL Horizons sample{ephemeris ? <>, {voyagerCoverage(id)},</> : ','} interpolated between samples. It leaves the solar system. It is not an orbit.</p>
     {id === 'voyager-1' && <>
       <h2 className="mission-subheading">Golden Record</h2>
       <p>Voyager 1 carries a 12-inch gold-plated copper disk, a phonograph record of Earth. It rides in an aluminum jacket with a cartridge and a needle. NASA describes it as a time capsule. A committee chaired by Carl Sagan selected the contents.</p>

@@ -1,5 +1,5 @@
 import PlaybackIcon from '../ui/PlaybackIcon'
-import { encounterCenterName, trackDuration, trackFor } from './giantPlanetTracks'
+import { encounterCenterName, trackDuration, trackFor, useGiantPlanetTracks } from './giantPlanetTracks'
 import type { GiantPlanetReplay } from './giantPlanetTracks'
 
 export default function GiantPlanetFlightControls({ replay, playing, speed, onPlay, onSeek, onSpeed, onToggleView }: {
@@ -11,6 +11,7 @@ export default function GiantPlanetFlightControls({ replay, playing, speed, onPl
   onSpeed: (speed: number) => void
   onToggleView: () => void
 }) {
+  useGiantPlanetTracks()
   const { flight, elapsed } = replay
   const track = trackFor(flight.id)
   const center = encounterCenterName(flight.id)

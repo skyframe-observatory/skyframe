@@ -542,7 +542,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
         controls.maxDistance = 25_000_000
         controls.target.copy(target)
         view.position.copy(target).addScaledVector(direction, voyagerSceneLength * (parts ? 4.6 : 3.2))
-      } else if (!inspect) {
+      } else if (!inspect && voyagerPath(id).length) {
         const frame = frameBodies(voyagerPath(id).map(offset => offset.clone().add(system.current.sun)), view.aspect, 39)
         trackedBody.current = null
         controls.minDistance = voyagerSceneLength * 1.4

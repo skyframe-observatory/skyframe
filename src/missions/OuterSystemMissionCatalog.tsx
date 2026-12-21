@@ -5,7 +5,7 @@ import InspectCraftButton from './InspectCraftButton'
 import { craftForMission } from './craftModels'
 import type { CraftId } from './craftModels'
 import { missionGroupTone } from './missionGroupTone'
-import { encounterCenter, encounterCenterName, trackFor } from './giantPlanetTracks'
+import { encounterCenter, encounterCenterName, giantPlanetTracksReady, trackFor, useGiantPlanetTracks } from './giantPlanetTracks'
 import type { GiantPlanetFlight } from './giantPlanetTracks'
 import type { GiantPlanetTrackId } from './giantPlanetTracks'
 
@@ -66,6 +66,7 @@ export default function OuterSystemMissionCatalog({ planet, missions, flyby, moo
   onPhoto?: (photo: OuterSystemFramedPhoto) => void
   onInspectCraft?: (id: CraftId) => void
 }) {
+  useGiantPlanetTracks()
   const anchor = useRef<HTMLElement>(null)
   useEffect(() => { anchor.current?.scrollIntoView({ block: 'nearest' }) }, [initialSelection])
   return <>
@@ -114,6 +115,7 @@ function FlybyEncounters({ planet, flyby, moon, onFlight }: {
 }) {
   return <>
     {flyby.encounters.filter(encounter => !moon || encounterCenter(encounter.id) === moon).map(({ id, label, note }) => {
+      if (!giantPlanetTracksReady()) return <p key={id} className="muted">Loading {label} flight data…</p>
       const track = trackFor(id)
       const center = encounterCenter(id)
       const closest = track.samples[track.nearest]
