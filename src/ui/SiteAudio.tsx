@@ -117,6 +117,22 @@ const missionSignals = {
     staticLevel: 0.24,
     wave: "triangle",
   },
+  parker: {
+    from: 360,
+    to: 1_050,
+    carrier: 3_000,
+    duration: 0.15,
+    staticLevel: 0.33,
+    wave: "triangle",
+  },
+  "solar-orbiter": {
+    from: 700,
+    to: 480,
+    carrier: 1_900,
+    duration: 0.23,
+    staticLevel: 0.22,
+    wave: "sine",
+  },
 } as const;
 
 function useVolume(name: string, fallback: number) {

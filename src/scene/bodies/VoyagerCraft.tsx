@@ -1,12 +1,13 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
-import { useFrame, useLoader, useThree } from '@react-three/fiber'
-import { Box3, BufferGeometry, Mesh, Vector3 } from 'three'
+import { useFrame, useLoader } from '@react-three/fiber'
+import { Box3, Mesh, Vector3 } from 'three'
 import type { Material } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { EARTH_RADIUS_KM } from '../skyGeometry'
 import { orbitLine } from '../orbitLine'
 import { au } from './solarSystem'
+import CraftHalo from './CraftHalo'
 import SceneMarker from '../SceneMarker'
 import ModelPartMarkers from '../ModelPartMarkers'
 import type { ModelPartLayer } from '../ModelPartMarkers'
@@ -16,42 +17,7 @@ import {
 import type { VoyagerId } from './voyagerTrajectory'
 
 function VoyagerHalo({ point }: { point: Vector3 }) {
-  const height = useThree(state => state.size.height)
-  const uniforms = useMemo(() => ({
-    viewportHeight: { value: height },
-    modelSize: { value: voyagerSceneLength },
-  }), [height])
-  const geometry = useMemo(() => new BufferGeometry().setFromPoints([new Vector3()]), [])
-  useEffect(() => () => geometry.dispose(), [geometry])
-  return (
-    <points position={point} geometry={geometry} renderOrder={5} frustumCulled={false}>
-      <shaderMaterial uniforms={uniforms} transparent depthTest={false} depthWrite={false} toneMapped={false}
-        vertexShader={`
-          uniform float viewportHeight;
-          uniform float modelSize;
-          varying float opacity;
-          void main() {
-            vec4 center = modelViewMatrix * vec4(position, 1.0);
-            float pixels = modelSize * projectionMatrix[1][1] * viewportHeight / (2.0 * max(1e-9, -center.z));
-            opacity = 1.0 - smoothstep(12.0, 30.0, pixels);
-            gl_Position = projectionMatrix * center;
-            gl_PointSize = 38.0;
-          }
-        `}
-        fragmentShader={`
-          varying float opacity;
-          void main() {
-            float d = length(gl_PointCoord - vec2(0.5));
-            float falloff = (d - 0.27) / 0.09;
-            float halo = exp(-falloff * falloff) * 0.28;
-            float ring = 1.0 - smoothstep(0.014, 0.055, abs(d - 0.27));
-            float dot = 1.0 - smoothstep(0.035, 0.09, d);
-            gl_FragColor = vec4(1.0, 1.0, 1.0, opacity * max(dot, min(1.0, ring + halo)));
-          }
-        `}
-      />
-    </points>
-  )
+  return <CraftHalo point={point} modelSize={voyagerSceneLength} />
 }
 
 function isPlaceholderCube(mesh: Mesh) {

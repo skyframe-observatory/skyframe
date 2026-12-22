@@ -33,6 +33,8 @@ Horizons window starts on the UTC date of the refresh and extends for the listed
 
 Roadster and Voyager use longer bundled heliocentric ephemerides (not in the weekly Pages refresh). Spot-checks still compare them to Horizons at Sun center `500@10`.
 
+Parker Solar Probe (`-96`, coverage to Dec 2030) and Solar Orbiter (`-144`, to 2030-11-20) are bundled the same way, in `src/scene/bodies/parker-solar-probe-ephemeris.json` and `solar-orbiter-ephemeris.json`. Run `python scripts/cache-solar-probe-ephemeris.py` by hand to rebuild them (adaptive spacing, finer near each perihelion). Rebuild after each Solar Orbiter Venus flyby, since later dates are predictions that shift. The two files are lazy chunks, prefetched when the browser is idle.
+
 ## Tolerances (marker / path alignment)
 
 Hermite interpolation in `trajectory.ts` / `scripts/spotcheck-trajectories.py`. Spot-checks compare bundled samples to an independent live Horizons (or OEM) vector **at the same epoch** in matching frames and units.

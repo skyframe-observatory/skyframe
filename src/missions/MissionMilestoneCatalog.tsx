@@ -3,6 +3,7 @@ import type { BodyId } from './BodyMission'
 import MissionImage from './MissionImage'
 import { marsPhoto } from './mars/marsMissions'
 import { milestoneIsCurrent, upcomingMissions } from './upcomingMissions'
+import type { MissionMilestone } from './upcomingMissions'
 import { historicalMissionGroups } from './historicalMissionGroups'
 import type { MarsTrackId } from './mars/marsTracks'
 import { spaceXMissions } from './spaceXMissions'
@@ -26,8 +27,9 @@ export function missionMilestoneKey(body: BodyId, group: string, missionId: stri
   return body + '-' + group + '-' + missionId
 }
 
-export default function MissionMilestoneCatalog({ body, initialSelection, onMarsFlight }: {
+export default function MissionMilestoneCatalog({ body, initialSelection, onMarsFlight, onSolarProbe }: {
   body: BodyId; initialSelection?: string; onMarsFlight?: (id: MarsTrackId) => void
+  onSolarProbe?: (id: NonNullable<MissionMilestone['probeId']>) => void
 }) {
   const selection = useRef<HTMLElement>(null)
 
@@ -58,6 +60,11 @@ export default function MissionMilestoneCatalog({ body, initialSelection, onMars
               {mission.marsFlightId && onMarsFlight && (
                 <button type="button" className="quiet" onClick={() => onMarsFlight(mission.marsFlightId!)}>
                   Replay Mars encounter
+                </button>
+              )}
+              {mission.probeId && onSolarProbe && (
+                <button type="button" className="quiet" onClick={() => onSolarProbe(mission.probeId!)}>
+                  View orbit and 3D model
                 </button>
               )}
               {body === 'sun' && solarPhotos.sun.filter(photo => photo.missionId === mission.id).map(photo => (

@@ -2,6 +2,7 @@ import type { CurrentView } from './ViewReadout'
 import { telescopes, trajectorySource } from '../telescopes/observation'
 import { voyagerCraft, voyagerIds } from '../scene/bodies/voyagerTrajectory'
 import { roadsterMissionSource } from '../scene/bodies/roadsterTrajectory'
+import { solarProbeCraft } from '../scene/bodies/solarProbeTrajectory'
 import { bodyName } from '../missions/BodyMission'
 import { historyViewLabel } from '../missions/lunar/LunarHistory'
 import { galileanMoons, isJupiterMoonId } from '../scene/bodies/jupiterSystem'
@@ -31,6 +32,7 @@ export function viewLabel(view: CurrentView): string {
     case 'constellation': return view.constellation.name
     case 'telescope':
     case 'voyager':
+    case 'solar-probe':
     case 'roadster': return view.label
     case 'sky': return telescopes[view.telescope].name + ' viewpoint'
     case 'earth-photo': return view.photo.iss ? 'ISS viewpoint' : 'DSCOVR viewpoint'
@@ -61,6 +63,10 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
         view.telescope === 'iss' ? { label: 'Station data · NASA/JSC', url: 'https://www.nasa.gov/general/spaceflight-nasa-gov-has-been-retired/' } : horizons]
     case 'voyager':
       return [{ label: 'Voyager 3D model · NASA', url: voyagerCraft[view.id].model }, horizons]
+    case 'solar-probe': {
+      const craft = solarProbeCraft[view.id]
+      return [craft.model ? { label: craft.name + ' 3D model · NASA', url: craft.model } : { label: craft.name + ' mission · ' + craft.agency, url: craft.missionSource }, horizons]
+    }
     case 'roadster':
       return [horizons, launchReplay]
     case 'roadster-launch':

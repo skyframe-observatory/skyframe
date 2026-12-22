@@ -297,6 +297,7 @@ export default function BodyMission({
   onPlutoPhoto,
   onGiantPlanetFlight,
   onInspectCraft,
+  onSolarProbe,
   ringPlanet,
   onToggleRings,
   showAllNeptuneMoons,
@@ -344,6 +345,7 @@ export default function BodyMission({
   onPlutoPhoto: (photo: import("./pluto/plutoPhotos").PlutoPhoto) => void;
   onGiantPlanetFlight: (flight: GiantPlanetFlight) => void;
   onInspectCraft: (id: CraftId) => void;
+  onSolarProbe: (id: "parker" | "solar-orbiter") => void;
   ringPlanet: RingPlanet | null;
   onToggleRings: (planet: RingPlanet) => void;
   showAllNeptuneMoons: boolean;
@@ -838,7 +840,7 @@ export default function BodyMission({
           {body === "earth" && (
             <EarthMissionCatalog initialSelection={initialPhotoId} onPhoto={onEarthObservationPhoto} />
           )}
-          <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
+          <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} onSolarProbe={onSolarProbe} />
           <h2 className="mission-subheading">{body === "earth" ? "Full-disc Earth replays" : body === "sun" ? "Solar image gallery" : "Selected photos"}</h2>
           <div className="featured-list">
             {bodyPhotos.slice(0, visiblePhotos).map((photo) => (

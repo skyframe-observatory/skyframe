@@ -21,7 +21,8 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 ### Spacecraft
 
-- [ ] (start here) Parker Solar Probe and Solar Orbiter: close solar passes and their orbits.
+- [ ] (start here) A "Spacecraft by destination" tab in Missions: group the spacecraft pages by where they went (Moon, Mars, Venus and Mercury, Jupiter and Saturn, the Sun, interstellar), so Juno, New Horizons, Cassini, Parker, and the Moon and Mars landers each have a page instead of living only on planet pages. Parker and Solar Orbiter already follow the Voyager pattern and can seed it.
+- [ ] Solar Orbiter: replace the schematic model if ESA or NASA publishes a 3D model, and refresh its trajectory after each flyby (`scripts/cache-solar-probe-ephemeris.py`).
 - [ ] (start here) Asteroid and comet missions: Hayabusa 1 and 2, OSIRIS-REx (Bennu), Dawn (Vesta and Ceres), Rosetta (comet 67P), NEAR Shoemaker (Eros), Lucy, Psyche, and DART.
 - [ ] Europa Clipper and JUICE, now on their way to the ice moons of Jupiter.
 - [ ] New Horizons' Arrokoth flyby, as an extension beyond Pluto.

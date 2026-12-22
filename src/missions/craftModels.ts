@@ -96,6 +96,10 @@ export const craftModels = {
     id: 'magellan', name: 'Magellan', file: 'venus/probes/magellan.glb', meters: 6.4,
     color: '#efcb87', source: 'https://science.nasa.gov/3d-resources/magellan/',
   },
+  'parker-solar-probe': {
+    id: 'parker-solar-probe', name: 'Parker Solar Probe', file: 'sun/probes/parker-solar-probe.glb', meters: 6.6,
+    color: '#ff9f5a', source: 'https://science.nasa.gov/resource/parker-solar-probe-3d-model/',
+  },
 } as const satisfies Record<string, CraftModel>
 
 export type CraftId = keyof typeof craftModels
@@ -134,5 +138,6 @@ export function craftForMission(input: {
   if (key.includes('insight')) return 'insight'
   if (key.includes('messenger')) return 'messenger'
   if (key.includes('magellan')) return 'magellan'
+  if (key.includes('parker')) return 'parker-solar-probe'
   return null
 }

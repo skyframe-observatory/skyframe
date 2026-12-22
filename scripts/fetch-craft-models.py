@@ -21,6 +21,7 @@ GLBS = {
     "mars/probes/insight.glb": "3D Models/InSight Cruise Lander/InSight Cruise Lander (panels deployed).glb",
     "mars/probes/ingenuity.glb": "3D Models/Ingenuity Mars Helicopter/Ingenuity Mars Helicopter.glb",
     "venus/probes/magellan.glb": "3D Models/Magellan/Magellan.glb",
+    "sun/probes/parker-solar-probe.glb": "3D Models/Parker Solar Probe/Parker Solar Probe.glb",
 }
 
 # Prefer Mars Science / CDS textured GLBs over print-oriented GitHub variants.

@@ -13,6 +13,8 @@ export type MissionMilestone = {
   image?: { file: string; title: string; credit: string; source: string }
   marsImage?: { id: string; title: string; alt: string; credit: string }
   marsFlightId?: MarsTrackId
+  /** A spacecraft with a path and model in the 3D view. */
+  probeId?: 'parker' | 'solar-orbiter'
 }
 
 const mmxSource = 'https://www.isas.jaxa.jp/en/missions/spacecraft/developing/mmx.html'

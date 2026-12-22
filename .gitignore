@@ -162,3 +162,6 @@ scripts/.spice-cache/
 
 # Gaia answers cached by scripts/validate-sky-registration.py
 scripts/.sky-cache/
+
+__pycache__/
+*.pyc

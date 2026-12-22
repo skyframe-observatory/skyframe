@@ -3,6 +3,8 @@ import { bodyName } from '../missions/BodyMission'
 import { roadsterName } from '../scene/bodies/roadsterTrajectory'
 import { voyagerCraft, voyagerIds } from '../scene/bodies/voyagerTrajectory'
 import type { VoyagerId } from '../scene/bodies/voyagerTrajectory'
+import { solarProbeCraft, solarProbeIds } from '../scene/bodies/solarProbeTrajectory'
+import type { SolarProbeId } from '../scene/bodies/solarProbeTrajectory'
 import type { BodyId, EarthPhoto, MoonPhoto } from '../missions/BodyMission'
 import { roboticLunarMissions } from '../missions/lunar/roboticLunarMissions'
 import { apolloMissions, artemisMissions } from '../missions/lunar/lunarMissions'
@@ -57,6 +59,7 @@ export type SearchTarget =
   | { kind: 'body'; body: BodyId }
   | { kind: 'roadster' }
   | { kind: 'voyager'; id: VoyagerId }
+  | { kind: 'solar-probe'; id: SolarProbeId }
   | { kind: 'telescope'; telescope: TelescopeId }
   | { kind: 'observation'; observation: Observation }
   | { kind: 'telescope-image'; photo: TelescopeImage }
@@ -90,6 +93,13 @@ const results: Result[] = [
     id, title: voyagerCraft[id].name, context: 'Interstellar spacecraft',
     keywords: 'NASA JPL deep space probe Grand Tour Pale Blue Dot',
     target: { kind: 'voyager' as const, id },
+  })),
+  ...solarProbeIds.map(id => ({
+    id, title: solarProbeCraft[id].name, context: 'Solar spacecraft',
+    keywords: id === 'parker'
+      ? 'NASA corona Sun heat shield perihelion Venus flyby solar wind Eugene Parker closest approach'
+      : 'ESA NASA Sun poles heliosphere perihelion Venus flyby inclination high latitude',
+    target: { kind: 'solar-probe' as const, id },
   })),
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
   ...bodies.flatMap(body => missionMilestoneGroups(body).flatMap(group => group.entries.map(mission => {

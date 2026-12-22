@@ -50,7 +50,7 @@ export const guide = [
   {
     title: "Quick views and scale comparisons",
     paragraphs: [
-      "The lower-right controls jump to Earth, ISS, Telescopes, Spacecraft, Planets, or Sun & Moons. On smaller screens, open Views & orbits to see the menus. Overview includes wide views such as the Solar System, Earth & Moon, and the Voyager paths.",
+      "The lower-right controls jump to Earth, ISS, Telescopes, Spacecraft, Planets, or Sun & Moons. On smaller screens, open Views & orbits to see the menus. Overview includes wide views such as the Solar System, Earth & Moon, and the paths of Voyager, Parker Solar Probe, and Solar Orbiter.",
       "Choose Planet sizes in Overview or Compare planet sizes in Help to compare diameters side by side. In Planet sizes, drag to pan, right-drag or twist with two fingers to orbit, and zoom in to inspect smaller moons. Use wide orbit views to compare paths and distances. Models, markers, or paths can be enlarged or simplified for visibility. Check the view notes for its scale.",
     ],
   },
@@ -79,7 +79,7 @@ export const guide = [
     title: "Mission archives, launch footage, and landings",
     paragraphs: [
       "Browse mission groups in the planet or moon page, then expand an individual mission for its photos, history, and available replays. Look for landing-site markers and surface galleries, including Apollo and the Huygens landing on Titan.",
-      "The Space Shuttle page groups flights by orbiter, with mission objectives, selected photography, and launch replays. Telescope launch histories cover the ascent or deployment where available, and Hubble’s page includes Space Shuttle servicing missions. Voyager’s page shows its path, instrument history, and Golden Record audio.",
+      "The Space Shuttle page groups flights by orbiter, with mission objectives, selected photography, and launch replays. Telescope launch histories cover the ascent or deployment where available, and Hubble’s page includes Space Shuttle servicing missions. Voyager’s page shows its path, instrument history, and Golden Record audio. Parker Solar Probe and Solar Orbiter have pages with their orbits, Venus flybys, and closest solar passes; choosing a milestone sets the clock to that moment.",
     ],
   },
   {

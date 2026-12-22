@@ -106,6 +106,10 @@ import { shuttleColor } from "./missions/shuttle/shuttleCatalog";
 import VoyagerMission from "./scene/bodies/VoyagerMission";
 import { voyagerCraft, voyagerEphemerides, voyagerIds, voyagerOffset, voyagerPhotos, voyagerSpeed } from "./scene/bodies/voyagerTrajectory";
 import type { VoyagerId } from "./scene/bodies/voyagerTrajectory";
+import SolarProbeMission from "./scene/bodies/SolarProbeMission";
+import type { SolarProbeLayer } from "./scene/bodies/SolarProbeCraft";
+import { solarProbeCraft, solarProbeEphemerides, solarProbeEvent, solarProbeIds, solarProbeOffset, solarProbeSpeed } from "./scene/bodies/solarProbeTrajectory";
+import type { SolarProbeId } from "./scene/bodies/solarProbeTrajectory";
 import { earthLaunchDuration, earthLaunchPhase, earthLaunchTime } from "./scene/bodies/earthLaunchPath";
 import type { EarthLaunchReplay } from "./scene/bodies/earthLaunchPath";
 import { geocentricScenePosition, imageCenter, imageFieldArcminutes, skyCoordinates } from "./scene/skyGeometry";
@@ -192,6 +196,10 @@ type CameraPreset =
   | "inspect-voyager-2"
   | "voyager-1-path"
   | "voyager-2-path"
+  | "inspect-parker"
+  | "inspect-solar-orbiter"
+  | "parker-path"
+  | "solar-orbiter-path"
   | "size-compare"
   | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`;
 
@@ -212,6 +220,8 @@ const spacecraftViews = [
   { id: "inspect-iss", label: telescopes.iss.name, color: sceneColors.iss },
   { id: "inspect-voyager-1", label: voyagerCraft["voyager-1"].name, color: voyagerCraft["voyager-1"].color },
   { id: "inspect-voyager-2", label: voyagerCraft["voyager-2"].name, color: voyagerCraft["voyager-2"].color },
+  { id: "inspect-parker", label: solarProbeCraft.parker.name, color: solarProbeCraft.parker.color },
+  { id: "inspect-solar-orbiter", label: solarProbeCraft["solar-orbiter"].name, color: solarProbeCraft["solar-orbiter"].color },
   { id: "inspect-roadster", label: roadsterName, color: roadsterColor },
   { id: "space-shuttle", label: "Space Shuttle", color: shuttleColor },
 ] as const;
@@ -267,6 +277,8 @@ const overviewViews = [
   { id: "roadster-orbit", label: "Roadster orbit", color: roadsterColor },
   { id: "voyager-1-path", label: "Voyager 1", color: voyagerCraft["voyager-1"].color },
   { id: "voyager-2-path", label: "Voyager 2", color: voyagerCraft["voyager-2"].color },
+  { id: "parker-path", label: "Parker Solar Probe", color: solarProbeCraft.parker.color },
+  { id: "solar-orbiter-path", label: "Solar Orbiter", color: solarProbeCraft["solar-orbiter"].color },
 ] as const;
 
 class ViewBoundary extends Component<
@@ -511,7 +523,10 @@ function App() {
   const [showL2Region, setShowL2Region] = useState(false);
   const [voyagerPaths, setVoyagerPaths] = useState<Record<VoyagerId, boolean>>({ "voyager-1": false, "voyager-2": false });
   const [selectedVoyagerPhoto, setSelectedVoyagerPhoto] = useState<string | null>(null);
+  // The clock override for Voyager pictures and solar-probe milestones. Only one of them is open at a time.
   const [voyagerMoment, setVoyagerMoment] = useState<number | null>(null);
+  const [solarProbePaths, setSolarProbePaths] = useState<Record<SolarProbeId, boolean>>({ parker: false, "solar-orbiter": false });
+  const [selectedProbeEvent, setSelectedProbeEvent] = useState<string | null>(null);
   const [showPlanetOrbits, setShowPlanetOrbits] = useState(true);
   const [showConstellations, setShowConstellations] = useState(false);
   const [constellationSelection, setConstellationSelection] = useState("");
@@ -525,6 +540,10 @@ function App() {
   const voyagerMarkers = useRef<Record<VoyagerId, RefObject<HTMLDivElement | null>>>({
     "voyager-1": createRef<HTMLDivElement>(),
     "voyager-2": createRef<HTMLDivElement>(),
+  }).current;
+  const solarProbeMarkers = useRef<Record<SolarProbeId, RefObject<HTMLDivElement | null>>>({
+    parker: createRef<HTMLDivElement>(),
+    "solar-orbiter": createRef<HTMLDivElement>(),
   }).current;
   const voyagerPhotoAnchors = useRef(Object.fromEntries(voyagerPhotos.map(photo => [photo.id, createRef<HTMLDivElement>()]))).current;
   const sizeCompareLabels = useRef(Object.fromEntries(sizeCompareBodies.map(body => [body.id, createRef<HTMLDivElement>()]))).current;
@@ -715,9 +734,10 @@ function App() {
   const sceneDate = missionDate ?? (replay ? replayDate : voyagerDate ?? time);
   // Large ephemeris chunks load on demand. The values are memo dependencies so positions refresh on arrival.
   const voyagerRows = useDataset(voyagerEphemerides, preset.includes("voyager") || voyagerPaths["voyager-1"] || voyagerPaths["voyager-2"]);
+  const solarProbeRows = useDataset(solarProbeEphemerides, preset.includes("parker") || preset.includes("solar-orbiter") || solarProbePaths.parker || solarProbePaths["solar-orbiter"]);
   const giantTracks = useDataset(giantPlanetArchive, giantPlanetFlight !== null);
   const telescopeData = useDataset(telescopeTracks);
-  useEffect(() => prefetchWhenIdle([voyagerEphemerides, giantPlanetArchive], 12000), []);
+  useEffect(() => prefetchWhenIdle([voyagerEphemerides, giantPlanetArchive, solarProbeEphemerides], 12000), []);
   const bodies = useMemo(() => {
     const system = solarSystemAt(sceneDate);
     system.uranusMoons = uranusEncounterPositions(system, sceneDate.getTime());
@@ -752,10 +772,33 @@ function App() {
     const epoch = sceneDate.getTime();
     return { "voyager-1": voyagerSpeed("voyager-1", epoch), "voyager-2": voyagerSpeed("voyager-2", epoch) };
   }, [sceneDate, voyagerRows]);
+  const solarProbePositions = useMemo(() => {
+    const epoch = sceneDate.getTime();
+    return {
+      parker: solarProbeOffset("parker", epoch)?.add(bodies.sun) ?? null,
+      "solar-orbiter": solarProbeOffset("solar-orbiter", epoch)?.add(bodies.sun) ?? null,
+    };
+  }, [sceneDate, bodies.sun, solarProbeRows]);
+  const solarProbeSpeeds = useMemo(() => {
+    const epoch = sceneDate.getTime();
+    return { parker: solarProbeSpeed("parker", epoch), "solar-orbiter": solarProbeSpeed("solar-orbiter", epoch) };
+  }, [sceneDate, solarProbeRows]);
+  const solarProbeId: SolarProbeId | null = preset === "inspect-parker" || preset === "parker-path" ? "parker"
+    : preset === "inspect-solar-orbiter" || preset === "solar-orbiter-path" ? "solar-orbiter" : null;
+  const solarProbeLayer = useMemo<SolarProbeLayer>(() => ({
+    positions: solarProbePositions,
+    markers: solarProbeMarkers,
+    showPath: constellationView ? { parker: false, "solar-orbiter": false } : solarProbePaths,
+    inspect: preset === "inspect-parker" ? "parker" : preset === "inspect-solar-orbiter" ? "solar-orbiter" : null,
+  }), [solarProbePositions, solarProbeMarkers, constellationView, solarProbePaths, preset]);
   const roadsterView = preset === "inspect-roadster" || preset === "roadster-orbit" || earthLaunch !== null;
   const voyagerId: VoyagerId | null = preset === "inspect-voyager-1" || preset === "voyager-1-path" ? "voyager-1"
     : preset === "inspect-voyager-2" || preset === "voyager-2-path" ? "voyager-2" : null;
-  const hideVoyagerPaths = () => setVoyagerPaths({ "voyager-1": false, "voyager-2": false });
+  // The solar probes use the same Overview paths, so one call clears them all.
+  const hideVoyagerPaths = () => {
+    setVoyagerPaths({ "voyager-1": false, "voyager-2": false });
+    setSolarProbePaths({ parker: false, "solar-orbiter": false });
+  };
   const roadsterDistance = roadsterView ? roadsterDistanceTraveled(sceneDate.getTime()) : null;
   const romanPosition = useMemo(
     () => currentRomanPosition(sceneDate.getTime()),
@@ -833,6 +876,7 @@ function App() {
   const bodyView =
     (preset === "constellation" ? selectedConstellation?.name : undefined) ??
     (voyagerId ? voyagerCraft[voyagerId].name : undefined) ??
+    (solarProbeId ? solarProbeCraft[solarProbeId].name : undefined) ??
     (roadsterView ? roadsterName : undefined) ??
     (preset === "planet-mars" ? marsOverlay?.name : undefined) ?? viewedPlanet?.name ?? (isMarsMoonId(viewedId) ? marsMoons[viewedId].name : undefined) ??
     (neptuneMoon ? neptuneMoonRecord(neptuneMoon).name : undefined) ??
@@ -895,6 +939,9 @@ function App() {
     if (earthLaunch) return { kind: "roadster-launch", progress: earthLaunch.progress } as const;
     if (voyagerId) return {
       kind: "voyager", id: voyagerId, position: voyagerPositions[voyagerId], speed: voyagerSpeeds[voyagerId], label: voyagerCraft[voyagerId].name,
+    } as const;
+    if (solarProbeId) return {
+      kind: "solar-probe", id: solarProbeId, position: solarProbePositions[solarProbeId], speed: solarProbeSpeeds[solarProbeId], label: solarProbeCraft[solarProbeId].name,
     } as const;
     if (roadsterView) return { kind: "roadster", position: roadsterPosition, distance: roadsterDistance, label: roadsterName } as const;
     if (preset === "size-compare") return { kind: "size-compare" } as const;
@@ -1029,7 +1076,7 @@ function App() {
       if (missionsOpen) heading.current?.focus({ preventScroll: Boolean(searchedPhoto) });
       focusNext.current = false;
     }
-  }, [stage, bodyMission, missionsOpen, searchedPhoto, roadsterView, voyagerId]);
+  }, [stage, bodyMission, missionsOpen, searchedPhoto, roadsterView, voyagerId, solarProbeId]);
 
   useEffect(() => {
     if (missionsOpen) return;
@@ -1474,6 +1521,27 @@ function App() {
     setVoyagerPaths({ "voyager-1": id === "voyager-1", "voyager-2": id === "voyager-2" });
   };
 
+  const selectSolarProbe = (id: SolarProbeId, mode: "inspect" | "path" = "inspect", eventId: string | null = null) => {
+    const action = (mode === "path" ? `${id}-path` : `inspect-${id}`) as ViewAction;
+    changeStage("earth");
+    setBodyMission(null);
+    setSearchedPhoto(null);
+    showMissions();
+    setPreset(action as CameraPreset);
+    setSelectedProbeEvent(eventId);
+    setSelectedVoyagerPhoto(null);
+    // A milestone sets the clock; the other views follow the live clock.
+    setVoyagerMoment(eventId ? solarProbeEvent(eventId)?.epoch ?? null : null);
+    hideVoyagerPaths();
+    if (mode === "path") setSolarProbePaths({ parker: id === "parker", "solar-orbiter": id === "solar-orbiter" });
+    setInspectedCraft(null);
+    setModelGuide(null);
+    // Framing the path or the craft needs the ephemeris, which loads as a separate chunk.
+    const frame = () => setCommand(eventId ? { action, solarProbeEvent: eventId } : { action });
+    if (solarProbeEphemerides.get()) frame();
+    else void solarProbeEphemerides.load().then(frame);
+  };
+
   const toggleModelGuide = (id: ModelPartsId) => {
     setModelPartIndex(null);
     if (activeModelGuide === id) {
@@ -1665,6 +1733,7 @@ function App() {
       case "body": selectMission(target.body); break;
       case "roadster": selectRoadster(); break;
       case "voyager": selectVoyager(target.id); break;
+      case "solar-probe": selectSolarProbe(target.id); break;
       case "telescope": selectTelescopeMission(target.telescope); break;
       case "telescope-image":
         selectTelescopeMission(target.photo.telescope);
@@ -2224,7 +2293,7 @@ function App() {
               showPlanetOrbits={showPlanetOrbits && !constellationView}
               showConstellations={showConstellations}
               highlightedConstellation={selectedConstellation?.id}
-              onSelectConstellation={replay || missionDate || voyagerId || roadsterView || inspectedCraft
+              onSelectConstellation={replay || missionDate || voyagerId || solarProbeId || roadsterView || inspectedCraft
                 ? undefined : selectConstellationFromSky}
               showL2Region={l2RegionActive}
               earthMoonActive={earthMoonActive}
@@ -2239,6 +2308,7 @@ function App() {
               voyagerMarkers={voyagerMarkers}
               showVoyagerPath={constellationView ? { "voyager-1": false, "voyager-2": false } : voyagerPaths}
               inspectVoyager={preset === "inspect-voyager-1" ? "voyager-1" : preset === "inspect-voyager-2" ? "voyager-2" : null}
+              solarProbes={solarProbeLayer}
               inspectedCraft={inspectedCraft}
               sizeCompare={preset === "size-compare"}
               sizeCompareLabels={sizeCompareLabels}
@@ -2385,6 +2455,10 @@ function App() {
               ))}
               <ObjectPopover anchor={roadsterMarker} name={roadsterName} kind="Sun-orbiting spacecraft"
                 color={roadsterColor} locator onView={() => selectRoadster()} onMission={() => selectRoadster()} />
+              {solarProbeIds.filter(id => id !== solarProbeId).map(id => (
+                <ObjectPopover key={id} anchor={solarProbeMarkers[id]} name={solarProbeCraft[id].name} kind="Solar spacecraft"
+                  color={solarProbeCraft[id].color} locator onView={() => selectSolarProbe(id)} onMission={() => selectSolarProbe(id)} />
+              ))}
               {voyagerIds.filter(id => id !== voyagerId).map(id => (
                 <ObjectPopover key={id} anchor={voyagerMarkers[id]} name={voyagerCraft[id].name} kind="Interstellar spacecraft"
                   color={voyagerCraft[id].color} locator onView={() => selectVoyager(id)} onMission={() => selectVoyager(id)} />
@@ -2799,6 +2873,8 @@ function App() {
                         if (value === "inspect-iss") selectTelescopeMission("iss");
                         else if (value === "inspect-voyager-1") selectVoyager("voyager-1");
                         else if (value === "inspect-voyager-2") selectVoyager("voyager-2");
+                        else if (value === "inspect-parker") selectSolarProbe("parker");
+                        else if (value === "inspect-solar-orbiter") selectSolarProbe("solar-orbiter");
                         else if (value === "inspect-roadster") selectRoadster();
                         else if (value === "space-shuttle") selectShuttle();
                       }}
@@ -2902,6 +2978,10 @@ function App() {
                         }
                         if (view.id === "voyager-1-path" || view.id === "voyager-2-path") {
                           selectVoyagerOverview(view.id === "voyager-1-path" ? "voyager-1" : "voyager-2");
+                          return;
+                        }
+                        if (view.id === "parker-path" || view.id === "solar-orbiter-path") {
+                          selectSolarProbe(view.id === "parker-path" ? "parker" : "solar-orbiter", "path");
                           return;
                         }
                         if (view.id === "size-compare") {
@@ -3213,6 +3293,14 @@ function App() {
                   selectVoyager(photo.craft, "path", photo.id);
                   setVoyagerPaths({ "voyager-1": photo.craft === "voyager-1", "voyager-2": photo.craft === "voyager-2" });
                 }} />
+            ) : stage === "earth" && solarProbeId ? (
+              <SolarProbeMission id={solarProbeId} heading={heading} clock={sceneDate.getTime()} position={solarProbePositions[solarProbeId]} sun={bodies.sun}
+                speed={solarProbeSpeeds[solarProbeId]} available={viewAvailable && (Boolean(solarProbePositions[solarProbeId]) || !solarProbeRows)}
+                selectedEvent={selectedProbeEvent}
+                onBack={() => { setSelectedProbeEvent(null); choosePreset("earth"); openBodyMission(null); }}
+                onInspect={() => selectSolarProbe(solarProbeId, "inspect")}
+                onPath={() => selectSolarProbe(solarProbeId, "path")}
+                onEvent={eventId => selectSolarProbe(solarProbeId, "path", eventId)} />
             ) : stage === "earth" && roadsterView ? (
               <RoadsterMission heading={heading} available={viewAvailable && Boolean(roadsterPosition || earthLaunch)} distance={roadsterDistance}
                 earthLaunch={earthLaunch} launchAvailable={viewAvailable} onEarthLaunch={() => selectRoadster("roadster-earth-launch")}
@@ -3261,6 +3349,7 @@ function App() {
                 onPlutoPhoto={startPlutoPhoto}
                 onGiantPlanetFlight={startGiantPlanetFlight}
                 onInspectCraft={inspectCraft}
+                onSolarProbe={id => selectSolarProbe(id, "path")}
                 showAllSaturnMoons={showAllSaturnMoons}
                 onToggleAllSaturnMoons={() => setShowAllSaturnMoons(shown => !shown)}
                 showAllUranusMoons={showAllUranusMoons}
@@ -3365,6 +3454,15 @@ function App() {
                     }}>
                       <span className="mission-dot" aria-hidden="true" />
                       <span><strong>{voyagerCraft[id].name}</strong><small>Interstellar probe</small></span>
+                    </button>
+                  ))}
+                  {solarProbeIds.map(id => (
+                    <button key={id} type="button" className="mission" style={{ color: solarProbeCraft[id].color }} onClick={() => {
+                      missionSignal(id);
+                      selectSolarProbe(id, "path");
+                    }}>
+                      <span className="mission-dot" aria-hidden="true" />
+                      <span><strong>{solarProbeCraft[id].name}</strong><small>{id === "parker" ? "Solar probe" : "Solar observatory"}</small></span>
                     </button>
                   ))}
                   <button type="button" className="mission" style={{ color: roadsterColor }} onClick={() => {
