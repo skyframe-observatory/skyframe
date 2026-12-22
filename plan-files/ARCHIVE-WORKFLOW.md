@@ -1,0 +1,162 @@
+# Archive workflow
+
+How an image gets into the telescope gallery, what has to be recorded for it, and what to do when the archive does not give a clean answer. Follow this by hand for any mission without an importer, and use it to review what the importers propose.
+
+The catalog is `src/telescopes/telescope-observations.json`. Previews are in `public/telescopes/<id>.webp` and `<id>-thumb.webp`. Roman's three mosaic releases also have exposure-level records in `src/telescopes/roman-data.json` and `src/telescopes/roman-components.json`.
+
+## What every entry must have
+
+| Field | What it holds | Rule |
+| --- | --- | --- |
+| `id` | Stable slug | Never reused. Derived from the release or product ID, listed per mission below. |
+| `source` | The release page, or the archive product for archive-only images | Official host only. The importers refuse a redirect to another host. |
+| `credit` | Credit line | Copied from the release or product, never composed. No credit, no entry. |
+| `program` | Observing program or observation number | One program. If a release mixes programs, hold it for review. |
+| `instrument`, `filters` | What took the data | From the release's own metadata. If it has none, use the archive band and say so (`(archive reference band)`). |
+| `wcs` | TAN projection: `dimension`, `pixel`, `sky`, `cd` | Must pass the checks in [Registration](#registration). |
+| `window` | When the data were taken, in UTC | The archive's exposure start and end, not the release date. Entries from the importers only have a date (Roman, Webb) or a month (Hubble); `reference.start` has the exact UTC start. Hand-built entries (Chandra, Euclid, TESS) have both ends. |
+| `reference.id`, `reference.start`, `reference.position` | The archive observation the replay is anchored to, its UTC start, and the spacecraft position from JPL Horizons | `reference.id` must be a real public archive ID. |
+| `distanceLy` | Distance to the object | Only when the release states one. Omit it otherwise. |
+| `detectorPreview`, `linearizedFrame` | Hand-built archive previews | Set for TESS, Euclid and Roman detector previews. See the mission sections. |
+
+Full-resolution science products stay at the agency archives. The catalog keeps a 2200 px preview and a 420 px thumbnail and links `source` for the full product. Do not mirror FITS or full-size images.
+
+## Registration
+
+Every image is checked before it ships.
+
+1. **Page against file.** Compare the embedded alignment with the release page: field of view, orientation of north, parity. `scripts/add-hubble-gallery.py` now does this and holds the release if they disagree. For other missions, do it by eye.
+2. **Stars.** Run `python scripts/validate-sky-registration.py --report`. It checks the projection against an independent implementation, parity, and orientation against Gaia DR3 stars and DSS or WISE cutouts. See [SKY-REGISTRATION.md](SKY-REGISTRATION.md).
+3. **By eye, when the tests cannot decide.** Record the verdict and the evidence in `scripts/sky-registration-manual.json`. The report lists these under Manual review. An entry only stands in for an inconclusive result.
+
+The embedded WCS has been wrong once: for `heic0707a` the file claimed a field twice the published size and a north rotated by about 94 degrees. The page said 24.60 × 11.92 arcminutes with north 50.3° right of vertical. Eta Carinae and HD 93129A then landed on the right stars, and the Gaia check went from inconclusive to z = 37.9. When the page and the file disagree, trust the page and confirm with stars.
+
+## Mission by mission
+
+### Roman
+
+- **Sources.** NASA Science [Roman images](https://science.nasa.gov/mission/roman-space-telescope/images/) and [first images](https://science.nasa.gov/mission/roman-space-telescope/first-images/), STScI media pages, and the MAST Roman archive.
+- **IDs.** Catalog `id` is `roman-<NASA asset slug>`. An exposure is a MAST `fileSetName` such as `r0106201001001001001_0001_wfi01_f062`: visit (19 digits), exposure, detector (`wfi01` to `wfi18`), filter. The visit ID is the 19 digits after `r`.
+- **Public access.** The anonymous MAST search returns only public records. Use `dataset_category: detector` and `productLevel: 2`, program by program. If a program returns 800 rows or more, the importer stops and asks for a manual split.
+- **Preview rights and credit.** The release image's own `Credit` tag. NASA images are free to use with credit and no implied endorsement; keep the credit line verbatim.
+- **WCS.** Release images: the AVM in the image file. Detector previews: the archive product's own header, kept only if it correlates with the published mosaic at 0.30 or better with a 0.15 margin over the next orientation. Exposure footprints come from the archive `s_region` polygons, and the build refuses any exposure more than 10 arcsec off the fitted 18-detector template.
+- **UTC start and end.** `exposure_start_time` and `exposure_time` for exposures. A visit runs from its first start to its last end.
+- **Filters.** `optical_element` per exposure (`F062` to `F213`). A mosaic release lists the filters its colour image used, kept apart from the filters observed in the program.
+- **Product versions.** Not stored today. Note the MAST product level (2) and the date you fetched.
+- **Composite lineage.** A mosaic release is built from many visits. `roman-data.json` lists the visits that cover it and `roman-components.json` the exposures. For a release image outside these three mosaics, only one reference exposure is stored.
+- **Tooling.** `scripts/refresh-telescope-gallery.py` (monthly, with Webb) for releases, `scripts/refresh-roman-components.py` for the mosaics' visits, footprints and previews.
+
+### Hubble
+
+- **Sources.** The [ESA/Hubble](https://esahubble.org/images/) image page (`heic`, `opo`) or the STScI release page, and the MAST archive.
+- **IDs.** Catalog `id` is the release ID (`heic0707a`). The archive observation is `reference.id` (for example `j9dka0010`).
+- **Public access.** MAST `Mast.Caom.Filtered` for a pinned program, or a cone search around the release center. Exposures up to 30 days after the release date are allowed, because some mosaics publish before the last frame.
+- **Preview rights and credit.** ESA/Hubble images are published under Creative Commons Attribution 4.0; keep the credit line exactly as given. Check the page for the licence of any STScI-only release.
+- **WCS.** AVM in the publication JPEG, plus the page's Coordinates table (see Registration).
+- **UTC start and end.** The reference exposure's start in `reference.start`. `window` is only the month. The reference exposure is the footprint match in the primary program, among its latest exposures (within 40 days of the last).
+- **Filters.** The AVM `Spectral.Bandpass`, else the archive band.
+- **Product versions.** Not stored.
+- **Composite lineage.** One reference exposure. A multi-program mosaic such as `heic0707a` is pinned to one program in `KNOWN_PROGRAMS`.
+- **Tooling.** `scripts/add-hubble-gallery.py` for a curated list. It does not run on a schedule.
+- **Not on ESA/Hubble.** `2009-25f` and `2013-13a` come from STScI pages, so there is no page table to compare against. `2009-25f` also has no clear star match; see the manual review notes.
+
+### Webb
+
+- **Sources.** NASA Science [Webb images](https://science.nasa.gov/mission/webb/multimedia/images/) and the MAST archive.
+- **IDs.** Catalog `id` is `webb-<NASA asset slug>`, or the release ID (`weic2605c`, `2023-505b`) for older entries. The archive observation is the MAST `obs_id`.
+- **Public access.** `Mast.Caom.Filtered` with `proposal_id` and `obs_collection = JWST`. Keep only imaging rows (`instrument_name` ends in `/IMAGE`, so spectroscopy is excluded) and ignore `detection` bands.
+- **Preview rights and credit.** The image's `Credit` tag, from the official `assets.science.nasa.gov` host.
+- **WCS.** AVM in the image file. It must be TAN, ICRS or FK5/J2000, and agree with the image shape.
+- **UTC start and end.** `t_min` (MJD) of the reference exposure. When the page states one exposure date, only exposures on that date count.
+- **Filters.** AVM `Spectral.Bandpass`, else the archive filter.
+- **Product versions.** Not stored.
+- **Composite lineage.** A Webb release combines many filters, often from two instruments. The entry keeps one reference exposure (the footprint match nearest the center) and the release's filter list. If the matches span several dates or several instruments with no image tag, the importer holds the release.
+- **Tooling.** `scripts/refresh-telescope-gallery.py`, monthly.
+
+### Chandra
+
+- **Source.** The Chandra Data Archive, `cxc.cfa.harvard.edu/cdaftp/byobsid/<last digit>/<ObsID>/primary/`.
+- **IDs.** `chandra-<target>-obs-<ObsID>`. The product is `reference.id` (`acisf00114N006_cntr_img2`).
+- **Public access.** Observations are public after their proprietary period. Use only released ObsIDs.
+- **Preview rights and credit.** NASA / Chandra X-ray Center / Smithsonian Astrophysical Observatory.
+- **WCS.** The FITS header of the counts image: round-number pixel size, north up. There is no stellar field to check, so confirm the orientation from a known feature (Cassiopeia A's north-east jet) and write it in `scripts/sky-registration-manual.json`.
+- **UTC start and end.** From the event file or image header, both ends.
+- **Filters.** Broadband X-ray counts.
+- **Product versions.** The `N006`-style suffix in the product name is the processing version. Keep it in `reference.id`.
+- **Tooling.** None. Entries are built by hand.
+
+### Euclid
+
+- **Source.** Euclid Quick Release Q1 through IRSA, DOI 10.26131/IRSA599.
+- **IDs.** `euclid-q1-vis-<observation>-<exposure>`. The detector product, which carries the processing timestamp, is `reference.id`.
+- **Public access.** Q1 is a public release. Do not use Euclid data that has not been released.
+- **Preview rights and credit.** ESA / Euclid / Euclid Consortium / NASA/IPAC IRSA, with the Q1 DOI, as in the catalog. Confirm the licence on the release page when adding anything new.
+- **WCS.** The FITS header of the detector product, rendered as `linearizedFrame` previews with `detectorPreview` set.
+- **UTC start and end.** Both from the header.
+- **Filters.** VIS broad optical band.
+- **Product versions.** The processing timestamp in the product ID.
+- **Tooling.** None.
+
+### TESS
+
+- **Source.** MAST full-frame images (`..._ffic.fits`).
+- **IDs.** `tess-sector-<n>-ccd-<n>`. The file name is `reference.id`.
+- **Public access.** MAST public data.
+- **Preview rights and credit.** NASA / MIT / TESS Science Office / STScI MAST.
+- **WCS.** The FITS header, rendered as a detector preview. The 2 entries validate against thousands of Gaia stars, and both have a mirrored (positive-determinant) WCS, which the report lists.
+- **UTC start and end.** From the header (a 30 minute frame).
+- **Filters.** TESS band, 600 to 1000 nm.
+- **Product versions.** The data release is in the file name.
+- **Tooling.** None.
+
+## Duplicates, restricted records, missing previews
+
+- **Duplicates.** The importers skip a release whose ID, source URL, or reference observation ID already exists, or whose normalized title matches an existing entry within 0.02 degrees. By hand: keep one entry per object release. If a later reduction replaces an earlier one, update the existing entry in place and keep its `id`, so shared links still work. Two entries may not share `reference.id`.
+- **Restricted or non-imaging records.** Never add an entry anchored to a proprietary exposure. Spectra, calibration frames, and anything without a footprint are not images and are skipped. A release image that is annotated, a compass, an artist's illustration, a context or comparison image, an animation, or a video goes to manual review, because it has no clean footprint.
+- **Missing previews.** With no official still image, no entry is created. The release is listed as needing review. If only an oversized file exists (above 24 megapixels), use an official rendition. For archive-only products (Chandra, Euclid, TESS), render a preview from the FITS and note the product in `reference.id`. Never take an image from a third-party site.
+- **Missing credit, WCS or archive match.** All three hold the release back. A manual entry needs all three too.
+
+## Adding an image by hand
+
+1. Read the release page. Write down the credit, release date, program, field of view and orientation.
+2. Find the archive observation: public, imaging, footprint covers the release center, taken before release. Note its ID and UTC start and end.
+3. Get the sky alignment. Prefer the product header over a release image's AVM. Compare it with the page.
+4. Fetch the preview, check its size, and write the two WebP files with the same quality settings as the importers (2200 px at 88, 420 px at 81).
+5. Get the spacecraft position from JPL Horizons at the reference start and check it against the expected distance.
+6. Add the catalog entry, run `python scripts/validate-sky-registration.py --report`, and look at anything that is not validated.
+7. Run `npm run typecheck`, build, and open the image in the app.
+8. Refresh the coverage table below.
+
+## When to extend the importer
+
+Extend it when a step above is being repeated by hand for more than a handful of images a month. The first candidates, in order:
+
+1. Run `add-hubble-gallery.py` from a monthly workflow like the Roman and Webb one.
+2. Capture product version and the full list of exposures behind a composite, instead of one reference exposure.
+3. Add Chandra, Euclid and TESS importers, which would replace the hand-built entries.
+
+## Catalog coverage
+
+Generated by `python scripts/catalog-coverage.py --write`. Run it after any catalog change.
+
+<!-- coverage:start -->
+| Telescope | Images | Earliest exposure (UTC) | Latest exposure (UTC) | With bundled preview | Detector previews | Distance known |
+| --- | ---: | --- | --- | ---: | ---: | ---: |
+| Roman | 20 | 2026-09-15 | 2026-12-02 | 20 | 13 | 9 |
+| Hubble | 41 | 1997-09-12 | 2026-02-20 | 41 | 0 | 37 |
+| Webb | 35 | 2022-06-02 | 2026-02-04 | 35 | 0 | 27 |
+| Chandra | 2 | 2000-01-30 | 2002-08-08 | 2 | 0 | 0 |
+| Euclid | 2 | 2024-07-17 | 2024-07-17 | 2 | 2 | 0 |
+| TESS | 2 | 2018-07-31 | 2018-08-04 | 2 | 2 | 0 |
+| **All** | **102** | | | **102** | **17** | **73** |
+
+Roman also has three mosaic releases that are defined in code rather than in the catalog file (Fornax A, Carina Nebula Complex, Large Magellanic Cloud), with these exposure-level records from the MAST Roman archive:
+
+| Mosaic | Program | Visits | Exposures | Latest visit end (UTC) |
+| --- | --- | ---: | ---: | --- |
+| Fornax A | 1060 | 4 | 90 | 2026-11-11 01:36:25 |
+| Carina Nebula Complex | 1059 | 24 | 144 | 2026-10-23 17:18:11 |
+| Large Magellanic Cloud | 1006 | 744 | 744 | 2026-11-10 12:14:36 |
+
+Catalog file last changed: 2026-12-21. Roman visit and footprint files last changed: 2026-12-21.
+<!-- coverage:end -->

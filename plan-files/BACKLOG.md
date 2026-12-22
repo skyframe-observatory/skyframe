@@ -1,29 +1,70 @@
 # SkyFrame Observatory backlog
 
+Finished work is removed from this list. Each open item is a checkbox. The other files in this folder are listed in [README.md](README.md).
+
 ## Release checks and performance
 
 - [ ] Repeat the Earth, Milky Way, ISS preview and detailed model, and Roman Fornax A checks on a physical midrange phone and a representative desktop. Compare cold startup, camera drag p95, and replay transfer against the [lab baseline and budgets](PERFORMANCE.md).
-- [x] Reduce the cold JavaScript transfer by deferring planetary encounter data where the initial scene does not need it. Voyager, Jupiter through Pluto, and telescope ephemerides now load as separate chunks (main script 3.47 MB to 1.13 MB gzip). Details are in [PERFORMANCE.md](PERFORMANCE.md).
 - [ ] Profile a lower-polygon detailed ISS model and compare transfer, drill-down coverage, and drag performance. Optionally defer the Mars, Mercury, and Roadster data too (about 1 MB raw).
-
-## Mobile optimization
-
-Chrome mobile lab smoke (390 × 844, DPR 3, coarse pointer) covered Earth + Missions, Roman Fornax A replay, portrait/landscape rotation, search + share with a shortened “keyboard” viewport, and visit Next/scrub. Fixed: expand-banner control staying clickable over Upcoming, cramped “Replay reference” chip, and search field under 44 CSS px. Physical mobile smoke also looked good (controls, camera, and replay held up in normal use).
-
 - [ ] Before rollout, repeat Voyager 1 Jupiter flyby, ISS Alpenglow in the Himalayas, and a shared Roman Fornax A link on physical iOS and Android. Check system text scaling, VoiceOver and TalkBack, reduced motion, and returning from the app switcher.
 
 ## Telescope galleries and replay
 
-- [ ] Document the manual archive workflow for each mission, including stable observation, exposure, and product IDs, public access, preview rights and credits, WCS, UTC start and end, filters, product versions, and composite lineage. Define handling for duplicate reductions, restricted or non-imaging records, and missing previews. Show catalog coverage and update dates. Keep full science products linked to their archives. Extend the existing importer when manual curation becomes a bottleneck.
+- [ ] Extend the importers where [ARCHIVE-WORKFLOW.md](ARCHIVE-WORKFLOW.md) still relies on manual steps: run `add-hubble-gallery.py` on a schedule, keep the product version and the full exposure list behind a composite, and add Chandra, Euclid, and TESS importers.
 - [ ] Confirm which Carina filters the STScI release actually used. The release page does not list them, so the app labels all eight program filters as program data and cannot flag any visit as unused (the Large Magellanic Cloud flags F129 because NASA’s color list omits it).
-- [ ] Finish validating sky registration. [SKY-REGISTRATION.md](SKY-REGISTRATION.md) still lists 18 of 105 images as inconclusive, because they have too few stars and no usable survey signal. Check each against its archive viewer or release compass image. The Webb Centaurus A crop is one of them: its mirroring was fixed from NASA’s compass image, but no catalog check confirms it. No catalog field crosses RA 0/360 or sits near a pole, so those cases need a synthetic test.
+- [ ] Finish validating sky registration. [SKY-REGISTRATION.md](SKY-REGISTRATION.md) still lists 4 of 105 images as inconclusive: the Webb Centaurus A crop (mirroring is excluded, a 180° turn is not), the Hubble Butterfly Nebula `2009-25f` (no orientation gets a clear star match, so the registration offset may be off too), Webb Rho Ophiuchi `2023-128a`, and Roman Beta Carinae. Check each against its release compass image. Chandra ObsID 3209 is accepted only because it shares ObsID 114's pipeline; confirm it with a known feature such as the NGC 1275 cavities. No catalog field crosses RA 0/360 or sits near a pole, so those cases need a synthetic test.
 - [ ] Support a labeled sky-only replay when pointing is verified and historical spacecraft position is unavailable. Use an image and notes when pointing is missing. Verify capture intervals, reference timestamps, and shared-link behavior. Decide whether individual exposures should open at midpoint and whether an overlay opacity control would help. Fill available technical details such as integration time, filters, product IDs, colors, and the distinction between capture and publication.
+
+## Expansion ideas: more space to add
+
+Check each item against the existing catalogs before starting. Trajectories come from JPL Horizons or NAIF SPICE, and images from the mission archives under Reference archives. Suggested first picks are marked (start here).
+
+### Spacecraft
+
+- [ ] (start here) Parker Solar Probe and Solar Orbiter: close solar passes and their orbits.
+- [ ] (start here) Asteroid and comet missions: Hayabusa 1 and 2, OSIRIS-REx (Bennu), Dawn (Vesta and Ceres), Rosetta (comet 67P), NEAR Shoemaker (Eros), Lucy, Psyche, and DART.
+- [ ] Europa Clipper and JUICE, now on their way to the ice moons of Jupiter.
+- [ ] New Horizons' Arrokoth flyby, as an extension beyond Pluto.
+- [ ] Deep-space tracks: Pioneer 10 and 11, the Voyagers leaving the solar system, IBEX, and the heliopause.
+- [ ] Stations and crewed craft: Tiangong, Mir, Apollo, Artemis, and Starship test flights.
+
+### Telescopes
+
+- [ ] Spitzer (infrared, retired in 2020, so the archive is complete).
+- [ ] Gaia, which also supplies the stars used by the sky-registration check.
+- [ ] Kepler and its planet discoveries.
+- [ ] SOHO and SDO as solar observatories with public images and timing data.
+- [ ] High-energy telescopes next to Chandra: Fermi, Swift, XMM-Newton, NuSTAR, and IXPE.
+- [ ] Microwave and far-infrared missions: Planck, Herschel, WMAP, and COBE.
+- [ ] Upcoming "coming soon" entries: Ariel, PLATO, and the Habitable Worlds Observatory.
+
+### Planets and other bodies
+
+- [ ] Dwarf planets and small bodies: Ceres, Eris, Haumea, Makemake, Sedna, and Vesta.
+- [ ] Comets and visitors: Halley's Comet, Hale-Bopp, and the interstellar objects 'Oumuamua and Borisov.
+- [ ] Asteroid belt and Kuiper belt as a toggleable view, to teach scale.
+- [ ] Exoplanet systems as a sky-map overlay, such as TRAPPIST-1, Proxima Centauri b, and the Kepler discoveries.
+
+### Moon and planet details
+
+- [ ] Interior cutaway diagrams for Europa, Enceladus, Titan, and Ganymede.
+- [ ] Ocean-world facts: Europa and Enceladus plumes, Titan's methane lakes, and Triton's geysers.
+- [ ] Named surface features and maps: Olympus Mons, Tycho and the Apollo sites on the Moon, Io's volcanoes, and Pluto's Sputnik Planitia.
+- [ ] Orbit details: tidal locking, the Io, Europa, and Ganymede resonance, and eclipse and transit timing.
+- [ ] Rings and small moons: Saturn's shepherd moons, Neptune's ring arcs, and the Uranus ring system.
+- [ ] Atmosphere and weather: the size of Jupiter's Great Red Spot over time, Saturn's north polar hexagon, and Neptune's Great Dark Spot.
+
+### App features
+
+- [ ] Sky events with dates: eclipses, conjunctions, meteor showers, and transits.
+- [ ] More sonification clips for telescopes.
+- [ ] Scale tools: a distance and light-travel-time ruler, and a "how long to get there" calculator.
 
 ## Optional ideas
 
-- [ ] Consider a toggleable Science Fiction section in Missions for clearly labeled fictional locations or phenomena, such as a cinematic wormhole (interstellar, i think it was out by Saturn as an example of this idea).
-- [ ] Aurora Boralealis need to add somehow, maybe just Pics on all planets that have those.
-
+- [ ] Consider a toggleable Science Fiction section in Missions for clearly labeled fictional locations or phenomena, such as the wormhole near Saturn in Interstellar.
+- [ ] Add auroras, for example as photos on every planet that has them.
+- [ ] Mars polish carried over from the finished Mars work: sol-timed rover animation with per-vertex sols (the scrubber is approximate), per-flight Ingenuity animation (the path is a waypoint sequence, not a dense track), extra stills for Hope, Mars Express, and Mariner 4 and 9, and a hosted Psyche time-lapse video (only a news page exists now).
 ## Reference archives
 
 - [MAST](https://archive.stsci.edu/datadownloads.html), [Roman commissioning datasets](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets), and [Roman First Images](https://science.nasa.gov/mission/roman-space-telescope/first-images/)

@@ -6,7 +6,7 @@ import csv
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
-from math import cos, degrees, hypot, isfinite, radians, sin
+from math import atan2, cos, degrees, hypot, isfinite, radians, sin
 from pathlib import Path
 import json
 import re
@@ -173,6 +173,32 @@ def table_value(text, label):
     return match.group(1).strip() if match else None
 
 
+def check_against_release_page(text, wcs):
+    """Compare the file's embedded alignment with the release page's Coordinates table.
+
+    The page lists the published field of view and the orientation of north. The embedded AVM has been wrong
+    before (heic0707a claimed a field twice as wide and a north rotated by about 94 degrees), so a release is
+    held for review unless the area and the north direction both agree with the page.
+    """
+    fov = re.search(r"Field of view:\s*([\d.]+)\s*x\s*([\d.]+)\s*arcminutes", text, re.I)
+    orientation = re.search(r"Orientation:\s*North is\s*([\d.]+)\s*°\s*(left|right) of vertical", text, re.I)
+    if not fov and not orientation:
+        return
+    a, b, c, d = wcs["cd"]
+    det = a * d - b * c
+    if fov:
+        width, height = wcs["dimension"]
+        scale = (abs(det) ** .5) * 60
+        if width * scale * height * scale > 1.15 * float(fov[1]) * float(fov[2]):
+            raise ReviewRequired("Embedded pixel scale gives a larger field than the release page lists")
+    if orientation:
+        # North in pixel space is the second column of the inverse CD matrix; measure it clockwise from up.
+        north = degrees(atan2(-b / det, a / det))
+        page = float(orientation[1]) * (1 if orientation[2].lower() == "right" else -1)
+        if abs((north - page + 180) % 360 - 180) > 5:
+            raise ReviewRequired("Embedded orientation disagrees with the release page")
+
+
 def parse_release_date(text):
     match = re.search(r"Release date:\s*(\d{1,2} [A-Za-z]+ \d{4})", text)
     if not match:
@@ -256,6 +282,7 @@ def load_release(slug):
                 if not tags.get("Credit"):
                     continue
                 wcs = image_metadata(image, tags)
+                check_against_release_page(text, wcs)
                 preview = image.convert("RGB")
                 preview.thumbnail((2200, 2200), Image.Resampling.LANCZOS)
                 return dict(

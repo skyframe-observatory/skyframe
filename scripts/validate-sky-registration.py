@@ -342,6 +342,62 @@ def hit_score(mask, u, v, flip, shift):
     return float((hits - n * p) / sd)
 
 
+def aperture_mask(path):
+    """Boolean map of compact peaks at 1200 px, for sparse fields where a handful of Gaia stars must land on stars."""
+    image = load_luminance(path, 1200)
+    band = ndimage.gaussian_filter(image, 1.0) - ndimage.gaussian_filter(image, 5.0)
+    sigma = 1.4826 * np.median(np.abs(band - np.median(band))) or 1e-9
+    peak = (band == ndimage.maximum_filter(band, size=9)) & (band > 5 * sigma)
+    return ndimage.binary_dilation(peak, iterations=3)
+
+
+APERTURE_SHIFTS = [(dx, dy) for dy in range(-6, 7, 2) for dx in range(-6, 7, 2)]
+
+
+def best_aperture_hits(mask, u, v, flip):
+    """Most predicted stars that land on a detected peak, allowing a small registration shift (+-6 px of 1200)."""
+    height, width = mask.shape
+    a = 1 - u if flip[0] else u
+    b = 1 - v if flip[1] else v
+    col0 = np.rint(a * width - 0.5).astype(int)
+    row0 = np.rint((1 - b) * height - 0.5).astype(int)
+    best = 0
+    for dx, dy in APERTURE_SHIFTS:
+        col, row = col0 + dx, row0 + dy
+        keep = (col >= 0) & (col < width) & (row >= 0) & (row < height)
+        best = max(best, int(mask[row[keep], col[keep]].sum()))
+    return best
+
+
+def aperture_check(record, u, v, mag):
+    """Point-source test for fields with only a few Gaia stars (3 to 9 inside the frame).
+
+    For each orientation, count the brightest Gaia stars that land on a detected point source, with the same
+    small shift search for every orientation. Significance is the fraction of equally many random positions
+    that do at least as well after the same shift search, so a lucky nebula texture is not mistaken for stars.
+    """
+    mask = aperture_mask(record['image'])
+    order = np.argsort(mag)[:300]
+    u, v = u[order], v[order]
+    rng = np.random.default_rng(7)
+    trials = [best_aperture_hits(mask, rng.uniform(0.02, 0.98, len(u)), rng.uniform(0.02, 0.98, len(u)), (False, False))
+              for _ in range(200)]
+    scores = {}
+    for name, flip in VARIANTS.items():
+        hits = best_aperture_hits(mask, u, v, flip)
+        scores[name] = {'hits': hits, 'p': (1 + sum(t >= hits for t in trials)) / (1 + len(trials))}
+    shown = scores['as shown']
+    others = {k: s for k, s in scores.items() if k != 'as shown'}
+    best_name, best = min(others.items(), key=lambda item: item[1]['p'])
+    if shown['hits'] >= 3 and shown['p'] <= 0.01 and all(s['p'] > 0.05 for s in others.values()):
+        verdict = 'VALIDATED (point sources)'
+    elif best['hits'] >= 3 and best['p'] <= 0.01 and shown['p'] > 0.05:
+        verdict = 'REVIEW: point sources prefer ' + best_name
+    else:
+        verdict = 'INCONCLUSIVE'
+    return {'verdict': verdict, 'stars': len(u), 'scores': scores}
+
+
 def check_stars(record, projection):
     wcs = record['wcs']
     if not record['image'].exists():
@@ -351,17 +407,25 @@ def check_stars(record, projection):
     radius = max(float(separation_arcsec(center_ra, center_dec, c[0], c[1])) for c in mine) / 3600
     radius = min(max(radius * 1.02, 0.01), 1.2)
     stars = gaia_stars(record, radius, 2500)
-    if len(stars) < 10:
-        return {'verdict': 'INCONCLUSIVE', 'why': 'only {} Gaia stars'.format(len(stars)), 'stars': len(stars)}
-    ra, dec, mag = (np.array([s[i] for s in stars], float) for i in range(3))
-    px, py, front = sky_to_tan(wcs, ra, dec)
+    ra, dec, mag = (np.array([s[i] for s in stars], float).reshape(-1) for i in range(3)) if stars else ([], [], [])
+    px, py, front = sky_to_tan(wcs, ra, dec) if stars else ([], [], [])
     width, height = wcs['dimension']
-    u = (px - 0.5) / width
-    v = (py - 0.5) / height
-    inside = front & (u >= 0) & (u <= 1) & (v >= 0) & (v <= 1)
-    if inside.sum() < 10:
-        return {'verdict': 'INCONCLUSIVE', 'why': 'only {} Gaia stars inside the frame'.format(int(inside.sum())),
-                'stars': int(inside.sum())}
+    u = (np.asarray(px, float) - 0.5) / width
+    v = (np.asarray(py, float) - 0.5) / height
+    inside = np.asarray(front, bool) & (u >= 0) & (u <= 1) & (v >= 0) & (v <= 1)
+    if len(stars) < 10 or inside.sum() < 10:
+        count = int(inside.sum())
+        why = 'only {} Gaia stars'.format(len(stars)) if len(stars) < 10 else \
+            'only {} Gaia stars inside the frame'.format(count)
+        result = {'verdict': 'INCONCLUSIVE', 'why': why, 'stars': count if len(stars) >= 10 else len(stars)}
+        if count >= 3:
+            sparse = aperture_check(record, u[inside], v[inside], np.asarray(mag, float)[inside])
+            result['aperture'] = sparse
+            if sparse['verdict'] != 'INCONCLUSIVE':
+                result['verdict'] = sparse['verdict']
+                result['why'] = '{} Gaia stars, {} of them on point sources'.format(
+                    count, sparse['scores']['as shown']['hits'])
+        return result
     image = load_luminance(record['image'])
     aspect_error = abs((image.shape[1] / image.shape[0]) / (width / height) - 1)
     weight = np.power(10.0, -0.2 * (mag - mag.min())).astype(np.float32)
@@ -393,7 +457,15 @@ def check_stars(record, projection):
         verdict = 'FAIL: looks like ' + best_other_name
     else:
         verdict = 'INCONCLUSIVE'
+    aperture = None
+    if verdict == 'INCONCLUSIVE':
+        aperture = aperture_check(record, u[inside], v[inside], mag[inside])
+        # Textured nebulae and galaxies put compact peaks everywhere, so a dense field may only be confirmed here,
+        # never contradicted. A "REVIEW" from this test would be noise.
+        if aperture['verdict'].startswith('VALIDATED'):
+            verdict = aperture['verdict']
     return {
+        'aperture': aperture,
         'verdict': verdict, 'stars': int(inside.sum()), 'scores': scores, 'aspect_error': float(aspect_error),
         'offset_arcsec': float(math.hypot(shown['dx'], shown['dy']) * pixel_scale),
         'offset_px': [shown['dx'], shown['dy']], 'pixel_scale': float(pixel_scale),
@@ -526,11 +598,26 @@ def visit_footprints(records, projection):
     return rows
 
 
-def final_verdict(item):
+def automatic_verdict(item):
     survey = item.get('survey')
     if item['verdict'].startswith(('VALIDATED', 'FAIL')) or not survey or survey['verdict'] in ('INCONCLUSIVE', 'ERROR'):
         return item['verdict']
     return survey['verdict']
+
+
+def final_verdict(item):
+    """The automatic verdict, or a recorded manual review when the tests could not decide."""
+    automatic = automatic_verdict(item)
+    manual = item.get('manual')
+    if manual and not automatic.startswith(('VALIDATED', 'FAIL')) and manual['verdict'].startswith(('VALIDATED', 'ACCEPTED')):
+        return manual['verdict']
+    return automatic
+
+
+def load_manual_reviews():
+    """Reviews done by eye for images the automatic tests cannot decide (see scripts/sky-registration-manual.json)."""
+    path = ROOT / 'scripts' / 'sky-registration-manual.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 
 
 def render_report(projection, stars, sky, plane, visits, started):
@@ -586,6 +673,13 @@ def render_report(projection, stars, sky, plane, visits, started):
             else:
                 lines.append('| {} | {} | {} {} | {} | | | | {} |'.format(
                     row['id'], row['telescope'], final_verdict(item), item.get('why', ''), item.get('stars', ''), survey_text))
+    reviewed = [(i, item['manual']) for i, item in stars.items() if item.get('manual')]
+    if reviewed:
+        lines += ['', '## Manual review', '',
+                  'Images the star and survey tests could not settle, looked at by eye. A review only stands in for an '
+                  'automatic result when that result is inconclusive. Source: `scripts/sky-registration-manual.json`.', '']
+        for identifier, manual in reviewed:
+            lines.append('- **{}**: {}. {}'.format(identifier, manual['verdict'], manual['note']))
     if visits:
         lines += ['', '## Roman visit pointings inside each mosaic', '']
         for row in visits:
@@ -634,9 +728,12 @@ def main():
                 except Exception as error:
                     result['survey'] = {'verdict': 'ERROR', 'why': repr(error)}
             return record['id'], result
+        manual = load_manual_reviews()
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             for identifier, result in pool.map(work, records):
                 stars[identifier] = result
+                if identifier in manual:
+                    result['manual'] = manual[identifier]
                 if 'scores' in result:
                     others = max(s['z'] for k, s in result['scores'].items() if k != 'as shown')
                     print('  {:34s} {:26s} stars {:4d}  z {:5.1f} vs {:5.1f}  offset {:6.1f}"'.format(

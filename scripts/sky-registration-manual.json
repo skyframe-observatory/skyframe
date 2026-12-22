@@ -1,0 +1,42 @@
+{
+  "heic2505i": {
+    "verdict": "VALIDATED (manual)",
+    "note": "Only 2 Gaia stars fall in the frame, but both sit on the two bright stars west of NGC 5335 in the picture, and the DSS cutout through the same WCS shows the same two stars and the same bar tilt. Mirroring would move the pair to the other side of the galaxy."
+  },
+  "weic2508a": {
+    "verdict": "VALIDATED (manual)",
+    "note": "The Gaia G = 9.3 central star of NGC 1514 lands on the bright spiked star at the middle of the nebula, and four fainter Gaia stars (the star just south of it, one north of centre, one at the bottom edge, one at the far left) land on visible stars. A translation vote over detected peaks gives 8 matches as shown at 2.3 arcsec, against 4 for every other orientation."
+  },
+  "heic1518a": {
+    "verdict": "VALIDATED (manual)",
+    "note": "Two Gaia stars: the central pair's star and the bright spiked star north-west of the nebula. The DSS cutout through the same WCS shows the same bump above and left of the waist, so the shown orientation matches and a mirror would move the star to the other side."
+  },
+  "heic1302a": {
+    "verdict": "VALIDATED (manual)",
+    "note": "The survey correlation separates mirroring (0.97 as shown, 0.59 mirrored). A 180 degree turn scores 0.92 because M106 is nearly symmetric, but two foreground stars south-east of the disk, one a Gaia star, sit where the DSS cutout puts them and would land north-west if turned."
+  },
+  "chandra-cas-a-obs-114": {
+    "verdict": "VALIDATED (manual)",
+    "note": "X-ray image, so there are no stars. The WCS is the archive FITS (round-number 0.492 arcsec pixels, north up). The north-east jet extends to the upper left, as in published north-up Chandra views, which rules out mirroring and a 180 degree turn."
+  },
+  "chandra-perseus-obs-3209": {
+    "verdict": "ACCEPTED (manual)",
+    "note": "X-ray image with no stars and no feature that fixes the orientation by eye. Accepted because it uses the same archive WCS and the same rendering path as ObsID 114, whose orientation is confirmed by the Cassiopeia A jet. Rerun a feature check (for example the NGC 1275 cavities) if the render path changes."
+  },
+  "webb-centaurus-a-crop-nircam-and-miri-image": {
+    "verdict": "INCONCLUSIVE",
+    "note": "Mirroring is excluded: the disk axis runs upper left to lower right in the picture, the DSS cutout, and the WISE cutout. A 180 degree turn cannot be excluded, because the disk is nearly symmetric, the field is full of galaxy peaks and the 58 Gaia stars give no clear vote (rotate 180 scores 10 matches against 9 as shown). Compare the NASA compass image."
+  },
+  "2009-25f": {
+    "verdict": "INCONCLUSIVE",
+    "note": "No orientation, shown or other, gets a clear star match, even with a search of about 40 arcsec: the two Gaia stars near G = 12 have no bright counterpart at the shown positions. Check the STScI release compass and the registration offset before trusting the overlay."
+  },
+  "2023-128a": {
+    "verdict": "INCONCLUSIVE",
+    "note": "Only 2 Gaia stars fall in the frame, the DSS and WISE cutouts show nothing that matches the nebula, and the picture has no unambiguous landmark. Compare the NASA compass image."
+  },
+  "roman-beta-carinae": {
+    "verdict": "INCONCLUSIVE",
+    "note": "Only 3 Gaia stars fall in the frame, one of them the saturated target, and the picture is that star's diffraction pattern, so neither stars nor a sky survey can decide the orientation. It can only be checked against the Roman pixel grid."
+  }
+}
