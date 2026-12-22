@@ -212,15 +212,6 @@
     "credit": "NASA / MIT / TESS and Ethan Kruse (USRA)"
   },
   {
-    "id": "hubble-arp273-rose",
-    "telescope": "hubble",
-    "title": "Arp 273 · Rose of galaxies",
-    "source": "https://science.nasa.gov/image-detail/46646118205-6b0b936128-o/",
-    "band": "Visible and near-ultraviolet",
-    "caption": "A close pass stretched one galaxy’s spiral arms into the shape of a rose. Its smaller companion lies below.",
-    "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)"
-  },
-  {
     "id": "hubble-v838",
     "telescope": "hubble",
     "title": "V838 Monocerotis · Light echo",
@@ -266,50 +257,5 @@
     "band": "Near- and mid-infrared",
     "caption": "The PHANGS survey places 19 nearby spiral galaxies side by side, showing how dust and young stars trace each galaxy’s arms.",
     "credit": "NASA, ESA, CSA, STScI, PHANGS Team"
-  },
-  {
-    "id": "roman-star-formation-comparison",
-    "telescope": "roman",
-    "title": "Carina Cosmic Cliffs · Gum 31",
-    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
-    "band": "Wide Field Instrument · release close-up",
-    "caption": "The lower rim of the Gum 31 bubble shows where radiation from young stars has sculpted the surrounding cloud.",
-    "credit": "NASA, STScI, Caltech/IPAC"
-  },
-  {
-    "id": "roman-carina-jewel-box",
-    "telescope": "roman",
-    "title": "Little Jewel Box · NGC 3293",
-    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
-    "band": "Wide Field Instrument · release close-up",
-    "caption": "Bright young stars form an open cluster in the lower-right region of the Carina mosaic.",
-    "credit": "NASA, STScI, Caltech/IPAC"
-  },
-  {
-    "id": "roman-carina-active-jet",
-    "telescope": "roman",
-    "title": "Carina · Young stellar jet",
-    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
-    "band": "Wide Field Instrument · release close-up",
-    "caption": "A young star embedded in a dark band of dust drives a narrow jet through the surrounding cloud.",
-    "credit": "NASA, STScI, Caltech/IPAC"
-  },
-  {
-    "id": "roman-carina-background-galaxy",
-    "telescope": "roman",
-    "title": "Galaxy behind the Carina Nebula",
-    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
-    "band": "Wide Field Instrument · release close-up",
-    "caption": "A distant galaxy shines through a foreground cloud in our own Milky Way.",
-    "credit": "NASA, STScI, Caltech/IPAC"
-  },
-  {
-    "id": "roman-carina-planetary-nebula",
-    "telescope": "roman",
-    "title": "Carina · Planetary nebula",
-    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
-    "band": "Wide Field Instrument · release close-up",
-    "caption": "A small shell of gas shed by a dying star appears among the young stars of the wider Carina field.",
-    "credit": "NASA, STScI, Caltech/IPAC"
   }
 ]

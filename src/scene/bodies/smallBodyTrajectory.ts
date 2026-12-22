@@ -7,10 +7,11 @@ import type { SmallBodyEvent, SmallBodyMissionId } from './smallBodyMissions'
 
 /** Published values for a target from the JPL Small-Body Database, as text with units (for example "0.4929 km"). */
 export type Physical = Record<string, string | undefined>
-export type TargetData = { rows: number[][]; physical: Physical; closest?: { epoch: number; km: number } }
+export type TargetData = { rows: number[][]; physical: Physical; closest?: { epoch: number; km: number }; /** When set, the rows are offsets from this target, not positions from the Sun. */ relativeTo?: string }
 /**
  * Horizons Sun-centered ICRF vectors made by scripts/cache-small-body-ephemeris.py. Each row is Unix milliseconds,
  * kilometers, and kilometers per second. A target only has rows around its own encounter, so it appears only then.
+ * A moon's rows are offsets from its dwarf planet, so the moon stays beside the drawn planet.
  */
 export type SmallBodyData = { craft: number[][]; targets: Record<string, TargetData> }
 
@@ -57,14 +58,20 @@ export function rowsSpeed(rows: number[][], epoch: number) {
 
 export const craftOffset = (data: SmallBodyData | null, epoch: number) => data ? rowsOffset(data.craft, epoch) : null
 export const craftSpeed = (data: SmallBodyData | null, epoch: number) => data ? rowsSpeed(data.craft, epoch) : null
-export const targetOffset = (data: SmallBodyData | null, key: string, epoch: number) => {
+export function targetOffset(data: SmallBodyData | null, key: string, epoch: number): Vector3 | null {
   const target = data?.targets[key]
-  return target ? rowsOffset(target.rows, epoch) : null
+  if (!target) return null
+  const place = rowsOffset(target.rows, epoch)
+  if (!place || !target.relativeTo) return place
+  const parent = targetOffset(data, target.relativeTo, epoch)
+  return parent ? parent.add(place) : null
 }
 
-export const targetSpeed = (data: SmallBodyData | null, key: string, epoch: number) => {
+export function targetSpeed(data: SmallBodyData | null, key: string, epoch: number): number | null {
   const target = data?.targets[key]
-  return target ? rowsSpeed(target.rows, epoch) : null
+  if (!target) return null
+  if (target.relativeTo) return targetSpeed(data, target.relativeTo, epoch)
+  return rowsSpeed(target.rows, epoch)
 }
 
 export const craftPath = (data: SmallBodyData | null) => data ? data.craft.map(row => geocentricScenePosition(row.slice(1, 4))) : []
@@ -74,6 +81,7 @@ export const rowsRange = (rows: number[][]) => rows.length ? { first: rows[0][0]
 
 /** Direction and size of the target's velocity in km/s as a scene vector, or null outside the sampled dates. */
 export function targetVelocity(data: SmallBodyData | null, key: string, epoch: number) {
+  if (data?.targets[key]?.relativeTo) return null
   const rows = data?.targets[key]?.rows
   const where = rows ? place(rows, epoch) : null
   if (!rows || !where) return null
@@ -104,9 +112,12 @@ const number = (text: string | undefined) => {
 }
 
 /** The published values for a target, with a catalog size filled in when the database has none. */
-export function targetPhysical(data: SmallBodyData | null, key: string, extentKm?: number[]): Physical {
-  const physical = data?.targets[key]?.physical ?? {}
-  return !physical.extent && extentKm ? { ...physical, extent: extentKm.join(' x ') + ' km' } : physical
+export function targetPhysical(data: SmallBodyData | null, key: string, extentKm?: number[], published?: Physical): Physical {
+  const physical: Physical = { ...(data?.targets[key]?.physical ?? {}) }
+  // Published values fill in what the database lacks and never replace what it has.
+  for (const [name, value] of Object.entries(published ?? {})) if (!physical[name]) physical[name] = value
+  if (!physical.extent && extentKm) physical.extent = extentKm.join(' x ') + ' km'
+  return physical
 }
 
 /** Half-axes in kilometers: from the published extents when there are any, otherwise a sphere from the diameter or brightness. */
@@ -137,7 +148,9 @@ export function targetFacts(physical: Physical) {
   const semimajor = number(physical.orbit_a)
   const eccentricity = number(physical.orbit_e)
   const inclination = number(physical.orbit_i)
-  const period = number(physical.orbit_per)
+  const listedPeriod = number(physical.orbit_per)
+  // Kepler's third law, for a closed orbit the database gives no period for
+  const period = listedPeriod ?? (semimajor !== null && eccentricity !== null && semimajor > 0 && eccentricity < 1 ? semimajor ** 1.5 * 365.25 : null)
   const perihelion = number(physical.orbit_q)
   if (eccentricity !== null && semimajor !== null) {
     const closed = period !== null && semimajor > 0

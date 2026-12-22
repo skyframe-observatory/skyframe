@@ -2427,6 +2427,216 @@
     }
   },
   {
+    "id": "roman-star-formation-comparison",
+    "telescope": "roman",
+    "name": "Carina Cosmic Cliffs · Gum 31",
+    "window": "October 23, 2026 UTC",
+    "program": "1059 · CAR-169.1",
+    "description": "The lower rim of the Gum 31 bubble shows where radiation from young stars has sculpted the surrounding cloud.",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "filters": "F062, F087, F106, F129, F146, F158, F184, F213 (observing program)",
+    "wcs": {
+      "dimension": [
+        2000,
+        1125
+      ],
+      "pixel": [
+        7803.601832303083,
+        3098.076238294727
+      ],
+      "sky": [
+        159.372494353,
+        -58.2054963096
+      ],
+      "cd": [
+        -1.0348023981220746e-05,
+        6.106960243498996e-05,
+        5.793845270465321e-05,
+        1.0907259014014703e-05
+      ]
+    },
+    "instrument": "Wide Field Instrument",
+    "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+    "reference": {
+      "id": "0105901001001001001",
+      "start": "2026-10-23T06:07:41.099Z",
+      "position": [
+        1488116.356,
+        -41102.719,
+        -118679.841
+      ]
+    },
+    "distanceLy": 7600
+  },
+  {
+    "id": "roman-carina-jewel-box",
+    "telescope": "roman",
+    "name": "Little Jewel Box · NGC 3293",
+    "window": "October 23, 2026 UTC",
+    "program": "1059 · CAR-169.1",
+    "description": "Bright young stars form an open cluster in the lower-right region of the Carina mosaic.",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "filters": "F062, F087, F106, F129, F146, F158, F184, F213 (observing program)",
+    "wcs": {
+      "dimension": [
+        2000,
+        1125
+      ],
+      "pixel": [
+        824.7959786379719,
+        2987.882593442383
+      ],
+      "sky": [
+        159.372494353,
+        -58.2054963096
+      ],
+      "cd": [
+        -1.6135555180203893e-05,
+        9.038301160378516e-05,
+        9.03427651857142e-05,
+        1.614274334074176e-05
+      ]
+    },
+    "instrument": "Wide Field Instrument",
+    "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+    "reference": {
+      "id": "0105901001001001001",
+      "start": "2026-10-23T06:07:41.099Z",
+      "position": [
+        1488116.356,
+        -41102.719,
+        -118679.841
+      ]
+    },
+    "distanceLy": 7600
+  },
+  {
+    "id": "roman-carina-active-jet",
+    "telescope": "roman",
+    "name": "Carina · Young stellar jet",
+    "window": "October 23, 2026 UTC",
+    "program": "1059 · CAR-169.1",
+    "description": "A young star embedded in a dark band of dust drives a narrow jet through the surrounding cloud.",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "filters": "F062, F087, F106, F129, F146, F158, F184, F213 (observing program)",
+    "wcs": {
+      "dimension": [
+        2000,
+        1125
+      ],
+      "pixel": [
+        11130.600139206974,
+        1146.1624680765271
+      ],
+      "sky": [
+        159.372494353,
+        -58.2054963096
+      ],
+      "cd": [
+        -3.987874854423015e-06,
+        2.2392187559496324e-05,
+        2.232805983677347e-05,
+        3.999328305138724e-06
+      ]
+    },
+    "instrument": "Wide Field Instrument",
+    "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+    "reference": {
+      "id": "0105901001001001001",
+      "start": "2026-10-23T06:07:41.099Z",
+      "position": [
+        1488116.356,
+        -41102.719,
+        -118679.841
+      ]
+    },
+    "distanceLy": 7600
+  },
+  {
+    "id": "roman-carina-background-galaxy",
+    "telescope": "roman",
+    "name": "Galaxy behind the Carina Nebula",
+    "window": "October 23, 2026 UTC",
+    "program": "1059 · CAR-169.1",
+    "description": "A distant galaxy shines through a foreground cloud in our own Milky Way.",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "filters": "F062, F087, F106, F129, F146, F158, F184, F213 (observing program)",
+    "wcs": {
+      "dimension": [
+        2000,
+        1123
+      ],
+      "pixel": [
+        -14563.906513840597,
+        20723.897744373255
+      ],
+      "sky": [
+        159.372494353,
+        -58.2054963096
+      ],
+      "cd": [
+        -2.74038579739838e-06,
+        1.5294590992734575e-05,
+        1.5343384708346897e-05,
+        2.7316710576060864e-06
+      ]
+    },
+    "instrument": "Wide Field Instrument",
+    "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+    "reference": {
+      "id": "0105901001001001001",
+      "start": "2026-10-23T06:07:41.099Z",
+      "position": [
+        1488116.356,
+        -41102.719,
+        -118679.841
+      ]
+    },
+    "distanceLy": 7600
+  },
+  {
+    "id": "roman-carina-planetary-nebula",
+    "telescope": "roman",
+    "name": "Carina · Planetary nebula",
+    "window": "October 23, 2026 UTC",
+    "program": "1059 · CAR-169.1",
+    "description": "A small shell of gas shed by a dying star appears among the young stars of the wider Carina field.",
+    "source": "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/",
+    "filters": "F062, F087, F106, F129, F146, F158, F184, F213 (observing program)",
+    "wcs": {
+      "dimension": [
+        2000,
+        1125
+      ],
+      "pixel": [
+        21043.781708269154,
+        4614.3184653639255
+      ],
+      "sky": [
+        159.372494353,
+        -58.2054963096
+      ],
+      "cd": [
+        -6.789612572658672e-06,
+        3.827028419259371e-05,
+        3.801495315799381e-05,
+        6.835215648782546e-06
+      ]
+    },
+    "instrument": "Wide Field Instrument",
+    "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+    "reference": {
+      "id": "0105901001001001001",
+      "start": "2026-10-23T06:07:41.099Z",
+      "position": [
+        1488116.356,
+        -41102.719,
+        -118679.841
+      ]
+    },
+    "distanceLy": 7600
+  },
+  {
     "id": "roman-lmc-stellar-bar",
     "telescope": "roman",
     "name": "Large Magellanic Cloud · Stellar bar detail",
@@ -4190,10 +4400,10 @@
         -59.5965242562
       ],
       "cd": [
-        -0.00006547370129534878,
-        0.00007886345439230675,
-        0.00007886345439230675,
-        0.00006547370129534878
+        -6.547370129534878e-05,
+        7.886345439230675e-05,
+        7.886345439230675e-05,
+        6.547370129534878e-05
       ]
     },
     "reference": {
@@ -4290,5 +4500,47 @@
       ]
     },
     "distanceLy": 20000
+  },
+  {
+    "id": "heic1107a",
+    "telescope": "hubble",
+    "name": "Arp 273",
+    "program": "12326",
+    "description": "A rose made of galaxies",
+    "source": "https://esahubble.org/images/heic1107a/",
+    "window": "December 2010 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "U B R",
+    "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+    "wcs": {
+      "dimension": [
+        3946.0,
+        4000.0
+      ],
+      "pixel": [
+        1972.749841511348,
+        1999.9999999999998
+      ],
+      "sky": [
+        35.3765592226,
+        39.3644323845
+      ],
+      "cd": [
+        -9.224086669932753e-06,
+        -6.178931625821478e-06,
+        -6.179651684132332e-06,
+        9.223011871447948e-06
+      ]
+    },
+    "reference": {
+      "id": "ibkx21020",
+      "start": "2010-12-17T08:01:17.577Z",
+      "position": [
+        6322.6446465,
+        -1643.6172337,
+        -2351.7924152
+      ]
+    },
+    "distanceLy": 300000000
   }
 ]

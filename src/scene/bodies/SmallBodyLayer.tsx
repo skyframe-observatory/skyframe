@@ -9,14 +9,16 @@ import { orbitLine } from '../orbitLine'
 import SceneMarker from '../SceneMarker'
 import { craftPath, targetPath, targetRadii } from './smallBodyTrajectory'
 import { smallBodyModels } from './smallBodyModels'
-import type { SmallBodyModel } from './smallBodyModels'
+import { useUserModel } from './userModels'
 import type { Physical, SmallBodyData } from './smallBodyTrajectory'
 import { EARTH_RADIUS_KM } from '../skyGeometry'
 
 export type SmallBodyTargetState = {
   key: string
   name: string
-  kind: 'comet' | 'asteroid'
+  kind: 'comet' | 'asteroid' | 'dwarf' | 'moon'
+  /** An approximate color for a body drawn as a plain ellipsoid, where the catalog knows how it looks. */
+  tint?: [number, number, number]
   position: Vector3
   physical: Physical
   /** Scene-space velocity (any length) of the target, which sets the bend of a comet's dust tail. */
@@ -35,6 +37,8 @@ export type SmallBodyLayerState = {
   showPath: boolean
   /** Targets whose whole route is drawn, which for a famous comet or asteroid is every target, even when it is not in range. */
   pathKeys?: string[]
+  /** A dwarf planet's orbit is drawn by the Dwarf planet orbits layer, so its long sampled route (Ceres goes around 65 times) is not drawn again. */
+  hideTargetPaths?: boolean
 }
 
 /** A spacecraft is a few meters across, which is far smaller than a pixel at any distance the viewer shows. */
@@ -105,7 +109,7 @@ function Stand({ target, sun }: { target: SmallBodyTargetState; sun: Vector3 }) 
   const rock = useMemo(() => buildRock(target.key, radii, comet), [target.key, radii, comet])
   useEffect(() => () => rock.geometry.dispose(), [rock])
   const albedo = Number.parseFloat(target.physical.albedo ?? '')
-  useBakedLight(rock.geometry, rockColor(Number.isFinite(albedo) ? albedo : 0.1, comet), target, sun)
+  useBakedLight(rock.geometry, target.tint ?? rockColor(Number.isFinite(albedo) ? albedo : 0.1, comet), target, sun)
   return (
     <mesh position={target.position} geometry={rock.geometry} frustumCulled={false}>
       <meshBasicMaterial vertexColors toneMapped={false} />
@@ -114,8 +118,8 @@ function Stand({ target, sun }: { target: SmallBodyTargetState; sun: Vector3 }) 
 }
 
 /** A real shape model, centered and scaled so its longest side is the body's real length. */
-function ShapeModel({ target, sun, model }: { target: SmallBodyTargetState; sun: Vector3; model: SmallBodyModel }) {
-  const gltf = useLoader(GLTFLoader, import.meta.env.BASE_URL + model.file)
+function ShapeModel({ target, sun, url, lengthKm }: { target: SmallBodyTargetState; sun: Vector3; url: string; lengthKm: number }) {
+  const gltf = useLoader(GLTFLoader, url)
   const built = useMemo(() => {
     gltf.scene.updateMatrixWorld(true)
     let source: Mesh | null = null
@@ -128,18 +132,18 @@ function ShapeModel({ target, sun, model }: { target: SmallBodyTargetState; sun:
     const box = geometry.boundingBox!
     const size = box.getSize(new Vector3())
     const center = box.getCenter(new Vector3())
-    const scale = model.lengthKm / Math.max(size.x, size.y, size.z) / EARTH_RADIUS_KM
+    const scale = lengthKm / Math.max(size.x, size.y, size.z) / EARTH_RADIUS_KM
     geometry.translate(-center.x, -center.y, -center.z)
     geometry.scale(scale, scale, scale)
     if (!geometry.getAttribute('normal')) geometry.computeVertexNormals()
     geometry.setAttribute('color', new Float32BufferAttribute(new Float32Array(geometry.getAttribute('position').count * 3), 3))
     const material = mesh.material as { map?: Texture | null }
     return { geometry, map: material.map ?? null }
-  }, [gltf, model.lengthKm])
+  }, [gltf, lengthKm])
   useEffect(() => () => built?.geometry.dispose(), [built])
   const comet = target.kind === 'comet'
   const albedo = Number.parseFloat(target.physical.albedo ?? '')
-  const tint: [number, number, number] = built?.map ? [1, 1, 1] : rockColor(Number.isFinite(albedo) ? albedo : 0.1, comet)
+  const tint: [number, number, number] = built?.map ? [1, 1, 1] : target.tint ?? rockColor(Number.isFinite(albedo) ? albedo : 0.1, comet)
   useBakedLight(built?.geometry ?? emptyGeometry, tint, target, sun)
   if (!built) return null
   return (
@@ -153,12 +157,20 @@ const emptyGeometry = new BufferGeometry()
 emptyGeometry.setAttribute('normal', new Float32BufferAttribute([], 3))
 emptyGeometry.setAttribute('color', new Float32BufferAttribute([], 3))
 
-/** The real model where NASA, ESA or JAXA published one, which loads on demand. A lumpy stand-in shows until then, and for bodies with no model. */
+/**
+ * A model the user loaded on the page if there is one, or else the real model where a space agency published one, which
+ * loads on demand. A plain stand-in shows until then, and for bodies with no model.
+ */
 function Rock({ target, sun }: { target: SmallBodyTargetState; sun: Vector3 }) {
+  const uploaded = useUserModel(target.key)
   const model = smallBodyModels[target.key]
   const stand = <Stand target={target} sun={sun} />
+  if (uploaded) {
+    const length = Math.max(...targetRadii(target.physical)) * 2
+    return <Suspense fallback={stand}><ShapeModel key={uploaded.url} target={target} sun={sun} url={uploaded.url} lengthKm={length} /></Suspense>
+  }
   if (!model) return stand
-  return <Suspense fallback={stand}><ShapeModel target={target} sun={sun} model={model} /></Suspense>
+  return <Suspense fallback={stand}><ShapeModel target={target} sun={sun} url={import.meta.env.BASE_URL + model.file} lengthKm={model.lengthKm} /></Suspense>
 }
 
 const AU = 149_597_870.7 / EARTH_RADIUS_KM
@@ -230,7 +242,7 @@ function Path({ points, color, opacity, sun }: { points: Vector3[]; color: strin
 export default function SmallBodyLayer({ sun, layer }: { sun: Vector3; layer: SmallBodyLayerState }) {
   const path = useMemo(() => layer.showPath ? craftPath(layer.data) : [], [layer.showPath, layer.data])
   const pathKeys = layer.pathKeys ?? layer.targets.map(target => target.key)
-  const targetPaths = useMemo(() => layer.showPath ? pathKeys.map(key => targetPath(layer.data, key)) : [], [layer.showPath, layer.data, pathKeys.join()])
+  const targetPaths = useMemo(() => layer.showPath && !layer.hideTargetPaths ? pathKeys.map(key => targetPath(layer.data, key)) : [], [layer.showPath, layer.hideTargetPaths, layer.data, pathKeys.join()])
   return <>
     {path.length > 1 && <Path points={path} color={layer.color} opacity={0.85} sun={sun} />}
     {targetPaths.map((points, index) => points.length > 1 && <Path key={pathKeys[index]} points={points} color="#cfd8ff" opacity={0.35} sun={sun} />)}

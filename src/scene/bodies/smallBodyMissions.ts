@@ -1,3 +1,4 @@
+import { smallBodyDwarfEvents, smallBodyDwarfIds, smallBodyDwarfs } from './smallBodyDwarfs'
 import { smallBodyObjectEvents, smallBodyObjectIds, smallBodyObjects } from './smallBodyObjects'
 
 /**
@@ -10,7 +11,7 @@ import { smallBodyObjectEvents, smallBodyObjectIds, smallBodyObjects } from './s
 export const smallBodyMissionIds = [
   'galileo', 'deep-space-1', 'near-shoemaker', 'stardust', 'deep-impact', 'rosetta', 'hayabusa', 'dawn',
   'hayabusa2', 'osiris-rex', 'lucy', 'dart', 'psyche', 'hera', 'new-horizons',
-  ...smallBodyObjectIds,
+  ...smallBodyObjectIds, ...smallBodyDwarfIds,
 ] as const
 export type SmallBodyMissionId = typeof smallBodyMissionIds[number]
 export const isSmallBodyMissionId = (id: string): id is SmallBodyMissionId => (smallBodyMissionIds as readonly string[]).includes(id)
@@ -38,17 +39,23 @@ export type SmallBodyEvent = {
 export type SmallBodyTarget = {
   key: string
   name: string
-  kind: 'comet' | 'asteroid'
+  kind: 'comet' | 'asteroid' | 'dwarf' | 'moon'
   blurb: string
-  /** Published length and width in kilometers, for a target the Small-Body Database has no size for. */
-  extentKm?: [number, number]
+  /** Published size in kilometers (two or three axes), for a target the Small-Body Database has no size for. */
+  extentKm?: [number, number] | [number, number, number]
+  /** Published values the Small-Body Database lacks, in its own keys (diameter, albedo, rot_per), each with units. They never replace its values. */
+  published?: Record<string, string>
+  /** Extra facts from the literature, shown with the SBDB ones: mass, moons, surface. */
+  facts?: { label: string; value: string }[]
+  /** Surface color as red, green and blue from 0 to 1, for a body with no shape model whose true color is known. */
+  tint?: [number, number, number]
 }
 
 export type SmallBodyMission = {
   id: SmallBodyMissionId
   name: string
   agency: string
-  kind: 'comet' | 'asteroid' | 'both'
+  kind: 'comet' | 'asteroid' | 'both' | 'dwarf'
   years: string
   status: 'ended' | 'active'
   color: string
@@ -518,8 +525,8 @@ const craftEvents: SmallBodyEvent[] = [
 ]
 
 /** Every page: the missions first, then the famous comets and asteroids. */
-export const smallBodyMissions: SmallBodyMission[] = [...craftMissions, ...smallBodyObjects]
-export const smallBodyEvents: SmallBodyEvent[] = [...craftEvents, ...smallBodyObjectEvents]
+export const smallBodyMissions: SmallBodyMission[] = [...craftMissions, ...smallBodyObjects, ...smallBodyDwarfs]
+export const smallBodyEvents: SmallBodyEvent[] = [...craftEvents, ...smallBodyObjectEvents, ...smallBodyDwarfEvents]
 
 export const smallBodyMission = (id: string) => smallBodyMissions.find(mission => mission.id === id) ?? null
 export const smallBodyEventsFor = (id: SmallBodyMissionId) => smallBodyEvents.filter(event => event.mission === id).sort((a, b) => a.epoch - b.epoch)

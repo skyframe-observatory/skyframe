@@ -116,8 +116,8 @@ import type { SmallBodyLayerState } from "./scene/bodies/SmallBodyLayer";
 import { smallBodyEvent, smallBodyMission, smallBodyMissions } from "./scene/bodies/smallBodyMissions";
 import type { SmallBodyMissionId } from "./scene/bodies/smallBodyMissions";
 import { craftOffset, craftSpeed, smallBodyDataset, targetOffset, targetPhysical, targetSpeed, targetVelocity } from "./scene/bodies/smallBodyTrajectory";
-import { asteroidBelt, beltGroups } from "./scene/bodies/beltData";
-import type { BeltGroup } from "./scene/bodies/beltData";
+import { asteroidBelt, beltGroups, elementsEpoch, julianDate } from "./scene/bodies/beltData";
+import type { BeltToggle } from "./scene/bodies/beltData";
 import { beltColors } from "./scene/bodies/AsteroidBelt";
 import { earthLaunchDuration, earthLaunchPhase, earthLaunchTime } from "./scene/bodies/earthLaunchPath";
 import type { EarthLaunchReplay } from "./scene/bodies/earthLaunchPath";
@@ -539,8 +539,9 @@ function App() {
   const [selectedProbeEvent, setSelectedProbeEvent] = useState<string | null>(null);
   const [smallBodyId, setSmallBodyId] = useState<SmallBodyMissionId>("rosetta");
   const [selectedSmallBodyEvent, setSelectedSmallBodyEvent] = useState<string | null>(null);
-  const [showBelt, setShowBelt] = useState<Record<BeltGroup, boolean>>({ belt: false, trojans: false, kuiper: false });
+  const [showBelt, setShowBelt] = useState<Record<BeltToggle, boolean>>({ belt: false, trojans: false, kuiper: false, scattered: false, oort: false });
   const [showPlanetOrbits, setShowPlanetOrbits] = useState(true);
+  const [showDwarfOrbits, setShowDwarfOrbits] = useState(false);
   const [showConstellations, setShowConstellations] = useState(false);
   const [constellationSelection, setConstellationSelection] = useState("");
   const [selectedConstellation, setSelectedConstellation] = useState<Constellation | null>(null);
@@ -559,8 +560,8 @@ function App() {
     "solar-orbiter": createRef<HTMLDivElement>(),
   }).current;
   const smallBodyCraftMarker = useRef<HTMLDivElement>(null);
-  // A mission has at most seven targets on screen at once (Lucy's Trojans).
-  const smallBodyTargetMarkers = useRef(Array.from({ length: 8 }, () => createRef<HTMLDivElement>())).current;
+  // A page has at most 15 targets on screen at once (the Shoemaker-Levy 9 fragments, early in July 1994; Lucy has seven).
+  const smallBodyTargetMarkers = useRef(Array.from({ length: 16 }, () => createRef<HTMLDivElement>())).current;
   const voyagerPhotoAnchors = useRef(Object.fromEntries(voyagerPhotos.map(photo => [photo.id, createRef<HTMLDivElement>()]))).current;
   const sizeCompareLabels = useRef(Object.fromEntries(sizeCompareBodies.map(body => [body.id, createRef<HTMLDivElement>()]))).current;
   const [telescopeMarkers] = useState(() => Object.fromEntries(additionalTelescopes.map(id => [id, createRef<HTMLDivElement>()])) as Record<typeof additionalTelescopes[number], ReturnType<typeof createRef<HTMLDivElement>>>);
@@ -579,6 +580,7 @@ function App() {
   const [neptuneMoonMarkers] = useState(() => Object.fromEntries(neptuneMoonIds.map(id => [id, createRef<HTMLDivElement>()])) as Record<NeptuneMoonId, ReturnType<typeof createRef<HTMLDivElement>>>);
   const [plutoMoonMarkers] = useState(() => Object.fromEntries(plutoMoonIds.map(id => [id, createRef<HTMLDivElement>()])) as Record<PlutoMoonId, ReturnType<typeof createRef<HTMLDivElement>>>);
   const jupiterMoonMarkers = { io: ioMarker, europa: europaMarker, ganymede: ganymedeMarker, callisto: callistoMarker };
+  const [dwarfMarkers] = useState(() => Object.fromEntries(smallBodyMissions.filter(item => item.kind === "dwarf").map(item => [item.id, createRef<HTMLDivElement>()])));
   const planetMarkers = useMemo(
     () =>
       Object.fromEntries(
@@ -810,6 +812,12 @@ function App() {
   // Comets and asteroids: only the mission whose page is open is drawn, so each mission's data loads on demand.
   const smallBodyActive = preset === "small-body" && !constellationView;
   const smallBodyInfo = smallBodyMission(smallBodyId)!;
+  // Every mission page opens at its top, whatever the drawer was scrolled to on the previous page.
+  const missionPageKey = [preset, bodyMission, smallBodyActive ? smallBodyId : ""].join("|");
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => missionsDrawer.current?.querySelector(".mission-content")?.scrollTo({ top: 0 }));
+    return () => cancelAnimationFrame(frame);
+  }, [missionPageKey]);
   const smallBodyRows = useDataset(smallBodyDataset(smallBodyId), smallBodyActive);
   const beltRows = useDataset(asteroidBelt, beltGroups.some(group => showBelt[group]));
   const smallBodyLayer = useMemo<SmallBodyLayerState | null>(() => {
@@ -818,8 +826,8 @@ function App() {
     const targets = smallBodyInfo.targets.flatMap(target => {
       const place = targetOffset(smallBodyRows, target.key, epoch);
       return place ? [{
-        key: target.key, name: target.name, kind: target.kind, position: place.add(bodies.sun),
-        physical: targetPhysical(smallBodyRows, target.key, target.extentKm),
+        key: target.key, name: target.name, kind: target.kind, tint: target.tint, position: place.add(bodies.sun),
+        physical: targetPhysical(smallBodyRows, target.key, target.extentKm, target.published),
         velocity: targetVelocity(smallBodyRows, target.key, epoch),
       }] : [];
     });
@@ -829,6 +837,7 @@ function App() {
       targets, craftMarker: smallBodyCraftMarker, targetMarkers: smallBodyTargetMarkers,
       showPath: !selectedSmallBodyEvent,
       pathKeys: smallBodyInfo.object ? smallBodyInfo.targets.map(target => target.key) : undefined,
+      hideTargetPaths: smallBodyInfo.kind === "dwarf",
     };
   }, [smallBodyActive, smallBodyInfo, smallBodyRows, sceneDate, bodies.sun, smallBodyTargetMarkers, selectedSmallBodyEvent]);
   const roadsterView = preset === "inspect-roadster" || preset === "roadster-orbit" || earthLaunch !== null;
@@ -986,7 +995,7 @@ function App() {
     } as const;
     if (smallBodyActive) return {
       kind: "small-body", mission: smallBodyInfo, position: smallBodyLayer?.craft ?? smallBodyLayer?.targets[0]?.position ?? null,
-      speed: craftSpeed(smallBodyRows, sceneDate.getTime()) ?? targetSpeed(smallBodyRows, smallBodyInfo.targets[0].key, sceneDate.getTime()), label: smallBodyInfo.name,
+      speed: craftSpeed(smallBodyRows, sceneDate.getTime()) ?? targetSpeed(smallBodyRows, smallBodyLayer?.targets[0]?.key ?? smallBodyInfo.targets[0].key, sceneDate.getTime()), label: smallBodyInfo.name,
     } as const;
     if (roadsterView) return { kind: "roadster", position: roadsterPosition, distance: roadsterDistance, label: roadsterName } as const;
     if (preset === "size-compare") return { kind: "size-compare" } as const;
@@ -1587,7 +1596,7 @@ function App() {
     else void solarProbeEphemerides.load().then(frame);
   };
 
-  const selectSmallBody = (id: SmallBodyMissionId, view: "path" | "craft" | "target" = "path", eventId: string | null = null, target?: string) => {
+  const selectSmallBody = (id: SmallBodyMissionId, view: "path" | "craft" | "target" = "path", eventId: string | null = null, target?: string, live = false) => {
     changeStage("earth");
     setBodyMission(null);
     setSearchedPhoto(null);
@@ -1596,7 +1605,7 @@ function App() {
     setSmallBodyId(id);
     setSelectedVoyagerPhoto(null);
     // A milestone sets the clock and the route view returns to the live clock. Viewing the craft or a target keeps the milestone's clock.
-    if (view === "path" || eventId) {
+    if (view === "path" || eventId || live) {
       setSelectedSmallBodyEvent(eventId);
       setVoyagerMoment(eventId ? smallBodyEvent(eventId)?.epoch ?? null : null);
     } else {
@@ -1607,6 +1616,13 @@ function App() {
     setModelGuide(null);
     // The trajectory chunk loads on demand, and the camera frames the route again once it arrives.
     setCommand({ action: "small-body", smallBody: { event: eventId ?? undefined, view, target } });
+  };
+
+  // Comets, asteroids and dwarf planets open zoomed onto the object itself. When it has no position at the clock, the route is framed instead.
+  const openSmallBody = (id: SmallBodyMissionId) => {
+    const mission = smallBodyMission(id);
+    if (mission?.object && mission.targets[0]) selectSmallBody(id, "target", null, mission.targets[0].key, true);
+    else selectSmallBody(id, "path");
   };
 
   const toggleModelGuide = (id: ModelPartsId) => {
@@ -1801,7 +1817,7 @@ function App() {
       case "roadster": selectRoadster(); break;
       case "voyager": selectVoyager(target.id); break;
       case "solar-probe": selectSolarProbe(target.id); break;
-      case "small-body": selectSmallBody(target.id, "path"); break;
+      case "small-body": openSmallBody(target.id); break;
       case "telescope": selectTelescopeMission(target.telescope); break;
       case "telescope-image":
         selectTelescopeMission(target.photo.telescope);
@@ -2359,6 +2375,8 @@ function App() {
               showTelescopeOrbits={showTelescopeOrbits && !constellationView}
               showIssOrbit={showIssOrbit && !constellationView}
               showPlanetOrbits={showPlanetOrbits && !constellationView}
+              showDwarfOrbits={showDwarfOrbits && !constellationView}
+              dwarfMarkers={dwarfMarkers}
               showConstellations={showConstellations}
               highlightedConstellation={selectedConstellation?.id}
               onSelectConstellation={replay || missionDate || voyagerId || solarProbeId || smallBodyActive || roadsterView || inspectedCraft
@@ -2536,7 +2554,7 @@ function App() {
               )}
               {smallBodyLayer?.targets.map((target, index) => (
                 <ObjectPopover key={smallBodyLayer.mission + target.key} anchor={smallBodyTargetMarkers[index]} name={target.name}
-                  kind={target.kind === "comet" ? "Comet" : "Asteroid"} color={smallBodyInfo.color} locator
+                  kind={target.kind === "comet" ? "Comet" : target.kind === "dwarf" ? "Dwarf planet" : target.kind === "moon" ? "Moon" : "Asteroid"} color={smallBodyInfo.color} locator
                   onView={() => selectSmallBody(smallBodyInfo.id, "target", null, target.key)} onMission={() => selectSmallBody(smallBodyInfo.id, "target", null, target.key)} />
               ))}
               {voyagerIds.filter(id => id !== voyagerId).map(id => (
@@ -2620,6 +2638,17 @@ function App() {
                     onMission={() => selectMission(id)}
                   />
                 ))}
+              {showDwarfOrbits && smallBodyMissions.filter(item => item.kind === "dwarf").map(item => (
+                <ObjectPopover
+                  key={item.id}
+                  anchor={dwarfMarkers[item.id]}
+                  name={item.name}
+                  kind="Dwarf planet"
+                  color={item.color}
+                  onView={() => openSmallBody(item.id)}
+                  onMission={() => openSmallBody(item.id)}
+                />
+              ))}
             </>
           )}
           <div className="view-label" data-collapsed={!showViewLabel} data-tour="label">
@@ -2884,13 +2913,39 @@ function App() {
                           ))}
                         </div>
                       )}
+                      <label style={{ color: smallBodyMissions.find((item) => item.id === "eris")?.color }}>
+                        <input
+                          type="checkbox"
+                          checked={showDwarfOrbits}
+                          disabled={!viewAvailable}
+                          onChange={(event) =>
+                            setShowDwarfOrbits(event.currentTarget.checked)
+                          }
+                        />{" "}
+                        Dwarf planet orbits
+                      </label>
+                      {showDwarfOrbits && (
+                        <div
+                          className="orbit-legend"
+                          aria-label="Dwarf planet orbit styles"
+                        >
+                          {smallBodyMissions.filter((item) => item.kind === "dwarf").map((item) => (
+                            <span key={item.id} data-style="solid" style={{ color: item.color }}>
+                              {item.name}
+                              <span className="orbit-style">solid</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                     <div className="orbit-group">
                       <span className="orbit-group-title">Small bodies</span>
                       {([
-                        ["belt", "Asteroid belt", "the 1,500 largest asteroids"],
+                        ["belt", "Asteroid belt", "the 3,200 largest main-belt asteroids, each on its own orbit"],
                         ["trojans", "Jupiter Trojans", "two swarms that share Jupiter's orbit"],
                         ["kuiper", "Kuiper belt", "icy bodies beyond Neptune"],
+                        ["scattered", "Scattered disc", "icy bodies on stretched orbits, out to about 1,500 AU, with a label"],
+                        ["oort", "Oort cloud", "a labeled model of the shells of comets 2,000 to 100,000 AU out; zoom far out to see it"],
                       ] as const).map(([group, label, note]) => (
                         <label key={group} style={{ color: beltColors[group] }} title={note}>
                           <input
@@ -2905,6 +2960,12 @@ function App() {
                           {label}
                         </label>
                       ))}
+                      {beltRows && Math.abs(julianDate(sceneDate.getTime()) - elementsEpoch(beltRows.groups.belt)) / 365.25 > 100 && (
+                        <p className="muted">
+                          This date is more than 100 years from the orbits these swarms are computed from. Each object moves along its own orbit,
+                          but planets slowly bend those orbits, so the positions here are only roughly right.
+                        </p>
+                      )}
                     </div>
                   </div>
                 </details>
@@ -2941,119 +3002,160 @@ function App() {
                     ? spacecraftViews.find((view) => view.id === "inspect-roadster")
                     : spacecraftViews.find((view) => view.id === preset);
                   const activeTelescope = telescopeOptions.find((id) => preset === `inspect-${id}`);
+                  const activeMoon = sunMoonViews.find((view) => view.id === preset);
+                  const activeDwarf = smallBodyActive && smallBodyInfo.kind === "dwarf" ? smallBodyInfo : null;
+                  const activeSmallBody = smallBodyActive && smallBodyInfo.kind !== "dwarf" ? smallBodyInfo : null;
+                  const goTo = activeTelescope
+                    ? { label: telescopes[activeTelescope].name, color: sceneColors[activeTelescope] }
+                    : activeSpacecraft
+                      ? { label: activeSpacecraft.label, color: activeSpacecraft.color }
+                      : viewedPlanet
+                        ? { label: viewedPlanet.name, color: viewedId === "earth" ? sceneColors.earth : viewedPlanet.color }
+                        : activeDwarf
+                          ? { label: activeDwarf.name, color: activeDwarf.color }
+                          : activeMoon
+                            ? { label: activeMoon.label, color: activeMoon.color }
+                            : activeSmallBody
+                              ? { label: activeSmallBody.name, color: activeSmallBody.color }
+                              : null;
+                  const chooseGoTo = (action: () => void) => (event: { currentTarget: HTMLButtonElement }) => {
+                    action();
+                    event.currentTarget.closest(".go-dropdown")?.removeAttribute("open");
+                  };
+                  const openSpacecraft = (id: (typeof spacecraftViews)[number]["id"]) => {
+                    if (id === "inspect-iss") selectTelescopeMission("iss");
+                    else if (id === "inspect-voyager-1") selectVoyager("voyager-1");
+                    else if (id === "inspect-voyager-2") selectVoyager("voyager-2");
+                    else if (id === "inspect-parker") selectSolarProbe("parker");
+                    else if (id === "inspect-solar-orbiter") selectSolarProbe("solar-orbiter");
+                    else if (id === "inspect-roadster") selectRoadster();
+                    else if (id === "space-shuttle") selectShuttle();
+                  };
                   return (
                   <>
-                    <select
-                      aria-label="Telescopes"
-                      data-tour="menus"
-                      className="camera-select quiet"
-                      value={activeTelescope ?? ""}
-                      disabled={!viewAvailable}
-                      style={{ color: activeTelescope ? sceneColors[activeTelescope] : undefined }}
-                      onChange={(event) => {
-                        const id = telescopeOptions.find((item) => item === event.currentTarget.value);
-                        if (id) selectTelescopeMission(id);
-                      }}
-                    >
-                      <option value="" disabled hidden>Telescopes</option>
-                      {telescopeOptions.map((id) => (
-                        <option key={id} value={id} style={{ color: sceneColors[id] }}>
-                          {telescopes[id].name}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      aria-label="Spacecraft"
-                      data-tour="menus"
-                      className="camera-select quiet"
-                      value={activeSpacecraft?.id ?? ""}
-                      disabled={!viewAvailable}
-                      style={{ color: activeSpacecraft?.color }}
-                      onChange={(event) => {
-                        const value = event.currentTarget.value;
-                        if (value === "inspect-iss") selectTelescopeMission("iss");
-                        else if (value === "inspect-voyager-1") selectVoyager("voyager-1");
-                        else if (value === "inspect-voyager-2") selectVoyager("voyager-2");
-                        else if (value === "inspect-parker") selectSolarProbe("parker");
-                        else if (value === "inspect-solar-orbiter") selectSolarProbe("solar-orbiter");
-                        else if (value === "inspect-roadster") selectRoadster();
-                        else if (value === "space-shuttle") selectShuttle();
-                      }}
-                    >
-                      <option value="" disabled hidden>
-                        Spacecraft
-                      </option>
-                      {spacecraftViews.map((view) => (
-                        <option key={view.id} value={view.id} style={{ color: view.color }}>
-                          {view.label}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      aria-label="Planets and Pluto"
-                      data-tour="menus"
-                      className="camera-select quiet"
-                      value={viewedPlanet ? viewedId : ""}
-                      disabled={!viewAvailable}
-                      style={{ color: viewedPlanet?.color }}
-                      onChange={(event) => {
-                        const body = event.currentTarget.value;
-                        if (body === "earth" || isPlanetId(body))
-                          selectMission(body);
-                      }}
-                    >
-                      <option value="" disabled hidden>
-                        Planets
-                      </option>
-                      {planetOrder.map((id) => (
-                        <option
-                          key={id}
-                          value={id}
-                          style={{
-                            color:
-                              id === "earth"
-                                ? sceneColors.earth
-                                : planets[id].color,
-                          }}
-                        >
-                          {bodyName(id)}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      aria-label="Sun and Moons"
-                      data-tour="menus"
-                      className="camera-select quiet"
-                      value={
-                        sunMoonViews.some((view) => view.id === preset)
-                          ? preset
-                          : ""
-                      }
-                      disabled={!viewAvailable}
-                      style={{
-                        color: sunMoonViews.find((view) => view.id === preset)
-                          ?.color,
-                      }}
-                      onChange={(event) => {
-                        const view = sunMoonViews.find(
-                          (item) => item.id === event.currentTarget.value,
-                        );
-                        if (view) selectMission(view.body);
-                      }}
-                    >
-                      <option value="" disabled hidden>
-                        Sun &amp; Moons
-                      </option>
-                      {sunMoonViews.map((view) => (
-                        <option
-                          key={view.id}
-                          value={view.id}
-                          style={{ color: view.color }}
-                        >
-                          {view.label}
-                        </option>
-                      ))}
-                    </select>
+                    <details className="orbit-dropdown go-dropdown" data-tour="menus">
+                      <summary
+                        className="quiet"
+                        aria-label="Go to an object"
+                        aria-disabled={!viewAvailable || undefined}
+                        style={{ color: goTo?.color, pointerEvents: viewAvailable ? undefined : "none" }}
+                      >
+                        {goTo?.label ?? "Go to"}
+                      </summary>
+                      <div className="orbit-dropdown-panel go-dropdown-panel">
+                        <details className="go-group" open={activeTelescope ? true : undefined}>
+                          <summary>Telescopes</summary>
+                          {telescopeOptions.map((id) => (
+                            <button
+                              key={id}
+                              type="button"
+                              className="go-item"
+                              style={{ color: sceneColors[id] }}
+                              aria-current={activeTelescope === id ? "true" : undefined}
+                              disabled={!viewAvailable}
+                              onClick={chooseGoTo(() => selectTelescopeMission(id))}
+                            >
+                              {telescopes[id].name}
+                            </button>
+                          ))}
+                        </details>
+                        <details className="go-group" open={activeSpacecraft ? true : undefined}>
+                          <summary>Spacecraft</summary>
+                          {spacecraftViews.map((view) => (
+                            <button
+                              key={view.id}
+                              type="button"
+                              className="go-item"
+                              style={{ color: view.color }}
+                              aria-current={activeSpacecraft?.id === view.id ? "true" : undefined}
+                              disabled={!viewAvailable}
+                              onClick={chooseGoTo(() => openSpacecraft(view.id))}
+                            >
+                              {view.label}
+                            </button>
+                          ))}
+                        </details>
+                        <details className="go-group" open={viewedPlanet ? true : undefined}>
+                          <summary>Planets</summary>
+                          {planetOrder.map((id) => (
+                            <button
+                              key={id}
+                              type="button"
+                              className="go-item"
+                              style={{ color: id === "earth" ? sceneColors.earth : planets[id].color }}
+                              aria-current={viewedPlanet && viewedId === id ? "true" : undefined}
+                              disabled={!viewAvailable}
+                              onClick={chooseGoTo(() => selectMission(id))}
+                            >
+                              {bodyName(id)}
+                            </button>
+                          ))}
+                        </details>
+                        <details className="go-group" open={activeDwarf ? true : undefined}>
+                          <summary>Dwarf planets</summary>
+                          {smallBodyMissions.filter((item) => item.kind === "dwarf").map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              className="go-item"
+                              style={{ color: item.color }}
+                              aria-current={activeDwarf?.id === item.id ? "true" : undefined}
+                              disabled={!viewAvailable}
+                              onClick={chooseGoTo(() => openSmallBody(item.id))}
+                            >
+                              {item.name}
+                            </button>
+                          ))}
+                        </details>
+                        <details className="go-group" open={activeMoon ? true : undefined}>
+                          <summary>Sun &amp; Moons</summary>
+                          {sunMoonViews.map((view) => (
+                            <button
+                              key={view.id}
+                              type="button"
+                              className="go-item"
+                              style={{ color: view.color }}
+                              aria-current={activeMoon?.id === view.id ? "true" : undefined}
+                              disabled={!viewAvailable}
+                              onClick={chooseGoTo(() => selectMission(view.body))}
+                            >
+                              {view.label}
+                            </button>
+                          ))}
+                        </details>
+                        <details className="go-group" open={activeSmallBody ? true : undefined}>
+                          <summary>Comets &amp; Asteroids</summary>
+                          <p className="orbit-group-title">Spacecraft missions</p>
+                          {smallBodyMissions.filter((item) => !item.object).map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              className="go-item"
+                              style={{ color: item.color }}
+                              aria-current={activeSmallBody?.id === item.id ? "true" : undefined}
+                              disabled={!viewAvailable}
+                              onClick={chooseGoTo(() => openSmallBody(item.id))}
+                            >
+                              {item.name}
+                            </button>
+                          ))}
+                          <p className="orbit-group-title">Famous comets and asteroids</p>
+                          {smallBodyMissions.filter((item) => item.object && item.kind !== "dwarf").map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              className="go-item"
+                              style={{ color: item.color }}
+                              aria-current={activeSmallBody?.id === item.id ? "true" : undefined}
+                              disabled={!viewAvailable}
+                              onClick={chooseGoTo(() => openSmallBody(item.id))}
+                            >
+                              {item.name}
+                            </button>
+                          ))}
+                        </details>
+                      </div>
+                    </details>
                     <select
                       aria-label="Overview camera views"
                       data-tour="menus"
@@ -3583,18 +3685,18 @@ function App() {
                     <span><strong>{roadsterName}</strong><small>Starman / Falcon Heavy</small></span>
                   </button>
                 </details>
-                <details className="mission-menu" open={smallBodyActive ? true : undefined}>
+                <details className="mission-menu" open={smallBodyActive && smallBodyInfo?.kind !== "dwarf" ? true : undefined}>
                   <summary>Comets &amp; Asteroids</summary>
                   {[
                     { title: "Spacecraft missions", items: smallBodyMissions.filter(item => !item.object) },
-                    { title: "Famous comets and asteroids", items: smallBodyMissions.filter(item => item.object) },
+                    { title: "Famous comets and asteroids", items: smallBodyMissions.filter(item => item.object && item.kind !== "dwarf") },
                   ].map(group => (
                     <Fragment key={group.title}>
                       <p className="eyebrow">{group.title}</p>
                       {group.items.map(item => (
                         <button key={item.id} type="button" className="mission" style={{ color: item.color }} onClick={() => {
                           missionSignal("parker");
-                          selectSmallBody(item.id, "path");
+                          openSmallBody(item.id);
                         }}>
                           <span className="mission-dot" aria-hidden="true" />
                           <span><strong>{item.name}</strong><small>{item.tagline} · {item.years}</small></span>
@@ -3649,6 +3751,51 @@ function App() {
                       </div>
                     );
                   })}
+                </details>
+                <details className="mission-menu" open={smallBodyActive && smallBodyInfo?.kind === "dwarf" ? true : undefined}>
+                  <summary>Dwarf planets</summary>
+                  {smallBodyMissions.filter(item => item.kind === "dwarf").map(item => (
+                    <div key={item.id} className="mission-planet">
+                      <button
+                        type="button"
+                        className="mission"
+                        style={{ color: item.color }}
+                        onClick={() => {
+                          missionSignal("parker");
+                          openSmallBody(item.id);
+                        }}
+                      >
+                        <span className="mission-dot" aria-hidden="true" />
+                        <span>
+                          <strong>{item.name}</strong>
+                          <small>{item.tagline}</small>
+                        </span>
+                      </button>
+                      {item.targets.some(target => target.kind === "moon") && (
+                        <details className="mission-planet-moons">
+                          <summary>Moons</summary>
+                          {item.targets.filter(target => target.kind === "moon").map(moon => (
+                            <button
+                              key={moon.key}
+                              type="button"
+                              className="mission"
+                              style={{ color: item.color }}
+                              onClick={() => {
+                                missionSignal("parker");
+                                selectSmallBody(item.id, "target", null, moon.key, true);
+                              }}
+                            >
+                              <span className="mission-dot" aria-hidden="true" />
+                              <span>
+                                <strong>{moon.name}</strong>
+                                <small>Moon of {item.name}</small>
+                              </span>
+                            </button>
+                          ))}
+                        </details>
+                      )}
+                    </div>
+                  ))}
                 </details>
                 <details className="mission-menu">
                   <summary>Sun &amp; Moons</summary>

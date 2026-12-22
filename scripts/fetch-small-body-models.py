@@ -163,6 +163,12 @@ MODELS = {
                     credit="T. Farnham and P. Thomas, from Deep Impact and Stardust-NExT images, via NASA PDS"),
     "hartley2": dict(wrl=(SBN + "dif-c-hriv_mri-5-hartley2-shape-v1.0/data/hartley2_2012_cart.wrl", "hartley2.wrl"),
                      credit="T. Farnham and P. Thomas, from EPOXI images, via NASA PDS"),
+    "lutetia": dict(wrl=(SBN + "ro-a-osinac_osiwac-5-lutetia-shape-v1.0/data/lutetia_025k_cart.wrl", "lutetia-025k.wrl"),
+                    credit="ESA / Rosetta / MPS for the OSIRIS Team (Preusker et al. 2012), via NASA PDS Small Bodies Node"),
+    "steins": dict(wrl=(SBN + "ro-a-osinac_osiwac-5-steins-shape-v1.0/data/steins_cart.wrl", "steins.wrl"),
+                   credit="ESA / Rosetta / MPS for the OSIRIS Team (Jorda et al. 2012), via NASA PDS Small Bodies Node"),
+    "didymos": dict(file=(SBN + "pds4-dart_shapemodel-v1.0/data_derived_didymos_model_v003/didymos_g_9309mm_spc_obj_0000n00000_v003.obj", "didymos.obj"),
+                    credit="NASA / Johns Hopkins APL, DART shape model v003 (Daly et al. 2023), via NASA PDS Small Bodies Node"),
     "wild2": dict(wild2=(SBN + "sdu-c-navcam-5-wild2-shape-model-v2.1/data/wild2_cart_full.tab", "wild2.tab"),
                   credit="T. Farnham, T. Duxbury and J.-Y. Li, from Stardust NavCam images, via NASA PDS"),
 }

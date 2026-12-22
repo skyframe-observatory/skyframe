@@ -1175,7 +1175,20 @@
     "height": 1194
    }
   ],
-  "videos": []
+  "videos": [
+   {
+    "id": "sciencecast",
+    "file": "small-bodies/shoemaker-levy-9/sciencecast.mp4",
+    "title": "The lasting impacts of Comet Shoemaker-Levy 9",
+    "caption": "A NASA ScienceCast on the July 1994 impacts and what they taught us. NASA's full-quality file is about 130 MB, so this is a smaller copy.",
+    "credit": "NASA ScienceCasts",
+    "license": "Public domain (NASA)",
+    "source": "https://images.nasa.gov/details/299_ImpactsOfSL9",
+    "width": 1280,
+    "height": 720,
+    "seconds": 239
+   }
+  ]
  },
  "oumuamua": {
   "photos": [
@@ -1324,7 +1337,18 @@
     "height": 734
    }
   ],
-  "videos": []
+  "videos": [
+   {
+    "id": "briefing",
+    "url": "https://images-assets.nasa.gov/video/GSFC_3IATLAS_Briefing/GSFC_3IATLAS_Briefing~small.mp4",
+    "title": "NASA briefing on 3I/ATLAS",
+    "caption": "The November 19, 2025 NASA media briefing that shared new images of the comet from many missions. It is long, and it streams from NASA's site, so it is not part of this site's download.",
+    "credit": "NASA",
+    "license": "Public domain (NASA)",
+    "source": "https://images.nasa.gov/details/GSFC_3IATLAS_Briefing",
+    "remote": true
+   }
+  ]
  },
  "apophis": {
   "photos": [
@@ -1430,5 +1454,656 @@
    }
   ],
   "videos": []
+ },
+ "duende": {
+  "photos": [
+   {
+    "id": "speeds-away",
+    "file": "small-bodies/duende/speeds-away.jpg",
+    "title": "Duende speeding away from Earth",
+    "caption": "A team led by Nicholas Moskovitz (MIT) tracked the asteroid after its pass with telescopes including the 2.1 m telescope at Kitt Peak, Arizona. The image is from February 16, 2013, the day after the pass.",
+    "credit": "NOIRLab / NSF / AURA / N. Moskovitz",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Asteroid_2012_DA14_Speeds_Away_from_Earth_%28noao1302b%29.jpg",
+    "width": 600,
+    "height": 600
+   },
+   {
+    "id": "samford",
+    "file": "small-bodies/duende/samford.jpg",
+    "title": "Duende crossing the sky",
+    "caption": "A frame from a movie by the Samford Valley Observatory in Brisbane, Australia at 12:59 UTC on February 15, 2013, as the asteroid neared its closest approach.",
+    "credit": "J. Bradshaw, Samford Valley Observatory, via NASA Goddard",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Asteroid_2012_DA14_%28video%29_%288475587375%29.jpg",
+    "width": 512,
+    "height": 288
+   },
+   {
+    "id": "trajectory",
+    "file": "small-bodies/duende/trajectory.jpg",
+    "title": "The path of Duende past Earth",
+    "caption": "A graphic of the asteroid's trajectory on February 15, 2013, looking down from above Earth's north pole. It passes inside the ring of geostationary satellites.",
+    "credit": "NASA/JPL-Caltech",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Asteroid_2012_DA14_on_Feb_15%2C_2013.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "id": "chelyabinsk",
+    "file": "small-bodies/duende/chelyabinsk.jpg",
+    "title": "Duende's orbit and the Chelyabinsk meteor",
+    "caption": "The two objects were unrelated: the Chelyabinsk meteoroid came from a very different orbit.",
+    "credit": "NASA/MSFC Meteoroid Environment Office",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Orbit_of_2012_DA14_and_Chelyabinsk_meteor.jpg",
+    "width": 969,
+    "height": 831
+   }
+  ],
+  "videos": []
+ },
+ "ceres": {
+  "photos": [
+   {
+    "id": "color",
+    "file": "small-bodies/ceres/color.jpg",
+    "title": "Ceres in approximate natural color",
+    "caption": "Dawn’s pictures of Ceres, combined in red, green and blue filters, by Justin Cowart. Ceres is a dark, gray-brown world.",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA; processing by Justin Cowart",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_%2822381131691%29_%28cropped%29.jpg",
+    "width": 852,
+    "height": 836
+   },
+   {
+    "id": "bright-spots",
+    "file": "small-bodies/ceres/bright-spots.jpg",
+    "title": "Occator’s bright spots",
+    "caption": "Dawn’s view of the bright areas in Occator Crater, in 2015, the brightest on Ceres.",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+    "license": "Public domain (NASA)",
+    "source": "https://images.nasa.gov/details/PIA19889",
+    "width": 1024,
+    "height": 1024
+   },
+   {
+    "id": "occator",
+    "file": "small-bodies/ceres/occator.jpg",
+    "title": "Occator Crater and carbonates",
+    "caption": "Dawn’s map of the minerals in Occator Crater. The bright spots are sodium carbonate, a salt.",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+    "license": "Public domain (NASA)",
+    "source": "https://images.nasa.gov/details/PIA20694",
+    "width": 1118,
+    "height": 629
+   },
+   {
+    "id": "ahuna",
+    "file": "small-bodies/ceres/ahuna.jpg",
+    "title": "Ahuna Mons",
+    "caption": "The lone, steep mountain, about 4 km high, which is probably a volcano of frozen mud.",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lone_conical_mountain_on_Ceres_from_HAMO.jpg",
+    "width": 800,
+    "height": 800
+   }
+  ],
+  "videos": []
+ },
+ "eris": {
+  "photos": [
+   {
+    "id": "hubble",
+    "file": "small-bodies/eris/hubble.jpg",
+    "title": "Eris seen by Hubble",
+    "caption": "Hubble’s image of Eris, about 10 billion miles away. At that distance it is no more than a dot of light.",
+    "credit": "NASA, ESA and M. Brown (Caltech)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hubble_ACS_image_of_Eris.jpg",
+    "width": 390,
+    "height": 390
+   },
+   {
+    "id": "dysnomia",
+    "file": "small-bodies/eris/dysnomia.jpg",
+    "title": "Dysnomia’s orbit",
+    "caption": "Hubble’s image with the path of the moon Dysnomia around Eris overlaid. Dysnomia takes about 16 days to go around.",
+    "credit": "NASA, ESA and M. Brown (Caltech)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hubble_Dysnomia_orbit_overlay.jpg",
+    "width": 1280,
+    "height": 1278
+   },
+   {
+    "id": "jwst",
+    "file": "small-bodies/eris/jwst.jpg",
+    "title": "Eris and Dysnomia, seen by JWST",
+    "caption": "The James Webb Space Telescope’s near-infrared camera on August 23, 2024. The spikes are caused by the telescope’s mirror.",
+    "credit": "NASA/ESA/CSA JWST NIRCam; Ana Carolina de Souza Feliciano et al.; Melina Thévenot",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eris_and_moon_Dysnomia_JWST_NIRCam.jpg",
+    "width": 588,
+    "height": 588
+   },
+   {
+    "id": "artist",
+    "file": "small-bodies/eris/artist.jpg",
+    "title": "Eris (artist’s impression)",
+    "caption": "An illustration of Eris, with its moon and the faraway Sun. It is not a photograph: no one has seen the surface of Eris.",
+    "credit": "ESO/L. Calçada and Nick Risinger",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ESO-L._Cal%C3%A7ada_-_Eso1142c_%28by%29.jpg",
+    "width": 1280,
+    "height": 853
+   },
+   {
+    "id": "occultation",
+    "file": "small-bodies/eris/occultation.jpg",
+    "title": "The 2010 occultation",
+    "caption": "A diagram of the path of the star across Eris on November 6, 2010, and the telescopes in Chile that saw it disappear.",
+    "credit": "ESO/L. Calçada",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_occultation_of_the_dwarf_planet_Eris_in_November_2010.jpg",
+    "width": 1280,
+    "height": 720
+   }
+  ],
+  "videos": []
+ },
+ "haumea": {
+  "photos": [
+   {
+    "id": "hubble-2015",
+    "file": "small-bodies/haumea/hubble-2015.jpg",
+    "title": "Haumea and its moons, from Hubble",
+    "caption": "A Hubble image from June 30, 2015: Haumea in the center, with its two moons, Hiʻiaka and Namaka.",
+    "credit": "NASA/ESA/Hubble; processed by Renerpho",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Haumea_Hubble.png",
+    "width": 300,
+    "height": 300
+   }
+  ],
+  "videos": [
+   {
+    "id": "moons-2008",
+    "file": "small-bodies/haumea/moons-2008.mp4",
+    "title": "Haumea’s moons in orbit",
+    "caption": "A Hubble animation from May 2008. The brighter dot is the outer moon Hiʻiaka and the fainter dot is the inner moon Namaka.",
+    "credit": "NASA/ESA/Hubble; M. Brown; processed by Nrco0e",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Haumea-moons-hubble.gif",
+    "width": 1080,
+    "height": 720,
+    "seconds": 1
+   },
+   {
+    "id": "new-horizons",
+    "file": "small-bodies/haumea/new-horizons.mp4",
+    "title": "Haumea from New Horizons",
+    "caption": "A blink of New Horizons images of Haumea, October 2007, as a faint dot among stars.",
+    "credit": "NASA/JHUAPL/SwRI; D. Bamberger",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Haumea_New_Horizons.gif",
+    "width": 512,
+    "height": 392,
+    "seconds": 1
+   },
+   {
+    "id": "ring-simulation",
+    "file": "small-bodies/haumea/ring-simulation.mp4",
+    "title": "Haumea’s ring (simulation)",
+    "caption": "A computer simulation of Haumea spinning with its ring, with the geometry found in 2017. It is not a photograph.",
+    "credit": "Tomruen (Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haumea_rotation_with_ring.gif",
+    "width": 1280,
+    "height": 550,
+    "seconds": 5
+   }
+  ]
+ },
+ "makemake": {
+  "photos": [
+   {
+    "id": "sdss",
+    "file": "small-bodies/makemake/sdss.jpg",
+    "title": "Makemake in 2004",
+    "caption": "Makemake, circled, in an image from the Sloan Digital Sky Survey taken in December 2004, months before it was discovered.",
+    "credit": "SDSS; processing by Nrco0e",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Makemake_and_NGC_4274_SDSS_2004-12-13_annotated.png",
+    "width": 1280,
+    "height": 1280
+   },
+   {
+    "id": "moon-hubble",
+    "file": "small-bodies/makemake/moon-hubble.jpg",
+    "title": "Makemake and its moon",
+    "caption": "Hubble’s image of Makemake, with the faint dark moon nicknamed MK 2 just above it.",
+    "credit": "NASA, ESA and A. Parker and M. Buie (SwRI)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Makemake_and_its_moon.jpg",
+    "width": 600,
+    "height": 600
+   },
+   {
+    "id": "moon-pair",
+    "file": "small-bodies/makemake/moon-pair.jpg",
+    "title": "Makemake’s moon in two Hubble images",
+    "caption": "Two Hubble images of Makemake and the moon next to it.",
+    "credit": "NASA, ESA, A. Parker and M. Buie (SwRI), W. Grundy (Lowell) and S. Benecchi (PSI)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Makemake_moon_Hubble_two_images.jpg",
+    "width": 1280,
+    "height": 640
+   },
+   {
+    "id": "artist-surface",
+    "file": "small-bodies/makemake/artist-surface.jpg",
+    "title": "Makemake (artist’s impression)",
+    "caption": "An illustration of Makemake’s red, icy surface. It is not a photograph: no one has seen the surface.",
+    "credit": "IAU / M. Kornmesser (ESA/Hubble)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Illustration_of_the_dwarf_planet_Makemake_%28iau0806a%29.jpg",
+    "width": 1280,
+    "height": 720
+   }
+  ],
+  "videos": [
+   {
+    "id": "new-horizons",
+    "file": "small-bodies/makemake/new-horizons.mp4",
+    "title": "Makemake from New Horizons",
+    "caption": "A blink of New Horizons images of Makemake, October 2007, as a faint dot among stars.",
+    "credit": "NASA/JHUAPL/SwRI; D. Bamberger",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Makemake_New_Horizons_enhanced.gif",
+    "width": 514,
+    "height": 386,
+    "seconds": 1
+   }
+  ]
+ },
+ "sedna": {
+  "photos": [
+   {
+    "id": "hubble",
+    "file": "small-bodies/sedna/hubble.jpg",
+    "title": "Sedna seen by Hubble",
+    "caption": "Hubble’s image of Sedna in March 2004. It is just a point of light, because it is so far away.",
+    "credit": "NASA/ESA/Hubble",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sedna_PRC2004-14d.jpg",
+    "width": 320,
+    "height": 320
+   }
+  ],
+  "videos": [
+   {
+    "id": "sdss",
+    "file": "small-bodies/sedna/sdss.mp4",
+    "title": "Sedna moves between two nights",
+    "caption": "Two Sloan Digital Sky Survey images from October 11 and 12, 2005. The arrow shows Sedna, which moves slowly against the stars.",
+    "credit": "SDSS; processing by Nrco0e",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sedna_SDSS_2005-10-11%2B12_annotated.gif",
+    "width": 1096,
+    "height": 660,
+    "seconds": 1
+   }
+  ]
+ },
+ "swift-tuttle": {
+  "photos": [
+   {
+    "id": "schmidt-1862",
+    "file": "small-bodies/swift-tuttle/schmidt-1862.jpg",
+    "title": "Swift–Tuttle in 1862",
+    "caption": "A drawing of the comet by Julius Schmidt in August 1862.",
+    "credit": "J. F. Julius Schmidt",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Comet_Swift-Tuttle_1862_III_by_Julius_Schmidt.jpg",
+    "width": 205,
+    "height": 332
+   },
+   {
+    "id": "calar-alto-1992",
+    "file": "small-bodies/swift-tuttle/calar-alto-1992.jpg",
+    "title": "Swift–Tuttle in 1992",
+    "caption": "The comet on November 25, 1992, photographed with the Schmidt telescope of the Calar Alto Observatory.",
+    "credit": "Landessternwarte Heidelberg-Königstuhl (Calar Alto)",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:A466_1992-11-25_109PSwift-Tuttle.jpg",
+    "width": 1280,
+    "height": 1557
+   },
+   {
+    "id": "iss-perseid",
+    "file": "small-bodies/swift-tuttle/iss-perseid.jpg",
+    "title": "A Perseid, from space",
+    "caption": "A Perseid meteor, a speck of dust from Swift–Tuttle, seen from the International Space Station on August 13, 2011.",
+    "credit": "NASA / Ron Garan",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Swift-Tuttle_Comet_Particles.jpg",
+    "width": 1280,
+    "height": 852
+   }
+  ],
+  "videos": [
+   {
+    "id": "earth-2126",
+    "file": "small-bodies/swift-tuttle/earth-2126.mp4",
+    "title": "The 2126 pass (animation)",
+    "caption": "An animation of the predicted pass of Swift–Tuttle by Earth in 2126, from JPL Horizons data.",
+    "credit": "Phoenix7777 (Wikimedia Commons), JPL Horizons data",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Animation_of_109P%EF%BC%8FSwift%E2%80%93Tuttle%27s_close_approach_to_Earth.gif",
+    "width": 560,
+    "height": 420,
+    "seconds": 19
+   }
+  ]
+ },
+ "encke": {
+  "photos": [
+   {
+    "id": "messenger",
+    "file": "small-bodies/encke/messenger.jpg",
+    "title": "Encke seen by MESSENGER",
+    "caption": "The comet on November 17, 2013, photographed by NASA’s MESSENGER at Mercury, 3.7 million km away.",
+    "credit": "NASA/Johns Hopkins APL/Carnegie Institution of Washington",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Comet_Encke_from_MESSENGER.png",
+    "width": 656,
+    "height": 453
+   }
+  ],
+  "videos": [
+   {
+    "id": "tail-rip",
+    "file": "small-bodies/encke/tail-rip.mp4",
+    "title": "Encke’s tail ripped off",
+    "caption": "NASA’s STEREO saw a burst from the Sun tear off Encke’s tail on April 20, 2007.",
+    "credit": "NASA / STEREO",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Encke_tail_rip_off.ogv",
+    "width": 512,
+    "height": 276,
+    "seconds": 8
+   },
+   {
+    "id": "stereo-pair",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/STEREO-A_view_of_Comet_ISON_and_Comet_Encke_%28HI1%2C_November_2013%29.ogv?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "Encke and ISON, seen by STEREO",
+    "caption": "STEREO’s wide-field camera in November 2013, with Comet Encke and Comet ISON passing the Sun. It streams from Wikimedia, not from this site.",
+    "credit": "NRL / NASA STEREO / CIOC",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:STEREO-A_view_of_Comet_ISON_and_Comet_Encke_%28HI1%2C_November_2013%29.ogv",
+    "remote": true
+   }
+  ]
+ },
+ "ikeya-seki": {
+  "photos": [
+   {
+    "id": "noirlab",
+    "file": "small-bodies/ikeya-seki/noirlab.jpg",
+    "title": "Ikeya–Seki on October 29, 1965",
+    "caption": "The comet’s tail in the dawn sky, photographed by Roger Lynds on film.",
+    "credit": "R. Lynds / NOIRLab / NSF / AURA",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Comet_Ikeya-Seki_Noao-01854.jpg",
+    "width": 1280,
+    "height": 1602
+   },
+   {
+    "id": "tail-1965",
+    "file": "small-bodies/ikeya-seki/tail-1965.jpg",
+    "title": "Ikeya–Seki’s tail, October 30, 1965",
+    "caption": "A photograph of the comet and its tail from Table Mountain Observatory in California.",
+    "credit": "James W. Young (TMO/JPL/NASA)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ikeyaseki_tail_30Oct1965.jpg",
+    "width": 648,
+    "height": 466
+   },
+   {
+    "id": "nucleus-1965",
+    "file": "small-bodies/ikeya-seki/nucleus-1965.jpg",
+    "title": "Ikeya–Seki’s two nuclei",
+    "caption": "A photograph on November 6, 1965 that shows two nuclei very close together.",
+    "credit": "James W. Young (TMO/JPL/NASA)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ikeyaseki_nucleus_6Nov1965.jpg",
+    "width": 649,
+    "height": 703
+   }
+  ],
+  "videos": []
+ },
+ "ison": {
+  "photos": [
+   {
+    "id": "hubble",
+    "file": "small-bodies/ison/hubble.jpg",
+    "title": "ISON seen by Hubble",
+    "caption": "Hubble’s image of the comet on April 10, 2013, when it was about 4.2 AU from the Sun.",
+    "credit": "NASA, ESA and Z. Levay (STScI)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HubbleSite-C2012S1-20130410.jpg",
+    "width": 1280,
+    "height": 673
+   },
+   {
+    "id": "trappist",
+    "file": "small-bodies/ison/trappist.jpg",
+    "title": "ISON on November 15, 2013",
+    "caption": "An image from ESO’s TRAPPIST telescope at La Silla, Chile, a few days before perihelion.",
+    "credit": "TRAPPIST / E. Jehin / ESO",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Comet_ISON_%28C-2012_S1%29_by_TRAPPIST_on_2013-11-15.jpg",
+    "width": 1280,
+    "height": 1259
+   },
+   {
+    "id": "stereo",
+    "file": "small-bodies/ison/stereo.jpg",
+    "title": "ISON seen by STEREO",
+    "caption": "A view from the STEREO-A spacecraft on November 25, 2013, three days before perihelion.",
+    "credit": "NASA / STEREO",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hi1a_ison_by_STEREO%2C_25_Nov.jpg",
+    "width": 1280,
+    "height": 491
+   }
+  ],
+  "videos": [
+   {
+    "id": "approach",
+    "file": "small-bodies/ison/approach.mp4",
+    "title": "ISON approaches the Sun",
+    "caption": "A NASA animation of ISON nearing the Sun.",
+    "credit": "NASA / Goddard Space Flight Center",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Comet_ISON_Approaches_Perihelion.ogv",
+    "width": 1280,
+    "height": 720,
+    "seconds": 27
+   }
+  ]
+ },
+ "great-comet-1811": {
+  "photos": [
+   {
+    "id": "smyth",
+    "file": "small-bodies/great-comet-1811/smyth.jpg",
+    "title": "The comet, drawn by W. H. Smyth",
+    "caption": "A drawing by William Henry Smyth, an English astronomer, printed in Amédée Guillemin’s The Heavens (1886).",
+    "credit": "W. H. Smyth, in A. Guillemin, The Heavens",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Comet_of_1811.jpg",
+    "width": 365,
+    "height": 283
+   },
+   {
+    "id": "illustration",
+    "file": "small-bodies/great-comet-1811/illustration.jpg",
+    "title": "The comet on October 15, 1811",
+    "caption": "An engraving of the comet seen from Otterbourne Hill in England on October 15, 1811.",
+    "credit": "Henry Richard Cook",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:1811CometIlustration.jpg",
+    "width": 900,
+    "height": 495
+   }
+  ],
+  "videos": [
+   {
+    "id": "animation",
+    "file": "small-bodies/great-comet-1811/animation.mp4",
+    "title": "The comet’s path (animation)",
+    "caption": "A computer animation of the comet moving across the sky in 1811. It is not a photograph: none exist.",
+    "credit": "Morn (Wikimedia Commons)",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Comet_of_1811_animation.webm",
+    "width": 1280,
+    "height": 586,
+    "seconds": 40
+   }
+  ]
+ },
+ "great-comet-1882": {
+  "photos": [
+   {
+    "id": "gill",
+    "file": "small-bodies/great-comet-1882/gill.jpg",
+    "title": "The comet photographed by David Gill",
+    "caption": "One of the first good photographs of a comet, taken from the Cape of Good Hope in November 1882. It shows many stars behind the tail.",
+    "credit": "David Gill / South African Astronomical Observatory",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Comet_of_1882.jpg",
+    "width": 918,
+    "height": 710
+   }
+  ],
+  "videos": []
+ },
+ "eros": {
+  "photos": [
+   {
+    "id": "mosaic",
+    "file": "small-bodies/eros/mosaic.jpg",
+    "title": "The first whole-Eros mosaic",
+    "caption": "NEAR Shoemaker’s mosaic of the whole asteroid, made from orbit in 2000.",
+    "credit": "NASA/JPL/JHUAPL",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:PIA02467_NEAR%27s_First_Whole-Eros_Mosaic_from_Orbit.jpg",
+    "width": 1024,
+    "height": 691
+   },
+   {
+    "id": "color",
+    "file": "small-bodies/eros/color.jpg",
+    "title": "Eros in color",
+    "caption": "A color version of a NEAR Shoemaker picture. Eros is a gray-brown, cratered rock.",
+    "credit": "NASA/JPL/JHUAPL",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Eros_-_PIA02923_%28color%29.jpg",
+    "width": 760,
+    "height": 838
+   },
+   {
+    "id": "regolith",
+    "file": "small-bodies/eros/regolith.jpg",
+    "title": "Eros from 250 m up",
+    "caption": "A picture from NEAR Shoemaker’s descent, with an area about 12 m across.",
+    "credit": "NASA / JHUAPL",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Erosregolith.jpg",
+    "width": 400,
+    "height": 319
+   }
+  ],
+  "videos": [
+   {
+    "id": "rotation",
+    "file": "small-bodies/eros/rotation.mp4",
+    "title": "Eros turning",
+    "caption": "A movie of a whole rotation of Eros, taken from 200 km on December 3–4, 2000.",
+    "credit": "NASA / JHUAPL",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Eros_rotation_Dec._3-4_2000.gif",
+    "width": 498,
+    "height": 390,
+    "seconds": 10
+   }
+  ]
+ },
+ "bennu": {
+  "photos": [
+   {
+    "id": "mosaic",
+    "file": "small-bodies/bennu/mosaic.jpg",
+    "title": "Bennu, a mosaic",
+    "caption": "A mosaic of 12 PolyCam images taken by OSIRIS-REx on December 2, 2018, from 24 km.",
+    "credit": "NASA/Goddard/University of Arizona",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bennu_mosaic_OSIRIS-REx_%28square%29.png",
+    "width": 1280,
+    "height": 1280
+   },
+   {
+    "id": "ejection",
+    "file": "small-bodies/bennu/ejection.jpg",
+    "title": "Bennu throwing off particles",
+    "caption": "A composite of two images taken on January 19, 2019, with the particles that Bennu had thrown off.",
+    "credit": "NASA/Goddard/University of Arizona/Lockheed Martin",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bennu-Particle-Ejection-Event-20190119.jpg",
+    "width": 1280,
+    "height": 932
+   },
+   {
+    "id": "tag",
+    "file": "small-bodies/bennu/tag.jpg",
+    "title": "The view from the surface",
+    "caption": "A picture from OSIRIS-REx just after it touched down on Bennu on October 20, 2020.",
+    "credit": "NASA/Goddard/University of Arizona",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:OSIRIS-REx_landing.jpg",
+    "width": 1024,
+    "height": 1024
+   }
+  ],
+  "videos": [
+   {
+    "id": "rotation",
+    "file": "small-bodies/bennu/rotation.mp4",
+    "title": "Bennu turning",
+    "caption": "OSIRIS-REx’s PolyCam camera watching Bennu turn once, on December 2, 2018.",
+    "credit": "NASA/Goddard/University of Arizona",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bennu_rotation_PolyCam_2018-12-02.webm",
+    "width": 720,
+    "height": 720,
+    "seconds": 14
+   },
+   {
+    "id": "flyby-2135",
+    "file": "small-bodies/bennu/flyby-2135.mp4",
+    "title": "The 2135 pass (animation)",
+    "caption": "An animation of the predicted pass of Bennu by Earth in 2135, from JPL Horizons data.",
+    "credit": "Phoenix7777 (Wikimedia Commons), JPL Horizons data",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Animation_of_101955_Bennu_orbit_around_Earth_2128-2138.gif",
+    "width": 560,
+    "height": 420,
+    "seconds": 19
+   }
+  ]
  }
 }

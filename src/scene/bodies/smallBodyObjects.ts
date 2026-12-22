@@ -11,6 +11,7 @@ import type { SmallBodyEvent, SmallBodyMission, SmallBodyMissionId } from './sma
 export const smallBodyObjectIds = [
   'halley', 'hale-bopp', 'hyakutake', 'mcnaught', 'neowise', 'tsuchinshan-atlas', 'shoemaker-levy-9',
   'oumuamua', 'borisov', 'atlas-3i', 'apophis', 'duende', 'phaethon', 'toutatis',
+  'swift-tuttle', 'encke', 'ikeya-seki', 'ison', 'great-comet-1811', 'great-comet-1882', 'eros', 'bennu',
 ] as const
 
 const at = (text: string) => Date.parse(text + 'Z')
@@ -18,6 +19,25 @@ const noon = (day: string) => at(day + 'T12:00')
 const wiki = (page: string) => 'https://en.wikipedia.org/wiki/' + page
 const sbdb = (designation: string) => 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=' + encodeURIComponent(designation)
 const tail = ' The comet’s tails are drawn as a sketch of where they point and are not to scale.'
+
+/** The Shoemaker–Levy 9 fragments with a cached orbit, and the time each reached Jupiter's cloud tops (UTC, at Jupiter), from Horizons. */
+const sl9Fragments = [
+  { letter: 'A', impact: '1994-07-16T19:29', blurb: 'The first fragment to hit Jupiter.' },
+  { letter: 'C', impact: '1994-07-17T06:29', blurb: 'A fragment from the front of the chain.' },
+  { letter: 'E', impact: '1994-07-17T14:30', blurb: 'A fragment from the front of the chain.' },
+  { letter: 'G', impact: '1994-07-18T06:52', blurb: 'One of the biggest fragments. Its impact gave the most energetic explosion, roughly 6 million megatons of TNT.' },
+  { letter: 'H', impact: '1994-07-18T18:50', blurb: 'A fragment from the middle of the chain.' },
+  { letter: 'K', impact: '1994-07-19T09:42', blurb: 'A fragment from the middle of the chain.' },
+  { letter: 'L', impact: '1994-07-19T21:35', blurb: 'A fragment from the middle of the chain.' },
+  { letter: 'N', impact: '1994-07-20T09:47', blurb: 'A fragment from the second half of the chain.' },
+  { letter: 'P2', impact: '1994-07-20T14:39', blurb: 'One of the two pieces fragment P split into.' },
+  { letter: 'Q1', impact: '1994-07-20T19:32', blurb: 'One of the two pieces fragment Q split into.' },
+  { letter: 'Q2', impact: '1994-07-20T19:02', blurb: 'One of the two pieces fragment Q split into.' },
+  { letter: 'R', impact: '1994-07-21T04:53', blurb: 'A fragment from the end of the chain.' },
+  { letter: 'S', impact: '1994-07-21T14:34', blurb: 'A fragment from the end of the chain.' },
+  { letter: 'V', impact: '1994-07-22T03:41', blurb: 'A fragment from the end of the chain.' },
+  { letter: 'W', impact: '1994-07-22T07:24', blurb: 'The last fragment to hit Jupiter.' },
+]
 
 export const smallBodyObjects: SmallBodyMission[] = [
   {
@@ -93,10 +113,10 @@ export const smallBodyObjects: SmallBodyMission[] = [
       'It reached its closest point to the Sun on January 12, 2007, at 0.17 AU, well inside the orbit of Mercury. At that moment it was bright enough to see in the daytime sky next to the Sun, brighter than Venus. A week later it appeared in the evening sky of the southern hemisphere with a huge, fan-shaped tail of dust that reached about 35 degrees across the sky.',
     ],
     targets: [
-      { key: 'mcnaught', name: 'C/2006 P1 (McNaught)', kind: 'comet', blurb: 'A comet that came from the outer solar system and passed the Sun closer than Mercury.' },
+      { key: 'mcnaught', name: 'C/2006 P1 (McNaught)', kind: 'comet', blurb: 'A comet that came from the outer solar system and passed the Sun closer than Mercury. Its nucleus is thought to be a few kilometers across.', extentKm: [3, 3] },
     ],
     notes: [
-      'The nucleus was never measured. It is hidden inside the coma, so the sphere here is a 2 km placeholder.',
+      'The nucleus was never measured, because it is hidden inside the coma. The 3 km sphere here is a rough estimate from the comet’s brightness, not a measurement.',
       'The comet’s orbit was changed by the Sun’s pull and the planets. It is unlikely to come back for a very long time, if it does at all.',
       'The bright streaks in the tail, seen in the photos, are bands of dust released at different times.' + tail,
     ],
@@ -133,10 +153,10 @@ export const smallBodyObjects: SmallBodyMission[] = [
       'It passed the Sun on September 27, 2024, at 0.39 AU, then rushed toward Earth. On October 12 it came within 71 million km. In mid-October people around the world saw it as a bright, long-tailed streak in the evening sky just after sunset.',
     ],
     targets: [
-      { key: 'tsuchinshan-atlas', name: 'C/2023 A3 (Tsuchinshan-ATLAS)', kind: 'comet', blurb: 'A long-period comet from the distant outer solar system.' },
+      { key: 'tsuchinshan-atlas', name: 'C/2023 A3 (Tsuchinshan-ATLAS)', kind: 'comet', blurb: 'A long-period comet from the distant outer solar system. Its nucleus is no more than a few kilometers across.', extentKm: [5, 5] },
     ],
     notes: [
-      'The nucleus has not been measured, so the sphere here is a 2 km placeholder.',
+      'The nucleus has not been measured. Estimates give only an upper limit of a few kilometers, so the 5 km sphere here is probably a little too large.',
       'Its orbit is almost on the edge of being open. It might not come back, or might return in many thousands of years.',
       'The path is a JPL Horizons orbit and covers 2024 to early 2025.' + tail,
     ],
@@ -153,12 +173,14 @@ export const smallBodyObjects: SmallBodyMission[] = [
       'The comet had passed very close to Jupiter in July 1992, and Jupiter’s gravity tore it apart. On the next orbit, between July 16 and 22, 1994, the pieces crashed into Jupiter one by one. It was the first time anyone had watched two solar system bodies collide.',
       'The impacts were seen by Hubble, by telescopes on Earth, and by the Galileo spacecraft, which saw some of them directly. They left dark scars in the clouds, some about as wide as Earth, that lasted for months.',
     ],
-    targets: [
-      { key: 'fragment-g', name: 'D/1993 F2-G (Shoemaker–Levy 9)', kind: 'comet', blurb: 'Fragment G, one of the biggest. Its impact gave the most energetic explosion, roughly 6 million megatons of TNT.' },
-    ],
+    targets: sl9Fragments.map(({ letter, blurb }) => ({
+      key: 'fragment-' + letter.toLowerCase(), name: `D/1993 F2-${letter} (Shoemaker–Levy 9)`, kind: 'comet' as const,
+      blurb: blurb + ' Fragment sizes were never measured directly; a 1 km sphere is drawn.', extentKm: [1, 1] as [number, number],
+    })),
     notes: [
-      'Only fragment G is tracked here, up to the end of its flight. The comet was orbiting Jupiter, so in these Sun-centered positions it travels along with the planet.',
-      'Fragment sizes were never measured directly. Estimates are around a kilometer, so the sphere here is a 2 km placeholder.',
+      'The 15 fragments that left clear marks on Jupiter are tracked, each until it hits the planet. The other fragments were too faint or merged with their neighbors. The comet was orbiting Jupiter, so in these Sun-centered positions the fragments travel along with the planet.',
+      'Fragment sizes were never measured directly. Estimates run from a few hundred meters to about 2 km, so every fragment is drawn as a 1 km sphere.',
+      'The times of the impacts are when each fragment reached Jupiter’s cloud tops, from its Horizons orbit. Light takes about 41 minutes to reach Earth from Jupiter, so astronomers on Earth recorded each impact about 41 minutes later.',
       'The impacts happened just out of view, on the side of Jupiter facing away from Earth. Jupiter’s fast spin carried the scars into sight within about 20 minutes.',
     ],
     sources: [
@@ -215,10 +237,10 @@ export const smallBodyObjects: SmallBodyMission[] = [
       'It passed Mars on October 3, 2025 at about 29 million km, and several spacecraft at Mars turned their cameras on it. It reached its closest point to the Sun on October 29, at 1.36 AU, inside the orbit of Mars. It passed Earth on December 19 at 1.8 AU, and went by Jupiter on March 16, 2026 at about 54 million km. Now it is on its way out.',
     ],
     targets: [
-      { key: 'atlas-3i', name: '3I/ATLAS', kind: 'comet', blurb: 'An interstellar comet with an unknown nucleus size, estimated to be between about 0.5 and 5.6 km across.' },
+      { key: 'atlas-3i', name: '3I/ATLAS', kind: 'comet', blurb: 'An interstellar comet. Its nucleus is estimated at about 2.6 km across, though earlier estimates ran from 0.5 to 5.6 km.', extentKm: [2.6, 2.6] },
     ],
     notes: [
-      'The nucleus size is uncertain, so the sphere here is a 2 km placeholder.',
+      'The nucleus is hidden by the comet’s cloud, so its size is an estimate from telescope observations and is still uncertain. The 2.6 km sphere here is that estimate.',
       'The Mars and Jupiter milestones show the comet and the planet at the closest approach date, which is given without an exact hour here.',
       'The path is a JPL Horizons orbit and extends to 2030.' + tail,
     ],
@@ -261,7 +283,6 @@ export const smallBodyObjects: SmallBodyMission[] = [
       { key: 'duende', name: '367943 Duende (2012 DA14)', kind: 'asteroid', blurb: 'A small near-Earth asteroid, roughly 30 to 40 m wide, spinning every 8.7 hours.' },
     ],
     notes: [
-      'No photographs are included for this asteroid, because no suitable freely licensed images were found.',
       'Its closest distance was about 34,000 km from the center of Earth.',
     ],
     sources: [
@@ -306,6 +327,177 @@ export const smallBodyObjects: SmallBodyMission[] = [
     sources: [
       { label: 'NASA · Toutatis', url: 'https://science.nasa.gov/solar-system/asteroids/4179-toutatis/' },
       { label: 'Wikipedia · 4179 Toutatis', url: wiki('4179_Toutatis') },
+    ],
+  },
+  {
+    id: 'swift-tuttle', object: true, name: 'Comet Swift-Tuttle', agency: 'Lewis Swift and Horace Tuttle, 1862', kind: 'comet', years: 'Last seen 1992, back 2126', status: 'active', color: '#a8e0ff', horizons: null,
+    tagline: 'The parent of the Perseid meteors',
+    intro: [
+      'Comet 109P/Swift–Tuttle is the source of the Perseids, the meteor shower every August that is the most watched of the year. Each grain of the shower is a speck of dust the comet left in its path, and when Earth passes through that stream around August 12 the specks burn up in the sky.',
+      'Lewis Swift found it on July 16, 1862, and Horace Tuttle independently on July 19. It was then easy to see with the naked eye. Astronomers worked out that it was the same comet seen in 1737, and it was recovered on September 26, 1992 by Tsuruhiko Kiuchi in Japan, on its way back to the Sun. It goes around the Sun every 133 years, in a long ellipse that takes it to just inside the orbit of Earth and out beyond Pluto, to 51 AU.',
+      'At about 26 km across it is the largest object known that repeatedly passes close to Earth, and it moves backward, against the planets. It next passes the Sun on July 12, 2126, and Earth at about 23 million km on August 5, 2126. A 1993 prediction that it might hit Earth in 2126 was withdrawn when its orbit was improved.',
+    ],
+    targets: [
+      { key: 'swift-tuttle', name: '109P/Swift–Tuttle', kind: 'comet', blurb: 'A giant comet nucleus, about 26 km across, on an orbit tilted 113° and run backward.' },
+    ],
+    notes: [
+      'No impact with Earth is predicted for at least the next thousand years.',
+      'The Perseids are named for the constellation of Perseus, the direction the meteors seem to come from, and the comet’s orbit is nearly the same as the stream’s.',
+      'The path is a JPL Horizons orbit from 1862 to 2199, sampled every 90 days far from the Sun and daily near its three perihelia, in 1862, 1992 and 2126.' + tail,
+    ],
+    sources: [
+      { label: 'Wikipedia · 109P/Swift–Tuttle', url: wiki('109P/Swift%E2%80%93Tuttle') },
+      { label: 'JPL Small-Body Database · 109P', url: sbdb('109P') },
+    ],
+  },
+  {
+    id: 'encke', object: true, name: 'Comet Encke', agency: 'Pierre Méchain, 1786', kind: 'comet', years: 'Every 3.3 years', status: 'active', color: '#9fe2d2', horizons: null,
+    tagline: 'The shortest period of any bright comet',
+    intro: [
+      'Comet 2P/Encke goes around the Sun every 3.3 years, the shortest period of any comet visible to the naked eye, and it has been seen at dozens of returns. Pierre Méchain found it in 1786, and others saw it again in 1795, 1805 and 1818. In 1819 the German astronomer Johann Encke worked out that these were one comet, with a period of 3.3 years, and predicted its return in 1822. It was only the second comet shown to return, after Halley’s.',
+      'The comet is small, about 4.8 km across, and very dark, reflecting only about 5% of the light that falls on it. At perihelion, 0.34 AU, it is closer to the Sun than Mercury is on average, and it turns about every 11 hours.',
+      'It is the parent of the Taurid meteors, which are seen in October and November.',
+    ],
+    targets: [
+      { key: 'encke', name: '2P/Encke', kind: 'comet', blurb: 'A small, very dark nucleus about 4.8 km across, on the shortest orbit of any bright comet.' },
+    ],
+    notes: [
+      'On April 20, 2007 a burst of solar wind from the Sun hit the comet and tore off its tail, which NASA’s STEREO spacecraft recorded.',
+      'In November 2013 NASA’s MESSENGER spacecraft, at Mercury, photographed the comet near perihelion.',
+      'The path is a JPL Horizons orbit from 1995 to 2030, sampled every three to four days, and every six hours around the 2013 perihelion.' + tail,
+    ],
+    sources: [
+      { label: 'Wikipedia · Comet Encke', url: wiki('Comet_Encke') },
+      { label: 'JPL Small-Body Database · 2P', url: sbdb('2P') },
+    ],
+  },
+  {
+    id: 'ikeya-seki', object: true, name: 'Comet Ikeya–Seki', agency: 'Kaoru Ikeya and Tsutomu Seki, 1965', kind: 'comet', years: '1965', status: 'ended', color: '#ffb36b', horizons: null,
+    tagline: 'A sungrazer bright by day',
+    intro: [
+      'Comet Ikeya–Seki, C/1965 S1, was found on September 18, 1965 by two Japanese amateur astronomers, Kaoru Ikeya and Tsutomu Seki, who spotted it independently of each other. On October 21 it passed the Sun at a distance of only 0.0078 AU, about 1.2 million km from the center of the Sun, which is less than half a million km above its surface, so close that it was inside the Sun’s outer atmosphere.',
+      'It is one of the Kreutz sungrazers, a family of comets that are fragments of one giant comet that broke up long ago. At perihelion it moved at nearly 500 km/s and was bright enough to see in the daytime sky, next to the Sun, at a magnitude of about −10. Its nucleus broke into pieces in the heat.',
+      'In the weeks after, observers in the southern hemisphere saw a long, curved tail rising before dawn. It is often called the brightest comet of the 20th century. It will return in about 880 years.',
+    ],
+    targets: [
+      { key: 'ikeya-seki', name: 'C/1965 S1 (Ikeya–Seki)', kind: 'comet', blurb: 'A fragment of the Kreutz sungrazer family, which broke up when it passed the Sun.' },
+    ],
+    notes: [
+      'The data shown are for the main piece, the one JPL calls C/1965 S1-A.',
+      'In 1967 Brian Marsden showed that the comet’s orbit is nearly the same as that of the Great Comet of 1882, so both are probably pieces of one comet that broke up. The Kreutz family is still being found: SOHO has seen thousands of comets, most of them sungrazers of this family.',
+      'The nucleus was never measured, because it is hidden inside the coma, so a 2 km placeholder sphere is drawn.',
+      'The path is a JPL Horizons orbit from August 1965 to April 1966, sampled every 6 minutes at perihelion.' + tail,
+    ],
+    sources: [
+      { label: 'Wikipedia · Comet Ikeya–Seki', url: wiki('Comet_Ikeya%E2%80%93Seki') },
+      { label: 'Wikipedia · Kreutz sungrazers', url: wiki('Kreutz_Sungrazers') },
+    ],
+  },
+  {
+    id: 'ison', object: true, name: 'Comet ISON', agency: 'Vitali Nevski and Artyom Novichonok, 2012', kind: 'comet', years: '2012–2013', status: 'ended', color: '#ff9f8a', horizons: null,
+    tagline: 'The "comet of the century" that did not survive',
+    intro: [
+      'Comet ISON, C/2012 S1, was discovered on September 21, 2012 by two amateur astronomers, Vitali Nevski and Artyom Novichonok, in images from a telescope of the International Scientific Optical Network in Russia. It was more than 6 AU from the Sun, far beyond Jupiter, and it was coming in for the first time from the Oort cloud.',
+      'Because it was so bright so far out, and was going to pass the Sun at only 0.0125 AU, about 1.9 million km from the center of the Sun, forecasters said it could be the "comet of the century", bright enough to see in daytime. It was watched by dozens of telescopes and spacecraft, including Hubble and probes at Mars.',
+      'It reached perihelion on November 28, 2013, and the nucleus fell apart in the heat. A small cloud of debris came out of the Sun’s glare and faded over the following days. It had not been the comet of the century, but it was probably the most closely watched comet in history.',
+    ],
+    targets: [
+      { key: 'ison', name: 'C/2012 S1 (ISON)', kind: 'comet', blurb: 'A first-time visitor from the Oort cloud, a small nucleus a few kilometers across that broke up near the Sun.' },
+    ],
+    notes: [
+      'Estimates put the nucleus at only about 1 to 2 km across, too small to survive the heat, and it was probably already breaking up when it reached perihelion.',
+      'The orbit here is the one the comet was on before it fell apart. Nothing is left of the nucleus to follow after November 28, 2013, so the path ends in January 2014.',
+      'The database has no measured size, so a 2 km placeholder sphere is drawn, which is close to the estimates.',
+      'The path is a JPL Horizons orbit from September 2012 to January 2014, sampled every 15 minutes at perihelion.' + tail,
+    ],
+    sources: [
+      { label: 'NASA · Comet ISON', url: 'https://science.nasa.gov/solar-system/comets/c-2012-s1-ison/' },
+      { label: 'Wikipedia · Comet ISON', url: wiki('Comet_ISON') },
+    ],
+  },
+  {
+    id: 'great-comet-1811', object: true, name: 'The Great Comet of 1811', agency: 'Honoré Flaugergues, 1811', kind: 'comet', years: '1811–1812', status: 'ended', color: '#ffd77a', horizons: null,
+    tagline: 'Visible for nine months, before telescopes could photograph it',
+    intro: [
+      'The Great Comet of 1811, C/1811 F1, was discovered by the French astronomer Honoré Flaugergues on March 25, 1811, when it was far away and still faint. By autumn it had become a brilliant object with a head that, by some accounts, was larger than the Sun and a tail that stretched across much of the sky. It was easy to see with the naked eye for about 260 days, a record until Hale–Bopp in 1997.',
+      'It passed the Sun on September 12, 1811, at 1.04 AU, and Earth on October 16, at 1.22 AU. People wrote about it in letters, diaries and in the Russian novel War and Peace, in which it appears in the sky of 1812. The wine of that year, a very good vintage, was called "comet wine" for generations.',
+      'Its orbit takes about 3,100 years, so no one alive will see it again, and nobody has photographed it. It was measured by hand, with drawings and sketches, and drawings by observers such as William Herschel are the source of what we know.',
+    ],
+    targets: [
+      { key: 'great-comet-1811', name: 'C/1811 F1 (Great Comet)', kind: 'comet', blurb: 'One of the largest comets ever seen, with a coma wider than the Sun. Its nucleus has never been measured.' },
+    ],
+    notes: [
+      'The position comes from a modern orbit solved from the old observations, so it is much less certain than that of a recent comet, and the 3,100-year period is worked out from the size of that orbit. The nucleus was never measured, so a 2 km placeholder sphere is drawn.',
+      'The path is a JPL Horizons orbit from March 1811 to the end of 1812.' + tail,
+    ],
+    sources: [
+      { label: 'Wikipedia · Great Comet of 1811', url: wiki('Great_Comet_of_1811') },
+      { label: 'JPL Small-Body Database · C/1811 F1', url: sbdb('C/1811 F1') },
+    ],
+  },
+  {
+    id: 'great-comet-1882', object: true, name: 'The Great Comet of 1882', agency: 'Many observers, September 1882', kind: 'comet', years: '1882', status: 'ended', color: '#fff2a6', horizons: null,
+    tagline: 'The first great comet to be photographed',
+    intro: [
+      'The Great September Comet, C/1882 R1, appeared in the southern sky in early September 1882. On September 17 it passed the Sun at a distance of only 0.0077 AU, about 1.2 million km from the center of the Sun, and it was bright enough to be seen in the daytime sky right next to the Sun. Observers who followed it saw its nucleus break into several pieces.',
+      'In November, from the Cape of Good Hope, the astronomer David Gill made some of the first good photographs of a comet. They showed the comet’s tail and hundreds of faint stars behind it, which astonished astronomers: it was clear that photography could map the stars. Gill’s success inspired the Carte du Ciel, a project to photograph the whole sky, begun in 1887.',
+      'The comet was a Kreutz sungrazer, like Comet Ikeya–Seki. In 1967 Brian Marsden showed that the two have such similar orbits that they are probably both fragments of one comet that broke up. Its orbit takes about 670 years, so it will not be back before about the year 2550.',
+    ],
+    targets: [
+      { key: 'great-comet-1882', name: 'C/1882 R1 (Great September Comet)', kind: 'comet', blurb: 'A fragment of the Kreutz sungrazer family, which broke into pieces after it passed the Sun.' },
+    ],
+    notes: [
+      'The position comes from a modern solution of the old observations. The data shown are for the main piece, the one JPL calls C/1882 R1-A, and the others are not drawn.',
+      'The nucleus was never measured, so a 2 km placeholder sphere is drawn.',
+      'The path is a JPL Horizons orbit from June 1882 to the end of 1883, sampled every 6 minutes at perihelion.' + tail,
+    ],
+    sources: [
+      { label: 'Wikipedia · Great Comet of 1882', url: wiki('Great_Comet_of_1882') },
+      { label: 'Wikipedia · Kreutz sungrazers', url: wiki('Kreutz_Sungrazers') },
+    ],
+  },
+  {
+    id: 'eros', object: true, name: '433 Eros', agency: 'Gustav Witt and Auguste Charlois, 1898', kind: 'asteroid', years: 'Close passes in 1931, 1975, 2012 and 2056', status: 'active', color: '#e6b87a', horizons: null,
+    tagline: 'The first near-Earth asteroid',
+    intro: [
+      '433 Eros was discovered on August 13, 1898 by Gustav Witt in Berlin, and, the same night, independently by Auguste Charlois in Nice. It was the first near-Earth asteroid found, and it was a surprise: unlike most asteroids it goes inside the orbit of Mars, to 1.13 AU from the Sun, and it can pass close to Earth.',
+      'At 34 km long and about 11 km wide it is one of the largest near-Earth asteroids, a peanut-shaped S-type, with a day of about 5.3 hours. In 1931 it passed Earth at 26 million km, and astronomers around the world measured its position to find the distance to the Sun, the most accurate yet.',
+      'NASA’s NEAR Shoemaker went into orbit around it in February 2000 and landed on it on February 12, 2001, the first orbit and landing at an asteroid. The pass of January 23, 1975 was at 0.151 AU, and the next close one, on January 24, 2056, will be at 0.150 AU, about 22 million km, which is still 58 times the distance to the Moon.',
+    ],
+    targets: [
+      { key: 'eros', name: '433 Eros', kind: 'asteroid', blurb: 'A 34 km, peanut-shaped S-type asteroid that crosses the orbit of Mars and passes Earth at 22 million km or more.' },
+    ],
+    notes: [
+      'The shape is NASA’s model from NEAR Shoemaker, at its real size. NEAR’s own trajectory and photos are on the NEAR Shoemaker page.',
+      'Eros is not a threat: its closest passes are about 22 million km, and its orbit is known precisely.',
+      'The path is a JPL Horizons orbit from 1898 to 2060, sampled every 25 days and every six hours around the close passes of 1931, 1975, 2012 and 2056.',
+    ],
+    sources: [
+      { label: 'Wikipedia · 433 Eros', url: wiki('433_Eros') },
+      { label: 'NASA · Eros', url: 'https://science.nasa.gov/solar-system/asteroids/433-eros/' },
+      { label: 'JPL Small-Body Database · 433 Eros', url: sbdb('433') },
+    ],
+  },
+  {
+    id: 'bennu', object: true, name: '101955 Bennu', agency: 'LINEAR, 1999', kind: 'asteroid', years: 'Close passes in 2060 and 2135', status: 'active', color: '#b9b4ac', horizons: null,
+    tagline: 'The asteroid with a sample on Earth',
+    intro: [
+      '101955 Bennu was discovered on September 11, 1999 by the LINEAR survey in New Mexico. It is a dark, carbon-rich asteroid about 490 m across, shaped like a spinning top and made of loose rubble. It orbits the Sun every 1.2 years and crosses Earth’s orbit.',
+      'NASA’s OSIRIS-REx reached it in 2018, collected about 120 g of its surface, and returned it to Earth in September 2023. The sample holds water-bearing clays, carbon compounds, amino acids, and all five of the nucleobases that make DNA and RNA.',
+      'Bennu is among the asteroids with the highest known chance of hitting Earth, though that chance is tiny. It passes Earth at 750,000 km on September 23, 2060, and on September 25, 2135 it passes at about 204,000 km, closer than the Moon. That encounter will change its orbit, and NASA’s 2021 analysis gave a chance of about 1 in 1,750 that it hits Earth in one of the years from 2178 to 2290, most likely on September 24, 2182.',
+    ],
+    targets: [
+      { key: 'bennu', name: '101955 Bennu', kind: 'asteroid', blurb: 'A dark rubble pile shaped like a spinning top, a fragment of an older asteroid.' },
+    ],
+    notes: [
+      'The shape is NASA’s model from OSIRIS-REx, at its real size. The spacecraft’s own trajectory and photos are on the OSIRIS-REx page.',
+      'The 2135 pass is a prediction, and the orbit here stops a few days after it. JPL gives the closest distance as about 204,000 km; the range readout in this viewer can differ from that by a few thousand km, because Earth’s own position a century ahead is only approximate here. The chance of an impact is very small and will be known better as Bennu is tracked.',
+      'The path is a JPL Horizons orbit from 1999 to September 2135, sampled every 20 days and every two hours around the three closest passes.',
+    ],
+    sources: [
+      { label: 'NASA · Bennu', url: 'https://science.nasa.gov/solar-system/asteroids/101955-bennu/' },
+      { label: 'Wikipedia · 101955 Bennu', url: wiki('101955_Bennu') },
+      { label: 'JPL Small-Body Database · 101955 Bennu', url: sbdb('101955') },
     ],
   },
 ]
@@ -356,8 +548,19 @@ export const smallBodyObjectEvents: SmallBodyEvent[] = [
   ...events('shoemaker-levy-9', [
     { title: 'Discovery', epoch: noon('1993-03-24'), dateOnly: true, frame: 'jupiter', target: 'fragment-g', summary: 'Carolyn and Eugene Shoemaker and David Levy found a strange comet near Jupiter on March 24, 1993. Fragment G is shown here, one of the 21 pieces.' + dateNote, source: wiki('Comet_Shoemaker%E2%80%93Levy_9') },
     { title: 'Hubble photograph', epoch: noon('1994-05-17'), dateOnly: true, frame: 'jupiter', target: 'fragment-g', media: ['pearls', 'collision-course'], summary: 'Hubble photographed the chain of fragments in July 1993 and again on May 17, 1994, two months before the impacts.' + dateNote, source: wiki('Comet_Shoemaker%E2%80%93Levy_9') },
-    { title: 'First impact', epoch: at('1994-07-16T20:13'), frame: 'jupiter', target: 'fragment-g', media: ['first-impact'], summary: 'Fragment A hit Jupiter at about 20:13 UTC on July 16, 1994, the first of the impacts. Fragment G, shown here, followed two days later.', source: wiki('Comet_Shoemaker%E2%80%93Levy_9') },
-    { title: 'Fragment G hits Jupiter', epoch: at('1994-07-18T07:33'), frame: 'jupiter', target: 'fragment-g', media: ['g-impact', 'bruised', 'scars'], summary: 'Fragment G hit Jupiter at about 07:33 UTC on July 18, 1994, at about 60 km/s. It was the biggest of the impacts: a fireball rose thousands of kilometers, and the scar it left was about as wide as Earth.', source: wiki('Comet_Shoemaker%E2%80%93Levy_9') },
+    ...sl9Fragments.map(({ letter, impact }): EventInput => {
+      const when = 'July ' + Number(impact.slice(8, 10))
+      const summary = letter === 'A'
+        ? `Fragment A reached Jupiter at ${impact.slice(11)} UTC on July 16, 1994 (astronomers on Earth recorded it about 41 minutes later, at about 20:13), the first of the impacts.`
+        : letter === 'G'
+          ? 'Fragment G reached Jupiter at about 06:52 UTC on July 18, 1994 (07:33 on Earth, after the light-travel time), at about 60 km/s. It was the biggest of the impacts: a fireball rose thousands of kilometers, and the scar it left was about as wide as Earth.'
+          : `Fragment ${letter} reached Jupiter at about ${impact.slice(11)} UTC on ${when}, 1994, at about 60 km/s. Astronomers on Earth recorded it about 41 minutes later, after the light-travel time.`
+      return {
+        title: letter === 'A' ? 'First impact' : `Fragment ${letter} hits Jupiter`, epoch: at(impact), frame: 'jupiter', target: 'fragment-' + letter.toLowerCase(), summary,
+        ...(letter === 'A' ? { media: ['first-impact'] } : letter === 'G' ? { media: ['g-impact', 'bruised', 'scars'] } : {}),
+        source: wiki('Comet_Shoemaker%E2%80%93Levy_9'),
+      }
+    }),
   ]),
   ...events('oumuamua', [
     { title: 'Perihelion', epoch: at('2017-09-09T11:51'), frame: 'sun', target: 'oumuamua', summary: '‘Oumuamua passed the Sun on September 9, 2017, at 0.26 AU, on its way in from the direction of the constellation Lyra. No one had noticed it yet.' + where, source: wiki('%CA%BBOumuamua') },
@@ -393,5 +596,57 @@ export const smallBodyObjectEvents: SmallBodyEvent[] = [
   ...events('toutatis', [
     { title: 'Closest to Earth', epoch: at('2012-12-12T06:39'), frame: 'earth', target: 'toutatis', media: ['eso-2004'], summary: 'On December 12, 2012 Toutatis passed Earth at 6.9 million km, 18 times the distance to the Moon.' + where, source: wiki('4179_Toutatis') },
     { title: 'Chang’e 2 flyby', epoch: at('2012-12-13T08:30'), frame: 'target', target: 'toutatis', media: ['change2', 'change2-closeup'], summary: 'China’s Chang’e 2 flew past Toutatis on December 13, 2012 at about 08:30 UTC, at a distance of about 3 km, and photographed it with a camera. The spacecraft’s trajectory is not shown.', source: wiki('4179_Toutatis') },
+  ]),
+  ...events('swift-tuttle', [
+    { title: 'Discovery 1862', epoch: noon('1862-07-16'), dateOnly: true, frame: 'sun', target: 'swift-tuttle', media: ['schmidt-1862'], summary: 'Lewis Swift found the comet from Marathon, New York, on July 16, 1862, and Horace Tuttle found it independently three days later from Cambridge, Massachusetts.' + dateNote, source: wiki('109P/Swift%E2%80%93Tuttle') },
+    { title: 'Perihelion 1862', epoch: noon('1862-08-23'), dateOnly: true, frame: 'sun', target: 'swift-tuttle', summary: 'The comet passed the Sun on about August 23, 1862, at 0.96 AU, just inside the orbit of Earth, and was easy to see with the naked eye in the northern sky.' + dateNote, source: wiki('109P/Swift%E2%80%93Tuttle') },
+    { title: 'Found again 1992', epoch: noon('1992-09-26'), dateOnly: true, frame: 'sun', target: 'swift-tuttle', media: ['calar-alto-1992'], summary: 'Tsuruhiko Kiuchi, an amateur in Japan, recovered the comet on September 26, 1992, after 130 years, on its way back to the Sun. It was predicted to return that year.' + dateNote, source: wiki('109P/Swift%E2%80%93Tuttle') },
+    { title: 'Perihelion 1992', epoch: noon('1992-12-12'), dateOnly: true, frame: 'sun', target: 'swift-tuttle', summary: 'The comet passed the Sun on about December 12, 1992 at 0.96 AU. It was a modest comet, at best barely visible without a telescope.' + dateNote, source: wiki('109P/Swift%E2%80%93Tuttle') },
+    { title: 'Perihelion 2126', epoch: at('2126-07-12T12:00'), dateOnly: true, planned: true, frame: 'sun', target: 'swift-tuttle', summary: 'The next perihelion is predicted for about July 12, 2126, at 0.96 AU. The orbit is a prediction and will change a little.' + dateNote, source: wiki('109P/Swift%E2%80%93Tuttle') },
+    { title: 'Closest to Earth 2126', epoch: at('2126-08-05T15:50'), planned: true, frame: 'earth', target: 'swift-tuttle', media: ['earth-2126', 'iss-perseid'], summary: 'On August 5, 2126 the comet is predicted to pass Earth at 0.15 AU, about 23 million km.' + where, source: wiki('109P/Swift%E2%80%93Tuttle') },
+  ]),
+  ...events('encke', [
+    { title: 'Perihelion 2007 and the lost tail', epoch: noon('2007-04-20'), dateOnly: true, frame: 'sun', target: 'encke', media: ['tail-rip'], summary: 'On April 20, 2007 a burst of gas from the Sun hit Encke just as it passed perihelion, and NASA’s STEREO spacecraft watched the comet’s tail break away.' + dateNote, source: wiki('Comet_Encke') },
+    { title: 'Perihelion 2013', epoch: noon('2013-11-21'), dateOnly: true, frame: 'sun', target: 'encke', media: ['messenger', 'stereo-pair'], summary: 'Encke passed the Sun on about November 21, 2013, at 0.34 AU. On November 17, MESSENGER photographed it from Mercury at 3.7 million km, and STEREO watched it together with Comet ISON.' + dateNote, source: wiki('Comet_Encke') },
+    { title: 'Perihelion 2023', epoch: at('2023-10-22T13:38'), frame: 'sun', target: 'encke', summary: 'The most recent perihelion was on October 22, 2023, at 0.34 AU. It will be back in early 2027.' + where, source: sbdb('2P') },
+  ]),
+  ...events('ikeya-seki', [
+    { title: 'Discovery', epoch: noon('1965-09-18'), dateOnly: true, frame: 'sun', target: 'ikeya-seki', summary: 'Kaoru Ikeya and Tsutomu Seki found the comet separately on September 18, 1965, from Japan.' + dateNote, source: wiki('Comet_Ikeya%E2%80%93Seki') },
+    { title: 'Perihelion', epoch: at('1965-10-21T04:25'), frame: 'sun', target: 'ikeya-seki', summary: 'The comet passed the Sun at 04:25 UTC on October 21, 1965, at 0.0078 AU, moving at nearly 500 km/s. Observers in Japan saw it in the daytime sky just beside the Sun.' + where, source: wiki('Comet_Ikeya%E2%80%93Seki') },
+    { title: 'The tail', epoch: noon('1965-10-30'), dateOnly: true, frame: 'earth', target: 'ikeya-seki', media: ['noirlab', 'tail-1965'], summary: 'In late October the comet was a brilliant object with a long tail, low in the dawn sky. The picture, by Roger Lynds, was taken on October 29, 1965.' + dateNote, source: 'https://noirlab.edu/public/images/noao-01854/' },
+    { title: 'A double nucleus', epoch: noon('1965-11-06'), dateOnly: true, frame: 'target', target: 'ikeya-seki', media: ['nucleus-1965'], summary: 'On November 6, 1965 James Young at the Table Mountain Observatory in California photographed two nuclei close together, the pieces into which the comet had broken at perihelion.' + dateNote, source: wiki('Comet_Ikeya%E2%80%93Seki') },
+  ]),
+  ...events('ison', [
+    { title: 'Discovery', epoch: noon('2012-09-21'), dateOnly: true, frame: 'sun', target: 'ison', summary: 'Vitali Nevski and Artyom Novichonok found the comet on September 21, 2012 in images from a telescope near Kislovodsk, Russia, at 6.3 AU from the Sun.' + dateNote, source: wiki('Comet_ISON') },
+    { title: 'Hubble photograph', epoch: noon('2013-04-10'), dateOnly: true, frame: 'sun', target: 'ison', media: ['hubble'], summary: 'On April 10, 2013 Hubble photographed the comet at about 4.2 AU from the Sun, and showed that the nucleus was no larger than about 4 km.' + dateNote, source: wiki('Comet_ISON') },
+    { title: 'Passes Mars', epoch: noon('2013-10-01'), dateOnly: true, frame: 'mars', target: 'ison', summary: 'On October 1, 2013 the comet passed Mars at about 0.07 AU, about 11 million km. Mars orbiters and rovers photographed it.' + dateNote, source: wiki('Comet_ISON') },
+    { title: 'Before perihelion', epoch: noon('2013-11-15'), dateOnly: true, frame: 'sun', target: 'ison', media: ['trappist'], summary: 'In mid-November 2013 the comet was in the morning sky, brightening more slowly than many had hoped. The picture is from ESO’s TRAPPIST telescope in Chile on November 15.' + dateNote, source: 'https://www.eso.org/public/images/potw1346a/' },
+    { title: 'Perihelion', epoch: at('2013-11-28T18:21'), frame: 'sun', target: 'ison', media: ['stereo', 'approach'], summary: 'ISON passed the Sun on November 28, 2013, at 0.0125 AU, and the nucleus broke apart in the heat, leaving a cloud of debris.' + where, source: wiki('Comet_ISON') },
+  ]),
+  ...events('great-comet-1811', [
+    { title: 'Discovery', epoch: noon('1811-03-25'), dateOnly: true, frame: 'sun', target: 'great-comet-1811', summary: 'Honoré Flaugergues found the comet on March 25, 1811, from Viviers, in France, when it was still faint.' + dateNote, source: wiki('Great_Comet_of_1811') },
+    { title: 'Perihelion', epoch: at('1811-09-12T18:08'), frame: 'sun', target: 'great-comet-1811', media: ['smyth'], summary: 'The comet passed the Sun on September 12, 1811, at 1.04 AU, just outside the orbit of Earth..' + where, source: wiki('Great_Comet_of_1811') },
+    { title: 'Closest to Earth', epoch: noon('1811-10-16'), dateOnly: true, frame: 'earth', target: 'great-comet-1811', media: ['illustration', 'animation'], summary: 'On October 16, 1811 the comet was at its closest to Earth, 1.22 AU, about 183 million km. The comet was a spectacular sight in the autumn evening sky.' + dateNote, source: wiki('Great_Comet_of_1811') },
+  ]),
+  ...events('great-comet-1882', [
+    { title: 'Perihelion', epoch: at('1882-09-17T17:22'), frame: 'sun', target: 'great-comet-1882', summary: 'The comet passed the Sun on September 17, 1882, at 0.0077 AU. It was seen in the daytime sky beside the Sun that day, and its nucleus soon broke into several pieces.' + where, source: wiki('Great_Comet_of_1882') },
+    { title: 'Gill’s photograph', epoch: noon('1882-11-07'), dateOnly: true, frame: 'earth', target: 'great-comet-1882', media: ['gill'], summary: 'On November 7, 1882 David Gill in South Africa photographed the comet and the thousands of stars behind it. The picture helped to inspire the Carte du Ciel, the first photographic survey of the whole sky.' + dateNote, source: wiki('Great_Comet_of_1882') },
+  ]),
+  ...events('eros', [
+    { title: 'Discovery', epoch: noon('1898-08-13'), dateOnly: true, frame: 'sun', target: 'eros', summary: 'Gustav Witt in Berlin and Auguste Charlois in Nice found Eros on the night of August 13, 1898, the first near-Earth asteroid ever found.' + dateNote, source: wiki('433_Eros') },
+    { title: 'Closest to Earth 1931', epoch: at('1931-01-30T04:07'), frame: 'earth', target: 'eros', summary: 'On January 30, 1931 Eros passed Earth at 0.174 AU, 26 million km. Telescopes around the world measured its position, and gave the best value then of the distance from Earth to the Sun.' + where, source: wiki('433_Eros') },
+    { title: 'Closest to Earth 1975', epoch: at('1975-01-23T07:39'), frame: 'earth', target: 'eros', summary: 'On January 23, 1975 Eros passed Earth at 0.151 AU, about 22.6 million km, one of its closest passes.' + where, source: wiki('433_Eros') },
+    { title: 'NEAR Shoemaker lands', epoch: noon('2001-02-12'), dateOnly: true, frame: 'target', target: 'eros', media: ['mosaic', 'color', 'rotation', 'regolith'], summary: 'NASA’s NEAR Shoemaker spacecraft orbited Eros from February 2000 and, on February 12, 2001, landed on it, the first landing on an asteroid. Its pictures give the shape drawn here.' + dateNote, source: 'https://science.nasa.gov/mission/near-shoemaker/' },
+    { title: 'Closest to Earth 2012', epoch: at('2012-01-31T11:01'), frame: 'earth', target: 'eros', summary: 'On January 31, 2012 Eros passed Earth at 0.179 AU, 26.7 million km.' + where, source: wiki('433_Eros') },
+    { title: 'Closest to Earth 2056', epoch: at('2056-01-24T11:03'), planned: true, frame: 'earth', target: 'eros', summary: 'On January 24, 2056 Eros will pass Earth at 0.150 AU, about 22.4 million km, a little closer than in 1975. This is a prediction from the best orbit today.' + where, source: wiki('433_Eros') },
+  ]),
+  ...events('bennu', [
+    { title: 'Discovery', epoch: noon('1999-09-11'), dateOnly: true, frame: 'sun', target: 'bennu', summary: 'The LINEAR survey in New Mexico found Bennu on September 11, 1999, and it was named in 2013 after a bird in Egyptian myth, by a student who won a contest.' + dateNote, source: wiki('101955_Bennu') },
+    { title: 'Closest to Earth 1999', epoch: at('1999-09-22T18:30'), frame: 'earth', target: 'bennu', summary: 'Eleven days after it was found, Bennu passed Earth at 2.2 million km, about 5.7 times the distance to the Moon.' + where, source: wiki('101955_Bennu') },
+    { title: 'OSIRIS-REx arrives', epoch: noon('2018-12-03'), dateOnly: true, frame: 'target', target: 'bennu', media: ['mosaic', 'rotation', 'ejection'], summary: 'NASA’s OSIRIS-REx reached Bennu on December 3, 2018. It found a rubble pile, and a few weeks later saw it throwing small pieces of rock off its surface.' + dateNote, source: 'https://science.nasa.gov/mission/osiris-rex/' },
+    { title: 'Sample collected', epoch: noon('2020-10-20'), dateOnly: true, frame: 'target', target: 'bennu', media: ['tag'], summary: 'On October 20, 2020 OSIRIS-REx touched the surface for a few seconds and collected a sample, about 120 g.' + dateNote, source: 'https://science.nasa.gov/mission/osiris-rex/' },
+    { title: 'Sample returns to Earth', epoch: noon('2023-09-24'), dateOnly: true, frame: 'sun', target: 'bennu', summary: 'On September 24, 2023 the sample capsule landed in the Utah desert.' + dateNote, source: 'https://science.nasa.gov/mission/osiris-rex/' },
+    { title: 'Closest to Earth 2060', epoch: at('2060-09-23T00:36'), planned: true, frame: 'earth', target: 'bennu', summary: 'On September 23, 2060 Bennu will pass Earth at about 750,000 km, twice the distance to the Moon.' + where, source: wiki('101955_Bennu') },
+    { title: 'Closest to Earth 2135', epoch: at('2135-09-25T07:49'), planned: true, frame: 'earth', target: 'bennu', media: ['flyby-2135'], summary: 'On September 25, 2135 Bennu is predicted to pass Earth at about 204,000 km, closer than the Moon. Earth’s gravity will change its orbit, which is what makes later years uncertain.' + where, source: wiki('101955_Bennu') },
   ]),
 ]

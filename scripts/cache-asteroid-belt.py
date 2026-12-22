@@ -8,7 +8,8 @@ a is in AU, the angles are degrees (ecliptic J2000), and epochJD is the Julian d
 object along its own Kepler orbit to the scene clock, so the belt is where those asteroids really are on any date.
 The lists are the intrinsically brightest (largest) objects, not every known asteroid: there are over a million. The
 "belt" group is the main belt (inner, middle, outer, and Mars-crossers),
-"trojans" Jupiter's Trojans, and "kuiper" the classical Kuiper belt between 30 and 50 AU.
+"trojans" Jupiter's Trojans, "kuiper" the classical Kuiper belt between 30 and 50 AU, and "scattered" the scattered disc and
+detached objects with orbits wider than 50 AU. The Oort cloud has no data: nothing in it has been seen (see OortCloud.tsx).
 
 Run it by hand: python scripts/cache-asteroid-belt.py
 """
@@ -25,6 +26,8 @@ GROUPS = {
     "belt": ("MBA,IMB,OMB,MCA", ["a|RG|1.5|3.6"], 3700),
     "trojans": ("TJN", ["a|RG|4.8|5.6"], 1500),
     "kuiper": ("TNO", ["a|RG|30|50"], 1400),
+    # The scattered disc and the detached objects such as Sedna: far beyond Neptune on stretched orbits (up to 1,500 AU wide).
+    "scattered": ("TNO", ["a|RG|50|1500", "e|RG|0.2|0.95"], 900),
 }
 
 

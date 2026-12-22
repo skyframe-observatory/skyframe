@@ -97,8 +97,8 @@ const steps = [
   {
     id: 'menus',
     target: '[data-tour="menus"]',
-    title: 'Category views and Overview',
-    body: 'Jump straight to Spacecraft, Telescopes, Planets (including Pluto), or Sun & Moons. Overview has wider views, such as the whole solar system and Voyager paths.',
+    title: 'Go to and Overview',
+    body: 'Go to jumps to a telescope, spacecraft, planet, dwarf planet, moon, or comet and asteroid. Overview has wider views, such as the whole solar system and Voyager paths.',
   },
 ] as const
 

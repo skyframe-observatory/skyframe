@@ -105,8 +105,8 @@ const results: Result[] = [
     target: { kind: 'solar-probe' as const, id },
   })),
   ...smallBodyMissions.map(mission => ({
-    id: mission.id, title: mission.name, context: mission.object ? (mission.kind === 'comet' ? 'Famous comet' : 'Famous asteroid') : mission.kind === 'asteroid' ? 'Asteroid mission' : mission.kind === 'comet' ? 'Comet mission' : 'Comet and asteroid mission',
-    keywords: [mission.agency, mission.tagline, ...mission.targets.map(target => target.name)].join(' ') + (mission.object ? ' asteroid comet small body famous interstellar meteor shower flyby' : ' asteroid comet small body flyby landing sample return impact'),
+    id: mission.id, title: mission.name, context: mission.kind === 'dwarf' ? 'Dwarf planet' : mission.object ? (mission.kind === 'comet' ? 'Famous comet' : 'Famous asteroid') : mission.kind === 'asteroid' ? 'Asteroid mission' : mission.kind === 'comet' ? 'Comet mission' : 'Comet and asteroid mission',
+    keywords: [mission.agency, mission.tagline, ...mission.targets.map(target => target.name)].join(' ') + (mission.kind === 'dwarf' ? ' dwarf planet plutoid trans-neptunian kuiper belt orbit moon' : mission.object ? ' asteroid comet small body famous interstellar meteor shower flyby' : ' asteroid comet small body flyby landing sample return impact'),
     target: { kind: 'small-body' as const, id: mission.id },
   })),
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),

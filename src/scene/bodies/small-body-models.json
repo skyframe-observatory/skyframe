@@ -24,6 +24,11 @@
     "lengthKm": 964,
     "credit": "NASA / NASA Visualization Technology Applications and Development (Dawn shape and color)"
   },
+  "didymos": {
+    "file": "small-bodies/models/didymos.glb",
+    "lengthKm": 0.8182,
+    "credit": "NASA / Johns Hopkins APL, DART shape model v003 (Daly et al. 2023), via NASA PDS Small Bodies Node"
+  },
   "eros": {
     "file": "small-bodies/models/eros.glb",
     "lengthKm": 34.4,
@@ -54,6 +59,11 @@
     "lengthKm": 0.535,
     "credit": "NASA / NASA Visualization Technology Applications and Development (Hayabusa shape)"
   },
+  "lutetia": {
+    "file": "small-bodies/models/lutetia.glb",
+    "lengthKm": 120.8121,
+    "credit": "ESA / Rosetta / MPS for the OSIRIS Team (Preusker et al. 2012), via NASA PDS Small Bodies Node"
+  },
   "mathilde": {
     "file": "small-bodies/models/mathilde.glb",
     "lengthKm": 53.9495,
@@ -63,6 +73,11 @@
     "file": "small-bodies/models/ryugu.glb",
     "lengthKm": 1.0192,
     "credit": "JAXA, University of Aizu, Hayabusa2 team (Watanabe et al. 2019)"
+  },
+  "steins": {
+    "file": "small-bodies/models/steins.glb",
+    "lengthKm": 6.8065,
+    "credit": "ESA / Rosetta / MPS for the OSIRIS Team (Jorda et al. 2012), via NASA PDS Small Bodies Node"
   },
   "tempel1": {
     "file": "small-bodies/models/tempel1.glb",

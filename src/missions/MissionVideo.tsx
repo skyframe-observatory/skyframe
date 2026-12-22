@@ -12,12 +12,17 @@ type Props = {
 }
 
 /** Compact mission clip with NASA credits — public-domain / redistributable agency media. */
+const videoType = (src: string) => {
+  const path = src.split('?')[0].toLowerCase()
+  return path.endsWith('.webm') ? 'video/webm' : path.endsWith('.ogv') || path.endsWith('.ogg') ? 'video/ogg' : 'video/mp4'
+}
+
 export default function MissionVideo({ src, title, credit, source, loop = false, caption }: Props) {
   const playback = useMissionVideo()
   return (
     <figure className="mission-video">
       <video controls playsInline preload="metadata" loop={loop} aria-label={title} {...playback}>
-        <source src={src} type="video/mp4" />
+        <source src={src} type={videoType(src)} />
         Your browser cannot play this video. <a href={source}>Watch at the source</a>.
       </video>
       <figcaption>

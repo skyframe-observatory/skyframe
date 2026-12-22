@@ -1,0 +1,95 @@
+"""Match remaining close-ups after local contrast normalization."""
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+from scipy.ndimage import uniform_filter
+from scipy.signal import fftconvolve
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def local_norm(image):
+    gray = np.asarray(image.convert("L"), dtype=np.float64)
+    mean = uniform_filter(gray, size=15)
+    sq = uniform_filter(gray * gray, size=15)
+    std = np.sqrt(np.maximum(sq - mean * mean, 1.0))
+    return (gray - mean) / std
+
+
+def resize_f(array, size):
+    return np.asarray(
+        Image.fromarray(array.astype(np.float32), mode="F").resize(size, Image.Resampling.BILINEAR),
+        dtype=np.float64,
+    )
+
+
+def ncc_map(image, template):
+    th, tw = template.shape
+    if th > image.shape[0] or tw > image.shape[1] or min(th, tw) < 20:
+        return None
+    t = template - template.mean()
+    t_norm = np.sqrt((t * t).sum())
+    if t_norm < 1e-6:
+        return None
+    ones = np.ones_like(t)
+    corr = fftconvolve(image, t[::-1, ::-1], mode="valid")
+    area = float(th * tw)
+    sum_i = fftconvolve(image, ones, mode="valid")
+    sum_i2 = fftconvolve(image * image, ones, mode="valid")
+    var = np.maximum(sum_i2 - (sum_i * sum_i) / area, 1e-6)
+    score = corr / (np.sqrt(var) * t_norm)
+    y, x = np.unravel_index(np.argmax(score), score.shape)
+    return float(score[y, x]), int(x), int(y), tw, th
+
+
+parent_img = Image.open(ROOT / "tmp/carina-original.jpg").convert("RGB")
+parent = local_norm(parent_img)
+coarse = resize_f(parent, (1500, 933))
+factor = 4.0
+
+crops = {
+    "roman-star-formation-comparison": ROOT / "tmp/roman-closeups/Roman-Carina-Cosmic-Cliffs-Close-Up.jpg",
+    "roman-carina-embedded-stars": ROOT / "tmp/roman-closeups/Roman-Carina-Embedded-Stars.jpg",
+    "roman-carina-background-galaxy": ROOT / "tmp/roman-closeups/Roman-Carina-Background-Galaxy.jpg",
+}
+
+for crop_id, path in crops.items():
+    crop_img = Image.open(path).convert("RGB")
+    crop = local_norm(crop_img)
+    print(f"\n{crop_id}", flush=True)
+    best = None
+    for scale in np.geomspace(0.04, 0.7, 48):
+        h = int(round(crop.shape[0] * scale / factor))
+        w = int(round(crop.shape[1] * scale / factor))
+        if min(h, w) < 18 or h >= coarse.shape[0] or w >= coarse.shape[1]:
+            continue
+        found = ncc_map(coarse, resize_f(crop, (w, h)))
+        if found and (best is None or found[0] > best[0]):
+            best = (found[0], float(scale), found[1], found[2], found[3], found[4])
+            print(f"  scale {scale:.4f} score {found[0]:.3f} at {found[1]},{found[2]}", flush=True)
+    score, scale, x, y, tw, th = best
+    x, y = int(round(x * factor)), int(round(y * factor))
+    tw, th = int(round(crop_img.size[0] * scale)), int(round(crop_img.size[1] * scale))
+    print(f"COARSE box {x},{y} {tw}x{th} score {score:.3f}", flush=True)
+    # Refine on the full mosaic around the coarse box.
+    refined = (score, scale, x, y, tw, th)
+    for scale2 in np.linspace(scale * 0.92, scale * 1.08, 17):
+        w2 = int(round(crop_img.size[0] * scale2))
+        h2 = int(round(crop_img.size[1] * scale2))
+        pad = 36
+        x0, y0 = max(0, x - pad), max(0, y - pad)
+        x1, y1 = min(parent.shape[1], x + tw + pad), min(parent.shape[0], y + th + pad)
+        found = ncc_map(parent[y0:y1, x0:x1], resize_f(crop, (w2, h2)))
+        if found and found[0] > refined[0]:
+            refined = (found[0], float(scale2), x0 + found[1], y0 + found[2], found[3], found[4])
+    score, scale, x, y, tw, th = refined
+    print(f"REFINED score {score:.4f} scale {scale:.4f} box {x},{y} {tw}x{th}", flush=True)
+    patch = parent_img.crop((max(0, x), max(0, y), min(parent_img.size[0], x + tw), min(parent_img.size[1], y + th)))
+    if patch.size[0] > 2 and patch.size[1] > 2:
+        patch = patch.resize((480, max(1, int(480 * patch.size[1] / patch.size[0]))))
+        preview = crop_img.resize(patch.size)
+        pair = Image.new("RGB", (patch.size[0] * 2 + 8, patch.size[1]))
+        pair.paste(preview, (0, 0))
+        pair.paste(patch, (patch.size[0] + 8, 0))
+        pair.save(ROOT / "tmp/preview-crops" / f"local-{crop_id}.jpg", quality=85)

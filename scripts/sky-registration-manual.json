@@ -38,5 +38,9 @@
   "roman-beta-carinae": {
     "verdict": "INCONCLUSIVE",
     "note": "Only 3 Gaia stars fall in the frame, one of them the saturated target, and the picture is that star's diffraction pattern, so neither stars nor a sky survey can decide the orientation. It can only be checked against the Roman pixel grid."
+  },
+  "roman-carina-background-galaxy": {
+    "verdict": "VALIDATED (manual)",
+    "note": "The automatic star check only saw the brightest Gaia stars, because the crop sits near the corner of the Carina mosaic and the cone around the mosaic reference is wide. A Gaia cone on the crop center puts the bright stars, including the spiked star above the galaxy and the star to its right, on the predicted positions. The close-up also matches the same patch of the published mosaic, whose alignment comes from the release AVM."
   }
 }

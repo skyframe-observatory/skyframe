@@ -11,6 +11,9 @@ Photos are shrunk to at most 1280 px wide JPEGs. Videos (and animated GIFs) beco
 tall without sound. Files go to public/small-bodies/<mission>/ and the catalog to
 src/missions/smallBodies/small-body-media.json. Existing files are kept, so a rerun only fetches what is new.
 
+Big videos can skip the download: `video(..., remote=True)` stores only the source URL and the page streams it from NASA or
+Wikimedia (smaller renditions via `quality=`). `link(...)` is for something that cannot be played in the page at all.
+
 Run it by hand: python scripts/fetch-small-body-media.py [mission-id ...]
 """
 import json
@@ -35,9 +38,21 @@ def photo(source, key, slug, title, caption, credit, license=None):
     return dict(kind="photo", source=source, key=key, slug=slug, title=title, caption=caption, credit=credit, license=license)
 
 
-def video(source, key, slug, title, caption, credit, license=None, seconds=None, start=0):
+def video(source, key, slug, title, caption, credit, license=None, seconds=None, start=0, quality="medium", remote=False):
+    """`seconds` can be longer than MAX_SECONDS to keep a whole clip. `quality` picks the NASA library rendition to download.
+
+    `remote=True` downloads nothing: the page plays the video straight from NASA's or Wikimedia's server (it streams, so only the
+    part being watched is fetched). That keeps big videos out of the site, but the video disappears if the source moves it, and
+    it does not play offline. For a NASA item `quality` picks the rendition (mobile, small, medium, large, or orig). It must be
+    an MP4, WebM, or Ogg video, not an animated GIF.
+    """
     return dict(kind="video", source=source, key=key, slug=slug, title=title, caption=caption, credit=credit, license=license,
-                seconds=seconds, start=start)
+                seconds=seconds, start=start, quality=quality, remote=remote)
+
+
+def link(url, slug, title, caption, credit, license="Public domain (NASA)"):
+    """A video that is too big to host here (over about 100 MB): the page links to it instead of playing it."""
+    return dict(kind="link", url=url, slug=slug, title=title, caption=caption, credit=credit, license=license)
 
 
 NASA = "NASA"
@@ -180,6 +195,7 @@ MEDIA = {
         photo("commons", "Impact_site_of_fragment_G.png", "g-impact", "The impact site of fragment G", "The dark scar made by fragment G in Jupiter's clouds.", "NASA / Hubble Space Telescope (see source page)"),
         photo("commons", "\"Bruised\"_Jupiter_as_Seen_on_Last_Day_of_Comet_P-Shoemaker-Levy_9_Impacts_(1994-37-182).jpg", "bruised", "A bruised Jupiter", "On July 22, 1994, the last day of the impacts, Jupiter's southern hemisphere was covered with dark scars.", "NASA / Hubble Space Telescope"),
         photo("commons", "Comet_Shoemaker-Levy_9_Impact_Sites_on_Jupiter_(1994-44-210).jpg", "scars", "The impact sites", "Hubble's view of the scars the fragments left on Jupiter.", "NASA / Hubble Space Telescope"),
+        video("nasa", "299_ImpactsOfSL9", "sciencecast", "The lasting impacts of Comet Shoemaker-Levy 9", "A NASA ScienceCast on the July 1994 impacts and what they taught us. NASA's full-quality file is about 130 MB, so this is a smaller copy.", "NASA ScienceCasts", seconds=600),
     ],
     "oumuamua": [
         photo("commons", "1I-2017_U1_(‘Oumuamua)_(rama171025_gri_cc).jpg", "vlt", "‘Oumuamua seen by the Very Large Telescope", "A color image from October 25, 2017, in which the interstellar visitor is a faint dot.", "ESO / K. Meech et al."),
@@ -198,6 +214,13 @@ MEDIA = {
         photo("commons", "NSF–DOE_Rubin_Observatory_December_2025_Image_of_Interstellar_Traveler_(iotw2628a).jpg", "rubin-december", "3I/ATLAS in December 2025", "An image from the Rubin Observatory in Chile, taken as the comet passed Earth.", "NSF–DOE Vera C. Rubin Observatory"),
         photo("commons", "ESA’s_Mars_and_Jupiter_missions_observe_comet_3I-ATLAS_ESA512908.png", "mars-jupiter", "The comet seen from Mars and Jupiter missions", "Views of the comet from ESA's missions at Mars and on the way to Jupiter.", "ESA"),
         photo("commons", "NSF–DOE_Rubin_Observatory_Spotted_Comet_3I-ATLAS_Ten_Days_Before_Discovery_(iotw2606a).jpg", "rubin-discovery", "Spotted before it was found", "Rubin Observatory images from June 21, 2025 show the comet ten days before its discovery.", "NSF–DOE Vera C. Rubin Observatory"),
+        video("nasa", "GSFC_3IATLAS_Briefing", "briefing", "NASA briefing on 3I/ATLAS", "The November 19, 2025 NASA media briefing that shared new images of the comet from many missions. It is long, and it streams from NASA's site, so it is not part of this site's download.", "NASA", quality="small", remote=True),
+    ],
+    "duende": [
+        photo("commons", "Asteroid_2012_DA14_Speeds_Away_from_Earth_(noao1302b).jpg", "speeds-away", "Duende speeding away from Earth", "A team led by Nicholas Moskovitz (MIT) tracked the asteroid after its pass with telescopes including the 2.1 m telescope at Kitt Peak, Arizona. The image is from February 16, 2013, the day after the pass.", "NOIRLab / NSF / AURA / N. Moskovitz"),
+        photo("commons", "Asteroid_2012_DA14_(video)_(8475587375).jpg", "samford", "Duende crossing the sky", "A frame from a movie by the Samford Valley Observatory in Brisbane, Australia at 12:59 UTC on February 15, 2013, as the asteroid neared its closest approach.", "J. Bradshaw, Samford Valley Observatory, via NASA Goddard"),
+        photo("commons", "Asteroid_2012_DA14_on_Feb_15,_2013.jpg", "trajectory", "The path of Duende past Earth", "A graphic of the asteroid's trajectory on February 15, 2013, looking down from above Earth's north pole. It passes inside the ring of geostationary satellites.", "NASA/JPL-Caltech"),
+        photo("commons", "Orbit_of_2012_DA14_and_Chelyabinsk_meteor.jpg", "chelyabinsk", "Duende's orbit and the Chelyabinsk meteor", "The two objects were unrelated: the Chelyabinsk meteoroid came from a very different orbit.", "NASA/MSFC Meteoroid Environment Office"),
     ],
     "apophis": [
         photo("commons", "PIA24168-Asteroid-99942Apophis-RadarImages-20210326.jpg", "radar", "Apophis in radar", "Radar images from the Goldstone and Green Bank telescopes in March 2021. They sharpened its orbit.", "NASA / JPL-Caltech and NSF / AUI / GBO"),
@@ -212,6 +235,79 @@ MEDIA = {
         photo("commons", "Asteroid_(4179)_Toutatis_passes_the_Earth_(eso0430b).jpg", "eso-2004", "Toutatis passing Earth in 2004", "An ESO telescope image from 2004, when the asteroid was about 1.5 million km away.", "ESO"),
         photo("commons", "4179_Toutatis.png", "change2", "Toutatis from Chang’e 2", "A picture from China's Chang’e 2 spacecraft, which passed the asteroid in December 2012.", "Jiang et al. 2015, Scientific Reports (Chang’e 2)"),
         photo("commons", "Asteroid_4179_Toutatis.jpg", "change2-closeup", "A closer view from Chang’e 2", "Another image from the Chang’e 2 flyby, showing a boulder-strewn surface and a large crater.", "Jiang et al. 2015, Scientific Reports (Chang’e 2)"),
+    ],
+    "ceres": [
+        photo("commons", "Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg", "color", "Ceres in approximate natural color", "Dawn’s pictures of Ceres, combined in red, green and blue filters, by Justin Cowart. Ceres is a dark, gray-brown world.", "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA; processing by Justin Cowart"),
+        photo("nasa", "PIA19889", "bright-spots", "Occator’s bright spots", "Dawn’s view of the bright areas in Occator Crater, in 2015, the brightest on Ceres.", "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"),
+        photo("nasa", "PIA20694", "occator", "Occator Crater and carbonates", "Dawn’s map of the minerals in Occator Crater. The bright spots are sodium carbonate, a salt.", "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"),
+        photo("commons", "Lone_conical_mountain_on_Ceres_from_HAMO.jpg", "ahuna", "Ahuna Mons", "The lone, steep mountain, about 4 km high, which is probably a volcano of frozen mud.", "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"),
+    ],
+    "eris": [
+        photo("commons", "Hubble_ACS_image_of_Eris.jpg", "hubble", "Eris seen by Hubble", "Hubble’s image of Eris, about 10 billion miles away. At that distance it is no more than a dot of light.", "NASA, ESA and M. Brown (Caltech)"),
+        photo("commons", "Hubble_Dysnomia_orbit_overlay.jpg", "dysnomia", "Dysnomia’s orbit", "Hubble’s image with the path of the moon Dysnomia around Eris overlaid. Dysnomia takes about 16 days to go around.", "NASA, ESA and M. Brown (Caltech)"),
+        photo("commons", "Eris_and_moon_Dysnomia_JWST_NIRCam.jpg", "jwst", "Eris and Dysnomia, seen by JWST", "The James Webb Space Telescope’s near-infrared camera on August 23, 2024. The spikes are caused by the telescope’s mirror.", "NASA/ESA/CSA JWST NIRCam; Ana Carolina de Souza Feliciano et al.; Melina Thévenot"),
+        photo("commons", "ESO-L._Calçada_-_Eso1142c_(by).jpg", "artist", "Eris (artist’s impression)", "An illustration of Eris, with its moon and the faraway Sun. It is not a photograph: no one has seen the surface of Eris.", "ESO/L. Calçada and Nick Risinger"),
+        photo("commons", "The_occultation_of_the_dwarf_planet_Eris_in_November_2010.jpg", "occultation", "The 2010 occultation", "A diagram of the path of the star across Eris on November 6, 2010, and the telescopes in Chile that saw it disappear.", "ESO/L. Calçada"),
+    ],
+    "haumea": [
+        photo("commons", "Haumea_Hubble.png", "hubble-2015", "Haumea and its moons, from Hubble", "A Hubble image from June 30, 2015: Haumea in the center, with its two moons, Hiʻiaka and Namaka.", "NASA/ESA/Hubble; processed by Renerpho"),
+        video("commons", "Haumea-moons-hubble.gif", "moons-2008", "Haumea’s moons in orbit", "A Hubble animation from May 2008. The brighter dot is the outer moon Hiʻiaka and the fainter dot is the inner moon Namaka.", "NASA/ESA/Hubble; M. Brown; processed by Nrco0e", seconds=20),
+        video("commons", "Haumea_New_Horizons.gif", "new-horizons", "Haumea from New Horizons", "A blink of New Horizons images of Haumea, October 2007, as a faint dot among stars.", "NASA/JHUAPL/SwRI; D. Bamberger", seconds=20),
+        video("commons", "Haumea_rotation_with_ring.gif", "ring-simulation", "Haumea’s ring (simulation)", "A computer simulation of Haumea spinning with its ring, with the geometry found in 2017. It is not a photograph.", "Tomruen (Wikimedia Commons)", seconds=30),
+    ],
+    "makemake": [
+        photo("commons", "Makemake_and_NGC_4274_SDSS_2004-12-13_annotated.png", "sdss", "Makemake in 2004", "Makemake, circled, in an image from the Sloan Digital Sky Survey taken in December 2004, months before it was discovered.", "SDSS; processing by Nrco0e"),
+        video("commons", "Makemake_New_Horizons_enhanced.gif", "new-horizons", "Makemake from New Horizons", "A blink of New Horizons images of Makemake, October 2007, as a faint dot among stars.", "NASA/JHUAPL/SwRI; D. Bamberger", seconds=20),
+        photo("commons", "Makemake_and_its_moon.jpg", "moon-hubble", "Makemake and its moon", "Hubble’s image of Makemake, with the faint dark moon nicknamed MK 2 just above it.", "NASA, ESA and A. Parker and M. Buie (SwRI)"),
+        photo("commons", "Makemake_moon_Hubble_two_images.jpg", "moon-pair", "Makemake’s moon in two Hubble images", "Two Hubble images of Makemake and the moon next to it.", "NASA, ESA, A. Parker and M. Buie (SwRI), W. Grundy (Lowell) and S. Benecchi (PSI)"),
+        photo("commons", "Illustration_of_the_dwarf_planet_Makemake_(iau0806a).jpg", "artist-surface", "Makemake (artist’s impression)", "An illustration of Makemake’s red, icy surface. It is not a photograph: no one has seen the surface.", "IAU / M. Kornmesser (ESA/Hubble)"),
+    ],
+    "sedna": [
+        photo("commons", "Sedna_PRC2004-14d.jpg", "hubble", "Sedna seen by Hubble", "Hubble’s image of Sedna in March 2004. It is just a point of light, because it is so far away.", "NASA/ESA/Hubble"),
+        video("commons", "Sedna_SDSS_2005-10-11+12_annotated.gif", "sdss", "Sedna moves between two nights", "Two Sloan Digital Sky Survey images from October 11 and 12, 2005. The arrow shows Sedna, which moves slowly against the stars.", "SDSS; processing by Nrco0e", seconds=20),
+    ],
+    "swift-tuttle": [
+        photo("commons", "Comet_Swift-Tuttle_1862_III_by_Julius_Schmidt.jpg", "schmidt-1862", "Swift–Tuttle in 1862", "A drawing of the comet by Julius Schmidt in August 1862.", "J. F. Julius Schmidt"),
+        photo("commons", "A466_1992-11-25_109PSwift-Tuttle.jpg", "calar-alto-1992", "Swift–Tuttle in 1992", "The comet on November 25, 1992, photographed with the Schmidt telescope of the Calar Alto Observatory.", "Landessternwarte Heidelberg-Königstuhl (Calar Alto)"),
+        photo("commons", "Swift-Tuttle_Comet_Particles.jpg", "iss-perseid", "A Perseid, from space", "A Perseid meteor, a speck of dust from Swift–Tuttle, seen from the International Space Station on August 13, 2011.", "NASA / Ron Garan"),
+        video("commons", "Animation_of_109P／Swift–Tuttle's_close_approach_to_Earth.gif", "earth-2126", "The 2126 pass (animation)", "An animation of the predicted pass of Swift–Tuttle by Earth in 2126, from JPL Horizons data.", "Phoenix7777 (Wikimedia Commons), JPL Horizons data", seconds=30),
+    ],
+    "encke": [
+        photo("commons", "Comet_Encke_from_MESSENGER.png", "messenger", "Encke seen by MESSENGER", "The comet on November 17, 2013, photographed by NASA’s MESSENGER at Mercury, 3.7 million km away.", "NASA/Johns Hopkins APL/Carnegie Institution of Washington"),
+        video("commons", "Encke_tail_rip_off.ogv", "tail-rip", "Encke’s tail ripped off", "NASA’s STEREO saw a burst from the Sun tear off Encke’s tail on April 20, 2007.", "NASA / STEREO", seconds=30),
+        video("commons", "STEREO-A_view_of_Comet_ISON_and_Comet_Encke_(HI1,_November_2013).ogv", "stereo-pair", "Encke and ISON, seen by STEREO", "STEREO’s wide-field camera in November 2013, with Comet Encke and Comet ISON passing the Sun. It streams from Wikimedia, not from this site.", "NRL / NASA STEREO / CIOC", remote=True),
+    ],
+    "ikeya-seki": [
+        photo("commons", "Comet_Ikeya-Seki_Noao-01854.jpg", "noirlab", "Ikeya–Seki on October 29, 1965", "The comet’s tail in the dawn sky, photographed by Roger Lynds on film.", "R. Lynds / NOIRLab / NSF / AURA"),
+        photo("commons", "Ikeyaseki_tail_30Oct1965.jpg", "tail-1965", "Ikeya–Seki’s tail, October 30, 1965", "A photograph of the comet and its tail from Table Mountain Observatory in California.", "James W. Young (TMO/JPL/NASA)"),
+        photo("commons", "Ikeyaseki_nucleus_6Nov1965.jpg", "nucleus-1965", "Ikeya–Seki’s two nuclei", "A photograph on November 6, 1965 that shows two nuclei very close together.", "James W. Young (TMO/JPL/NASA)"),
+    ],
+    "ison": [
+        photo("commons", "HubbleSite-C2012S1-20130410.jpg", "hubble", "ISON seen by Hubble", "Hubble’s image of the comet on April 10, 2013, when it was about 4.2 AU from the Sun.", "NASA, ESA and Z. Levay (STScI)"),
+        photo("commons", "Comet_ISON_(C-2012_S1)_by_TRAPPIST_on_2013-11-15.jpg", "trappist", "ISON on November 15, 2013", "An image from ESO’s TRAPPIST telescope at La Silla, Chile, a few days before perihelion.", "TRAPPIST / E. Jehin / ESO"),
+        photo("commons", "Hi1a_ison_by_STEREO,_25_Nov.jpg", "stereo", "ISON seen by STEREO", "A view from the STEREO-A spacecraft on November 25, 2013, three days before perihelion.", "NASA / STEREO"),
+        video("commons", "Comet_ISON_Approaches_Perihelion.ogv", "approach", "ISON approaches the Sun", "A NASA animation of ISON nearing the Sun.", "NASA / Goddard Space Flight Center", seconds=60),
+    ],
+    "great-comet-1811": [
+        photo("commons", "Comet_of_1811.jpg", "smyth", "The comet, drawn by W. H. Smyth", "A drawing by William Henry Smyth, an English astronomer, printed in Amédée Guillemin’s The Heavens (1886).", "W. H. Smyth, in A. Guillemin, The Heavens"),
+        photo("commons", "1811CometIlustration.jpg", "illustration", "The comet on October 15, 1811", "An engraving of the comet seen from Otterbourne Hill in England on October 15, 1811.", "Henry Richard Cook"),
+        video("commons", "Great_Comet_of_1811_animation.webm", "animation", "The comet’s path (animation)", "A computer animation of the comet moving across the sky in 1811. It is not a photograph: none exist.", "Morn (Wikimedia Commons)", seconds=40),
+    ],
+    "great-comet-1882": [
+        photo("commons", "Great_Comet_of_1882.jpg", "gill", "The comet photographed by David Gill", "One of the first good photographs of a comet, taken from the Cape of Good Hope in November 1882. It shows many stars behind the tail.", "David Gill / South African Astronomical Observatory"),
+    ],
+    "eros": [
+        photo("commons", "PIA02467_NEAR's_First_Whole-Eros_Mosaic_from_Orbit.jpg", "mosaic", "The first whole-Eros mosaic", "NEAR Shoemaker’s mosaic of the whole asteroid, made from orbit in 2000.", "NASA/JPL/JHUAPL"),
+        photo("commons", "Eros_-_PIA02923_(color).jpg", "color", "Eros in color", "A color version of a NEAR Shoemaker picture. Eros is a gray-brown, cratered rock.", "NASA/JPL/JHUAPL"),
+        video("commons", "Eros_rotation_Dec._3-4_2000.gif", "rotation", "Eros turning", "A movie of a whole rotation of Eros, taken from 200 km on December 3–4, 2000.", "NASA / JHUAPL", seconds=30),
+        photo("commons", "Erosregolith.jpg", "regolith", "Eros from 250 m up", "A picture from NEAR Shoemaker’s descent, with an area about 12 m across.", "NASA / JHUAPL"),
+    ],
+    "bennu": [
+        photo("commons", "Bennu_mosaic_OSIRIS-REx_(square).png", "mosaic", "Bennu, a mosaic", "A mosaic of 12 PolyCam images taken by OSIRIS-REx on December 2, 2018, from 24 km.", "NASA/Goddard/University of Arizona"),
+        video("commons", "Bennu_rotation_PolyCam_2018-12-02.webm", "rotation", "Bennu turning", "OSIRIS-REx’s PolyCam camera watching Bennu turn once, on December 2, 2018.", "NASA/Goddard/University of Arizona", seconds=30),
+        photo("commons", "Bennu-Particle-Ejection-Event-20190119.jpg", "ejection", "Bennu throwing off particles", "A composite of two images taken on January 19, 2019, with the particles that Bennu had thrown off.", "NASA/Goddard/University of Arizona/Lockheed Martin"),
+        photo("commons", "OSIRIS-REx_landing.jpg", "tag", "The view from the surface", "A picture from OSIRIS-REx just after it touched down on Bennu on October 20, 2020.", "NASA/Goddard/University of Arizona"),
+        video("commons", "Animation_of_101955_Bennu_orbit_around_Earth_2128-2138.gif", "flyby-2135", "The 2135 pass (animation)", "An animation of the predicted pass of Bennu by Earth in 2135, from JPL Horizons data.", "Phoenix7777 (Wikimedia Commons), JPL Horizons data", seconds=30),
     ],}
 
 
@@ -240,10 +336,10 @@ def commons_info(name):
     return info["url"], license, info["width"], info["height"]
 
 
-def nasa_info(nasa_id):
+def nasa_info(nasa_id, quality=None):
     assets = json.loads(fetch("https://images-api.nasa.gov/asset/" + quote(nasa_id)))["collection"]["items"]
     hrefs = [item["href"] for item in assets]
-    for suffix in ("~orig.jpg", "~large.jpg", "~medium.jpg"):
+    for suffix in ((f"~{quality}.mp4",) if quality else ("~orig.jpg", "~large.jpg", "~medium.jpg")):
         match = next((href for href in hrefs if href.endswith(suffix)), None)
         if match:
             return match.replace(" ", "%20"), "Public domain (NASA)"
@@ -277,7 +373,7 @@ def encode_video(raw, extension, target, seconds, start):
     temp = target.with_suffix(".source" + extension)
     partial = target.with_suffix(".partial.mp4")
     temp.write_bytes(raw)
-    limit = min(seconds or MAX_SECONDS, MAX_SECONDS)
+    limit = seconds or MAX_SECONDS
     command = ["ffmpeg", "-y", "-loglevel", "error", "-ss", str(start), "-i", str(temp), "-t", str(limit), "-an",
                "-vf", "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease,scale=trunc(iw/2)*2:trunc(ih/2)*2",
                "-c:v", "libx264", "-crf", "31", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(partial)]
@@ -300,13 +396,23 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         entry = {"photos": [], "videos": []}
         for item in items:
+            if item["kind"] == "link":
+                entry.setdefault("links", []).append(dict(id=item["slug"], title=item["title"], caption=item["caption"], credit=item["credit"],
+                                                          license=item["license"], source=item["url"]))
+                continue
             extension = ".mp4" if item["kind"] == "video" else ".jpg"
             file = folder / (item["slug"] + extension)
             if item["source"] == "commons":
                 url, found_license, *_ = commons_info(item["key"])
             else:
-                url, found_license = nasa_info(item["key"])
+                url, found_license = nasa_info(item["key"], item.get("quality") if item["kind"] == "video" else None)
             license = item["license"] or found_license
+            if item["kind"] == "video" and item.get("remote"):
+                if url.lower().split("?")[0].endswith(".gif"):
+                    raise ValueError(f"{item['slug']}: an animated GIF cannot be played remotely")
+                entry["videos"].append(dict(id=item["slug"], url=url.replace("http://", "https://"), title=item["title"], caption=item["caption"],
+                                            credit=item["credit"], license=license, source=source_page(item), remote=True))
+                continue
             record = dict(id=item["slug"], file=f"small-bodies/{mission}/{file.name}", title=item["title"], caption=item["caption"],
                           credit=item["credit"], license=license, source=source_page(item))
             if not file.exists():
