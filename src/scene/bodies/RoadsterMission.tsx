@@ -5,6 +5,7 @@ import type { EarthLaunchReplay } from './earthLaunchPath'
 import MissionImage from '../../missions/MissionImage'
 import { roadsterColor, roadsterCoverage, roadsterMissionSource, roadsterName, roadsterOrbitSource } from './roadsterTrajectory'
 import { missionGroupTone } from '../../missions/missionGroupTone'
+import DrawerBack from '../../ui/DrawerBack'
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 
@@ -21,10 +22,10 @@ export default function RoadsterMission({ heading, available, distance, earthLau
   onEarthLaunch: () => void
 }) {
   return <>
-    <nav className="moon-mission-back back" aria-label="Roadster mission navigation">
+    <DrawerBack>
       <button type="button" className="quiet" onClick={onBackToEarth}>Back to Earth</button>
       <button type="button" className="quiet" onClick={onBackToMissions}>Back to missions</button>
-    </nav>
+    </DrawerBack>
     <p className="eyebrow">Falcon Heavy demonstration flight</p>
     <h1 ref={heading} tabIndex={-1} style={{ color: roadsterColor }}>{roadsterName}</h1>
     <p>Falcon Heavy launched Elon Musk’s red Roadster from Kennedy Space Center on February 6, 2018. Starman, a mannequin in a SpaceX suit, rode at the wheel.</p>

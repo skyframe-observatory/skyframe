@@ -10,6 +10,7 @@ import {
   voyagerCraft, voyagerCoverage, voyagerEphemerides, voyagerHorizonsSource, voyagerMissionSource, voyagerPhotos, voyagerStatusSource,
 } from './voyagerTrajectory'
 import { useDataset } from '../../lazyDataset'
+import DrawerBack from '../../ui/DrawerBack'
 import type { VoyagerId } from './voyagerTrajectory'
 
 const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
@@ -58,7 +59,7 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
   const sunKm = position ? position.distanceTo(sun) * EARTH_RADIUS_KM : null
   const sky = position ? skyCoordinates(position) : null
   return <>
-    <button type="button" className="quiet back" onClick={onBack}>← Missions</button>
+    <DrawerBack><button type="button" className="quiet" onClick={onBack}>← Missions</button></DrawerBack>
     <p className="eyebrow">NASA deep-space probe</p>
     <h1 ref={heading} tabIndex={-1} style={{ color: craft.color }}>{craft.name}</h1>
     {id === 'voyager-1' ? <>

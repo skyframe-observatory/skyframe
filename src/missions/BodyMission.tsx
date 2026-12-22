@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { RefObject } from "react";
+import DrawerBack from "../ui/DrawerBack";
 import photos from "./solar-photos.json";
 import moonGallery from "./moon-selected-photos.json";
 
@@ -388,10 +389,10 @@ export default function BodyMission({
     </>
   );
   const moonNavigation = parent && (
-    <nav className="moon-mission-back back" aria-label="Moon mission navigation">
+    <DrawerBack>
       <button type="button" className="quiet" onClick={() => onSelectBody(parent)}>Back to {bodyName(parent)}</button>
       <button type="button" className="quiet" onClick={onBack}>Back to missions</button>
-    </nav>
+    </DrawerBack>
   );
   if (isPlutoMoonId(body)) {
     const moon = plutoMoonRecord(body);
@@ -638,9 +639,9 @@ export default function BodyMission({
     }) + " Earth years";
     return (
       <>
-        <button className="quiet back" onClick={onBack}>
-          All missions
-        </button>
+        <DrawerBack>
+          <button className="quiet" onClick={onBack}>All missions</button>
+        </DrawerBack>
         <p className="eyebrow">{planet.kind}</p>
         <h1 ref={heading} tabIndex={-1} style={{ color: planet.color }}>
           {planet.name}
@@ -785,9 +786,9 @@ export default function BodyMission({
   return (
     <>
       {moonNavigation ?? (
-        <button className="quiet back" onClick={onBack}>
-          All missions
-        </button>
+        <DrawerBack>
+          <button className="quiet" onClick={onBack}>All missions</button>
+        </DrawerBack>
       )}
       <p className="eyebrow">{mission.kind}</p>
       <h1 ref={heading} tabIndex={-1} style={{ color: sceneColors[body] }}>

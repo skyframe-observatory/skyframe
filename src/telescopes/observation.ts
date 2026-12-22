@@ -22,7 +22,7 @@ export const telescopes = {
     modelSource: 'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/' },
 } as const
 
-export type Visit = { id: string; start: string; filters: string; ra: number; dec: number; position: number[] }
+export type Visit = { id: string; start: string; end?: string; filters: string; ra: number; dec: number; position: number[] }
 export type Observation = {
   id: string; telescope: TelescopeId; name: string; window: string; program: string; description: string;
   image: string; thumb?: string; source: string; wcs: ImageWcs; visits: readonly Visit[];
@@ -96,6 +96,27 @@ export function currentRomanPosition(time: number) {
 
 export function formatVisit(visit: { start: string }) {
   return visit.start.slice(0, 19).replace('T', ' ') + ' UTC'
+}
+
+/** Pause between visits while playing: unhurried for a few visits, brisk for a long program. */
+export function visitStepDelay(visitCount: number) {
+  return Math.round(Math.min(2500, Math.max(300, 90_000 / Math.max(1, visitCount))))
+}
+
+/** "F213×18" reads as exposures in one filter; every exposure records all 18 Wide Field detectors. */
+export function visitSummary(visit: { filters: string }) {
+  const [band, count] = visit.filters.split('×')
+  const exposures = Number(count)
+  if (!band || !Number.isInteger(exposures)) return visit.filters
+  return band + ' · ' + exposures + (exposures === 1 ? ' exposure' : ' exposures') + ' × 18 detectors'
+}
+
+/** Exact UTC bounds of a visit: the first exposure start to the last exposure end. */
+export function formatVisitSpan(visit: { start: string; end?: string }) {
+  if (!visit.end) return formatVisit(visit)
+  const day = visit.start.slice(0, 10)
+  const end = visit.end.slice(0, 10) === day ? visit.end.slice(11, 19) : visit.end.slice(0, 19).replace('T', ' ')
+  return visit.start.slice(0, 19).replace('T', ' ') + ' to ' + end + ' UTC'
 }
 
 export function formatTargetDistance(lightYears: number) {

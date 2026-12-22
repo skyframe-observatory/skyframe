@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { CSSProperties, RefObject } from 'react'
+import DrawerBack from '../../ui/DrawerBack'
 import MissionImage from '../MissionImage'
 import MissionMedia from '../MissionMedia'
 import { shuttleClips } from '../missionAudioCatalog'
@@ -144,7 +145,7 @@ export default function ShuttleMissions({ heading, onBack }: {
   const matchCount = groups.reduce((total, group) => total + group.flights.length + group.tests.length, 0)
 
   return <>
-    <button type="button" className="quiet back" onClick={onBack}>← Missions</button>
+    <DrawerBack><button type="button" className="quiet" onClick={onBack}>← Missions</button></DrawerBack>
     <h1 ref={heading} tabIndex={-1}>Space Shuttle</h1>
     <p>Browse NASA’s 135 Shuttle launches and the Enterprise atmospheric test flights.</p>
     <MissionMedia clips={Object.values(shuttleClips).flatMap(clips => clips ?? [])} label="Shuttle launch audio" />

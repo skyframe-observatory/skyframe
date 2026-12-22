@@ -58,4 +58,6 @@ Enable **Settings ? Actions ? General ? Workflow permissions ? Allow GitHub Acti
 
 Run it on demand from **Actions ? Review new Roman and Webb images ? Run workflow** to check a different release window. For a local preview, install Pillow and run `python scripts/refresh-telescope-gallery.py --dry-run`. Use `--source` with an official NASA image page to check a particular release.
 
+Roman visit lists, exposure footprints, and component previews come from `python scripts/refresh-roman-components.py` (needs Pillow, NumPy, and SciPy). It reads the MAST archive for programs 1060, 1059, and 1006, stops if any exposure does not fit the detector template, and keeps a preview only if it matches the published mosaic. `scripts/check-roman-footprints.ts` replays the app's footprint math against the cached archive polygons. `python scripts/validate-sky-registration.py --report` rechecks every image's sky registration and rewrites [plan-files/SKY-REGISTRATION.md](plan-files/SKY-REGISTRATION.md).
+
 See the [project backlog](plan-files/BACKLOG.md) for open work and release checks. The latest Pages smoke-test notes are in [plan-files/SMOKE-TEST.md](plan-files/SMOKE-TEST.md).

@@ -5,11 +5,13 @@ import {
   useCallback,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import type { KeyboardEvent, ReactNode, RefObject } from "react";
+import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from "react";
+import DrawerBack, { DrawerBackSlot } from "./ui/DrawerBack";
 import { createRoot } from "react-dom/client";
 import SpaceView from "./scene/SpaceView";
 import type { CameraCommand, ViewAction } from "./scene/SpaceView";
@@ -23,11 +25,15 @@ import {
   formatDistance,
   formatTargetDistance,
   formatVisit,
+  formatVisitSpan,
   observations,
   telescopeIds,
   telescopes,
   trajectorySource,
+  visitStepDelay,
+  visitSummary,
 } from "./telescopes/observation";
+import { romanComponents } from "./telescopes/romanComponents";
 import type { Observation, TelescopeId } from "./telescopes/observation";
 import { issPhotos } from "./telescopes/issPhotos";
 import { useIssOrbit } from "./telescopes/useIssOrbit";
@@ -567,6 +573,19 @@ function App() {
   const constellationMenu = useRef<HTMLDetailsElement>(null);
   const missionsToggle = useRef<HTMLButtonElement>(null);
   const upcomingToggle = useRef<HTMLButtonElement>(null);
+  const drawerToggles = useRef<HTMLDivElement>(null);
+  const [backSlot, setBackSlot] = useState<HTMLElement | null>(null);
+  const [drawerHead, setDrawerHead] = useState(0);
+  // The Missions drawer starts below the toggle strip, which grows when back buttons wrap onto a second row.
+  useLayoutEffect(() => {
+    const strip = drawerToggles.current;
+    if (!strip) return;
+    const measure = () => setDrawerHead(Math.ceil(strip.offsetTop + strip.offsetHeight + 8));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, []);
   const [upcomingOpen, setUpcomingOpen] = useState(false);
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const tutorialPanels = useRef({ missions: false, upcoming: false });
@@ -641,6 +660,8 @@ function App() {
         : marsPhotoReplay && marsReplayPhoto ? replayHash(marsReplayPhoto.id)
         : !surfaceReplay ? replayHash(observation.id, activeVisit?.id) : null
     : null;
+  const romanParts = useDataset(romanComponents, activeVisit !== null && observation.telescope === "roman");
+  const activeParts = activeVisit ? romanParts?.observations[observation.id]?.visits[activeVisit.id] : undefined;
   const pointing = useMemo(
     () => activeVisit ?? skyCoordinates(imageCenter(observation.wcs)),
     [activeVisit, observation],
@@ -655,7 +676,7 @@ function App() {
       const next = visitIndex + 1;
       setVisitIndex(next);
       if (next === lastVisitIndex) setVisitsPlaying(false);
-    }, 2500);
+    }, visitStepDelay(lastVisitIndex + 1));
     return () => window.clearTimeout(timer);
   }, [stage, visitIndex, visitsPlaying, lastVisitIndex]);
   const replayStamp =
@@ -2924,7 +2945,8 @@ function App() {
             </div>
           </div>
         </section>
-        <div className="drawer-toggles">
+        <div ref={drawerToggles} className="drawer-toggles" data-drawer-open={missionsOpen || upcomingOpen ? "true" : undefined}>
+          {/* Only one drawer is open at a time, and the open one keeps the strip to itself. */}
           <button
             ref={missionsToggle}
             className="quiet missions-toggle"
@@ -2932,6 +2954,7 @@ function App() {
             data-tour="missions"
             aria-controls="missions-drawer"
             aria-expanded={missionsOpen}
+            hidden={upcomingOpen}
             onClick={() => missionsOpen ? setMissionsOpen(false) : showMissions()}
           >
             <span className="missions-icon" aria-hidden="true">
@@ -2939,6 +2962,7 @@ function App() {
             </span>
             Missions
           </button>
+          {missionsOpen && <div ref={setBackSlot} className="drawer-back-slot" role="group" aria-label="Mission navigation" />}
           <button
             ref={upcomingToggle}
             className="quiet missions-toggle"
@@ -2946,6 +2970,7 @@ function App() {
             data-tour="upcoming"
             aria-controls="upcoming-drawer"
             aria-expanded={upcomingOpen}
+            hidden={missionsOpen}
             onClick={() => {
                 setMobileViewsOpen(false);
               setMissionsOpen(false);
@@ -2957,12 +2982,14 @@ function App() {
           </button>
         </div>
         {upcomingOpen && <UpcomingPanel />}
+        <DrawerBackSlot.Provider value={missionsOpen ? backSlot : null}>
         <aside
           ref={missionsDrawer}
           id="missions-drawer"
           className="panel"
           aria-label="Missions"
           hidden={!missionsOpen}
+          style={{ "--drawer-head": drawerHead + "px" } as CSSProperties}
         >
           <button type="button" className="quiet mobile-missions-close"
             aria-label="Close Missions and show the full viewer"
@@ -2975,12 +3002,11 @@ function App() {
           <div className="mission-content">
             {lunarReplay && moonPhoto ? (
               <>
-                <button
-                  className="quiet back"
-                  onClick={() => openBodyMission("moon")}
-                >
-                  Back to Moon mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => openBodyMission("moon")}>
+                    Back to Moon mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">Moon photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {moonPhoto.title}
@@ -2989,12 +3015,11 @@ function App() {
               </>
             ) : earthObsReplay && earthObservationPhoto ? (
               <>
-                <button
-                  className="quiet back"
-                  onClick={() => openBodyMission("earth")}
-                >
-                  Back to Earth mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => openBodyMission("earth")}>
+                    Back to Earth mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">Earth observation replay</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {earthObservationPhoto.title}
@@ -3003,12 +3028,11 @@ function App() {
               </>
             ) : mercuryReplay && mercuryPhoto ? (
               <>
-                <button
-                  className="quiet back"
-                  onClick={() => openBodyMission("mercury")}
-                >
-                  Back to Mercury mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => openBodyMission("mercury")}>
+                    Back to Mercury mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">Mercury photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {mercuryPhoto.title}
@@ -3039,12 +3063,11 @@ function App() {
               </>
             ) : venusReplay && venusPhoto ? (
               <>
-                <button
-                  className="quiet back"
-                  onClick={() => openBodyMission("venus")}
-                >
-                  Back to Venus mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => openBodyMission("venus")}>
+                    Back to Venus mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">Venus photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {venusPhoto.title}
@@ -3075,57 +3098,66 @@ function App() {
               </>
             ) : jupiterReplay && jupiterPhoto ? (
               <>
-                <button className="quiet back" onClick={() => { choosePreset(bodyPreset(jupiterPhoto.body)); openBodyMission(jupiterPhoto.body); }}>
-                  Back to {bodyName(jupiterPhoto.body)} mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => { choosePreset(bodyPreset(jupiterPhoto.body)); openBodyMission(jupiterPhoto.body); }}>
+                    Back to {bodyName(jupiterPhoto.body)} mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">{bodyName(jupiterPhoto.body)} photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>{jupiterPhoto.title}</h1>
                 <JupiterPhotoDetails photo={jupiterPhoto} />
               </>
             ) : saturnReplay && saturnPhoto ? (
               <>
-                <button className="quiet back" onClick={() => { choosePreset(bodyPreset(saturnPhoto.body)); openBodyMission(saturnPhoto.body); }}>
-                  Back to {bodyName(saturnPhoto.body)} mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => { choosePreset(bodyPreset(saturnPhoto.body)); openBodyMission(saturnPhoto.body); }}>
+                    Back to {bodyName(saturnPhoto.body)} mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">{bodyName(saturnPhoto.body)} photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>{saturnPhoto.title}</h1>
                 <SaturnPhotoDetails photo={saturnPhoto} />
               </>
             ) : uranusReplay && uranusPhoto ? (
               <>
-                <button className="quiet back" onClick={() => { choosePreset(bodyPreset(uranusPhoto.body)); openBodyMission(uranusPhoto.body); }}>
-                  Back to {bodyName(uranusPhoto.body)} mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => { choosePreset(bodyPreset(uranusPhoto.body)); openBodyMission(uranusPhoto.body); }}>
+                    Back to {bodyName(uranusPhoto.body)} mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">{bodyName(uranusPhoto.body)} photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>{uranusPhoto.title}</h1>
                 <UranusPhotoDetails photo={uranusPhoto} />
               </>
             ) : neptuneReplay && neptunePhoto ? (
               <>
-                <button className="quiet back" onClick={() => { choosePreset(bodyPreset(neptunePhoto.body)); openBodyMission(neptunePhoto.body); }}>
-                  Back to {bodyName(neptunePhoto.body)} mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => { choosePreset(bodyPreset(neptunePhoto.body)); openBodyMission(neptunePhoto.body); }}>
+                    Back to {bodyName(neptunePhoto.body)} mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">{bodyName(neptunePhoto.body)} photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>{neptunePhoto.title}</h1>
                 <NeptunePhotoDetails photo={neptunePhoto} />
               </>
             ) : plutoReplay && plutoPhoto ? (
               <>
-                <button className="quiet back" onClick={() => { choosePreset(bodyPreset(plutoPhoto.body)); openBodyMission(plutoPhoto.body); }}>
-                  Back to {bodyName(plutoPhoto.body)} mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => { choosePreset(bodyPreset(plutoPhoto.body)); openBodyMission(plutoPhoto.body); }}>
+                    Back to {bodyName(plutoPhoto.body)} mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">{bodyName(plutoPhoto.body)} photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>{plutoPhoto.title}</h1>
                 <PlutoPhotoDetails photo={plutoPhoto} />
               </>
             ) : marsPhotoReplay && marsReplayPhoto ? (
               <>
-                <button
-                  className="quiet back"
-                  onClick={() => openBodyMission("mars")}
-                >
-                  Back to Mars mission
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => openBodyMission("mars")}>
+                    Back to Mars mission
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">Mars photo replay</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {marsReplayPhoto.title}
@@ -3156,12 +3188,11 @@ function App() {
               </>
             ) : earthReplay && earthPhoto ? (
               <>
-                <button
-                  className="quiet back"
-                  onClick={() => earthPhoto.iss ? selectTelescopeMission("iss") : openBodyMission("earth")}
-                >
-                  {earthPhoto.iss ? "Back to ISS gallery" : "Back to Earth mission"}
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => earthPhoto.iss ? selectTelescopeMission("iss") : openBodyMission("earth")}>
+                    {earthPhoto.iss ? "Back to ISS gallery" : "Back to Earth mission"}
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">{earthPhoto.iss ? "ISS photo replay" : "Earth photo replay"}</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {earthPhoto.title}
@@ -3193,7 +3224,9 @@ function App() {
                 onInspect={() => selectRoadster()} onOrbit={() => selectRoadster("roadster-orbit")} />
             ) : stage === "earth" && preset === "size-compare" ? (
               <>
-                <button type="button" className="quiet back" onClick={() => { choosePreset("earth"); openBodyMission(null); }}>← Missions</button>
+                <DrawerBack>
+                  <button type="button" className="quiet" onClick={() => { choosePreset("earth"); openBodyMission(null); }}>← Missions</button>
+                </DrawerBack>
                 <p className="eyebrow">True scale</p>
                 <h1 ref={heading} tabIndex={-1}>Planet sizes</h1>
                 <p>
@@ -3410,12 +3443,11 @@ function App() {
               </>
             ) : stage === "telescope" ? (
               <>
-                <button
-                  className="quiet back"
-                  onClick={() => changeStage("earth")}
-                >
-                  ← Missions
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => changeStage("earth")}>
+                    ← Missions
+                  </button>
+                </DrawerBack>
                 <h1
                   ref={heading}
                   tabIndex={-1}
@@ -3549,12 +3581,11 @@ function App() {
               </>
             ) : (
               <>
-                <button
-                  className="quiet back"
-                  onClick={() => selectTelescopeMission(observation.telescope)}
-                >
-                  Back to {observationTelescope.name} gallery
-                </button>
+                <DrawerBack>
+                  <button className="quiet" onClick={() => selectTelescopeMission(observation.telescope)}>
+                    Back to {observationTelescope.name} gallery
+                  </button>
+                </DrawerBack>
                 <p className="eyebrow">Observation replay</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {observation.name}
@@ -3605,13 +3636,13 @@ function App() {
                         Next
                       </button>
                       <button type="button" className="quiet" onClick={() => updateVisit(null)} disabled={visitIndex === null}>
-                        {observation.id === "carina" ? "Full mosaic" : "Full image"}
+                        Full mosaic
                       </button>
                     </div>
                     <label htmlFor="visit-slider">
                       Visit{" "}
                       {visitIndex === null
-                        ? "overview"
+                        ? "overview (full mosaic)"
                         : visitIndex + 1 + " of " + observation.visits.length}
                     </label>
                     <input
@@ -3621,7 +3652,7 @@ function App() {
                       max={observation.visits.length - 1}
                       value={visitIndex ?? -1}
                       aria-valuetext={
-                        activeVisit ? formatVisit(activeVisit) : "Full image"
+                        activeVisit ? formatVisit(activeVisit) : "Full mosaic"
                       }
                       onChange={(event) =>
                         updateVisit(
@@ -3643,21 +3674,38 @@ function App() {
                         )
                       }
                     >
-                      <option value="">Full image</option>
+                      <option value="">Full mosaic</option>
                       {observation.visits.map((visit, index) => (
                         <option key={visit.id} value={index}>
-                          {formatVisit(visit)} · {visit.filters}
+                          {`${index + 1}. ${formatVisit(visit)} · ${visit.filters}`}
                         </option>
                       ))}
                     </select>
                     {activeVisit && (
-                      <p aria-live={visitsPlaying ? "off" : "polite"}>
-                        {formatVisit(activeVisit)} · {activeVisit.filters}
-                      </p>
+                      <div className="visit-detail" aria-live={visitsPlaying ? "off" : "polite"}>
+                        <p>{formatVisitSpan(activeVisit)}</p>
+                        <p>{visitSummary(activeVisit)}</p>
+                        <p className="muted">
+                          Partial coverage: this visit is one filter's share of the program, and the published mosaic
+                          combines all {observation.visits.length} visits.
+                          {activeParts
+                            ? " The bright outline is the first exposure's 18 detectors" + (activeParts.e.length > 1 ? "; faint outlines are the later dithered exposures." : ".")
+                            : ""}
+                        </p>
+                        {activeParts?.release === false && (
+                          <p className="muted">This filter is not among those listed for the release's color image.</p>
+                        )}
+                        {activeParts && (
+                          <p className="muted">
+                            {activeParts.preview
+                              ? "Preview: detector " + activeParts.preview.detector + ", one of 18, from exposure " + activeParts.preview.exposure + ". Its orientation matched the published mosaic (correlation " + activeParts.preview.score.toFixed(2) + ")."
+                              : "No detector preview is included for this visit, only the archive footprints."}
+                          </p>
+                        )}
+                      </div>
                     )}
                     <small>
-                      Visit pointings are shown against the full release image.
-                      Each visit may contain multiple exposures.
+                      Select a visit to see its archive footprints against the full mosaic. Full mosaic returns to the published image.
                     </small>
                   </fieldset>
                 )}
@@ -3752,6 +3800,7 @@ function App() {
             )}
           </div>
         </aside>
+        </DrawerBackSlot.Provider>
       </main>
     </div>
   );

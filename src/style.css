@@ -771,7 +771,18 @@ a {
   z-index: 9;
   inset: 1.15rem auto auto 1.45rem;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
+}
+.drawer-toggles[data-drawer-open="true"] {
+  max-width: calc(min(23rem, 88%) - 1.9rem);
+}
+.drawer-toggles [hidden] {
+  display: none;
+}
+/* Back buttons from the open Missions page sit in the strip beside the Missions toggle. */
+.drawer-back-slot {
+  display: contents;
 }
 .missions-toggle {
   display: inline-flex;
@@ -822,6 +833,7 @@ a {
   backdrop-filter: blur(9px);
   box-shadow: 0.8rem 0 2.5rem #05091445;
   padding-block: 3.9rem 6.2rem;
+  padding-block-start: max(3.9rem, var(--drawer-head, 0px));
 }
 .panel:not([hidden]) {
   display: flex;
@@ -982,14 +994,6 @@ dt {
 .target-distance {
   margin: 0.2rem 0 0.75rem;
   font-weight: 650;
-}
-.back {
-  margin-bottom: 1.2rem;
-}
-.moon-mission-back {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
 }
 .mission,
 .featured {
@@ -3160,6 +3164,13 @@ dd {
     gap: 0.35rem;
     padding-inline: 0.55rem;
   }
+  .drawer-toggles[data-drawer-open="true"] {
+    max-width: calc(min(24rem, 100%) - 6.6rem);
+  }
+  .drawer-back-slot .quiet {
+    min-block-size: 44px;
+    padding-inline: 0.55rem;
+  }
   .panel .mobile-missions-close {
     position: absolute;
     inset: 0.4rem 0.5rem auto auto;
@@ -3179,6 +3190,7 @@ dd {
     width: min(24rem, 100%);
     max-height: 70%;
     padding-block: calc(44px + 0.75rem) 0;
+    padding-block-start: max(calc(44px + 0.75rem), var(--drawer-head, 0px));
     border-bottom: 1px solid var(--border);
   }
   .mission-content {

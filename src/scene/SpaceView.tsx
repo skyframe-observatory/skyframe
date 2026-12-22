@@ -18,6 +18,7 @@ import { photographDirection } from '../telescopes/issPhotos'
 import type { IssCapture } from '../telescopes/issPhotos'
 import { telescopes } from '../telescopes/observation'
 import type { Observation, Visit } from '../telescopes/observation'
+import VisitFootprints from '../telescopes/VisitFootprints'
 import TelescopeOrbit, { additionalTelescopes } from '../telescopes/TelescopeOrbit'
 import type { IssOrbit } from '../telescopes/useIssOrbit'
 import type { AdditionalTelescope } from '../telescopes/TelescopeOrbit'
@@ -979,6 +980,7 @@ function ObservationImage({ observation, origin, geometry, selectedVisit, onFram
       <mesh geometry={geometry.plane} onClick={onFrame}>
         <meshBasicMaterial map={map} side={DoubleSide} toneMapped={false} />
       </mesh>
+      {selectedVisit && observation.telescope === 'roman' && <VisitFootprints observationId={observation.id} visit={selectedVisit} />}
       {center && (
         <mesh position={center} quaternion={new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), center.clone().normalize().negate())} renderOrder={1}>
           <ringGeometry args={[0.018, 0.026, 32]} />

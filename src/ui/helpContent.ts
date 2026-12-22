@@ -99,7 +99,7 @@ export const guide = [
   {
     title: "Compare telescope views and browse galleries",
     paragraphs: [
-      "Open a featured image from a telescope’s page. Full image shows the published mosaic. When visits are available, choose a visit to see its pointing within the mosaic. Technical details records the available times, instrument, filters, geometry, and sources. Compare telescope views switches between available instruments for the same subject.",
+      "Open a featured image from a telescope’s page. Full image shows the published mosaic. For Roman mosaics, choose an archive visit to see its exact UTC span, its detector footprints, and, for most visits, a checked single-detector preview drawn over the mosaic; the label marks it as partial coverage, and Full mosaic returns to the published image. Technical details records the available times, instrument, filters, geometry, and sources. Compare telescope views switches between available instruments for the same subject.",
       "Planet close-ups and solar images can open in a larger gallery viewer with captions and credits. Solar gallery images open without moving the scene camera. Roman’s Beta Carinae movie includes a narrated tour with captions and a starlight cancellation animation.",
     ],
   },
