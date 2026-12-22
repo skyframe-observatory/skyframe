@@ -1,6 +1,7 @@
 import {
   Component,
   createRef,
+  Fragment,
   StrictMode,
   useCallback,
   useEffect,
@@ -110,6 +111,14 @@ import SolarProbeMission from "./scene/bodies/SolarProbeMission";
 import type { SolarProbeLayer } from "./scene/bodies/SolarProbeCraft";
 import { solarProbeCraft, solarProbeEphemerides, solarProbeEvent, solarProbeIds, solarProbeOffset, solarProbeSpeed } from "./scene/bodies/solarProbeTrajectory";
 import type { SolarProbeId } from "./scene/bodies/solarProbeTrajectory";
+import SmallBodyMissionPage from "./scene/bodies/SmallBodyMission";
+import type { SmallBodyLayerState } from "./scene/bodies/SmallBodyLayer";
+import { smallBodyEvent, smallBodyMission, smallBodyMissions } from "./scene/bodies/smallBodyMissions";
+import type { SmallBodyMissionId } from "./scene/bodies/smallBodyMissions";
+import { craftOffset, craftSpeed, smallBodyDataset, targetOffset, targetPhysical, targetSpeed, targetVelocity } from "./scene/bodies/smallBodyTrajectory";
+import { asteroidBelt, beltGroups } from "./scene/bodies/beltData";
+import type { BeltGroup } from "./scene/bodies/beltData";
+import { beltColors } from "./scene/bodies/AsteroidBelt";
 import { earthLaunchDuration, earthLaunchPhase, earthLaunchTime } from "./scene/bodies/earthLaunchPath";
 import type { EarthLaunchReplay } from "./scene/bodies/earthLaunchPath";
 import { geocentricScenePosition, imageCenter, imageFieldArcminutes, skyCoordinates } from "./scene/skyGeometry";
@@ -200,6 +209,7 @@ type CameraPreset =
   | "inspect-solar-orbiter"
   | "parker-path"
   | "solar-orbiter-path"
+  | "small-body"
   | "size-compare"
   | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`;
 
@@ -527,6 +537,9 @@ function App() {
   const [voyagerMoment, setVoyagerMoment] = useState<number | null>(null);
   const [solarProbePaths, setSolarProbePaths] = useState<Record<SolarProbeId, boolean>>({ parker: false, "solar-orbiter": false });
   const [selectedProbeEvent, setSelectedProbeEvent] = useState<string | null>(null);
+  const [smallBodyId, setSmallBodyId] = useState<SmallBodyMissionId>("rosetta");
+  const [selectedSmallBodyEvent, setSelectedSmallBodyEvent] = useState<string | null>(null);
+  const [showBelt, setShowBelt] = useState<Record<BeltGroup, boolean>>({ belt: false, trojans: false, kuiper: false });
   const [showPlanetOrbits, setShowPlanetOrbits] = useState(true);
   const [showConstellations, setShowConstellations] = useState(false);
   const [constellationSelection, setConstellationSelection] = useState("");
@@ -545,6 +558,9 @@ function App() {
     parker: createRef<HTMLDivElement>(),
     "solar-orbiter": createRef<HTMLDivElement>(),
   }).current;
+  const smallBodyCraftMarker = useRef<HTMLDivElement>(null);
+  // A mission has at most seven targets on screen at once (Lucy's Trojans).
+  const smallBodyTargetMarkers = useRef(Array.from({ length: 8 }, () => createRef<HTMLDivElement>())).current;
   const voyagerPhotoAnchors = useRef(Object.fromEntries(voyagerPhotos.map(photo => [photo.id, createRef<HTMLDivElement>()]))).current;
   const sizeCompareLabels = useRef(Object.fromEntries(sizeCompareBodies.map(body => [body.id, createRef<HTMLDivElement>()]))).current;
   const [telescopeMarkers] = useState(() => Object.fromEntries(additionalTelescopes.map(id => [id, createRef<HTMLDivElement>()])) as Record<typeof additionalTelescopes[number], ReturnType<typeof createRef<HTMLDivElement>>>);
@@ -791,6 +807,30 @@ function App() {
     showPath: constellationView ? { parker: false, "solar-orbiter": false } : solarProbePaths,
     inspect: preset === "inspect-parker" ? "parker" : preset === "inspect-solar-orbiter" ? "solar-orbiter" : null,
   }), [solarProbePositions, solarProbeMarkers, constellationView, solarProbePaths, preset]);
+  // Comets and asteroids: only the mission whose page is open is drawn, so each mission's data loads on demand.
+  const smallBodyActive = preset === "small-body" && !constellationView;
+  const smallBodyInfo = smallBodyMission(smallBodyId)!;
+  const smallBodyRows = useDataset(smallBodyDataset(smallBodyId), smallBodyActive);
+  const beltRows = useDataset(asteroidBelt, beltGroups.some(group => showBelt[group]));
+  const smallBodyLayer = useMemo<SmallBodyLayerState | null>(() => {
+    if (!smallBodyActive || !smallBodyInfo) return null;
+    const epoch = sceneDate.getTime();
+    const targets = smallBodyInfo.targets.flatMap(target => {
+      const place = targetOffset(smallBodyRows, target.key, epoch);
+      return place ? [{
+        key: target.key, name: target.name, kind: target.kind, position: place.add(bodies.sun),
+        physical: targetPhysical(smallBodyRows, target.key, target.extentKm),
+        velocity: targetVelocity(smallBodyRows, target.key, epoch),
+      }] : [];
+    });
+    return {
+      mission: smallBodyInfo.id, color: smallBodyInfo.color, data: smallBodyRows,
+      craft: craftOffset(smallBodyRows, epoch)?.add(bodies.sun) ?? null,
+      targets, craftMarker: smallBodyCraftMarker, targetMarkers: smallBodyTargetMarkers,
+      showPath: !selectedSmallBodyEvent,
+      pathKeys: smallBodyInfo.object ? smallBodyInfo.targets.map(target => target.key) : undefined,
+    };
+  }, [smallBodyActive, smallBodyInfo, smallBodyRows, sceneDate, bodies.sun, smallBodyTargetMarkers, selectedSmallBodyEvent]);
   const roadsterView = preset === "inspect-roadster" || preset === "roadster-orbit" || earthLaunch !== null;
   const voyagerId: VoyagerId | null = preset === "inspect-voyager-1" || preset === "voyager-1-path" ? "voyager-1"
     : preset === "inspect-voyager-2" || preset === "voyager-2-path" ? "voyager-2" : null;
@@ -877,6 +917,7 @@ function App() {
     (preset === "constellation" ? selectedConstellation?.name : undefined) ??
     (voyagerId ? voyagerCraft[voyagerId].name : undefined) ??
     (solarProbeId ? solarProbeCraft[solarProbeId].name : undefined) ??
+    (smallBodyActive ? smallBodyInfo?.name : undefined) ??
     (roadsterView ? roadsterName : undefined) ??
     (preset === "planet-mars" ? marsOverlay?.name : undefined) ?? viewedPlanet?.name ?? (isMarsMoonId(viewedId) ? marsMoons[viewedId].name : undefined) ??
     (neptuneMoon ? neptuneMoonRecord(neptuneMoon).name : undefined) ??
@@ -942,6 +983,10 @@ function App() {
     } as const;
     if (solarProbeId) return {
       kind: "solar-probe", id: solarProbeId, position: solarProbePositions[solarProbeId], speed: solarProbeSpeeds[solarProbeId], label: solarProbeCraft[solarProbeId].name,
+    } as const;
+    if (smallBodyActive) return {
+      kind: "small-body", mission: smallBodyInfo, position: smallBodyLayer?.craft ?? smallBodyLayer?.targets[0]?.position ?? null,
+      speed: craftSpeed(smallBodyRows, sceneDate.getTime()) ?? targetSpeed(smallBodyRows, smallBodyInfo.targets[0].key, sceneDate.getTime()), label: smallBodyInfo.name,
     } as const;
     if (roadsterView) return { kind: "roadster", position: roadsterPosition, distance: roadsterDistance, label: roadsterName } as const;
     if (preset === "size-compare") return { kind: "size-compare" } as const;
@@ -1542,6 +1587,28 @@ function App() {
     else void solarProbeEphemerides.load().then(frame);
   };
 
+  const selectSmallBody = (id: SmallBodyMissionId, view: "path" | "craft" | "target" = "path", eventId: string | null = null, target?: string) => {
+    changeStage("earth");
+    setBodyMission(null);
+    setSearchedPhoto(null);
+    showMissions();
+    setPreset("small-body");
+    setSmallBodyId(id);
+    setSelectedVoyagerPhoto(null);
+    // A milestone sets the clock and the route view returns to the live clock. Viewing the craft or a target keeps the milestone's clock.
+    if (view === "path" || eventId) {
+      setSelectedSmallBodyEvent(eventId);
+      setVoyagerMoment(eventId ? smallBodyEvent(eventId)?.epoch ?? null : null);
+    } else {
+      setVoyagerMoment(voyagerMoment);
+    }
+    hideVoyagerPaths();
+    setInspectedCraft(null);
+    setModelGuide(null);
+    // The trajectory chunk loads on demand, and the camera frames the route again once it arrives.
+    setCommand({ action: "small-body", smallBody: { event: eventId ?? undefined, view, target } });
+  };
+
   const toggleModelGuide = (id: ModelPartsId) => {
     setModelPartIndex(null);
     if (activeModelGuide === id) {
@@ -1734,6 +1801,7 @@ function App() {
       case "roadster": selectRoadster(); break;
       case "voyager": selectVoyager(target.id); break;
       case "solar-probe": selectSolarProbe(target.id); break;
+      case "small-body": selectSmallBody(target.id, "path"); break;
       case "telescope": selectTelescopeMission(target.telescope); break;
       case "telescope-image":
         selectTelescopeMission(target.photo.telescope);
@@ -2293,7 +2361,7 @@ function App() {
               showPlanetOrbits={showPlanetOrbits && !constellationView}
               showConstellations={showConstellations}
               highlightedConstellation={selectedConstellation?.id}
-              onSelectConstellation={replay || missionDate || voyagerId || solarProbeId || roadsterView || inspectedCraft
+              onSelectConstellation={replay || missionDate || voyagerId || solarProbeId || smallBodyActive || roadsterView || inspectedCraft
                 ? undefined : selectConstellationFromSky}
               showL2Region={l2RegionActive}
               earthMoonActive={earthMoonActive}
@@ -2309,6 +2377,9 @@ function App() {
               showVoyagerPath={constellationView ? { "voyager-1": false, "voyager-2": false } : voyagerPaths}
               inspectVoyager={preset === "inspect-voyager-1" ? "voyager-1" : preset === "inspect-voyager-2" ? "voyager-2" : null}
               solarProbes={solarProbeLayer}
+              smallBody={smallBodyLayer}
+              beltData={beltRows}
+              showBelt={showBelt}
               inspectedCraft={inspectedCraft}
               sizeCompare={preset === "size-compare"}
               sizeCompareLabels={sizeCompareLabels}
@@ -2458,6 +2529,15 @@ function App() {
               {solarProbeIds.filter(id => id !== solarProbeId).map(id => (
                 <ObjectPopover key={id} anchor={solarProbeMarkers[id]} name={solarProbeCraft[id].name} kind="Solar spacecraft"
                   color={solarProbeCraft[id].color} locator onView={() => selectSolarProbe(id)} onMission={() => selectSolarProbe(id)} />
+              ))}
+              {smallBodyLayer && (
+                <ObjectPopover key={smallBodyLayer.mission} anchor={smallBodyCraftMarker} name={smallBodyInfo.name} kind="Spacecraft"
+                  color={smallBodyInfo.color} locator onView={() => selectSmallBody(smallBodyInfo.id, "craft")} onMission={() => selectSmallBody(smallBodyInfo.id, "craft")} />
+              )}
+              {smallBodyLayer?.targets.map((target, index) => (
+                <ObjectPopover key={smallBodyLayer.mission + target.key} anchor={smallBodyTargetMarkers[index]} name={target.name}
+                  kind={target.kind === "comet" ? "Comet" : "Asteroid"} color={smallBodyInfo.color} locator
+                  onView={() => selectSmallBody(smallBodyInfo.id, "target", null, target.key)} onMission={() => selectSmallBody(smallBodyInfo.id, "target", null, target.key)} />
               ))}
               {voyagerIds.filter(id => id !== voyagerId).map(id => (
                 <ObjectPopover key={id} anchor={voyagerMarkers[id]} name={voyagerCraft[id].name} kind="Interstellar spacecraft"
@@ -2804,6 +2884,27 @@ function App() {
                           ))}
                         </div>
                       )}
+                    </div>
+                    <div className="orbit-group">
+                      <span className="orbit-group-title">Small bodies</span>
+                      {([
+                        ["belt", "Asteroid belt", "the 1,500 largest asteroids"],
+                        ["trojans", "Jupiter Trojans", "two swarms that share Jupiter's orbit"],
+                        ["kuiper", "Kuiper belt", "icy bodies beyond Neptune"],
+                      ] as const).map(([group, label, note]) => (
+                        <label key={group} style={{ color: beltColors[group] }} title={note}>
+                          <input
+                            type="checkbox"
+                            checked={showBelt[group]}
+                            disabled={!viewAvailable}
+                            onChange={(event) => {
+                              const checked = event.currentTarget.checked;
+                              setShowBelt((shown) => ({ ...shown, [group]: checked }));
+                            }}
+                          />{" "}
+                          {label}
+                        </label>
+                      ))}
                     </div>
                   </div>
                 </details>
@@ -3301,6 +3402,15 @@ function App() {
                 onInspect={() => selectSolarProbe(solarProbeId, "inspect")}
                 onPath={() => selectSolarProbe(solarProbeId, "path")}
                 onEvent={eventId => selectSolarProbe(solarProbeId, "path", eventId)} />
+            ) : stage === "earth" && smallBodyActive ? (
+              <SmallBodyMissionPage mission={smallBodyInfo} heading={heading} clock={sceneDate.getTime()} data={smallBodyRows}
+                craft={smallBodyLayer?.craft ?? null} sun={bodies.sun} targets={smallBodyLayer?.targets ?? []}
+                available={viewAvailable} selectedEvent={selectedSmallBodyEvent}
+                onBack={() => { setSelectedSmallBodyEvent(null); choosePreset("earth"); openBodyMission(null); }}
+                onPath={() => selectSmallBody(smallBodyInfo.id, "path")}
+                onCraft={() => selectSmallBody(smallBodyInfo.id, "craft")}
+                onTarget={key => selectSmallBody(smallBodyInfo.id, "target", null, key)}
+                onEvent={eventId => selectSmallBody(smallBodyInfo.id, "path", eventId)} />
             ) : stage === "earth" && roadsterView ? (
               <RoadsterMission heading={heading} available={viewAvailable && Boolean(roadsterPosition || earthLaunch)} distance={roadsterDistance}
                 earthLaunch={earthLaunch} launchAvailable={viewAvailable} onEarthLaunch={() => selectRoadster("roadster-earth-launch")}
@@ -3472,6 +3582,26 @@ function App() {
                     <span className="mission-dot" aria-hidden="true" />
                     <span><strong>{roadsterName}</strong><small>Starman / Falcon Heavy</small></span>
                   </button>
+                </details>
+                <details className="mission-menu" open={smallBodyActive ? true : undefined}>
+                  <summary>Comets &amp; Asteroids</summary>
+                  {[
+                    { title: "Spacecraft missions", items: smallBodyMissions.filter(item => !item.object) },
+                    { title: "Famous comets and asteroids", items: smallBodyMissions.filter(item => item.object) },
+                  ].map(group => (
+                    <Fragment key={group.title}>
+                      <p className="eyebrow">{group.title}</p>
+                      {group.items.map(item => (
+                        <button key={item.id} type="button" className="mission" style={{ color: item.color }} onClick={() => {
+                          missionSignal("parker");
+                          selectSmallBody(item.id, "path");
+                        }}>
+                          <span className="mission-dot" aria-hidden="true" />
+                          <span><strong>{item.name}</strong><small>{item.tagline} · {item.years}</small></span>
+                        </button>
+                      ))}
+                    </Fragment>
+                  ))}
                 </details>
                 <details open className="mission-menu">
                   <summary>Planets &amp; Pluto</summary>

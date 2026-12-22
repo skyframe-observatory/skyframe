@@ -165,3 +165,6 @@ scripts/.sky-cache/
 
 __pycache__/
 *.pyc
+
+# Downloaded sources for scripts/fetch-small-body-models.py
+scripts/.small-body-model-cache/

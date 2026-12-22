@@ -33,6 +33,7 @@ export function viewLabel(view: CurrentView): string {
     case 'telescope':
     case 'voyager':
     case 'solar-probe':
+    case 'small-body':
     case 'roadster': return view.label
     case 'sky': return telescopes[view.telescope].name + ' viewpoint'
     case 'earth-photo': return view.photo.iss ? 'ISS viewpoint' : 'DSCOVR viewpoint'
@@ -67,6 +68,8 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
       const craft = solarProbeCraft[view.id]
       return [craft.model ? { label: craft.name + ' 3D model · NASA', url: craft.model } : { label: craft.name + ' mission · ' + craft.agency, url: craft.missionSource }, horizons]
     }
+    case 'small-body':
+      return [{ label: view.mission.object ? view.mission.name : view.mission.name + ' mission · ' + view.mission.agency, url: view.mission.sources[0].url }, horizons]
     case 'roadster':
       return [horizons, launchReplay]
     case 'roadster-launch':
@@ -145,3 +148,4 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
     }
   }
 }
+

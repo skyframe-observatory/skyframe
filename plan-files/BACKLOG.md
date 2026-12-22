@@ -23,9 +23,10 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 - [ ] (start here) A "Spacecraft by destination" tab in Missions: group the spacecraft pages by where they went (Moon, Mars, Venus and Mercury, Jupiter and Saturn, the Sun, interstellar), so Juno, New Horizons, Cassini, Parker, and the Moon and Mars landers each have a page instead of living only on planet pages. Parker and Solar Orbiter already follow the Voyager pattern and can seed it.
 - [ ] Solar Orbiter: replace the schematic model if ESA or NASA publishes a 3D model, and refresh its trajectory after each flyby (`scripts/cache-solar-probe-ephemeris.py`).
-- [ ] (start here) Asteroid and comet missions: Hayabusa 1 and 2, OSIRIS-REx (Bennu), Dawn (Vesta and Ceres), Rosetta (comet 67P), NEAR Shoemaker (Eros), Lucy, Psyche, and DART.
+- [ ] Spacecraft that met comets and asteroids but have no Horizons trajectory, so the craft itself is not drawn: Vega 1 and 2, Suisei, Sakigake, ICE (the Giacobini-Zinner flyby), and Tianwen-2. Giotto (Halley) and Chang'e 2 (Toutatis) have a milestone on those objects' pages that shows only the comet or asteroid. Their positions could be built from the comet or asteroid ephemeris plus published flyby distances.
+- [ ] Shape models for the comets and asteroids that still draw a lumpy stand-in: Didymos and Dimorphos (the DART shape bundle on the PDS), Phaethon, Steins, Lutetia, Borrelly, Braille, Annefrank, the Lucy targets, 'Oumuamua, Borisov, and the famous comets with no measured nucleus. Add each to `scripts/fetch-small-body-models.py` and rerun it. Also 3D models of the probes that visited them.
+- [ ] Comet and asteroid gaps: NEAR Shoemaker has no landing video (only still images exist), Hayabusa has no touchdown video, and active missions (Lucy, Psyche, Hera, Hayabusa2, OSIRIS-APEX) need their trajectories rebuilt as predictions shift (`scripts/cache-small-body-ephemeris.py`).
 - [ ] Europa Clipper and JUICE, now on their way to the ice moons of Jupiter.
-- [ ] New Horizons' Arrokoth flyby, as an extension beyond Pluto.
 - [ ] Deep-space tracks: Pioneer 10 and 11, the Voyagers leaving the solar system, IBEX, and the heliopause.
 - [ ] Stations and crewed craft: Tiangong, Mir, Apollo, Artemis, and Starship test flights.
 
@@ -41,9 +42,10 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 ### Planets and other bodies
 
-- [ ] Dwarf planets and small bodies: Ceres, Eris, Haumea, Makemake, Sedna, and Vesta.
-- [ ] Comets and visitors: Halley's Comet, Hale-Bopp, and the interstellar objects 'Oumuamua and Borisov.
-- [ ] Asteroid belt and Kuiper belt as a toggleable view, to teach scale.
+- [ ] Dwarf planets with no spacecraft of ours: Eris, Haumea, Makemake, and Sedna. Ceres and Vesta are on the Dawn page and could get pages of their own.
+- [ ] More famous comets and asteroids for the Comets & Asteroids section: Swift-Tuttle (parent of the Perseids), Encke, Ikeya-Seki, ISON, Eros and Bennu close approaches, and the Great Comets of 1811 and 1882.
+- [ ] Gaps on the famous comet and asteroid pages (`scripts/fetch-small-body-media.py`, `src/scene/bodies/smallBodyObjects.ts`): Duende has no photo (none found with a free license), the nucleus sizes of McNaught, Tsuchinshan-ATLAS, Shoemaker-Levy 9, and 3I/ATLAS are unmeasured so they are drawn as a 2 km placeholder, only fragment G of Shoemaker-Levy 9 is tracked, comet tails are a sketch, and the Shoemaker-Levy 9 and 3I/ATLAS videos on NASA's site are over 100 MB so they were skipped. Predicted events (Halley 2061, Apophis 2029) should be re-checked against new Horizons solutions.
+- [ ] Asteroid belt follow-ups: show the belt for dates other than the clock (it is propagated from today's orbital elements), and add the Oort cloud or the scattered disc as labeled shells. The belt, Jupiter Trojans, and Kuiper belt toggles exist.
 - [ ] Exoplanet systems as a sky-map overlay, such as TRAPPIST-1, Proxima Centauri b, and the Kepler discoveries.
 
 ### Moon and planet details

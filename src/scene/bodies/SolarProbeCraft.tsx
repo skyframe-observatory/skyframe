@@ -8,7 +8,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { EARTH_RADIUS_KM } from '../skyGeometry'
 import { orbitLine } from '../orbitLine'
 import { prepareCraftScene } from '../../missions/prepareCraftScene'
-import CraftHalo from './CraftHalo'
 import SceneMarker from '../SceneMarker'
 import {
   solarProbeAttitude, solarProbeCraft, solarProbeIds, solarProbePath, solarProbeSceneLength,
@@ -100,7 +99,6 @@ function SolarProbeBody({ id, position, sun }: { id: SolarProbeId; position: Vec
     <group position={position} quaternion={attitude}>
       <Suspense fallback={null}>{id === 'parker' ? <ParkerModel /> : <SolarOrbiterModel />}</Suspense>
     </group>
-    <CraftHalo point={position} modelSize={solarProbeSceneLength(id)} />
   </>
 }
 

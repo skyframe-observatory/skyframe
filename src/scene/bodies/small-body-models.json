@@ -1,0 +1,87 @@
+{
+  "67p": {
+    "file": "small-bodies/models/67p.glb",
+    "lengthKm": 5.0305,
+    "credit": "ESA / Rosetta / MPS for the OSIRIS Team (SHAP5 model, Jorda et al. 2016), via NASA PDS Small Bodies Node"
+  },
+  "apophis": {
+    "file": "small-bodies/models/apophis.glb",
+    "lengthKm": 0.4097,
+    "credit": "NASA / JPL radar shape model, via NASA PDS Small Bodies Node"
+  },
+  "arrokoth": {
+    "file": "small-bodies/models/arrokoth.glb",
+    "lengthKm": 36,
+    "credit": "NASA / NASA Visualization Technology Applications and Development (New Horizons shape)"
+  },
+  "bennu": {
+    "file": "small-bodies/models/bennu.glb",
+    "lengthKm": 0.565,
+    "credit": "NASA / NASA Visualization Technology Applications and Development (OSIRIS-REx shape)"
+  },
+  "ceres": {
+    "file": "small-bodies/models/ceres.glb",
+    "lengthKm": 964,
+    "credit": "NASA / NASA Visualization Technology Applications and Development (Dawn shape and color)"
+  },
+  "eros": {
+    "file": "small-bodies/models/eros.glb",
+    "lengthKm": 34.4,
+    "credit": "NASA / NASA Visualization Technology Applications and Development (NEAR Shoemaker shape)"
+  },
+  "gaspra": {
+    "file": "small-bodies/models/gaspra.glb",
+    "lengthKm": 18.5614,
+    "credit": "P. Thomas et al., from Galileo images, via NASA PDS Small Bodies Node"
+  },
+  "halley": {
+    "file": "small-bodies/models/halley.glb",
+    "lengthKm": 15.1447,
+    "credit": "P. Stooke, from Giotto and Vega images, via NASA PDS Small Bodies Node"
+  },
+  "hartley2": {
+    "file": "small-bodies/models/hartley2.glb",
+    "lengthKm": 2.3432,
+    "credit": "T. Farnham and P. Thomas, from EPOXI images, via NASA PDS"
+  },
+  "ida": {
+    "file": "small-bodies/models/ida.glb",
+    "lengthKm": 57.9958,
+    "credit": "P. Thomas et al., from Galileo images, via NASA PDS Small Bodies Node"
+  },
+  "itokawa": {
+    "file": "small-bodies/models/itokawa.glb",
+    "lengthKm": 0.535,
+    "credit": "NASA / NASA Visualization Technology Applications and Development (Hayabusa shape)"
+  },
+  "mathilde": {
+    "file": "small-bodies/models/mathilde.glb",
+    "lengthKm": 53.9495,
+    "credit": "P. Thomas et al., from NEAR Shoemaker images, via NASA PDS Small Bodies Node"
+  },
+  "ryugu": {
+    "file": "small-bodies/models/ryugu.glb",
+    "lengthKm": 1.0192,
+    "credit": "JAXA, University of Aizu, Hayabusa2 team (Watanabe et al. 2019)"
+  },
+  "tempel1": {
+    "file": "small-bodies/models/tempel1.glb",
+    "lengthKm": 6.8231,
+    "credit": "T. Farnham and P. Thomas, from Deep Impact and Stardust-NExT images, via NASA PDS"
+  },
+  "toutatis": {
+    "file": "small-bodies/models/toutatis.glb",
+    "lengthKm": 4.6,
+    "credit": "NASA 3D Resources, from Goldstone and Arecibo radar images"
+  },
+  "vesta": {
+    "file": "small-bodies/models/vesta.glb",
+    "lengthKm": 573,
+    "credit": "NASA / NASA Visualization Technology Applications and Development (Dawn shape and color)"
+  },
+  "wild2": {
+    "file": "small-bodies/models/wild2.glb",
+    "lengthKm": 5.3551,
+    "credit": "T. Farnham, T. Duxbury and J.-Y. Li, from Stardust NavCam images, via NASA PDS"
+  }
+}

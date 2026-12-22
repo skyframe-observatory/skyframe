@@ -5,6 +5,8 @@ import { voyagerCraft, voyagerIds } from '../scene/bodies/voyagerTrajectory'
 import type { VoyagerId } from '../scene/bodies/voyagerTrajectory'
 import { solarProbeCraft, solarProbeIds } from '../scene/bodies/solarProbeTrajectory'
 import type { SolarProbeId } from '../scene/bodies/solarProbeTrajectory'
+import { smallBodyMissions } from '../scene/bodies/smallBodyMissions'
+import type { SmallBodyMissionId } from '../scene/bodies/smallBodyMissions'
 import type { BodyId, EarthPhoto, MoonPhoto } from '../missions/BodyMission'
 import { roboticLunarMissions } from '../missions/lunar/roboticLunarMissions'
 import { apolloMissions, artemisMissions } from '../missions/lunar/lunarMissions'
@@ -60,6 +62,7 @@ export type SearchTarget =
   | { kind: 'roadster' }
   | { kind: 'voyager'; id: VoyagerId }
   | { kind: 'solar-probe'; id: SolarProbeId }
+  | { kind: 'small-body'; id: SmallBodyMissionId }
   | { kind: 'telescope'; telescope: TelescopeId }
   | { kind: 'observation'; observation: Observation }
   | { kind: 'telescope-image'; photo: TelescopeImage }
@@ -100,6 +103,11 @@ const results: Result[] = [
       ? 'NASA corona Sun heat shield perihelion Venus flyby solar wind Eugene Parker closest approach'
       : 'ESA NASA Sun poles heliosphere perihelion Venus flyby inclination high latitude',
     target: { kind: 'solar-probe' as const, id },
+  })),
+  ...smallBodyMissions.map(mission => ({
+    id: mission.id, title: mission.name, context: mission.object ? (mission.kind === 'comet' ? 'Famous comet' : 'Famous asteroid') : mission.kind === 'asteroid' ? 'Asteroid mission' : mission.kind === 'comet' ? 'Comet mission' : 'Comet and asteroid mission',
+    keywords: [mission.agency, mission.tagline, ...mission.targets.map(target => target.name)].join(' ') + (mission.object ? ' asteroid comet small body famous interstellar meteor shower flyby' : ' asteroid comet small body flyby landing sample return impact'),
+    target: { kind: 'small-body' as const, id: mission.id },
   })),
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
   ...bodies.flatMap(body => missionMilestoneGroups(body).flatMap(group => group.entries.map(mission => {

@@ -47,6 +47,7 @@ import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
 import { constellationCoordinates } from '../scene/constellations'
 import type { Constellation } from '../scene/constellations'
+import type { SmallBodyMission } from '../scene/bodies/smallBodyMissions'
 
 type Equatorial = { ra: number; dec: number }
 export type CurrentView =
@@ -70,6 +71,7 @@ export type CurrentView =
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
   | { kind: 'voyager'; id: 'voyager-1' | 'voyager-2'; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'solar-probe'; id: 'parker' | 'solar-orbiter'; position: Vector3 | null; speed: number | null; label: string }
+  | { kind: 'small-body'; mission: SmallBodyMission; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'roadster-launch'; progress: number }
   | { kind: 'mars-flight'; replay: MarsReplay }
   | { kind: 'mercury-flight'; replay: MercuryReplay }
@@ -222,6 +224,7 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         { label: 'Illustrated altitude', value: distanceUnits(Math.max(0, earthLaunchPosition(view.progress).length() - 1) * EARTH_RADIUS_KM) },
       ] }
     case 'solar-probe':
+    case 'small-body':
     case 'voyager': {
       const kilometersPerHour = (view.speed ?? 0) * 3600
       return { title: view.label, metrics: [
@@ -469,3 +472,4 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
     </div>
   )
 }
+

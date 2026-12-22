@@ -7,7 +7,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { EARTH_RADIUS_KM } from '../skyGeometry'
 import { orbitLine } from '../orbitLine'
 import { au } from './solarSystem'
-import CraftHalo from './CraftHalo'
 import SceneMarker from '../SceneMarker'
 import ModelPartMarkers from '../ModelPartMarkers'
 import type { ModelPartLayer } from '../ModelPartMarkers'
@@ -15,10 +14,6 @@ import {
   voyagerAttitude, voyagerCraft, voyagerIds, voyagerOffset, voyagerPath, voyagerPhotos, voyagerSceneLength,
 } from './voyagerTrajectory'
 import type { VoyagerId } from './voyagerTrajectory'
-
-function VoyagerHalo({ point }: { point: Vector3 }) {
-  return <CraftHalo point={point} modelSize={voyagerSceneLength} />
-}
 
 function isPlaceholderCube(mesh: Mesh) {
   if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
@@ -64,7 +59,6 @@ function VoyagerBody({ position, modelParts }: { position: Vector3; modelParts?:
     <group position={position} quaternion={attitude}>
       <Suspense fallback={null}><VoyagerModel modelParts={modelParts} /></Suspense>
     </group>
-    <VoyagerHalo point={position} />
   </>
 }
 
