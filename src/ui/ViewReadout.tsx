@@ -66,6 +66,7 @@ export type CurrentView =
   | { kind: 'neptune-photo'; photo: NeptunePhoto }
   | { kind: 'pluto-photo'; photo: PlutoPhoto }
   | { kind: 'system' }
+  | { kind: 'galaxy' }
   | { kind: 'constellation'; constellation: Constellation }
   | { kind: 'size-compare' }
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
@@ -247,6 +248,8 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       ] }
     case 'system':
       return { title: 'Solar system', metrics: [{ label: 'Planets', value: '8' }] }
+    case 'galaxy':
+      return { title: 'Galaxy View', metrics: [{ label: 'Scale', value: 'Solar System to the Milky Way' }] }
     case 'size-compare':
       return {
         title: 'Planet sizes',

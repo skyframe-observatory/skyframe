@@ -11,3 +11,4 @@ Notes for running and growing SkyFrame Observatory. Start with the backlog.
 | `RELEASE-REVIEW.md` (created by the weekly review) | Candidate agency releases and discovered catalog gaps that require human review before adding media or replays. |
 | [PERFORMANCE.md](PERFORMANCE.md) | Lab baseline, budgets, and hosting options for the viewer. |
 | [SMOKE-TEST.md](SMOKE-TEST.md) | Checklist results from the last deployed Pages test, and the rollback procedure. |
+| [GALAXY-VIEW.md](GALAXY-VIEW.md) | Solar System to Milky Way zoom-out: Galaxy View entry, scale wheel, and labeled models. |

@@ -30,6 +30,7 @@ export const guide = [
     title: "Start exploring",
     paragraphs: [
       "SkyFrame Observatory combines a present-time 3D Solar System with archived observations, spacecraft flights, and mission galleries. Start with Earth, search for an object, or pick a photo or flight to visit its time and viewpoint.",
+      "Galaxy View in Overview, or the small star at the upper left beside SkyFrame Observatory, opens a voyage out of the Solar System. Choose Galaxy View, or click the star once, to start at the planets, then scroll out toward the Milky Way.",
       "Missions and Upcoming share the left drawer. Missions contains facts, models, galleries, audio, and replays. Upcoming lists scheduled milestones and links to agency updates or coverage. On a phone, use Close at the top of the drawer to give the viewer more room.",
     ],
   },
@@ -50,8 +51,9 @@ export const guide = [
   {
     title: "Quick views and scale comparisons",
     paragraphs: [
-      "The lower-right controls jump to Earth, or open Go to for telescopes, spacecraft, planets, dwarf planets, moons, and comets and asteroids. On smaller screens, open Views & orbits to see the menus. Overview includes wide views such as the Solar System, Earth & Moon, and the paths of Voyager, Parker Solar Probe, Solar Orbiter, Europa Clipper, and JUICE.",
+      "The lower-right controls jump to Earth, or open Go to for telescopes, spacecraft, planets, dwarf planets, moons, and comets and asteroids. On smaller screens, open Views & orbits to see the menus. Overview includes wide views such as the Solar System, Galaxy View, Earth & Moon, and the paths of Voyager, Parker Solar Probe, Solar Orbiter, Europa Clipper, and JUICE.",
       "Choose Planet sizes in Overview or Compare planet sizes in Help to compare diameters side by side. In Planet sizes, drag to pan, right-drag or twist with two fingers to orbit, and zoom in to inspect smaller moons. Use wide orbit views to compare paths and distances. Models, markers, or paths can be enlarged or simplified for visibility. Check the view notes for its scale.",
+      "Galaxy View in Overview opens the same voyage as the small star at the upper left. The camera starts at the planets. Scroll out through the Oort cloud and nearby stars to a 3D Milky Way. The scale wheel on the right shows how far the camera is from the Sun. Scroll back in to return to the planet orbits. Back to Earth leaves the voyage. The star stays in the top bar if you want that shortcut.",
     ],
   },
   {

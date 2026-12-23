@@ -16,6 +16,7 @@ import DrawerBack, { DrawerBackSlot } from "./ui/DrawerBack";
 import { createRoot } from "react-dom/client";
 import SpaceView from "./scene/SpaceView";
 import type { CameraCommand, ViewAction } from "./scene/SpaceView";
+import GalaxyScaleWheel from "./scene/GalaxyScaleWheel";
 import { constellations, constellationCoordinates, constellationSource } from "./scene/constellations";
 import type { Constellation } from "./scene/constellations";
 import { constellationNamesSource, constellationOrigins, constellationOriginsSource } from "./scene/constellationOrigins";
@@ -223,6 +224,7 @@ type CameraPreset =
   | "juice-path"
   | "small-body"
   | "size-compare"
+  | "galaxy"
   | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`;
 
 const nearBodyPresets = {
@@ -309,6 +311,7 @@ function moonMissionLabel(body: SunMoonView["body"]) {
 
 const overviewViews = [
   { id: "system", label: "Solar system", color: "#b9c6ff" },
+  { id: "galaxy", label: "Galaxy View", color: "#d4c4ff" },
   { id: "size-compare", label: "Planet sizes", color: "#9ad7ff" },
   { id: "solar", label: "Earth & Sun", color: sceneColors.sun },
   { id: "moon", label: "Earth & Moon", color: sceneColors.moon },
@@ -536,6 +539,7 @@ function App() {
 
   const [time, setTime] = useState(() => new Date());
   const [preset, setPreset] = useState<CameraPreset | "constellation">("earth");
+  const [voyageAu, setVoyageAu] = useState(50);
   const [command, setCommand] = useState<CameraCommand | null>(null);
   const [viewAvailable, setViewAvailable] = useState(true);
   const [flashlight, setFlashlight] = useState(false);
@@ -571,6 +575,7 @@ function App() {
   const [constellationSelection, setConstellationSelection] = useState("");
   const [selectedConstellation, setSelectedConstellation] = useState<Constellation | null>(null);
   const constellationView = preset === "constellation";
+  const galaxyView = preset === "galaxy";
   const constellationChoice = constellations.find(item => item.id === constellationSelection);
   const constellationPointing = constellationChoice ? constellationCoordinates(constellationChoice) : null;
   const romanMarker = useRef<HTMLDivElement>(null);
@@ -911,7 +916,7 @@ function App() {
     return () => cancelAnimationFrame(frame);
   }, [missionPageKey]);
   const smallBodyRows = useDataset(smallBodyDataset(smallBodyId), smallBodyActive);
-  const beltRows = useDataset(asteroidBelt, beltGroups.some(group => showBelt[group]));
+  const beltRows = useDataset(asteroidBelt, beltGroups.some(group => showBelt[group]) || galaxyView);
   const smallBodyLayer = useMemo<SmallBodyLayerState | null>(() => {
     if (!smallBodyActive || !smallBodyInfo) return null;
     const epoch = sceneDate.getTime();
@@ -1110,6 +1115,7 @@ function App() {
     if (preset === "size-compare") return { kind: "size-compare" } as const;
     if (preset === "constellation" && selectedConstellation) return { kind: "constellation", constellation: selectedConstellation } as const;
     if (preset === "system") return { kind: "system" } as const;
+    if (preset === "galaxy") return { kind: "galaxy" } as const;
     if (preset === "wide" || preset === "inspect-roman") {
       return {
         kind: "telescope",
@@ -1844,7 +1850,7 @@ function App() {
       openBodyMission("moon");
       return;
     }
-    if (viewFocus.kind === "body" || viewFocus.kind === "system") {
+    if (viewFocus.kind === "body" || viewFocus.kind === "system" || viewFocus.kind === "galaxy") {
       openBodyMission(viewFocus.kind === "body" ? viewFocus.id : null);
       return;
     }
@@ -2202,7 +2208,8 @@ function App() {
         onMouseLeave={scheduleTopbarCollapse}
       >
         <span className="brand">
-          <button type="button" className="brand-mark" aria-label="Animate the SkyFrame logo" onClick={event => {
+          <button type="button" className="brand-mark" aria-label="Open the Milky Way voyage" onClick={event => {
+            choosePreset("galaxy");
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
             const mark = event.currentTarget;
             const star = mark.firstElementChild;
@@ -2508,6 +2515,8 @@ function App() {
                           ? "Planet size comparison"
                           : preset === "system"
                           ? "Solar system"
+                          : preset === "galaxy"
+                          ? "Milky Way voyage"
                           : (bodyView ?? "Earth")) + " view"
           }
           aria-describedby="view-help"
@@ -2557,7 +2566,7 @@ function App() {
               trackRoman={trackRoman}
               showTelescopeOrbits={showTelescopeOrbits && !constellationView}
               showIssOrbit={showIssOrbit && !constellationView}
-              showPlanetOrbits={showPlanetOrbits && !constellationView}
+              showPlanetOrbits={(showPlanetOrbits || (galaxyView && voyageAu < 220)) && !constellationView}
               showDwarfOrbits={showDwarfOrbits && !constellationView}
               dwarfMarkers={dwarfMarkers}
               showConstellations={showConstellations}
@@ -2581,7 +2590,9 @@ function App() {
               jupiterCruises={jupiterCruiseLayer}
               smallBody={smallBodyLayer}
               beltData={beltRows}
-              showBelt={showBelt}
+              showBelt={galaxyView ? { ...showBelt, kuiper: showBelt.kuiper || (voyageAu > 12 && voyageAu < 400), oort: showBelt.oort || (voyageAu > 18 && voyageAu < 1_200_000) } : showBelt}
+              galaxyVoyage={galaxyView && !replay}
+              onVoyageDistance={setVoyageAu}
               inspectedCraft={inspectedCraft}
               sizeCompare={preset === "size-compare"}
               sizeCompareLabels={sizeCompareLabels}
@@ -2673,6 +2684,14 @@ function App() {
             <p className="flashlight-notice" role="status">Flashlight is disabled on Earth.</p>
           )}
           {scale && <OverviewScaleLabel scale={scale} anchor={overviewAnchor} />}
+          {galaxyView && !replay && (
+            <GalaxyScaleWheel
+              distanceAu={voyageAu}
+              onDistanceAu={distanceAu => setCommand({ action: "galaxy-distance", voyageAu: distanceAu })}
+              onSolarSystem={() => setCommand({ action: "galaxy" })}
+              onLeave={() => choosePreset("earth")}
+            />
+          )}
           {preset === "size-compare" && sizeCompareBodies.map(body => (
             <div key={body.id} ref={sizeCompareLabels[body.id]} className="size-compare-label" hidden>
               <strong>{body.label}</strong>

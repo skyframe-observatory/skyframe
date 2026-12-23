@@ -29,6 +29,7 @@ export function viewLabel(view: CurrentView): string {
   switch (view.kind) {
     case 'body': return view.label ?? bodyName(view.id)
     case 'system': return 'Solar system'
+    case 'galaxy': return 'Galaxy View'
     case 'size-compare': return 'Planet sizes'
     case 'constellation': return view.constellation.name
     case 'telescope':
@@ -134,6 +135,8 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
     }
     case 'system':
       return [{ label: 'Solar System · NASA', url: 'https://science.nasa.gov/solar-system/' }]
+    case 'galaxy':
+      return [{ label: 'Milky Way · NASA', url: 'https://science.nasa.gov/universe/galaxies/' }]
     case 'size-compare':
       return [
         { label: 'Planetary sizes · NASA', url: 'https://science.nasa.gov/solar-system/' },
