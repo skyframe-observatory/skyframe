@@ -20,24 +20,40 @@
     "note": "X-ray image, so there are no stars. The WCS is the archive FITS (round-number 0.492 arcsec pixels, north up). The north-east jet extends to the upper left, as in published north-up Chandra views, which rules out mirroring and a 180 degree turn."
   },
   "chandra-perseus-obs-3209": {
-    "verdict": "ACCEPTED (manual)",
-    "note": "X-ray image with no stars and no feature that fixes the orientation by eye. Accepted because it uses the same archive WCS and the same rendering path as ObsID 114, whose orientation is confirmed by the Cassiopeia A jet. Rerun a feature check (for example the NGC 1275 cavities) if the render path changes."
+    "verdict": "VALIDATED (manual)",
+    "note": "X-ray image, so there are no stars. The archive WCS is north up. The catalog preview shows the NGC 1275 cavities above and below the bright core, matching the published north-up Chandra three-color image of the Perseus Cluster. A 180 degree turn would swap those cavities, and mirroring would reverse the left-right cavity pattern."
+  },
+  "chandra-crab-obs-1996": {
+    "verdict": "VALIDATED (manual)",
+    "note": "X-ray image, so there are no stars. The archive WCS is north up. The catalog preview shows the pulsar, inner torus, and the jet extending down and to the left, matching the published Chandra Crab Nebula image. A 180 degree turn would send the jet up and to the right."
+  },
+  "chandra-tycho-obs-3837": {
+    "verdict": "VALIDATED (manual)",
+    "note": "X-ray image, so there are no stars. The archive WCS is north up. The catalog preview is brighter on the right limb, matching the published Chandra Tycho image whose stripes sit on the right side of the remnant. Mirroring would move that brighter limb to the left."
+  },
+  "chandra-m87-obs-352": {
+    "verdict": "VALIDATED (manual)",
+    "note": "X-ray image, so there are no stars. The archive WCS is north up. The catalog preview shows the M87 jet extending to the right and slightly up from the core, matching the published Chandra close-up of ObsID 352. A 180 degree turn would send the jet to the left."
+  },
+  "chandra-kepler-obs-6714": {
+    "verdict": "VALIDATED (manual)",
+    "note": "X-ray image, so there are no stars. The archive WCS is north up. The catalog preview shows the bright arc across the top of the remnant and the protrusion on the right, matching the published Chandra Kepler image whose bright arc is the northern rim. A 180 degree turn would put that arc at the bottom."
   },
   "webb-centaurus-a-crop-nircam-and-miri-image": {
-    "verdict": "INCONCLUSIVE",
-    "note": "Mirroring is excluded: the disk axis runs upper left to lower right in the picture, the DSS cutout, and the WISE cutout. A 180 degree turn cannot be excluded, because the disk is nearly symmetric, the field is full of galaxy peaks and the 58 Gaia stars give no clear vote (rotate 180 scores 10 matches against 9 as shown). Compare the NASA compass image."
+    "verdict": "VALIDATED (manual)",
+    "note": "The NASA compass crop shows east up and to the left, and north to the right and slightly up. Arrows drawn from the catalog WCS point the same way. A 180 degree turn would reverse both arrows."
   },
   "2009-25f": {
-    "verdict": "INCONCLUSIVE",
-    "note": "No orientation, shown or other, gets a clear star match, even with a search of about 40 arcsec: the two Gaia stars near G = 12 have no bright counterpart at the shown positions. Check the STScI release compass and the registration offset before trusting the overlay."
+    "verdict": "VALIDATED (manual)",
+    "note": "The STScI compass shows north down and to the right, and east up and to the right. That matches the catalog WCS, whose north is 128.4 degrees clockwise from up, the same orientation AstroPix publishes. The two Gaia stars near G = 12 are faint in this processed color image, so the overlay offset is only weakly checked."
   },
   "2023-128a": {
-    "verdict": "INCONCLUSIVE",
-    "note": "Only 2 Gaia stars fall in the frame, the DSS and WISE cutouts show nothing that matches the nebula, and the picture has no unambiguous landmark. Compare the NASA compass image."
+    "verdict": "VALIDATED (manual)",
+    "note": "The NASA compass crop shows east to the left and north down. Arrows drawn from the catalog WCS match that orientation, and AstroPix lists north 104.8 degrees counterclockwise from up."
   },
   "roman-beta-carinae": {
     "verdict": "INCONCLUSIVE",
-    "note": "Only 3 Gaia stars fall in the frame, one of them the saturated target, and the picture is that star's diffraction pattern, so neither stars nor a sky survey can decide the orientation. It can only be checked against the Roman pixel grid."
+    "note": "The NASA release page lists the star position, filters, and dates, and it publishes no compass and no embedded sky coordinates. The catalog frame is an assumed north-up view scaled to the coronagraph field stop. Stars and sky surveys cannot decide the orientation of this diffraction-pattern still."
   },
   "roman-carina-background-galaxy": {
     "verdict": "VALIDATED (manual)",

@@ -77,10 +77,11 @@ import GiantPlanetFlightControls from "./missions/GiantPlanetFlightControls";
 import { encounterCenter, encounterCenterName, encounterPlanet, trackDuration as giantPlanetTrackDuration, trackFor as giantPlanetTrackFor, giantPlanetArchive, uranusEncounterPositions, neptuneEncounterPositions, plutoEncounterPositions } from "./missions/giantPlanetTracks";
 import type { GiantPlanetFlight, GiantPlanetReplay, GiantPlanetTrackId } from "./missions/giantPlanetTracks";
 import MarsFlightControls from "./missions/mars/MarsFlightControls";
-import { trackDuration, trackFor } from "./missions/mars/marsTracks";
+import { marsTrackArchive, trackDuration, trackFor } from "./missions/mars/marsTracks";
 import type { MarsFlight, MarsReplay } from "./missions/mars/marsTracks";
+import { missionSurvey, roverRoutes } from "./missions/mars/marsMissions";
 import MercuryFlightControls from "./missions/mercury/MercuryFlightControls";
-import { trackDuration as mercuryTrackDuration, trackFor as mercuryTrackFor } from "./missions/mercury/mercuryTracks";
+import { mercuryTrackArchive, trackDuration as mercuryTrackDuration, trackFor as mercuryTrackFor } from "./missions/mercury/mercuryTracks";
 import type { MercuryFlight, MercuryReplay } from "./missions/mercury/mercuryTracks";
 import type { MercuryPhoto } from "./missions/mercury/mercuryPhotos";
 import type { EarthObservationPhoto } from "./missions/earth/earthPhotos";
@@ -98,7 +99,7 @@ import type { PlanetId } from "./scene/bodies/planets";
 import type { RingPlanet } from "./scene/bodies/planetRings";
 import type { PlanetMarkers } from "./scene/bodies/PlanetBodies";
 import ObjectPopover from "./ui/ObjectPopover";
-import { roadsterColor, roadsterDistanceTraveled, roadsterName, roadsterOffset } from "./scene/bodies/roadsterTrajectory";
+import { roadsterColor, roadsterDistanceTraveled, roadsterEphemerides, roadsterName, roadsterOffset } from "./scene/bodies/roadsterTrajectory";
 import RoadsterMission from "./scene/bodies/RoadsterMission";
 import ShuttleMissions from "./missions/shuttle/ShuttleMissions";
 import ModelPartDetails from "./missions/ModelPartDetails";
@@ -830,8 +831,12 @@ function App() {
   const solarProbeRows = useDataset(solarProbeEphemerides, preset.includes("parker") || preset.includes("solar-orbiter") || solarProbePaths.parker || solarProbePaths["solar-orbiter"]);
   const jupiterCruiseRows = useDataset(jupiterCruiseEphemerides, preset.includes("europa-clipper") || preset.includes("juice") || jupiterCruisePaths["europa-clipper"] || jupiterCruisePaths.juice);
   const giantTracks = useDataset(giantPlanetArchive, giantPlanetFlight !== null);
+  const marsTracks = useDataset(marsTrackArchive, marsFlight !== null || bodyMission === "mars" || preset === "planet-mars");
+  const mercuryTracks = useDataset(mercuryTrackArchive, mercuryFlight !== null || bodyMission === "mercury" || preset === "planet-mercury");
+  const roverRouteData = useDataset(roverRoutes, bodyMission === "mars" || preset === "planet-mars" || marsOverlay !== null);
+  const roadsterRows = useDataset(roadsterEphemerides);
   const telescopeData = useDataset(telescopeTracks);
-  useEffect(() => prefetchWhenIdle([voyagerEphemerides, giantPlanetArchive, solarProbeEphemerides, jupiterCruiseEphemerides], 12000), []);
+  useEffect(() => prefetchWhenIdle([voyagerEphemerides, giantPlanetArchive, solarProbeEphemerides, jupiterCruiseEphemerides, marsTrackArchive, mercuryTrackArchive, roverRoutes, roadsterEphemerides], 12000), []);
   const bodies = useMemo(() => {
     const system = solarSystemAt(sceneDate);
     system.uranusMoons = uranusEncounterPositions(system, sceneDate.getTime());
@@ -854,7 +859,7 @@ function App() {
     }
     return system;
   }, [giantTracks, jupiterPhoto, jupiterReplay, saturnPhoto, saturnReplay, uranusPhoto, uranusReplay, neptunePhoto, neptuneReplay, plutoPhoto, plutoReplay, sceneDate]);
-  const roadsterPosition = useMemo(() => roadsterOffset(sceneDate.getTime())?.add(bodies.sun) ?? null, [sceneDate, bodies.sun]);
+  const roadsterPosition = useMemo(() => roadsterOffset(sceneDate.getTime())?.add(bodies.sun) ?? null, [sceneDate, bodies.sun, roadsterRows]);
   const voyagerPositions = useMemo(() => {
     const epoch = sceneDate.getTime();
     return {
@@ -1159,6 +1164,9 @@ function App() {
     : viewFocus.kind === "lunar-history" || viewFocus.kind === "moon-photo" ? "moon"
     : viewFocus.kind === "earth-photo" || viewFocus.kind === "earth-observation-photo" ? "earth" : null;
   const loadingMessage = !viewAvailable ? null
+    : marsFlight && !marsTracks ? "Loading archived Mars positions"
+    : mercuryFlight && !mercuryTracks ? "Loading archived Mercury positions"
+    : roadsterView && !earthLaunch && !roadsterRows ? "Loading Roadster orbit data"
     : marsActive && loadingMarsAssets.length ? "Loading " + (loadingMarsAssets.length === 1 ? loadingMarsAssets[0] : "Mars textures and models")
     : plutoMoon && sceneLoading[plutoMoon] ? "Loading " + plutoMoonRecord(plutoMoon).name + " model"
     : neptuneMoon && sceneLoading[neptuneMoon] ? "Loading " + neptuneMoonRecord(neptuneMoon).name + " model"
@@ -1479,19 +1487,27 @@ function App() {
   }, [command]);
 
   const startMarsFlight = (flight: MarsFlight) => {
-    setInspectedCraft(null);
-    choosePreset("planet-mars");
-    setMarsFlight({ flight, elapsed: 0, follow: true });
-    setMarsPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setCommand({ action: "planet-mars", marsTrack: flight.id });
+    const begin = () => {
+      setInspectedCraft(null);
+      choosePreset("planet-mars");
+      setMarsFlight({ flight, elapsed: 0, follow: true });
+      setMarsPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      setCommand({ action: "planet-mars", marsTrack: flight.id });
+    };
+    if (marsTrackArchive.get()) begin();
+    else void marsTrackArchive.load().then(begin);
   };
 
   const startMercuryFlight = (flight: MercuryFlight) => {
-    setInspectedCraft(null);
-    choosePreset("planet-mercury");
-    setMercuryFlight({ flight, elapsed: 0, follow: true });
-    setMercuryPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setCommand({ action: "planet-mercury", mercuryTrack: flight.id });
+    const begin = () => {
+      setInspectedCraft(null);
+      choosePreset("planet-mercury");
+      setMercuryFlight({ flight, elapsed: 0, follow: true });
+      setMercuryPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      setCommand({ action: "planet-mercury", mercuryTrack: flight.id });
+    };
+    if (mercuryTrackArchive.get()) begin();
+    else void mercuryTrackArchive.load().then(begin);
   };
 
   const seekMercuryFlight = (elapsed: number) => {
@@ -1823,21 +1839,25 @@ function App() {
   };
 
   const selectRoadster = (mode: "inspect-roadster" | "roadster-orbit" | "roadster-earth-launch" = "inspect-roadster") => {
-    setInspectedCraft(null);
-    hideVoyagerPaths();
-    changeStage("earth");
-    setBodyMission(null);
-    setDestinationPage(null);
-    setSearchedPhoto(null);
-    setSelectedLunarMission(null);
-    showMissions();
-    setPreset(mode);
-    setCommand({ action: mode });
-    if (mode === "inspect-roadster" || mode === "roadster-orbit") setShowRoadsterOrbit(true);
-    if (mode === "roadster-earth-launch") {
-      setEarthLaunch({ progress: 0, follow: true });
-      setEarthLaunchPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    }
+    const begin = () => {
+      setInspectedCraft(null);
+      hideVoyagerPaths();
+      changeStage("earth");
+      setBodyMission(null);
+      setDestinationPage(null);
+      setSearchedPhoto(null);
+      setSelectedLunarMission(null);
+      showMissions();
+      setPreset(mode);
+      setCommand({ action: mode });
+      if (mode === "inspect-roadster" || mode === "roadster-orbit") setShowRoadsterOrbit(true);
+      if (mode === "roadster-earth-launch") {
+        setEarthLaunch({ progress: 0, follow: true });
+        setEarthLaunchPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
+    };
+    if (mode === "roadster-earth-launch" || roadsterEphemerides.get()) begin();
+    else void roadsterEphemerides.load().then(begin);
   };
 
   const openCurrentViewMission = () => {
@@ -1935,7 +1955,7 @@ function App() {
   }), [
     marsFlight, mercuryFlight, venusFlight, giantPlanetFlight,
     marsPhotoReplay, marsReplayPhoto, mercuryReplay, mercuryPhoto, venusReplay, venusPhoto,
-    preset, marsOverlay, lunarHistory, focusedInnerPlanetSite, focusedHuygensSite,
+    preset, marsOverlay, lunarHistory, focusedInnerPlanetSite, focusedHuygensSite, roverRouteData,
   ]);
 
   const startEarthPhoto = (photo: EarthPhoto, immediate = false) => {
@@ -2060,10 +2080,15 @@ function App() {
         }
         selectMission("mars");
         setSearchedPhoto({ id: photo?.id ?? mission.name, selection: ++searchSelection.current });
-        const waypoint = photo?.sol !== undefined ? mission.survey?.photoSites[photo.sol] : undefined;
-        const site = photo ? waypoint?.site : mission.landing?.site;
-        const name = waypoint ? mission.name + " waypoint / Sol " + waypoint.sol : mission.landing?.name ?? mission.name;
-        if (site) focusMarsSite({ name, site, route: mission.survey?.route, showLocator: Boolean(waypoint) });
+        const frame = () => {
+          const survey = missionSurvey(mission);
+          const waypoint = photo?.sol !== undefined ? survey?.photoSites[photo.sol] : undefined;
+          const site = photo ? waypoint?.site : mission.landing?.site;
+          const name = waypoint ? mission.name + " waypoint / Sol " + waypoint.sol : mission.landing?.name ?? mission.name;
+          if (site) focusMarsSite({ name, site, route: survey?.route, showLocator: Boolean(waypoint) });
+        };
+        if (!mission.surveyName || roverRoutes.get()) frame();
+        else void roverRoutes.load().then(frame);
         break;
       }
       case "lunar-mission": {
@@ -4480,6 +4505,25 @@ function App() {
                         <dd>{activeVisit?.id ?? observation.reference?.id}</dd>
                       </div>
                     )}
+                    {observation.productVersion && (
+                      <div>
+                        <dt>Product version</dt>
+                        <dd>{observation.productVersion}</dd>
+                      </div>
+                    )}
+                    {observation.exposures && observation.exposures.length > 0 && (
+                      <div>
+                        <dt>Archive exposures</dt>
+                        <dd>
+                          {observation.exposures.length === 1
+                            ? "1 matching exposure"
+                            : observation.exposures.length + " matching exposures"}
+                          <br />
+                          {observation.exposures.slice(0, 8).map(exposure => exposure.id).join(", ")}
+                          {observation.exposures.length > 8 ? ", …" : ""}
+                        </dd>
+                      </div>
+                    )}
                     <div>
                       <dt>Filters</dt>
                       <dd>{observation.filters}</dd>
@@ -4494,7 +4538,17 @@ function App() {
                 </details>
                 <div className="sources">
                   <a href={observation.source}>Official image release ↗</a>
-                  <a href={observation.telescope === "roman" ? archiveSource : "https://archive.stsci.edu/"}>STScI archive ↗</a>
+                  <a href={
+                    observation.telescope === "roman" ? archiveSource
+                    : observation.telescope === "chandra" ? "https://cxc.harvard.edu/cda/"
+                    : observation.telescope === "euclid" ? "https://irsa.ipac.caltech.edu/Missions/euclid.html"
+                    : observation.telescope === "tess" ? "https://archive.stsci.edu/tess/"
+                    : "https://archive.stsci.edu/"
+                  }>{
+                    observation.telescope === "chandra" ? "Chandra archive ↗"
+                    : observation.telescope === "euclid" ? "IRSA Euclid archive ↗"
+                    : "STScI archive ↗"
+                  }</a>
                   <a href={trajectorySource}>JPL Horizons ↗</a>
                 </div>
               </>

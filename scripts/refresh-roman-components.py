@@ -49,7 +49,8 @@ NUMBER = r'[-+]?\d+(?:\.\d+)?'
 OBSERVATIONS = {
     'fornax': {'program': '1060', 'image': 'fornax-a-replay.webp', 'releaseFilters': ['F062', 'F146', 'F158', 'F213'],
                'previews': 'all'},
-    'carina': {'program': '1059', 'image': 'carina.jpg', 'releaseFilters': None, 'previews': 'all'},
+    'carina': {'program': '1059', 'image': 'carina.jpg',
+               'releaseFilters': ['F062', 'F087', 'F106', 'F129', 'F158', 'F184', 'F213'], 'previews': 'all'},
     'lmc': {'program': '1006', 'image': 'lmc.jpg',
             'releaseFilters': ['F062', 'F087', 'F106', 'F146', 'F158', 'F184', 'F213'], 'previews': 'first-per-filter'},
 }

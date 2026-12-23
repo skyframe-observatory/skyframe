@@ -7,7 +7,7 @@ import { orbitLine } from '../../scene/orbitLine'
 import { EARTH_RADIUS_KM } from '../../scene/skyGeometry'
 import CraftFillLights from '../CraftFillLights'
 import { prepareCraftScene } from '../prepareCraftScene'
-import { marsProbeModel, marsProbeSceneLength, marsTrackPosition, trackFor } from './marsTracks'
+import { marsProbeModel, marsProbeSceneLength, marsTrackPosition, trackFor, useMarsTracks } from './marsTracks'
 import type { MarsReplay, MarsTrackId } from './marsTracks'
 
 const dracoLoader = new DRACOLoader().setDecoderPath(import.meta.env.BASE_URL + 'saturn/probes/draco/')
@@ -70,14 +70,15 @@ function ProbeModel({ id }: { id: MarsTrackId }) {
 }
 
 export default function MarsFlightOverlay({ replay, center }: { replay: MarsReplay; center: Vector3 }) {
+  const tracks = useMarsTracks()
   const { flight, elapsed } = replay
   const hasModel = !!marsProbeModel(flight.id)
   const line = useMemo(() => {
     const track = trackFor(flight.id)
-    const points = Array.from({ length: track.samples.length * 2 - 1 }, (_, index) =>
+    const points = track.samples.length < 2 ? [] : Array.from({ length: track.samples.length * 2 - 1 }, (_, index) =>
       marsTrackPosition(flight.id, index * track.stepMs / 2))
     return orbitLine(points, '#83d9ff', { opacity: 1, fadeNear: 0.015 })
-  }, [flight.id])
+  }, [flight.id, tracks])
   const marker = useMemo(() => new BufferGeometry().setFromPoints([new Vector3()]), [])
   useEffect(() => () => {
     line.geometry.dispose()

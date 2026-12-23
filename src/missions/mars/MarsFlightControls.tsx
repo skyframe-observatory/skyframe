@@ -1,5 +1,5 @@
 import PlaybackIcon from '../../ui/PlaybackIcon'
-import { trackDuration, trackFor } from './marsTracks'
+import { trackDuration, trackFor, useMarsTracks } from './marsTracks'
 import type { MarsReplay } from './marsTracks'
 
 export default function MarsFlightControls({ replay, playing, speed, onPlay, onSeek, onSpeed, onToggleView }: {
@@ -11,6 +11,7 @@ export default function MarsFlightControls({ replay, playing, speed, onPlay, onS
   onSpeed: (speed: number) => void
   onToggleView: () => void
 }) {
+  useMarsTracks()
   const { flight, elapsed } = replay
   const track = trackFor(flight.id)
   const end = trackDuration(flight.id)

@@ -1,14 +1,26 @@
 import { MathUtils, Vector3 } from 'three'
 import { EARTH_RADIUS_KM, geocentricScenePosition } from '../../scene/skyGeometry'
-import archive from './mars-tracks.json'
+import { lazyDataset, useDataset } from '../../lazyDataset'
+import type archive from './mars-tracks.json'
 
-export type MarsTrackId = keyof typeof archive
+type Archive = typeof archive
+export type MarsTrackId = keyof Archive
+type MarsTrack = Archive[MarsTrackId]
+
 export type MarsFlight = { id: MarsTrackId; name: string; label: string; kind: 'orbit' | 'flyby' | 'approach' }
 export type MarsReplay = { flight: MarsFlight; elapsed: number; follow: boolean }
-export const trackFor = (id: MarsTrackId) => archive[id]
+
+// About 0.3 MB of Mars encounter vectors, so the file loads as its own chunk. Until it arrives,
+// tracks are empty: durations are zero and positions sit at the origin.
+export const marsTrackArchive = lazyDataset(() => import('./mars-tracks.json').then(module => module.default as Archive))
+export const useMarsTracks = () => useDataset(marsTrackArchive)
+export const marsTracksReady = () => marsTrackArchive.get() !== null
+
+const emptyTrack = { target: 0, solution: '', start: 0, stepMs: 1, nearest: 0, samples: [] as number[][] } as unknown as MarsTrack
+export const trackFor = (id: MarsTrackId) => marsTrackArchive.get()?.[id] ?? emptyTrack
 export const trackDuration = (id: MarsTrackId) => {
   const track = trackFor(id)
-  return (track.samples.length - 1) * track.stepMs
+  return Math.max(0, track.samples.length - 1) * track.stepMs
 }
 
 const probeModels: Partial<Record<MarsTrackId, { file: string; meters: number; source: string }>> = {
@@ -32,6 +44,7 @@ export const marsProbeSceneLength = (id: MarsTrackId) => {
 
 export function marsTrackPosition(id: MarsTrackId, elapsed: number) {
   const track = trackFor(id)
+  if (track.samples.length < 2) return new Vector3()
   const sample = MathUtils.clamp(elapsed / track.stepMs, 0, track.samples.length - 1)
   const index = Math.min(Math.floor(sample), track.samples.length - 2)
   const t = sample - index
@@ -51,6 +64,7 @@ export function marsTrackPosition(id: MarsTrackId, elapsed: number) {
 
 export function marsTrackFrame(id: MarsTrackId, center: Vector3, aspect: number, fov: number) {
   const track = trackFor(id)
+  if (track.samples.length < 2) return center.clone().add(new Vector3(0, 0, 8))
   const extent = Math.max(...track.samples.map(sample => Math.hypot(...sample.slice(0, 3)))) / EARTH_RADIUS_KM
   const middle = track.samples[track.nearest]
   const normal = geocentricScenePosition(middle.slice(0, 3)).cross(geocentricScenePosition(middle.slice(3))).normalize()

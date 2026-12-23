@@ -4,13 +4,14 @@ import type { Vector3 } from 'three'
 import { orbitLine } from '../orbitLine'
 import SceneMarker from '../SceneMarker'
 import StarmanVehicle from './StarmanVehicle'
-import { roadsterColor, roadsterMeter, roadsterPath } from './roadsterTrajectory'
+import { roadsterColor, roadsterMeter, roadsterPath, useRoadsterEphemerides } from './roadsterTrajectory'
 
 function RoadsterOrbit({ sun, epoch }: { sun: Vector3; epoch: number }) {
+  const rows = useRoadsterEphemerides()
   const day = Math.floor(epoch / 86400000)
   const line = useMemo(() => orbitLine(roadsterPath(day * 86400000), roadsterColor, {
     opacity: 0.8, fadeNear: 0.15,
-  }), [day])
+  }), [day, rows])
   useEffect(() => () => { line.geometry.dispose(); line.material.dispose() }, [line])
   return <group position={sun}><primitive object={line} /></group>
 }

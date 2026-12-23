@@ -1,14 +1,26 @@
 import { MathUtils, Vector3 } from 'three'
 import { EARTH_RADIUS_KM, geocentricScenePosition } from '../../scene/skyGeometry'
-import archive from './mercury-tracks.json'
+import { lazyDataset, useDataset } from '../../lazyDataset'
+import type archive from './mercury-tracks.json'
 
-export type MercuryTrackId = keyof typeof archive
+type Archive = typeof archive
+export type MercuryTrackId = keyof Archive
+type MercuryTrack = Archive[MercuryTrackId]
+
 export type MercuryFlight = { id: MercuryTrackId; name: string; label: string; kind: 'orbit' | 'flyby' | 'cruise' }
 export type MercuryReplay = { flight: MercuryFlight; elapsed: number; follow: boolean }
-export const trackFor = (id: MercuryTrackId) => archive[id]
+
+// About 0.16 MB of Mercury encounter vectors, so the file loads as its own chunk. Until it arrives,
+// tracks are empty: durations are zero and positions sit at the origin.
+export const mercuryTrackArchive = lazyDataset(() => import('./mercury-tracks.json').then(module => module.default as Archive))
+export const useMercuryTracks = () => useDataset(mercuryTrackArchive)
+export const mercuryTracksReady = () => mercuryTrackArchive.get() !== null
+
+const emptyTrack = { target: 0, solution: '', start: 0, stepMs: 1, nearest: 0, samples: [] as number[][] } as unknown as MercuryTrack
+export const trackFor = (id: MercuryTrackId) => mercuryTrackArchive.get()?.[id] ?? emptyTrack
 export const trackDuration = (id: MercuryTrackId) => {
   const track = trackFor(id)
-  return (track.samples.length - 1) * track.stepMs
+  return Math.max(0, track.samples.length - 1) * track.stepMs
 }
 
 const probeModels = {
@@ -27,6 +39,7 @@ export const mercuryProbeSceneLength = (id: MercuryTrackId) => {
 
 export function mercuryTrackPosition(id: MercuryTrackId, elapsed: number) {
   const track = trackFor(id)
+  if (track.samples.length < 2) return new Vector3()
   const sample = MathUtils.clamp(elapsed / track.stepMs, 0, track.samples.length - 1)
   const index = Math.min(Math.floor(sample), track.samples.length - 2)
   const t = sample - index
@@ -45,6 +58,7 @@ export function mercuryTrackPosition(id: MercuryTrackId, elapsed: number) {
 
 export function mercuryTrackFrame(id: MercuryTrackId, center: Vector3, aspect: number, fov: number) {
   const track = trackFor(id)
+  if (track.samples.length < 2) return center.clone().add(new Vector3(0, 0, 8))
   const extent = Math.max(...track.samples.map(sample => Math.hypot(...sample.slice(0, 3)))) / EARTH_RADIUS_KM
   const middle = track.samples[track.nearest]
   const normal = geocentricScenePosition(middle.slice(0, 3)).cross(geocentricScenePosition(middle.slice(3))).normalize()

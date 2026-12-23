@@ -212,6 +212,86 @@
     "credit": "NASA / MIT / TESS and Ethan Kruse (USRA)"
   },
   {
+    "id": "chandra-tycho",
+    "telescope": "chandra",
+    "title": "Tycho’s supernova remnant",
+    "caption": "X-rays trace the shock wave and debris from the star that exploded in 1572.",
+    "source": "https://www.chandra.harvard.edu/photo/2026/tycho/",
+    "credit": "X-ray: NASA/CXC/SAO; Optical (H-alpha): NSF/NOIRLab/WIYN; Radio: NSF/NRAO/VLA; Image Processing: NASA/CXC/SAO/P. Edmonds",
+    "band": "X-ray, optical, and radio",
+    "date": "2026-11-30",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-sn1006",
+    "telescope": "chandra",
+    "title": "SN 1006",
+    "caption": "X-rays, optical light, and radio emission outline the remnant of the supernova recorded in the year 1006.",
+    "source": "https://chandra.harvard.edu/photo/2008/sn1006c/",
+    "credit": "X-ray: NASA/CXC/Rutgers/G.Cassam-Chenai, J.Hughes et al.; Radio: NRAO/AUI/NSF/GBT/VLA/Dyer, Maddalena & Cornwell; Optical: Middlebury College/F.Winkler, NOAO/AURA/NSF/CTIO Schmidt & DSS",
+    "band": "X-ray, optical, and radio",
+    "date": "2008-07-01",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-kepler",
+    "telescope": "chandra",
+    "title": "Kepler’s supernova remnant",
+    "caption": "Low, medium, and high-energy X-rays separate the blast wave from material thrown out by the exploded star.",
+    "source": "https://chandra.harvard.edu/photo/2007/kepler/",
+    "credit": "NASA/CXC/NCSU/S.Reynolds et al.",
+    "band": "X-ray",
+    "date": "2007-01-09",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "chandra-m87",
+    "telescope": "chandra",
+    "title": "M87 jet",
+    "caption": "X-rays, infrared, optical, and radio light follow the jet launched from the black hole at the center of M87.",
+    "source": "https://chandra.harvard.edu/photo/2026/m87/",
+    "credit": "X-ray: NASA/CXC/Univ. Laval/C. Poitras et al.; IR: NASA/CSA/STScI; Radio: NSF/NRAO/VLA; Optical: NASA/ESA/STScI; Image Processing: NASA/CXC/SAO/L. Frattare",
+    "band": "X-ray, infrared, optical, and radio",
+    "date": "2026-06-15",
+    "dateLabel": "Published"
+  },
+  {
+    "id": "euclid-m78",
+    "telescope": "euclid",
+    "title": "Messier 78",
+    "caption": "Visible and near-infrared light reveal a star-forming cloud whose dust hides many of its young stars.",
+    "source": "https://www.esa.int/media/euclid-s-new-image-of-star-forming-region-messier-78-en-378152",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "euclid-dorado",
+    "telescope": "euclid",
+    "title": "Dorado group",
+    "caption": "Tidal tails and shells show galaxies in this southern group still interacting and merging.",
+    "source": "https://www.esa.int/media/euclid-s-new-image-of-the-dorado-group-of-galaxies-en-378161",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "euclid-abell2764",
+    "telescope": "euclid",
+    "title": "Abell 2764",
+    "caption": "A wide field takes in the galaxy cluster, background galaxies, and a bright foreground star.",
+    "source": "https://www.esa.int/media/euclid-s-new-view-of-galaxy-cluster-abell-2764-en-378176",
+    "credit": "ESA / Euclid / Euclid Consortium / NASA · CC BY-SA 3.0 IGO",
+    "band": "Visible and near-infrared"
+  },
+  {
+    "id": "tess-sector-1",
+    "telescope": "tess",
+    "title": "Sector 1 southern sky",
+    "caption": "One 30-minute frame from TESS’s first southern sector, with the Magellanic Clouds on the right.",
+    "source": "https://svs.gsfc.nasa.gov/13267/",
+    "credit": "NASA / MIT / TESS",
+    "band": "TESS broadband"
+  },
+  {
     "id": "hubble-v838",
     "telescope": "hubble",
     "title": "V838 Monocerotis · Light echo",

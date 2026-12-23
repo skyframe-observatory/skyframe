@@ -4,7 +4,7 @@ import { innerPlanetMissions } from './innerPlanetMissions'
 import type { InnerPlanetId, InnerPlanetMission, InnerPlanetSite, MercuryEncounter, VenusEncounter } from './innerPlanetMissions'
 import { jupiterMissions } from './jupiter/jupiterMissions'
 import type { LunarHistory } from './lunar/LunarHistory'
-import { marsMissions } from './mars/marsMissions'
+import { marsMissions, missionSurvey } from './mars/marsMissions'
 import type { MarsMission } from './mars/marsMissions'
 import { ingenuityPath } from './mars/ingenuityFlights'
 import type { MarsFlight } from './mars/marsTracks'
@@ -72,7 +72,8 @@ function findMarsMission(context: MissionBannerContext): MarsMission | undefined
 
 function marsActions(mission: MarsMission): MissionBannerAction[] {
   const actions: MissionBannerAction[] = []
-  const { landing, survey, flight } = mission
+  const { landing, flight } = mission
+  const survey = missionSurvey(mission)
   if (flight) {
     actions.push({
       id: 'mars-flight-' + flight.id,

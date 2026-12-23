@@ -305,7 +305,11 @@ def archive_reference(telescope, program, wcs, tags, published, exposure_date):
         raise ReviewRequired("Matching archive exposures span multiple dates without a single verified release date")
     if telescope == "webb" and not allowed and len({row[4] for row in rows}) > 1:
         raise ReviewRequired("Webb archive match spans multiple instruments without an image instrument tag")
-    return min(rows, key=lambda row: (round(row[0], 4), row[1], row[2]))
+    chosen = min(rows, key=lambda row: (round(row[0], 4), row[1], row[2]))
+    exposures = [dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                      filter=band, instrument=instrument)
+                 for _, time, obs, band, instrument in sorted(rows, key=lambda row: (row[1], row[2]))]
+    return chosen, exposures
 
 
 def telescope_vector(telescope, time):
@@ -358,7 +362,7 @@ def prepare(url, since, current, now):
         raise ReviewRequired("Context image or other release material needs manual review")
     program = program_number(page, raw)
     image, tags, wcs = load_image(page)
-    _, time, obs, band, instrument = archive_reference(
+    (_, time, obs, band, instrument), exposures = archive_reference(
         telescope, program, wcs, tags, published, published_exposure_date(raw)
     )
     bands = tags.get("Spectral.Bandpass", "")
@@ -367,6 +371,8 @@ def prepare(url, since, current, now):
                wcs=wcs, window=time.date().isoformat() + " UTC (archive reference observation)",
                filters=bands if bands and "None" not in bands else band + " (archive reference band)",
                instrument=instrument, credit=tags["Credit"],
+               productVersion="MAST product level 2" if telescope == "roman" else "JWST calibrated exposure",
+               exposures=exposures,
                reference=dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z")))
     if duplicate(row, current):
         return None

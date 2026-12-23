@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import MissionImage from '../MissionImage'
 import MissionVideo from '../MissionVideo'
-import { marsMissions, marsPhoto } from './marsMissions'
+import { marsMissions, marsPhoto, missionSurvey, useRoverRoutes } from './marsMissions'
 import { marsPhotoById } from './marsPhotos'
-import { marsProbeModel, trackDuration, trackFor } from './marsTracks'
+import { marsProbeModel, marsTracksReady, trackDuration, trackFor, useMarsTracks } from './marsTracks'
 import type { MarsFlight } from './marsTracks'
 import type { MarsFact } from './marsMissions'
 import type { MarsPhoto } from './marsPhotos'
@@ -49,6 +49,8 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
   const selectedSummary = useRef<HTMLElement>(null)
   const selectedPhoto = useRef<HTMLElement>(null)
   const [traversePercent, setTraversePercent] = useState<Record<string, number>>({})
+  useMarsTracks()
+  useRoverRoutes()
   const selectedMission = marsMissions.find(mission => mission.name === initialSelection ||
     mission.pictures?.some(photo => photo.id === initialSelection) ||
     mission.surfacePhotos?.some(photo => photo.id === initialSelection))
@@ -64,8 +66,9 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
         const list = (
           <div className={solo ? undefined : "mission-group-list"}>
           {marsMissions.filter(mission => mission.kind === kind && (!solo || mission === selectedMission)).sort((a, b) => b.year - a.year).map(mission => {
-            const { landing, survey, flight } = mission
-            const track = flight ? trackFor(flight.id) : null
+            const { landing, flight } = mission
+            const survey = missionSurvey(mission)
+            const track = flight && marsTracksReady() ? trackFor(flight.id) : null
             const facts: MarsFact[] = survey
               ? [{ label: 'Distance driven through Sol ' + survey.latestSol, meters: survey.distanceMeters, source: mission.source }, ...mission.facts]
               : mission.facts
@@ -89,7 +92,7 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
                     ))}
                   </dl>
                 </>}
-                {flight && track && (
+                {flight && (
                   <div className="mars-flight-entry">
                     <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
                       {marsFlightLabel(flight.kind)}
@@ -99,8 +102,10 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
                         craftId={craftForMission({ missionName: mission.name, flightId: flight.id })!}
                         onInspect={onInspectCraft} />
                     )}
-                    <p className="muted">{trackDate.format(track.start)} UTC / {whole.format(trackDuration(flight.id) / 60000)} min of archived positions</p>
-                    <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Mars-centered</small></p>
+                    {track ? <>
+                      <p className="muted">{trackDate.format(track.start)} UTC / {whole.format(trackDuration(flight.id) / 60000)} min of archived positions</p>
+                      <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Mars-centered</small></p>
+                    </> : <p className="muted">Loading archived Mars positions…</p>}
                     {marsProbeModel(flight.id) && (
                       <p><a href={marsProbeModel(flight.id)!.source}>NASA 3D model</a></p>
                     )}

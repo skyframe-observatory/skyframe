@@ -5,14 +5,10 @@ Finished work is removed from this list. Each open item is a checkbox. The other
 ## Release checks and performance
 
 - [ ] Repeat the Earth, Milky Way, ISS preview and detailed model, and Roman Fornax A checks on a physical midrange phone and a representative desktop. Compare cold startup, camera drag p95, and replay transfer against the [lab baseline and budgets](PERFORMANCE.md).
-- [ ] Profile a lower-polygon detailed ISS model and compare transfer, drill-down coverage, and drag performance. Optionally defer the Mars, Mercury, and Roadster data too (about 1 MB raw).
 - [ ] Before rollout, repeat Voyager 1 Jupiter flyby, ISS Alpenglow in the Himalayas, and a shared Roman Fornax A link on physical iOS and Android. Check system text scaling, VoiceOver and TalkBack, reduced motion, and returning from the app switcher.
 
 ## Telescope galleries and replay
 
-- [ ] Extend the importers where [ARCHIVE-WORKFLOW.md](ARCHIVE-WORKFLOW.md) still relies on manual steps: keep the product version and the full exposure list behind a composite, and add Chandra, Euclid, and TESS importers.
-- [ ] Confirm which Carina filters the STScI release actually used. The release page does not list them, so the app labels all eight program filters as program data and cannot flag any visit as unused (the Large Magellanic Cloud flags F129 because NASA’s color list omits it).
-- [ ] Finish validating sky registration. [SKY-REGISTRATION.md](SKY-REGISTRATION.md) still lists 4 of 111 images as inconclusive: the Webb Centaurus A crop (mirroring is excluded, a 180° turn is not), the Hubble Butterfly Nebula `2009-25f` (no orientation gets a clear star match, so the registration offset may be off too), Webb Rho Ophiuchi `2023-128a`, and Roman Beta Carinae. Check each against its release compass image. Chandra ObsID 3209 is accepted only because it shares ObsID 114's pipeline; confirm it with a known feature such as the NGC 1275 cavities. No catalog field crosses RA 0/360 or sits near a pole, so those cases need a synthetic test.
 - [ ] Support a labeled sky-only replay when pointing is verified and historical spacecraft position is unavailable. Use an image and notes when pointing is missing. Verify capture intervals, reference timestamps, and shared-link behavior. Decide whether individual exposures should open at midpoint and whether an overlay opacity control would help. Fill available technical details such as integration time, filters, product IDs, colors, and the distinction between capture and publication.
 
 ## Expansion ideas: more space to add

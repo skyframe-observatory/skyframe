@@ -17,6 +17,7 @@ Four checks, none of which reuse the app's projection code to judge itself:
     python scripts/validate-sky-registration.py            # everything (needs network for Gaia)
     python scripts/validate-sky-registration.py --skip-stars
     python scripts/validate-sky-registration.py --only fornax,heic2608a --report
+    python scripts/validate-sky-registration.py --self-test
 
 Gaia answers are cached in scripts/.sky-cache. --report writes plan-files/SKY-REGISTRATION.md.
 """
@@ -689,12 +690,68 @@ def render_report(projection, stars, sky, plane, visits, started):
     return '\n'.join(lines) + '\n'
 
 
+def synthetic_records():
+    """Fields that cross RA 0/360 or sit near a pole. No catalog image currently does either."""
+    return [
+        {
+            'id': 'synthetic-ra-wrap', 'telescope': 'synthetic', 'name': 'RA 0/360 wrap',
+            'wcs': {'dimension': [400, 400], 'pixel': [200.5, 200.5], 'sky': [0.05, 0.0],
+                    'cd': [-0.005, 0.0, 0.0, 0.005]},
+        },
+        {
+            'id': 'synthetic-north-pole', 'telescope': 'synthetic', 'name': 'Near north pole',
+            'wcs': {'dimension': [400, 400], 'pixel': [200.5, 200.5], 'sky': [12.0, 85.0],
+                    'cd': [-0.01, 0.0, 0.0, 0.01]},
+        },
+        {
+            'id': 'synthetic-south-pole', 'telescope': 'synthetic', 'name': 'Near south pole',
+            'wcs': {'dimension': [400, 400], 'pixel': [200.5, 200.5], 'sky': [200.0, -85.0],
+                    'cd': [-0.01, 0.0, 0.0, 0.01]},
+        },
+    ]
+
+
+def run_self_test():
+    records = synthetic_records()
+    print('synthetic RA-wrap and pole checks ({} fields)'.format(len(records)))
+    rows = check_projection(records)
+    failed = False
+    for row in rows:
+        wrap = 'RA wrap' in row['flags']
+        pole = 'near pole' in row['flags']
+        expect_wrap = row['id'] == 'synthetic-ra-wrap'
+        expect_pole = row['id'] != 'synthetic-ra-wrap'
+        # A field near a pole can also span more than 180 degrees of RA.
+        ok = row['worst_arcsec'] < 0.05 and pole == expect_pole and (wrap if expect_wrap else True)
+        failed = failed or not ok
+        print('  {} {:24s} corners differ {:9.4f}"  flags {}'.format(
+            'ok ' if ok else 'BAD', row['id'], row['worst_arcsec'], ' '.join(row['flags']) or 'none'))
+        # Round-trip a sky position through the independent TAN pair, including RA 0.
+        wcs = next(item['wcs'] for item in records if item['id'] == row['id'])
+        ra, dec = wcs['sky']
+        px, py, in_front = sky_to_tan(wcs, ra, dec)
+        back_ra, back_dec = tan_to_sky(wcs, px, py)
+        miss = float(separation_arcsec(ra, dec, back_ra, back_dec))
+        if not in_front or miss > 0.001:
+            failed = True
+            print('  BAD {:24s} TAN round-trip {:.6f}"'.format(row['id'], miss))
+    if failed:
+        raise SystemExit('synthetic registration checks failed')
+    print('synthetic registration checks passed')
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--only', help='comma-separated image ids')
     parser.add_argument('--skip-stars', action='store_true')
+    parser.add_argument('--self-test', action='store_true', help='check synthetic RA 0/360 and pole fields')
     parser.add_argument('--report', action='store_true', help='write plan-files/SKY-REGISTRATION.md')
     args = parser.parse_args()
+
+    if args.self_test:
+        run_self_test()
+        return
 
     records = load_records()
     if args.only:

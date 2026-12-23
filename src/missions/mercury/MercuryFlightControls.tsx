@@ -1,5 +1,5 @@
 import PlaybackIcon from '../../ui/PlaybackIcon'
-import { trackDuration, trackFor } from './mercuryTracks'
+import { trackDuration, trackFor, useMercuryTracks } from './mercuryTracks'
 import type { MercuryReplay } from './mercuryTracks'
 
 export default function MercuryFlightControls({ replay, playing, speed, onPlay, onSeek, onSpeed, onToggleView }: {
@@ -11,6 +11,7 @@ export default function MercuryFlightControls({ replay, playing, speed, onPlay, 
   onSpeed: (speed: number) => void
   onToggleView: () => void
 }) {
+  useMercuryTracks()
   const { flight, elapsed } = replay
   const track = trackFor(flight.id)
   const end = trackDuration(flight.id)

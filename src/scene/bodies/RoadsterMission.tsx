@@ -3,7 +3,7 @@ import RoadsterLaunchReplay from './RoadsterLaunchReplay'
 import { earthLaunchPadSource, earthLaunchPhase } from './earthLaunchPath'
 import type { EarthLaunchReplay } from './earthLaunchPath'
 import MissionImage from '../../missions/MissionImage'
-import { roadsterColor, roadsterCoverage, roadsterMissionSource, roadsterName, roadsterOrbitSource } from './roadsterTrajectory'
+import { roadsterColor, roadsterCoverage, roadsterMissionSource, roadsterName, roadsterOrbitSource, useRoadsterEphemerides } from './roadsterTrajectory'
 import { missionGroupTone } from '../../missions/missionGroupTone'
 import DrawerBack from '../../ui/DrawerBack'
 
@@ -21,6 +21,7 @@ export default function RoadsterMission({ heading, available, distance, earthLau
   launchAvailable: boolean
   onEarthLaunch: () => void
 }) {
+  useRoadsterEphemerides()
   return <>
     <DrawerBack>
       <button type="button" className="quiet" onClick={onBackToEarth}>← Earth</button>
@@ -44,7 +45,7 @@ export default function RoadsterMission({ heading, available, distance, earthLau
     {distance === null ? <p>Distance unavailable at this date.</p> : <p className="roadster-distance">
       <strong>{number.format(distance)} km</strong> / {number.format(distance / 1.609344)} mi
     </p>}
-    <p className="muted">Estimated path length around the Sun, starting with the first bundled JPL sample after Earth departure. Coverage {roadsterCoverage}.</p>
+    <p className="muted">Estimated path length around the Sun, starting with the first bundled JPL sample after Earth departure. Coverage {roadsterCoverage() || 'loading'}.</p>
     <details className="mission-group" data-tone={missionGroupTone('Fun facts')}>
       <summary>Mission notes</summary>
       <div className="mission-entry-body">

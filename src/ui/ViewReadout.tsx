@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { useDataset } from '../lazyDataset'
 import BodyConditions from './BodyConditions'
 import { isPlutoMoonId, plutoMoonRecord } from "../scene/bodies/plutoSystem"
 import type { PlutoMoonId } from "../scene/bodies/plutoSystem"
@@ -10,9 +11,9 @@ import { isSaturnMoonId, saturnMoonRecord } from '../scene/bodies/saturnSystem'
 import type { SaturnMoonId } from '../scene/bodies/saturnSystem'
 import { encounterPlanet, encounterCenterName, encounterPosition, encounterTrackPosition } from '../missions/giantPlanetTracks'
 import type { GiantPlanetReplay } from '../missions/giantPlanetTracks'
-import { marsTrackPosition } from '../missions/mars/marsTracks'
+import { marsTrackArchive, marsTrackPosition } from '../missions/mars/marsTracks'
 import type { MarsReplay } from '../missions/mars/marsTracks'
-import { mercuryTrackPosition } from '../missions/mercury/mercuryTracks'
+import { mercuryTrackArchive, mercuryTrackPosition } from '../missions/mercury/mercuryTracks'
 import type { MercuryReplay } from '../missions/mercury/mercuryTracks'
 import { venusTrackPosition } from '../missions/venus/venusTracks'
 import type { VenusReplay } from '../missions/venus/venusTracks'
@@ -423,6 +424,8 @@ export default function ViewReadout({ view, system }: { view: CurrentView; syste
   const [venusFromEarth, setVenusFromEarth] = useBooleanPreference('venus-range-from-earth')
   const [jupiterFromEarth, setJupiterFromEarth] = useBooleanPreference('jupiter-range-from-earth')
   const [saturnFromEarth, setSaturnFromEarth] = useBooleanPreference('saturn-range-from-earth')
+  useDataset(marsTrackArchive, view.kind === 'mars-flight')
+  useDataset(mercuryTrackArchive, view.kind === 'mercury-flight')
   const lunar = view.kind === 'lunar-history'
   const mars = view.kind === 'mars-flight'
   const mercury = view.kind === 'mercury-flight'

@@ -2,8 +2,9 @@ import type { MarsFlight } from './marsTracks'
 import type { MarsSite } from '../../scene/bodies/marsSystem'
 import { marsPhotoById } from './marsPhotos'
 import type { MarsPhoto } from './marsPhotos'
-import perseverance from './perseverance-route.json'
-import curiosity from './curiosity-route.json'
+import { lazyDataset, useDataset } from '../../lazyDataset'
+import type perseverance from './perseverance-route.json'
+import type curiosity from './curiosity-route.json'
 
 export type RoverSurvey = {
   latestSol: number
@@ -27,7 +28,7 @@ export type MarsMission = {
   flight?: Omit<MarsFlight, 'name'>
   landing?: { name: string; site: MarsSite }
   sites?: { name: string; site: MarsSite; photoId?: string }[]
-  survey?: RoverSurvey
+  surveyName?: 'Perseverance' | 'Curiosity'
   pictures?: MarsPicture[]
   surfacePhotos?: MarsPhoto[]
   videos?: { id: string; title: string; file: string; credit: string; source: string }[]
@@ -41,13 +42,7 @@ function picture(id: string, title: string, path: string, credit = 'NASA/JPL-Cal
 
 const sitePair = ([longitude, latitude]: number[]): MarsSite => [longitude, latitude]
 
-function normalizeSurvey(data: {
-  latestSol: number
-  distanceMeters: number
-  latestSite: number[]
-  route: number[][][]
-  photoSites: Record<string, { sol: number; site: number[] }>
-}): RoverSurvey {
+function normalizeSurvey(data: typeof perseverance | typeof curiosity): RoverSurvey {
   return {
     ...data,
     latestSite: sitePair(data.latestSite),
@@ -61,6 +56,19 @@ const timeline = 'https://nssdc.gsfc.nasa.gov/planetary/chronology_mars.html'
 const ingenuityFacts = 'https://science.nasa.gov/resource/mars-report-the-most-extreme-flights-of-nasas-ingenuity-mars-helicopter/'
 const tianwenFacts = 'https://www.cnsa.gov.cn/english/n6465652/n6465653/c6840321/content.html'
 const pathfinderFacts = 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/'
+
+// About 0.3 MB of rover waypoints, so the files load as their own chunk when a Mars rover page opens.
+export const roverRoutes = lazyDataset(() => Promise.all([
+  import('./perseverance-route.json'),
+  import('./curiosity-route.json'),
+]).then(([perseveranceRoute, curiosityRoute]) => ({
+  Perseverance: normalizeSurvey(perseveranceRoute.default),
+  Curiosity: normalizeSurvey(curiosityRoute.default),
+})))
+export const useRoverRoutes = () => useDataset(roverRoutes)
+export function missionSurvey(mission: Pick<MarsMission, 'surveyName'>): RoverSurvey | undefined {
+  return mission.surveyName ? roverRoutes.get()?.[mission.surveyName] : undefined
+}
 
 export const marsMissions: MarsMission[] = [
   { name: 'Schiaparelli', kind: 'Surface', agency: 'ESA', year: 2016,
@@ -110,13 +118,13 @@ export const marsMissions: MarsMission[] = [
   { name: 'Mariner 6', kind: 'Orbit and flyby', agency: 'NASA', year: 1969, source: 'https://science.nasa.gov/mission/mariner-6/',
     description: 'Photographed the equatorial and southern regions during the first of two 1969 Mariner flybys.',
     facts: [], pictures: [{ ...picture('mariner-6', 'Mariner 6 and 7 frames plotted across Mars', 'resource/mariner-6-and-7-images-plotted-on-global-view-of-mars'), archiveFile: 'mariner-6.jpg' }] },
-  { name: 'Perseverance', flight: { id: 'perseverance-arrival', kind: 'approach', label: 'Mars 2020 final approach' }, facts: [{ label: 'Autonomous driving', value: 'AutoNav accounted for more than 90% of its driving when NASA reported the off-world distance record in October 2026.', source: 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/' }], kind: 'Surface', agency: 'NASA', year: 2021, source: nasa + 'mars-2020-perseverance/location-map/', description: 'Explores Jezero Crater and collects samples of rock and sediment.', landing: { name: 'Octavia E. Butler Landing', site: [77.4509, 18.4446] }, survey: normalizeSurvey(perseverance), pictures: [
+  { name: 'Perseverance', flight: { id: 'perseverance-arrival', kind: 'approach', label: 'Mars 2020 final approach' }, facts: [{ label: 'Autonomous driving', value: 'AutoNav accounted for more than 90% of its driving when NASA reported the off-world distance record in October 2026.', source: 'https://science.nasa.gov/blogs/mars/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/' }], kind: 'Surface', agency: 'NASA', year: 2021, source: nasa + 'mars-2020-perseverance/location-map/', description: 'Explores Jezero Crater and collects samples of rock and sediment.', landing: { name: 'Octavia E. Butler Landing', site: [77.4509, 18.4446] }, surveyName: 'Perseverance', pictures: [
     picture('westernmost', 'Westernmost selfie', 'photojournal/nasas-perseverance-rover-snaps-westernmost-selfie', 'NASA/JPL-Caltech/MSSS', 1797),
     picture('crocodile', 'Crocodile Bridge panorama', 'photojournal/nasas-perseverance-mars-rover-surveys-crocodile-bridge', 'NASA/JPL-Caltech/ASU/MSSS', 1717),
     picture('dust-devil', 'Dust devil photobombs Perseverance', 'photojournal/dust-devil-photobombs-perseverances-selfie', 'NASA/JPL-Caltech/MSSS', 1500),
     picture('cheyava', 'Selfie with Cheyava Falls', 'resource/perseverances-selfie-with-cheyava-falls', 'NASA/JPL-Caltech/MSSS', 1218),
   ], surfacePhotos: [marsPhotoById['mars-crocodile'], marsPhotoById['mars-dust-devil-selfie']] },
-  { name: 'Curiosity', flight: { id: 'curiosity-arrival', kind: 'approach', label: 'Mars Science Laboratory final approach' }, facts: [{ label: 'Onboard lab', value: 'CheMin uses X-ray diffraction to identify minerals in powdered rock and soil.', source: 'https://science.nasa.gov/mission/msl-curiosity/science-instruments/' }], kind: 'Surface', agency: 'NASA', year: 2012, source: nasa + 'msl-curiosity/location-map/', description: 'Climbs Mount Sharp in Gale Crater to study environments that once held water.', landing: { name: 'Bradbury Landing', site: [137.4416, -4.5895] }, survey: normalizeSurvey(curiosity), pictures: [
+  { name: 'Curiosity', flight: { id: 'curiosity-arrival', kind: 'approach', label: 'Mars Science Laboratory final approach' }, facts: [{ label: 'Onboard lab', value: 'CheMin uses X-ray diffraction to identify minerals in powdered rock and soil.', source: 'https://science.nasa.gov/mission/msl-curiosity/science-instruments/' }], kind: 'Surface', agency: 'NASA', year: 2012, source: nasa + 'msl-curiosity/location-map/', description: 'Climbs Mount Sharp in Gale Crater to study environments that once held water.', landing: { name: 'Bradbury Landing', site: [137.4416, -4.5895] }, surveyName: 'Curiosity', pictures: [
     picture('gediz', 'Gediz Vallis channel', 'resource/curiosity-views-gediz-vallis-channel', 'NASA/JPL-Caltech/MSSS', 4142),
     picture('mercou', 'Selfie at Mont Mercou', 'photojournal/curiositys-selfie-at-mont-mercou', 'NASA/JPL-Caltech/MSSS', 3070),
   ], surfacePhotos: [marsPhotoById['mars-curiosity-mercou']] },

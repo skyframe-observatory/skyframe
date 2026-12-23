@@ -1,9 +1,7 @@
 import { Vector3 } from 'three'
 import { geocentricScenePosition, EARTH_RADIUS_KM } from '../skyGeometry'
 import { interpolateTrajectory, orbitSampleIndex } from '../../telescopes/trajectory'
-// Horizons solution 11, target -143205, Sun center (500@10), ICRF frame, UT.
-// Rows contain Unix milliseconds, position in km, and velocity in km/s.
-import samples from './roadster-ephemeris.json'
+import { lazyDataset, useDataset } from '../../lazyDataset'
 
 export const roadsterName = 'Tesla Roadster'
 export const roadsterColor = '#ff6377'
@@ -12,10 +10,49 @@ export const roadsterMissionSource = 'https://www.nasa.gov/history/5-years-ago-f
 export const roadsterOrbitSource = 'https://ssd.jpl.nasa.gov/horizons/'
 export const roadsterPeriod = 557 * 86_400_000
 
-const first = samples[0][0]
-const last = samples[samples.length - 1][0]
+// Horizons solution 11, target -143205, Sun center (500@10), ICRF frame, UT.
+// Rows contain Unix milliseconds, position in km, and velocity in km/s.
+// About 0.18 MB, so the file loads as its own chunk. Until it arrives, lookups report no data.
+export const roadsterEphemerides = lazyDataset(() => import('./roadster-ephemeris.json').then(module => module.default as number[][]))
+export const useRoadsterEphemerides = () => useDataset(roadsterEphemerides)
+export const roadsterEphemeridesReady = () => roadsterEphemerides.get() !== null
+
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
-export const roadsterCoverage = dateFormat.formatRange(new Date(first), new Date(last)) + ' UTC'
+
+type RoadsterData = {
+  samples: number[][]
+  first: number
+  last: number
+  accumulated: number[]
+  coverage: string
+}
+
+let cached: RoadsterData | null = null
+
+function roadsterData(): RoadsterData | null {
+  const samples = roadsterEphemerides.get()
+  if (!samples?.length) return null
+  if (cached?.samples === samples) return cached
+  const first = samples[0][0]
+  const last = samples[samples.length - 1][0]
+  let distance = 0
+  const accumulated = samples.map((sample, index) => {
+    if (index > 0) distance += arcLength(samples[index - 1], sample)
+    return distance
+  })
+  cached = {
+    samples,
+    first,
+    last,
+    accumulated,
+    coverage: dateFormat.formatRange(new Date(first), new Date(last)) + ' UTC',
+  }
+  return cached
+}
+
+export function roadsterCoverage() {
+  return roadsterData()?.coverage ?? ''
+}
 
 // Integrate the speed of the same Hermite curve used to place the Roadster.
 function arcLength(a: number[], b: number[], portion = 1) {
@@ -34,32 +71,30 @@ function arcLength(a: number[], b: number[], portion = 1) {
   return sum * seconds * portion / (3 * subdivisions)
 }
 
-let distance = 0
-const accumulated = samples.map((sample, index) => {
-  if (index > 0) distance += arcLength(samples[index - 1], sample)
-  return distance
-})
-
 export function roadsterDistanceTraveled(epoch: number) {
-  if (!Number.isFinite(epoch) || epoch < first || epoch > last) return null
-  const index = orbitSampleIndex(samples, epoch)
-  const b = samples[index]
-  if (index === 0 || b[0] === epoch) return accumulated[index]
-  const a = samples[index - 1]
-  return accumulated[index - 1] + arcLength(a, b, (epoch - a[0]) / (b[0] - a[0]))
+  const data = roadsterData()
+  if (!data || !Number.isFinite(epoch) || epoch < data.first || epoch > data.last) return null
+  const index = orbitSampleIndex(data.samples, epoch)
+  const b = data.samples[index]
+  if (index === 0 || b[0] === epoch) return data.accumulated[index]
+  const a = data.samples[index - 1]
+  return data.accumulated[index - 1] + arcLength(a, b, (epoch - a[0]) / (b[0] - a[0]))
 }
 
 export function roadsterOffset(epoch: number): Vector3 | null {
-  if (epoch < first || epoch > last) return null
-  const index = orbitSampleIndex(samples, epoch)
-  const b = samples[index]
+  const data = roadsterData()
+  if (!data || epoch < data.first || epoch > data.last) return null
+  const index = orbitSampleIndex(data.samples, epoch)
+  const b = data.samples[index]
   if (index === 0 || b[0] === epoch) return geocentricScenePosition(b.slice(1, 4))
-  const a = samples[index - 1]
+  const a = data.samples[index - 1]
   return geocentricScenePosition(interpolateTrajectory(a, b, (epoch - a[0]) / (b[0] - a[0])))
 }
 
 export function roadsterPath(epoch: number) {
-  const start = Math.max(first, Math.min(last - roadsterPeriod, epoch - roadsterPeriod / 2))
+  const data = roadsterData()
+  if (!data) return [] as Vector3[]
+  const start = Math.max(data.first, Math.min(data.last - roadsterPeriod, epoch - roadsterPeriod / 2))
   const count = 720
   return Array.from({ length: count + 1 }, (_, index) => roadsterOffset(start + roadsterPeriod * index / count)!)
 }

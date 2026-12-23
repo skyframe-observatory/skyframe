@@ -11,6 +11,7 @@ import {
   mercuryProbeSceneLength,
   mercuryTrackPosition,
   trackFor,
+  useMercuryTracks,
 } from './mercuryTracks'
 import type { MercuryReplay, MercuryTrackId } from './mercuryTracks'
 
@@ -74,14 +75,15 @@ function ProbeModel({ id }: { id: MercuryTrackId }) {
 }
 
 export default function MercuryFlightOverlay({ replay, center }: { replay: MercuryReplay; center: Vector3 }) {
+  const tracks = useMercuryTracks()
   const { flight, elapsed } = replay
   const hasModel = !!mercuryProbeModel(flight.id)
   const line = useMemo(() => {
     const track = trackFor(flight.id)
-    const points = Array.from({ length: track.samples.length * 2 - 1 }, (_, index) =>
+    const points = track.samples.length < 2 ? [] : Array.from({ length: track.samples.length * 2 - 1 }, (_, index) =>
       mercuryTrackPosition(flight.id, index * track.stepMs / 2))
     return orbitLine(points, '#c9b8a8', { opacity: 1, fadeNear: 0.015 })
-  }, [flight.id])
+  }, [flight.id, tracks])
   const marker = useMemo(() => new BufferGeometry().setFromPoints([new Vector3()]), [])
   useEffect(() => () => {
     line.geometry.dispose()

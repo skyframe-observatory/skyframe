@@ -403,7 +403,11 @@ def archive_reference(slug, wcs, tags, released):
     chosen = [row for row in rows if row[5] == program]
     latest = max(row[1] for row in chosen)
     chosen = [row for row in chosen if abs((latest - row[1]).total_seconds()) < 40 * 86400]
-    return min(chosen, key=lambda row: (round(row[0], 4), abs((latest - row[1]).total_seconds()), row[2])), program
+    reference = min(chosen, key=lambda row: (round(row[0], 4), abs((latest - row[1]).total_seconds()), row[2]))
+    exposures = [dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                      filter=band, instrument=instrument)
+                 for _, time, obs, band, instrument, _ in sorted(chosen, key=lambda row: (row[1], row[2]))]
+    return reference, program, exposures
 
 
 def telescope_vector(time):
@@ -452,7 +456,7 @@ def prepare(slug, current, since=None):
     if any(row["id"] == slug for row in current):
         return None
     release = load_release(slug, since)
-    (separation, time, obs, band, instrument, program), program_id = archive_reference(
+    (separation, time, obs, band, instrument, program), program_id, exposures = archive_reference(
         slug, release["wcs"], release["tags"], release["released"]
     )
     del separation
@@ -471,6 +475,8 @@ def prepare(slug, current, since=None):
         filters=filters,
         credit=release["tags"]["Credit"].replace("\xa0", " "),
         wcs=release["wcs"],
+        productVersion="HST calibrated exposure",
+        exposures=exposures,
         reference=dict(
             id=obs,
             start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),

@@ -10,7 +10,7 @@ import type { InnerPlanetId, InnerPlanetSite, MercuryEncounter, VenusEncounter }
 import { missionGroupTone } from './missionGroupTone'
 import type { MercuryFlight } from './mercury/mercuryTracks'
 import type { MercuryPhoto } from './mercury/mercuryPhotos'
-import { trackDuration as mercuryDuration, trackFor as mercuryTrack } from './mercury/mercuryTracks'
+import { mercuryTracksReady, trackDuration as mercuryDuration, trackFor as mercuryTrack, useMercuryTracks } from './mercury/mercuryTracks'
 import type { VenusFlight } from './venus/venusTracks'
 import type { VenusPhoto } from './venus/venusPhotos'
 import { trackDuration as venusDuration, trackFor as venusTrack } from './venus/venusTracks'
@@ -34,7 +34,21 @@ function MercuryEncounterEntry({ encounter, missionName, label, onFlight }: {
   label: string
   onFlight: (flight: MercuryFlight) => void
 }) {
+  useMercuryTracks()
   const track = mercuryTrack(encounter.id)
+  if (!mercuryTracksReady() || track.samples.length < 2) {
+    return (
+      <div className="mars-flight-entry">
+        <h3>{encounter.label}</h3>
+        <p className="muted">Loading archived Mercury positions…</p>
+        <p>
+          <button type="button" className="quiet" onClick={() => onFlight({ ...encounter, name: missionName })}>
+            {label}
+          </button>
+        </p>
+      </div>
+    )
+  }
   const nearestKm = Math.hypot(...track.samples[track.nearest].slice(0, 3))
   const nearestDate = track.start + track.stepMs * track.nearest
   const source = encounter.id.startsWith('mariner-')

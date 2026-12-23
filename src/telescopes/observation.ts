@@ -23,11 +23,14 @@ export const telescopes = {
 } as const
 
 export type Visit = { id: string; start: string; end?: string; filters: string; ra: number; dec: number; position: number[] }
+export type ArchiveExposure = { id: string; start: string; filter?: string; instrument?: string }
 export type Observation = {
   id: string; telescope: TelescopeId; name: string; window: string; program: string; description: string;
   image: string; thumb?: string; source: string; wcs: ImageWcs; visits: readonly Visit[];
   filters: string; instrument: string; color?: string; credit: string;
   reference?: { start: string; position: number[]; id: string };
+  productVersion?: string;
+  exposures?: readonly ArchiveExposure[];
   detectorPreview?: boolean;
   linearizedFrame?: boolean;
   approximateFrame?: boolean;
@@ -45,13 +48,16 @@ const romanObservations = [
     image: asset('fornax-a-replay.webp'), thumb: asset('fornax-a-thumb.webp'), source: 'https://science.nasa.gov/asset/roman/fornax-a/',
     wcs: data.wcs.fornax, visits: data.visits.fornax, filters: 'F062, F146, F158, F213',
     color: 'F062 blue · F158 green · F213 red · F146 luminance',
+    productVersion: 'MAST product level 2',
     distanceLy: 60_000_000,
   },
   {
     id: 'carina', name: 'Carina Nebula Complex', window: 'October 23, 2026 UTC', program: '1059 · CAR-169.1',
     description: 'This mosaic takes in three regions of a stellar nursery, including Gum 31, where young stars have carved a bubble in the surrounding gas.',
     image: asset('carina.jpg'), thumb: asset('carina-thumb.webp'), source: 'https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164',
-    wcs: data.wcs.carina, visits: data.visits.carina, filters: 'F062, F087, F106, F129, F146, F158, F184, F213 (observing program)',
+    wcs: data.wcs.carina, visits: data.visits.carina, filters: 'F062, F087, F106, F129, F158, F184, F213',
+    color: 'F062 + F087 blue · F106 + F129 green · F158 + F184 + F213 red',
+    productVersion: 'MAST product level 2',
     distanceLy: 7600,
   },
   {
@@ -60,6 +66,7 @@ const romanObservations = [
     image: asset('lmc.jpg'), thumb: asset('lmc-thumb.webp'), source: 'https://science.nasa.gov/asset/roman/large-magellanic-cloud/',
     wcs: data.wcs.lmc, visits: data.visits.lmc, filters: 'F062, F087, F106, F146, F158, F184, F213',
     color: 'F062 blue · F087 + F106 cyan · F146 + F158 green · F184 orange · F213 red',
+    productVersion: 'MAST product level 2',
     distanceLy: 163_000,
   },
 ].map(observation => ({
