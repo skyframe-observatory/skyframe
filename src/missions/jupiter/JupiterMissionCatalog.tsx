@@ -23,15 +23,20 @@ function archivedSpan(id: GiantPlanetFlight['id']) {
   return hours >= 48 ? (hours / 24).toFixed(1) + ' days' : Math.round(hours) + ' hours'
 }
 
-export default function JupiterMissionCatalog({ initialSelection, moon, onFlight, onPhoto, onEntry, onInspectCraft }: {
+export default function JupiterMissionCatalog({ initialSelection, moon, solo, onFlight, onPhoto, onEntry, onInspectCraft }: {
   initialSelection?: string
   moon?: JupiterMoonId
+  solo?: boolean
   onFlight: (flight: GiantPlanetFlight) => void
   onPhoto: (photo: JupiterPhoto) => void
   onEntry: () => void
   onInspectCraft?: (id: CraftId) => void
 }) {
   useGiantPlanetTracks()
+  if (solo) {
+    const mission = jupiterMissions.find(item => item.id === initialSelection || item.name === initialSelection)
+    return mission ? <MissionEntry solo mission={mission} moon={moon} onFlight={onFlight} onPhoto={onPhoto} onEntry={onEntry} onInspectCraft={onInspectCraft} /> : null
+  }
   return (
     <>
       <h2 className="mission-subheading">Jupiter missions</h2>
@@ -57,10 +62,11 @@ function missionImages(mission: JupiterMission, moon?: JupiterMoonId) {
   return (mission.images ?? []).filter(image => !moon || image.moons?.includes(moon))
 }
 
-function MissionEntry({ mission, moon, open, onFlight, onPhoto, onEntry, onInspectCraft }: {
+function MissionEntry({ mission, moon, open, solo, onFlight, onPhoto, onEntry, onInspectCraft }: {
   mission: JupiterMission
   moon?: JupiterMoonId
   open?: boolean
+  solo?: boolean
   onFlight: (flight: GiantPlanetFlight) => void
   onPhoto: (photo: JupiterPhoto) => void
   onEntry: () => void
@@ -70,9 +76,7 @@ function MissionEntry({ mission, moon, open, onFlight, onPhoto, onEntry, onInspe
   const photos = jupiterPhotos.filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
   const flight = mission.flight
   const track = flight && giantPlanetTracksReady() ? trackFor(flight.id) : null
-  return (
-    <details className="mission-entry" open={open || images.length > 0 || undefined}>
-      <summary><strong>{mission.name}</strong> <small>{mission.year}</small></summary>
+  const body = (
       <div className="mission-entry-body">
         <p>{mission.agency} · {mission.description}</p>
         {mission.facts.length > 0 && (
@@ -118,6 +122,12 @@ function MissionEntry({ mission, moon, open, onFlight, onPhoto, onEntry, onInspe
         {images.map(image => <FlybyImage key={image.id} image={image} />)}
         <p><a href={mission.source}>Mission source</a></p>
       </div>
+  )
+  if (solo) return body
+  return (
+    <details className="mission-entry" open={open || images.length > 0 || undefined}>
+      <summary><strong>{mission.name}</strong> <small>{mission.year}</small></summary>
+      {body}
     </details>
   )
 }

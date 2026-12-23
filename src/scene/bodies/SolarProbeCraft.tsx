@@ -1,12 +1,13 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import { useLoader } from '@react-three/fiber'
-import { BoxGeometry, ConeGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial } from 'three'
+import { BoxGeometry, ConeGeometry, CylinderGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial } from 'three'
 import type { BufferGeometry, Material, Vector3 } from 'three'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { EARTH_RADIUS_KM } from '../skyGeometry'
 import { orbitLine } from '../orbitLine'
+import CraftFillLights from '../../missions/CraftFillLights'
 import { prepareCraftScene } from '../../missions/prepareCraftScene'
 import SceneMarker from '../SceneMarker'
 import {
@@ -33,19 +34,6 @@ function ParkerModel() {
   return <primitive object={model} />
 }
 
-/** Keep metre-scale parts from z-fighting under the logarithmic depth buffer, as the other craft models do. */
-function patchDepth(material: Material) {
-  material.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader.replace('#include <logdepthbuf_vertex>', `
-      #include <logdepthbuf_vertex>
-      #ifdef USE_LOGARITHMIC_DEPTH_BUFFER
-        vFragDepth = 1.0 + gl_Position.w + clamp(gl_Position.w * 2047.0, 0.0, 0.004);
-      #endif
-    `)
-  }
-  return material
-}
-
 /**
  * A simplified Solar Orbiter built for this viewer: sizes are approximate and details are left out.
  * The heat shield is at -Z, so the spacecraft's attitude points it at the Sun.
@@ -55,16 +43,16 @@ function buildSolarOrbiter() {
   const geometries: BufferGeometry[] = []
   const add = (geometry: BufferGeometry, material: Material, position: [number, number, number], rotation?: [number, number, number]) => {
     geometries.push(geometry)
-    const mesh = new Mesh(geometry, patchDepth(material))
+    const mesh = new Mesh(geometry, material)
     mesh.position.set(...position)
     if (rotation) mesh.rotation.set(...rotation)
     mesh.frustumCulled = false
     group.add(mesh)
   }
-  const foil = () => new MeshStandardMaterial({ color: '#c9a24c', metalness: 0.7, roughness: 0.42 })
-  const shield = () => new MeshStandardMaterial({ color: '#2a2a2e', metalness: 0.15, roughness: 0.9 })
-  const panel = () => new MeshStandardMaterial({ color: '#1a2a5e', metalness: 0.75, roughness: 0.32 })
-  const white = () => new MeshStandardMaterial({ color: '#ececec', metalness: 0.1, roughness: 0.55 })
+  const foil = () => new MeshStandardMaterial({ color: '#c9a24c', metalness: 0.7, roughness: 0.42, side: DoubleSide })
+  const shield = () => new MeshStandardMaterial({ color: '#2a2a2e', metalness: 0.15, roughness: 0.9, side: DoubleSide })
+  const panel = () => new MeshStandardMaterial({ color: '#1a2a5e', metalness: 0.75, roughness: 0.32, side: DoubleSide })
+  const white = () => new MeshStandardMaterial({ color: '#ececec', metalness: 0.1, roughness: 0.55, side: DoubleSide })
   add(new BoxGeometry(3.1, 2.4, 0.08), shield(), [0, 0, -1.55])
   add(new BoxGeometry(2.5, 2.1, 2.0), foil(), [0, 0, -0.45])
   add(new ConeGeometry(0.85, 0.3, 28), white(), [0, 0, 0.9], [Math.PI / 2, 0, 0])
@@ -93,10 +81,11 @@ function SolarOrbiterModel() {
   return <primitive object={built.group} />
 }
 
-function SolarProbeBody({ id, position, sun }: { id: SolarProbeId; position: Vector3; sun: Vector3 }) {
+function SolarProbeBody({ id, position, sun, lit }: { id: SolarProbeId; position: Vector3; sun: Vector3; lit: boolean }) {
   const attitude = useMemo(() => solarProbeAttitude(position, sun), [position, sun])
   return <>
     <group position={position} quaternion={attitude}>
+      {lit && <CraftFillLights size={solarProbeSceneLength(id)} color={solarProbeCraft[id].color} />}
       <Suspense fallback={null}>{id === 'parker' ? <ParkerModel /> : <SolarOrbiterModel />}</Suspense>
     </group>
   </>
@@ -116,8 +105,8 @@ export default function SolarProbeCraft({ sun, layer }: { sun: Vector3; layer: S
       const model = path || layer.inspect === id
       return <group key={id}>
         {position && path && <SolarProbePath id={id} sun={sun} />}
-        {position && model && <SolarProbeBody id={id} position={position} sun={sun} />}
-        <SceneMarker anchor={layer.markers[id]} position={position} fadeWorldSize={model ? solarProbeSceneLength(id) * 4 : 0} offset />
+        {position && model && <SolarProbeBody id={id} position={position} sun={sun} lit={layer.inspect === id} />}
+        <SceneMarker id={id} anchor={layer.markers[id]} position={position} fadeWorldSize={solarProbeSceneLength(id)} offset keepVisible={model} />
       </group>
     })}
   </>

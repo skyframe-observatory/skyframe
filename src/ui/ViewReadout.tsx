@@ -71,6 +71,7 @@ export type CurrentView =
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
   | { kind: 'voyager'; id: 'voyager-1' | 'voyager-2'; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'solar-probe'; id: 'parker' | 'solar-orbiter'; position: Vector3 | null; speed: number | null; label: string }
+  | { kind: 'jupiter-cruise'; id: 'europa-clipper' | 'juice'; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'small-body'; mission: SmallBodyMission; position: Vector3 | null; speed: number | null; label: string }
   | { kind: 'roadster-launch'; progress: number }
   | { kind: 'mars-flight'; replay: MarsReplay }
@@ -224,6 +225,7 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
         { label: 'Illustrated altitude', value: distanceUnits(Math.max(0, earthLaunchPosition(view.progress).length() - 1) * EARTH_RADIUS_KM) },
       ] }
     case 'solar-probe':
+    case 'jupiter-cruise':
     case 'small-body':
     case 'voyager': {
       const kilometersPerHour = (view.speed ?? 0) * 3600

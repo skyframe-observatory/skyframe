@@ -32,7 +32,7 @@ export default function UranusObjects({ system, markers, uranusActive, showAllMo
             <MoonModel id={id} file={id === 'puck' ? undefined : 'uranus/' + id + '.glb'} radius={radius} color={uranusMoonProfiles[id].color}
               position={position} sun={system.sun} rotation={uranusMoonRotation(id, system)}
               active={selected === id} reportSceneLoading={reportSceneLoading} partialMap />
-            {markers && <SceneMarker anchor={markers[id]} position={position} maxObjectDistance={2100}
+            {markers && <SceneMarker id={id} anchor={markers[id]} position={position} maxObjectDistance={2100}
               fadeWorldSize={radius * 2} avoid={[center]} />}
           </group>
         )

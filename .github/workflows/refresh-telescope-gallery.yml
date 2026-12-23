@@ -1,4 +1,4 @@
-name: Review new Roman and Webb images
+name: Review new Roman, Webb and Hubble images
 
 on:
   schedule:
@@ -59,6 +59,11 @@ jobs:
           "$RUNNER_TEMP/gallery-venv/bin/python" -m pip install "Pillow==13.0.0"
           "$RUNNER_TEMP/gallery-venv/bin/python" scripts/refresh-telescope-gallery.py \
           --lookback-days "$LOOKBACK_DAYS" --report "$RUNNER_TEMP/gallery-report.md"
+          printf '\n## Hubble archive check\n\n' >> "$RUNNER_TEMP/gallery-report.md"
+          "$RUNNER_TEMP/gallery-venv/bin/python" scripts/add-hubble-gallery.py \
+            --discover-recent "$LOOKBACK_DAYS" --limit 4 > "$RUNNER_TEMP/hubble-report.txt"
+          cat "$RUNNER_TEMP/hubble-report.txt" >> "$RUNNER_TEMP/gallery-report.md"
+          cat "$RUNNER_TEMP/hubble-report.txt" >> "$GITHUB_STEP_SUMMARY"
           git add -- src/telescopes/telescope-observations.json public/telescopes
           if ! git diff --cached --quiet; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -80,11 +85,11 @@ jobs:
       - name: Publish the review branch and pull request
         if: steps.catalog.outputs.changed == 'true'
         run: |
-          git commit -m 'Add Roman and Webb gallery releases'
+          git commit -m 'Add telescope gallery releases'
           git push origin "HEAD:refs/heads/$GALLERY_BRANCH"
           if gh pr view "$GALLERY_BRANCH" --json state --jq .state | grep -qx OPEN; then
             gh pr edit "$GALLERY_BRANCH" --body-file "$RUNNER_TEMP/gallery-report.md"
           else
             gh pr create --base "$BASE_BRANCH" --head "$GALLERY_BRANCH" \
-          --title 'Review new Roman and Webb gallery images' --body-file "$RUNNER_TEMP/gallery-report.md"
+          --title 'Review new Roman, Webb and Hubble gallery images' --body-file "$RUNNER_TEMP/gallery-report.md"
           fi

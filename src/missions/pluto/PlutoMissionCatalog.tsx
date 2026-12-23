@@ -11,9 +11,10 @@ const flyby = {
   encounters: plutoEncounters, moonPhotos: plutoMoonPhotos, planetPhotoIds: plutoPhotoIds, portraits: [],
 }
 
-export default function PlutoMissionCatalog({ moon, initialSelection, onFlight, onPhoto, onInspectCraft }: {
+export default function PlutoMissionCatalog({ moon, initialSelection, solo, onFlight, onPhoto, onInspectCraft }: {
   moon?: PlutoMoonId
   initialSelection?: string
+  solo?: boolean
   onFlight: (flight: GiantPlanetFlight) => void
   onPhoto: (photo: PlutoPhoto) => void
   onInspectCraft?: (id: CraftId) => void
@@ -23,6 +24,7 @@ export default function PlutoMissionCatalog({ moon, initialSelection, onFlight, 
     missions={plutoMissions}
     flyby={flyby}
     moon={moon}
+    solo={solo}
     initialSelection={initialSelection}
     onFlight={onFlight}
     framedPhotos={plutoPhotos}

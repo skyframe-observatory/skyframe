@@ -273,7 +273,7 @@ export const jupiterMissions: JupiterMission[] = [
     }],
   },
   {
-    id: 'juice', name: 'Juice', year: 2023, agency: 'ESA', kind: 'En route',
+    id: 'juice', name: 'JUICE', year: 2023, agency: 'ESA', kind: 'En route',
     description: 'ESA’s Jupiter Icy Moons Explorer is traveling to Jupiter to study the icy moons’ oceans and geology, with a focus on Ganymede, Callisto, and Europa.',
     source: juice,
     facts: [

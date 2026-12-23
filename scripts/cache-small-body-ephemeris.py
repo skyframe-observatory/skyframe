@@ -156,6 +156,7 @@ OBJECTS = [
         ("2056-01-08", "2056-02-09", 6)])]),
     dict(id="bennu", craft=None, targets=[("bennu", "101955", [
         ("1999-08-01", "2135-09-29", 480), ("1999-09-10", "1999-10-05", 2), ("2060-09-10", "2060-10-05", 2), ("2135-09-10", "2135-09-29", 2)])]),
+    dict(id="vesta", craft=None, targets=[("vesta", "4", [("1807-03-01", "2100-01-01", 720)])]),
     # Dwarf planets. Horizons has the distant ones only for 1600 to 2500, so a few steps cover each of them.
     dict(id="ceres", craft=None, dwarf=True, targets=[("ceres", "1", [("1801-01-01", "2100-01-01", 1080)])]),
     dict(id="eris", craft=None, dwarf=True, targets=[("eris", "136199", [("1600-01-01", "2500-01-01", 17520)])],

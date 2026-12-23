@@ -1,6 +1,7 @@
 """Spot-check bundled spacecraft vectors against live Horizons / NASA OEM."""
 from __future__ import annotations
 
+import argparse
 from datetime import datetime, timedelta, timezone
 import csv
 import json
@@ -145,11 +146,45 @@ def check_iss(samples, tolerance_km=25, epoch=None):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--current-only", action="store_true", help="Use current epochs for scheduled checks")
+    args = parser.parse_args()
     tel = json.loads((ROOT / "src/telescopes/telescope-ephemerides.json").read_text())
     roman = json.loads((ROOT / "src/telescopes/roman-data.json").read_text())["current"]
     iss = json.loads((ROOT / "src/telescopes/iss-orbit.json").read_text())
     road = json.loads((ROOT / "src/scene/bodies/roadster-ephemeris.json").read_text())
     v1 = json.loads((ROOT / "src/scene/bodies/voyager-1-ephemeris.json").read_text())
+
+    if args.current_only:
+        checks = [
+            ("hubble", tel["hubble"], -48, "500@399", "'1 m'", 2, 5),
+            ("webb", tel["webb"], -170, "500@399", "'1 m'", 2, 25),
+            ("roman", roman, -211, "500@399", "'1 m'", 2, 25),
+            ("chandra", tel["chandra"], -151, "500@399", "'5 m'", 30, 50),
+            ("euclid", tel["euclid"], -680, "500@399", "'1 m'", 2, 25),
+            ("tess", tel["tess"], -95, "500@399", "'1 m'", 2, 25),
+            ("roadster", road, -143205, "500@10", "'1 h'", 360, 1000),
+            ("voyager-1", v1, -31, "500@10", "'1 d'", 2160, 2000),
+        ]
+        for name, target in (("voyager-2", -32), ("parker-solar-probe", -96),
+                             ("solar-orbiter", -144), ("europa-clipper", -159), ("juice", -28)):
+            path = ROOT / "src/scene/bodies" / (name + "-ephemeris.json")
+            if path.exists():
+                checks.append((name, json.loads(path.read_text()), target, "500@10", "'1 h'", 360, 2000))
+        results = []
+        for entry in checks:
+            try:
+                results.append(check(*entry))
+            except (OSError, ValueError, KeyError) as error:
+                print(f"{entry[0]}: live verification unavailable ({type(error).__name__})")
+                results.append(False)
+        try:
+            results.append(check_iss(iss, tolerance_km=5))
+        except (OSError, ValueError, KeyError) as error:
+            print(f"ISS: live verification unavailable ({type(error).__name__})")
+            results.append(False)
+        print(f"{sum(results)}/{len(results)} current checks passed")
+        raise SystemExit(0 if all(results) else 1)
 
     # Mid-coverage historical epochs (UTC) for path/marker alignment checks.
     historical = {

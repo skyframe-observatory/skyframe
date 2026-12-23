@@ -55,12 +55,13 @@ export function EncounterImage({ photo }: { photo: EncounterPhoto }) {
   </figure>
 }
 
-export default function OuterSystemMissionCatalog({ planet, missions, flyby, moon, initialSelection, onFlight, framedPhotos, onPhoto, onInspectCraft }: {
+export default function OuterSystemMissionCatalog({ planet, missions, flyby, moon, initialSelection, solo, onFlight, framedPhotos, onPhoto, onInspectCraft }: {
   planet: OuterSystem
   missions: OuterSystemMission[]
   flyby: EncounterGallery
   moon?: string
   initialSelection?: string
+  solo?: boolean
   onFlight: (flight: GiantPlanetFlight) => void
   framedPhotos?: OuterSystemFramedPhoto[]
   onPhoto?: (photo: OuterSystemFramedPhoto) => void
@@ -69,6 +70,28 @@ export default function OuterSystemMissionCatalog({ planet, missions, flyby, moo
   useGiantPlanetTracks()
   const anchor = useRef<HTMLElement>(null)
   useEffect(() => { anchor.current?.scrollIntoView({ block: 'nearest' }) }, [initialSelection])
+  if (solo) {
+    const mission = missions.find(item => item.id === initialSelection)
+    if (!mission) return null
+    const frames = (framedPhotos ?? []).filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
+    return <div className="mission-entry-body">
+      <p>{mission.agency} · {mission.description}</p>
+      {frames.map(photo => <div className="mars-flight-entry" key={photo.id}>
+        <EncounterImage photo={photo} />
+        {onPhoto && <p><button type="button" className="quiet" onClick={() => onPhoto(photo)}>Replay {photo.title}</button></p>}
+        <p className="muted">{dates.format(new Date(photo.date))} UTC · {photo.instrument}</p>
+      </div>)}
+      {mission.id === flyby.missionId && <FlybyEncounters planet={planet} flyby={flyby} moon={moon} onFlight={onFlight} />}
+      {onInspectCraft && craftForMission({ missionId: mission.id }) && (
+        <InspectCraftButton craftId={craftForMission({ missionId: mission.id })!} onInspect={onInspectCraft} />
+      )}
+      {[...photosFromGallery(planet, mission.galleryIds ?? []), ...(mission.photos ?? [])].map(photo => <EncounterImage key={photo.file} photo={photo} />)}
+      <p className="sources">
+        <a href={mission.source}>Mission source</a>
+        {mission.id === flyby.missionId && <a href={flyby.modelSource}>NASA {flyby.name} 3D model</a>}
+      </p>
+    </div>
+  }
   return <>
     <h2 className="mission-subheading">{moon ? 'Moon missions' : planet[0].toUpperCase() + planet.slice(1) + ' missions'}</h2>
     {Object.entries(outerSystemMissionGroups).map(([group, title]) => {

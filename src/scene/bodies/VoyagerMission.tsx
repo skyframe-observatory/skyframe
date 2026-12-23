@@ -76,7 +76,7 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
       </p>
     </MissionMedia>
     <div className="roadster-launch-chapters">
-      <button type="button" className="quiet" disabled={!available} onClick={onInspect}>Inspect Voyager</button>
+      <button type="button" className="quiet" disabled={!available} onClick={onInspect}>Inspect {craft.name}</button>
       <button type="button" className="quiet" disabled={!available} aria-pressed={modelGuideActive} onClick={onModelGuide}>
         Explore model parts
       </button>
@@ -84,9 +84,9 @@ export default function VoyagerMission({ id, heading, position, sun, speed, avai
     </div>
     <h2 className="mission-subheading">Where it is</h2>
     {!ephemeris ? <p>Loading the trajectory…</p> : earthKm === null || sunKm === null || speed === null ? <p>Position unavailable at this clock time.</p> : <>
-      <Fact label="Distance from Earth">{distance(earthKm)} · {units.format(earthKm / KM_PER_AU)} AU · {lightTime(earthKm)} one-way light time</Fact>
       <Fact label="Distance from the Sun">{distance(sunKm)} · {units.format(sunKm / KM_PER_AU)} AU</Fact>
       <Fact label="Speed relative to the Sun">{decimal.format(speed)} km/s · {whole.format(speed * 3600)} km/h · {whole.format(speed * 3600 / 1.609344)} mph</Fact>
+      <Fact label="Distance from Earth">{distance(earthKm)} · {units.format(earthKm / KM_PER_AU)} AU · {lightTime(earthKm)} one-way light time</Fact>
       {sky && <Fact label="Direction from Earth (J2000)">RA {sky.ra.toFixed(2)}° / Dec {sky.dec >= 0 ? '+' : ''}{sky.dec.toFixed(2)}°</Fact>}
     </>}
     <p className="muted">These follow the clock at the top of the screen. The path is a daily JPL Horizons sample{ephemeris ? <>, {voyagerCoverage(id)},</> : ','} interpolated between samples. It leaves the solar system. It is not an orbit.</p>

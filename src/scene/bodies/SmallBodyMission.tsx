@@ -99,7 +99,7 @@ function ModelLoader({ targetKey, name }: { targetKey: string; name: string }) {
   </div>
 }
 
-export default function SmallBodyMission({ mission, heading, clock, data, craft, sun, targets, available, selectedEvent, onBack, onPath, onCraft, onTarget, onEvent }: {
+export default function SmallBodyMission({ mission, heading, clock, data, craft, sun, targets, focusKey, available, selectedEvent, onBack, onPath, onCraft, onTarget, onEvent }: {
   mission: Mission
   heading: RefObject<HTMLHeadingElement | null>
   /** The scene clock in Unix milliseconds. */
@@ -108,6 +108,7 @@ export default function SmallBodyMission({ mission, heading, clock, data, craft,
   craft: Vector3 | null
   sun: Vector3
   targets: SmallBodyTargetState[]
+  focusKey: string
   available: boolean
   selectedEvent: string | null
   onBack: () => void
@@ -135,6 +136,69 @@ export default function SmallBodyMission({ mission, heading, clock, data, craft,
     : rowsRange(data.craft) : null
   const eventMedia = open?.media ?? []
   const showTargetOnly = (event: SmallBodyEvent) => event.frame === 'target'
+  const focusTarget = mission.targets.find(target => target.key === focusKey)
+  if (focusTarget?.kind === 'moon') {
+    const parent = mission.targets[0]
+    const moon = targets.find(target => target.key === focusTarget.key) ?? null
+    const host = targets.find(target => target.key === parent.key) ?? null
+    const moonKm = moon ? moon.position.distanceTo(sun) * EARTH_RADIUS_KM : null
+    const earthMoonKm = moon ? moon.position.length() * EARTH_RADIUS_KM : null
+    const fromParentKm = moon && host ? moon.position.distanceTo(host.position) * EARTH_RADIUS_KM : null
+    const physical = targetPhysical(data, focusTarget.key, focusTarget.extentKm, focusTarget.published)
+    const measured = data?.targets[focusTarget.key] ? targetFacts(physical) : []
+    const moonEvents = events.filter(event => event.target === focusTarget.key || event.title.includes(focusTarget.name) || event.summary.includes(focusTarget.name))
+    const moonPhotos = files.photos.filter(photo => photo.title.includes(focusTarget.name) || photo.caption.includes(focusTarget.name))
+    const moonVideos = files.videos.filter(video => video.title.includes(focusTarget.name) || video.caption.includes(focusTarget.name) || moonEvents.some(event => event.media?.includes(video.id)))
+    return <>
+      <DrawerBack>
+        <button type="button" className="quiet" onClick={() => onTarget(parent.key)}>← {mission.name}</button>
+        <button type="button" className="quiet" onClick={onBack}>← Missions</button>
+      </DrawerBack>
+      <p className="eyebrow">Moon of {mission.name}</p>
+      <h1 ref={heading} tabIndex={-1} style={{ color: mission.color }}>{focusTarget.name}</h1>
+      <p>{focusTarget.blurb}</p>
+      <div className="roadster-launch-chapters">
+        <button type="button" className="quiet" disabled={!available || !moon} onClick={() => onTarget(focusTarget.key)}>{moon ? 'View ' + focusTarget.name : 'Not in range at this clock time'}</button>
+      </div>
+      <h2 className="mission-subheading">Where it is</h2>
+      {!data ? <p>Loading the trajectory…</p> : moonKm === null || earthMoonKm === null ? <p>{focusTarget.name} is shown from January 1, 2000 through December 31, 2029. Choose a milestone below, or move the clock into those years.</p> : <>
+        {fromParentKm !== null && <Fact label={'Distance from ' + mission.name}>{distance(fromParentKm)}</Fact>}
+        <Fact label="Distance from the Sun">{distance(moonKm)} · {units.format(moonKm / KM_PER_AU)} AU</Fact>
+        <Fact label="Distance from Earth">{distance(earthMoonKm)} · {units.format(earthMoonKm / KM_PER_AU)} AU · {lightTime(earthMoonKm)} one-way light time</Fact>
+      </>}
+      <h2 className="mission-subheading">Facts</h2>
+      {measured.map(fact => <Fact key={fact.label} label={fact.label}>{fact.value}</Fact>)}
+      {focusTarget.facts?.map(fact => <Fact key={fact.label} label={fact.label}>{fact.value}</Fact>)}
+      {data && !measured.length && !focusTarget.facts?.length && <p className="muted">No published size or orbit data was cached for this moon.</p>}
+      <ModelLoader targetKey={focusTarget.key} name={focusTarget.name} />
+      <p className="muted">The size is an estimate, and the moon is drawn as a sphere at that size, lit from the Sun. Its real shape is not known. It is shown from January 1, 2000 through December 31, 2029. <a href={focusTarget.key === 'dysnomia' ? horizonsSource : 'https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/tno/'}>{focusTarget.key === 'dysnomia' ? 'JPL Horizons' : 'JPL satellite kernel'}</a></p>
+      {moonEvents.length > 0 && <>
+        <h2 className="mission-subheading">Milestones</h2>
+        <p className="muted">Choosing one sets the clock to that moment and frames {focusTarget.name}. Now returns to the present.</p>
+        <div className="featured-list">
+          {moonEvents.map(event => (
+            <button key={event.id} type="button" className="featured" aria-pressed={selectedEvent === event.id} onClick={() => onEvent(event.id)}>
+              <span><strong>{event.title}</strong><small>{smallBodyDate(event.epoch, event.dateOnly)}{event.planned || event.epoch > now ? ' · planned' : ''}</small></span>
+            </button>
+          ))}
+        </div>
+        {open && moonEvents.some(event => event.id === open.id) && <>
+          <h3 className="mission-subheading">{open.title}</h3>
+          <p>{open.summary}</p>
+          <Media mission={mission.id} ids={eventMedia} />
+          <p className="sources"><a href={open.source}>Source</a></p>
+        </>}
+      </>}
+      {(moonVideos.length > 0 || moonPhotos.length > 0) && <>
+        <h2 className="mission-subheading">Photos</h2>
+        {moonVideos.map(video => <Clip key={video.id} video={video} />)}
+        {moonPhotos.map(photo => <Photo key={photo.id} photo={photo} />)}
+      </>}
+      <p className="sources">
+        {mission.sources.map(source => <a key={source.url} href={source.url}>{source.label}</a>)}
+      </p>
+    </>
+  }
   return <>
     <DrawerBack><button type="button" className="quiet" onClick={onBack}>← Missions</button></DrawerBack>
     <p className="eyebrow">{mission.kind === 'dwarf' ? 'Dwarf planet · ' + mission.agency + ' · ' + mission.years : mission.object ? 'Famous ' + kindLabel[mission.kind] + ' · ' + mission.agency + ' · ' + mission.years : mission.agency + ' · ' + kindLabel[mission.kind] + ' mission · ' + mission.years}</p>
@@ -178,8 +242,17 @@ export default function SmallBodyMission({ mission, heading, clock, data, craft,
       <Media mission={mission.id} ids={eventMedia} />
       <p className="sources"><a href={open.source}>Source</a></p>
     </>}
-    <h2 className="mission-subheading">{mission.targets.length > 1 ? 'The targets' : 'The target'}</h2>
-    {mission.targets.map(target => {
+    {mission.targets.some(target => target.kind === 'moon') && <>
+      <h2 className="mission-subheading">Moons</h2>
+      {mission.targets.filter(target => target.kind === 'moon').map(moon => (
+        <button key={moon.key} type="button" className="mission" style={{ color: mission.color }} onClick={() => onTarget(moon.key)}>
+          <span className="mission-dot" aria-hidden="true" />
+          <span><strong>{moon.name}</strong><small>Moon of {mission.name}</small></span>
+        </button>
+      ))}
+    </>}
+    <h2 className="mission-subheading">{mission.targets.filter(target => target.kind !== 'moon').length > 1 ? 'The targets' : 'The target'}</h2>
+    {mission.targets.filter(target => mission.kind !== 'dwarf' || target.kind !== 'moon').map(target => {
       const physical = targetPhysical(data, target.key, target.extentKm, target.published)
       const facts = data?.targets[target.key] ? targetFacts(physical) : []
       const measured = Boolean(physical.extent || physical.diameter || physical.H)

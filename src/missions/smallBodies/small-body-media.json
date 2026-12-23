@@ -2105,5 +2105,32 @@
     "seconds": 19
    }
   ]
+ },
+ "vesta": {
+  "photos": [
+   {
+    "id": "vesta",
+    "file": "small-bodies/dawn/vesta.jpg",
+    "title": "Vesta in natural color",
+    "caption": "Dawn orbited Vesta from July 2011 to September 2012.",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vesta_in_natural_color.jpg",
+    "width": 1220,
+    "height": 1220
+   },
+   {
+    "id": "vesta-hemispheres",
+    "file": "small-bodies/dawn/vesta-hemispheres.jpg",
+    "title": "Vesta's two hemispheres",
+    "caption": "The south is dominated by the huge Rheasilvia impact basin.",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vesta_northern_and_southern_hemispheres_pia15677.jpg",
+    "width": 1280,
+    "height": 641
+   }
+  ],
+  "videos": []
  }
 }

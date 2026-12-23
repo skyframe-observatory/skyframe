@@ -26,6 +26,6 @@ export default function Roadster({ position, sun, epoch, showPath, inspect, anch
       <pointLight position={[-4, 3, 1]} color="#b8caff" intensity={0.65} distance={20 * roadsterMeter} decay={0} />
       <StarmanVehicle astronomicalScale />
     </group>}
-    <SceneMarker anchor={anchor} position={position} fadeWorldSize={inspect ? 4 * roadsterMeter : 0} offset />
+    <SceneMarker id="roadster" anchor={anchor} position={position} fadeWorldSize={4 * roadsterMeter} offset keepVisible={inspect} />
   </>
 }

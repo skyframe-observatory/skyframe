@@ -34,7 +34,7 @@ export default function NeptuneObjects({ system, markers, neptuneActive, showAll
               modelRadius={id === 'larissa' || id === 'proteus' ? neptuneMoonShapeRadii[id][0] / EARTH_RADIUS_KM : radius} color={neptuneMoonProfiles[id].color}
               position={position} sun={system.sun} rotation={neptuneMoonRotation(id, system)}
               active={selected === id} reportSceneLoading={reportSceneLoading} partialMap={id === "triton"} />
-            {markers && <SceneMarker anchor={markers[id]} position={position} maxObjectDistance={7800}
+            {markers && <SceneMarker id={id} anchor={markers[id]} position={position} maxObjectDistance={7800}
               fadeWorldSize={radius * 2} avoid={[center]} />}
           </group>
         )

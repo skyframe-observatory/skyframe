@@ -131,9 +131,10 @@ The embedded WCS has been wrong once: for `heic0707a` the file claimed a field t
 
 Extend it when a step above is being repeated by hand for more than a handful of images a month. The first candidates, in order:
 
-1. Run `add-hubble-gallery.py` from a monthly workflow like the Roman and Webb one.
-2. Capture product version and the full list of exposures behind a composite, instead of one reference exposure.
-3. Add Chandra, Euclid and TESS importers, which would replace the hand-built entries.
+1. Capture product version and the full list of exposures behind a composite, instead of one reference exposure.
+2. Add Chandra, Euclid and TESS importers, which would replace the hand-built entries.
+
+The monthly telescope gallery workflow now discovers recent ESA/Hubble releases and runs `add-hubble-gallery.py` alongside Roman and Webb. The weekly observatory release workflow proposes qualifying NASA Photojournal stills and queues other official release links in `RELEASE-REVIEW.md`. Each workflow opens or updates a pull request for review.
 
 ## Catalog coverage
 

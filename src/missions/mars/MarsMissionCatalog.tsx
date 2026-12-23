@@ -41,9 +41,9 @@ function siteAlongRoute(route: MarsSite[][], percent: number): MarsSite {
   return vertices[Math.max(0, Math.min(vertices.length - 1, index))]
 }
 
-export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, initialSelection, onInspectCraft }: {
+export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, initialSelection, solo, onInspectCraft }: {
   onFocus: (overlay: MarsOverlay) => void; onFlight: (flight: MarsFlight) => void
-  onMarsPhoto?: (photo: MarsPhoto) => void; initialSelection?: string
+  onMarsPhoto?: (photo: MarsPhoto) => void; initialSelection?: string; solo?: boolean
   onInspectCraft?: (id: CraftId) => void
 }) {
   const selectedSummary = useRef<HTMLElement>(null)
@@ -59,12 +59,11 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
 
   return (
     <>
-      <h2 className="mission-subheading">Mars missions</h2>
-      {(['Surface', 'Orbit and flyby'] as const).map(kind => (
-        <details key={kind} className="mission-group" data-tone={missionGroupTone(kind)} open={selectedMission?.kind === kind || undefined}>
-          <summary>{kind} missions</summary>
-          <div className="mission-group-list">
-          {marsMissions.filter(mission => mission.kind === kind).sort((a, b) => b.year - a.year).map(mission => {
+      {!solo && <h2 className="mission-subheading">Mars missions</h2>}
+      {(solo && selectedMission ? [selectedMission.kind] : ['Surface', 'Orbit and flyby'] as const).map(kind => {
+        const list = (
+          <div className={solo ? undefined : "mission-group-list"}>
+          {marsMissions.filter(mission => mission.kind === kind && (!solo || mission === selectedMission)).sort((a, b) => b.year - a.year).map(mission => {
             const { landing, survey, flight } = mission
             const track = flight ? trackFor(flight.id) : null
             const facts: MarsFact[] = survey
@@ -74,9 +73,7 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
             const scrub = traversePercent[mission.name] ?? 100
             const scrubSite = survey && routeVertices.length ? siteAlongRoute(survey.route, scrub) : null
             const ingenuityEnd = ingenuityPath[ingenuityPath.length - 1]
-            return (
-              <details key={mission.name} className="mission-entry" open={mission === selectedMission || undefined}>
-                <summary ref={mission.name === initialSelection ? selectedSummary : undefined}><strong>{mission.name}</strong> <small>{mission.year}</small></summary>
+            const entry = (
                 <div className="mission-entry-body">
                 <p>{mission.agency} · {mission.description}</p>
                 {facts.length > 0 && <>
@@ -192,12 +189,25 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
                 })}
                 <p><a href={mission.source}>{survey ? 'NASA rover location map' : 'Mission source'}</a></p>
                 </div>
+            )
+            if (solo) return <div key={mission.name}>{entry}</div>
+            return (
+              <details key={mission.name} className="mission-entry" open={mission === selectedMission || undefined}>
+                <summary ref={mission.name === initialSelection ? selectedSummary : undefined}><strong>{mission.name}</strong> <small>{mission.year}</small></summary>
+                {entry}
               </details>
             )
           })}
           </div>
-        </details>
-      ))}
+        )
+        if (solo) return <div key={kind}>{list}</div>
+        return (
+          <details key={kind} className="mission-group" data-tone={missionGroupTone(kind)} open={selectedMission?.kind === kind || undefined}>
+            <summary>{kind} missions</summary>
+            {list}
+          </details>
+        )
+      })}
     </>
   )
 }

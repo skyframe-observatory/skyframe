@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import type { Texture } from 'three'
 import { DoubleSide, MeshBasicMaterial, RingGeometry, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
-import { planetIds, planetRadius, planets } from './planets'
+import { planetExtent, planetIds, planetRadius, planets } from './planets'
 import type { PlanetId } from './planets'
 import { ringBands } from './planetRings'
 import type { RingPlanet } from './planetRings'
@@ -158,8 +158,8 @@ export default function PlanetBodies({ system, markers, showMarkers, marsActive,
           <group key={id}>
             <PlanetGlobe id={id} system={system} marsActive={marsActive} forceDetailed={forceDetailedPlanet === id}
               ringPlanet={ringPlanet} reportSceneLoading={reportSceneLoading} compact={compact} />
-            {showMarkers && <SceneMarker anchor={markers[id]} position={position} minDistance={12}
-              fadeWorldSize={radius * 2} avoid={[system.sun, ...planetIds.slice(0, index).map(earlier => system.planets[earlier].position)]} />}
+            {showMarkers && <SceneMarker id={id} anchor={markers[id]} position={position} minDistance={12}
+              fadeWorldSize={planetExtent(id) * 2} avoid={[system.sun, ...planetIds.slice(0, index).map(earlier => system.planets[earlier].position)]} />}
           </group>
         )
       })}

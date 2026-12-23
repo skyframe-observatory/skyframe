@@ -42,7 +42,7 @@ export default function SaturnObjects({ system, markers, saturnActive, showAllMo
             </group>}
             {selected === "titan" && id === selected && <LandingSiteProjection anchors={landingAnchors} center={position}
               radius={radius} sites={[huygensSiteOffset(system)]} scaleRings />}
-            {markers && <SceneMarker anchor={markers[id]} position={position} maxObjectDistance={5300}
+            {markers && <SceneMarker id={id} anchor={markers[id]} position={position} maxObjectDistance={5300}
               fadeWorldSize={radius * 2} avoid={[center]} />}
           </group>
         )

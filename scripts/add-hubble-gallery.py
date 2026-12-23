@@ -250,11 +250,14 @@ def short_description(meta_description, name):
     return text
 
 
-def load_release(slug):
+def load_release(slug, since=None):
     url = f"https://esahubble.org/images/{slug}/"
     raw = download(url).decode("utf-8", "replace")
     page = Page(raw)
     text = " ".join(page.text)
+    published = parse_release_date(text)
+    if since is not None and published < since:
+        raise ReviewRequired("Release predates the review window")
     title = (page.meta.get("og:title") or slug).strip()
     candidates = []
     for link in page.links:
@@ -290,7 +293,7 @@ def load_release(slug):
                     title=title,
                     object_name=table_value(text, "Name") or table_value(text, "Object Name"),
                     description=page.meta.get("og:description") or title,
-                    released=parse_release_date(text),
+                    released=published,
                     distance_ly=parse_distance_ly(text),
                     tags=tags,
                     wcs=wcs,
@@ -445,10 +448,10 @@ def duplicate(candidate, current):
     return False
 
 
-def prepare(slug, current):
+def prepare(slug, current, since=None):
     if any(row["id"] == slug for row in current):
         return None
-    release = load_release(slug)
+    release = load_release(slug, since)
     (separation, time, obs, band, instrument, program), program_id = archive_reference(
         slug, release["wcs"], release["tags"], release["released"]
     )
@@ -493,14 +496,38 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--slug", action="append", dest="slugs")
     parser.add_argument("--limit", type=int, default=12)
+    parser.add_argument("--discover-recent", type=int, metavar="DAYS",
+                        help="Review recent releases from the official ESA/Hubble archive")
     args = parser.parse_args()
     current = json.loads(CATALOG.read_text(encoding="utf-8"))
     review, additions, staged = [], [], {}
-    for slug in args.slugs or CANDIDATES:
+    since = None
+    candidates = args.slugs or CANDIDATES
+    if args.discover_recent is not None:
+        if not 1 <= args.discover_recent <= 1000:
+            parser.error("--discover-recent must be between 1 and 1000")
+        since = datetime.now(timezone.utc) - timedelta(days=args.discover_recent)
+        try:
+            archive = "https://esahubble.org/images/viewall/?sort=-release_date"
+            raw = download(archive).decode("utf-8")
+            page = Page(raw)
+            # The public gallery also embeds release URLs as JavaScript data.
+            links = page.links + re.findall(r"""\burl:\s*['"](/images/[a-z0-9-]+/)['"]""", raw)
+            candidates = list(dict.fromkeys(
+                match.group(1) for link in links
+                if (match := re.fullmatch(r"https://esahubble\.org/images/([a-z0-9-]+)/?", urljoin(archive, link)))
+                and any(char.isdigit() for char in match.group(1))
+            ))[:16]
+            if not candidates:
+                raise ReviewRequired("No release links on ESA/Hubble archive")
+        except (OSError, ValueError):
+            print("ESA/Hubble discovery unavailable; previous catalog retained.")
+            return
+    for slug in candidates:
         if len(additions) >= args.limit:
             break
         try:
-            result = prepare(slug, [*current, *additions])
+            result = prepare(slug, [*current, *additions], since)
             if not result:
                 review.append(f"- [{slug}](https://esahubble.org/images/{slug}/) — already present or duplicate.")
                 continue

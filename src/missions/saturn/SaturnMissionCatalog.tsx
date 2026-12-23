@@ -49,9 +49,10 @@ function HuygensSite({ onFocus }: { onFocus: () => void }) {
   )
 }
 
-export default function SaturnMissionCatalog({ moon, initialSelection, onFlight, onHuygensSite, onPhoto, onEntry, onInspectCraft }: {
+export default function SaturnMissionCatalog({ moon, initialSelection, solo, onFlight, onHuygensSite, onPhoto, onEntry, onInspectCraft }: {
   moon?: SaturnMoonId
   initialSelection?: string
+  solo?: boolean
   onFlight: (flight: GiantPlanetFlight) => void
   onHuygensSite: () => void
   onPhoto: (photo: SaturnPhoto) => void
@@ -62,6 +63,10 @@ export default function SaturnMissionCatalog({ moon, initialSelection, onFlight,
   const missions = moon ? saturnMissions.filter(mission => mission.moons.includes(moon)) : saturnMissions
   const selection = useRef<HTMLElement>(null)
   useEffect(() => { selection.current?.scrollIntoView({ block: 'nearest' }) }, [initialSelection])
+  if (solo) {
+    const mission = saturnMissions.find(item => item.id === initialSelection)
+    return mission ? <MissionEntry solo mission={mission} onFlight={onFlight} onHuygensSite={onHuygensSite} onPhoto={onPhoto} onEntry={onEntry} onInspectCraft={onInspectCraft} /> : null
+  }
   return (
     <>
       <h2 className="mission-subheading">{moon ? 'Moon missions' : 'Saturn missions'}</h2>
@@ -85,10 +90,11 @@ export default function SaturnMissionCatalog({ moon, initialSelection, onFlight,
   )
 }
 
-function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPhoto, onEntry, onInspectCraft }: {
+function MissionEntry({ mission, moon, selection, solo, onFlight, onHuygensSite, onPhoto, onEntry, onInspectCraft }: {
   mission: SaturnMission
   moon?: SaturnMoonId
   selection?: RefObject<HTMLElement | null>
+  solo?: boolean
   onFlight: (flight: GiantPlanetFlight) => void
   onHuygensSite: () => void
   onPhoto: (photo: SaturnPhoto) => void
@@ -98,9 +104,7 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPho
   const encounters = mission.encounters.filter(encounter => !moon || encounterCenter(encounter.id) === moon)
   const photos = saturnPhotos.filter(photo => photo.mission === mission.name && (!moon || photo.body === moon))
   const image = closeups.saturn.find(photo => photo.id === mission.galleryImage)
-  return (
-    <details className="mission-entry" open={selection || photos.length > 0 ? true : undefined}>
-      <summary ref={selection}><strong>{mission.name}</strong> <small>{mission.period}</small></summary>
+  const body = (
       <div className="mission-entry-body">
         <p>{mission.agency} · {mission.description}</p>
         {mission.id === 'huygens' && <HuygensSite onFocus={onHuygensSite} />}
@@ -166,6 +170,12 @@ function MissionEntry({ mission, moon, selection, onFlight, onHuygensSite, onPho
           {mission.model && <a href={mission.model.url}>{mission.model.label}</a>}
         </p>
       </div>
+  )
+  if (solo) return body
+  return (
+    <details className="mission-entry" open={selection || photos.length > 0 ? true : undefined}>
+      <summary ref={selection}><strong>{mission.name}</strong> <small>{mission.period}</small></summary>
+      {body}
     </details>
   )
 }

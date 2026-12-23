@@ -26,6 +26,7 @@ GLBS = {
 
 # Prefer Mars Science / CDS textured GLBs over print-oriented GitHub variants.
 TEXTURED = {
+    "jupiter/probes/europa-clipper.glb": ASSETS + "psd/solar/2023/09/c/clipper_spacecraft.glb",
     "mars/probes/curiosity.glb": ASSETS + "psd/mars/resources/gltf_files/24584_Curiosity_static.glb",
     "mars/probes/maven.glb": (
         ASSETS

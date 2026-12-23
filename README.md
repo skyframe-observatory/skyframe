@@ -46,17 +46,27 @@ The app serves a curated catalog and bundled orbital samples. Current spacecraft
 
 ### Refresh spacecraft trajectories
 
-GitHub Actions refreshes ISS and JPL spacecraft predictions every Monday at 8:17 a.m. Central time. A scheduled run deploys only when trajectory data changes. For an extra refresh, open **Deploy SkyFrame Observatory to GitHub Pages** in **Actions**, select **Run workflow** on `main`, and enable **Refresh spacecraft trajectories**. The workflow checks NASA/JSC OEM data for the ISS and JPL Horizons data for Hubble, Webb, Roman, Chandra, Euclid, and TESS. It saves successful updates to `main` and deploys that revision. A failed refresh keeps the previous data for that spacecraft. The workflow summary lists each result. If every refresh fails, the site stays on its current deployment.
+All scheduled data updates are proposed in pull requests. The Pages workflow builds and deploys after changes reach `main`. Merge data refresh PRs promptly to keep short-window ISS, Hubble, and Chandra predictions current.
+
+| Workflow | Schedule (UTC) | What it proposes |
+| --- | --- | --- |
+| [Review spacecraft and rover data](.github/workflows/refresh-trajectories.yml) | Mondays 14:17 | ISS, Hubble, Roman, Webb, Chandra, Euclid, TESS and the two Mars rover traverses |
+| Same workflow, deep-space scope | Third day of each month 16:37 | Parker Solar Probe, Solar Orbiter, Europa Clipper, JUICE, Lucy, Psyche, Hera, Hayabusa2, OSIRIS-APEX, 3I/ATLAS and Apophis predictions |
+| [Review upcoming missions](.github/workflows/refresh-upcoming.yml) | Wednesdays 15:17 | Launch and mission schedule changes, including official agency links |
+| [Review new observatory releases](.github/workflows/review-catalog-releases.yml) | Thursdays 15:43 | NASA planetary close-ups with explicit target and credits; new release candidates from NASA, PDS, NASA 3D Resources, JPL, ESA, Chandra, Hubble, Webb, JAXA and SpaceX; bundled catalog and JPL moon-count checks |
+| [Review new Roman, Webb and Hubble images](.github/workflows/refresh-telescope-gallery.yml) | First day of each month 14:23 | Replay-ready images with archive metadata and spacecraft geometry |
+
+Each workflow can also be run manually from **Actions** on the default branch. A run without changes produces a summary and no new PR. Images, data and updates that require manual interpretation are queued in `plan-files/RELEASE-REVIEW.md`. Check the run summaries for unavailable sources, incomplete coverage and live-position spot-check results.
 
 Cadence, coverage, prediction status, and alignment tolerances are documented in [plan-files/TRAJECTORY-REFRESH.md](plan-files/TRAJECTORY-REFRESH.md). Validate feeds with `python scripts/refresh-trajectories.py --check`, failure-preserve behavior with `python scripts/verify-trajectory-refresh.py`, and live vector alignment with `python scripts/spotcheck-trajectories.py`.
 
-### Monthly Roman and Webb gallery review
+### Monthly telescope gallery review
 
-**Review new Roman and Webb images** runs on the first of each month at 14:23 UTC. It checks recent official NASA release pages and adds up to eight replay-ready images to a review pull request. The importer requires image credit, an embedded sky footprint, a matching public MAST observation, and a JPL Horizons position. The run summary lists releases that need manual review. Merging the PR to `main` publishes the catalog through the existing Pages workflow.
+**Review new Roman, Webb and Hubble images** checks recent official NASA and ESA/Hubble releases and adds up to eight Roman/Webb and four Hubble replay-ready images to a review pull request. The importers require image credit, an embedded sky footprint, a matching public MAST observation, and a JPL Horizons position. The weekly release workflow can also add up to six NASA-only credited Photojournal close-ups with explicit planet and mission metadata. They open as stills in the gallery. Other releases, including Chandra, Euclid and TESS, are queued for manual media, rights and geometry checks. The NASA Image and Video Library search supplements the agency feeds; each search is bounded and source failures appear in the run summary.
 
 Enable **Settings ? Actions ? General ? Workflow permissions ? Allow GitHub Actions to create and approve pull requests** if the organization allows it. The workflow uses the repository token to create or update the PR. It leaves approval and merging to a reviewer.
 
-Run it on demand from **Actions ? Review new Roman and Webb images ? Run workflow** to check a different release window. For a local preview, install Pillow and run `python scripts/refresh-telescope-gallery.py --dry-run`. Use `--source` with an official NASA image page to check a particular release.
+Run it on demand from **Actions → Review new Roman, Webb and Hubble images → Run workflow** to check a different release window. For a local preview, install Pillow and run `python scripts/refresh-telescope-gallery.py --dry-run`. Use `--source` with an official NASA image page to check a particular release. Use `python scripts/add-hubble-gallery.py --discover-recent 45 --dry-run` for Hubble. Run `python scripts/review-catalog-releases.py --offline` for a local catalog check or use `--dry-run` to check agency sources without writing the review queue.
 
 Roman visit lists, exposure footprints, and component previews come from `python scripts/refresh-roman-components.py` (needs Pillow, NumPy, and SciPy). It reads the MAST archive for programs 1060, 1059, and 1006, stops if any exposure does not fit the detector template, and keeps a preview only if it matches the published mosaic. `scripts/check-roman-footprints.ts` replays the app's footprint math against the cached archive polygons. `python scripts/validate-sky-registration.py --report` rechecks every image's sky registration and rewrites [plan-files/SKY-REGISTRATION.md](plan-files/SKY-REGISTRATION.md). Reviews done by eye for images the tests cannot decide live in `scripts/sky-registration-manual.json`. [plan-files/ARCHIVE-WORKFLOW.md](plan-files/ARCHIVE-WORKFLOW.md) describes how an image gets into the gallery for each mission, and `python scripts/catalog-coverage.py --write` refreshes its coverage table.
 

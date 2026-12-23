@@ -11,7 +11,7 @@ import type { SmallBodyEvent, SmallBodyMission, SmallBodyMissionId } from './sma
 export const smallBodyObjectIds = [
   'halley', 'hale-bopp', 'hyakutake', 'mcnaught', 'neowise', 'tsuchinshan-atlas', 'shoemaker-levy-9',
   'oumuamua', 'borisov', 'atlas-3i', 'apophis', 'duende', 'phaethon', 'toutatis',
-  'swift-tuttle', 'encke', 'ikeya-seki', 'ison', 'great-comet-1811', 'great-comet-1882', 'eros', 'bennu',
+  'swift-tuttle', 'encke', 'ikeya-seki', 'ison', 'great-comet-1811', 'great-comet-1882', 'eros', 'bennu', 'vesta',
 ] as const
 
 const at = (text: string) => Date.parse(text + 'Z')
@@ -500,6 +500,34 @@ export const smallBodyObjects: SmallBodyMission[] = [
       { label: 'JPL Small-Body Database · 101955 Bennu', url: sbdb('101955') },
     ],
   },
+  {
+    id: 'vesta', object: true, name: '4 Vesta', agency: 'Heinrich Olbers, 1807', kind: 'asteroid', years: 'Orbited by Dawn 2011–2012', status: 'ended', color: '#d7c4a3', horizons: null,
+    tagline: 'The bright asteroid with a giant southern crater',
+    intro: [
+      '4 Vesta is the second most massive body in the asteroid belt, after Ceres, and the brightest asteroid as seen from Earth: at its best it can be seen without a telescope. Heinrich Olbers found it on March 29, 1807 from Bremen, and it was named for the Roman goddess of the hearth. It is about 525 km across on average, a rocky world that melted early in its history and separated into a metal core, a rocky mantle and a crust, more like a small planet than a rubble pile.',
+      'NASA’s Dawn spacecraft went into orbit around it on July 16, 2011 and stayed until September 5, 2012. It found a battered surface, huge troughs around the equator, and two overlapping impact basins at the south pole. The younger one, Rheasilvia, is about 500 km wide and has a central peak more than 20 km high. Pieces blasted off Vesta in those impacts are the HED meteorites, which fall on Earth and are the only meteorites matched to a known large asteroid.',
+      'Vesta takes 3.6 years to go around the Sun, between about 2.2 and 2.6 AU, and a day on it is about 5.3 hours long. Dawn’s own path is on the Dawn page.',
+    ],
+    targets: [
+      { key: 'vesta', name: '4 Vesta', kind: 'asteroid', blurb: 'A differentiated, rocky world with a giant crater at its south pole. Many meteorites on Earth come from it.',
+        facts: [
+          { label: 'Mass', value: 'about 2.6 × 10²⁰ kg, roughly 9% of the asteroid belt' },
+          { label: 'Surface', value: 'Basaltic crust, like volcanic rock on Earth; bright and dark patches; equatorial troughs from the giant impacts' },
+          { label: 'Moons', value: 'None' },
+        ] },
+    ],
+    notes: [
+      'The shape drawn is NASA’s model from Dawn’s measurements, with Dawn’s colors, at its real size. Dawn’s own trajectory is on the Dawn page.',
+      'Vesta was long called the smallest terrestrial planet: it has a core, mantle and crust. It is an asteroid, and since 2006 Ceres, not Vesta, is the dwarf planet of the belt.',
+      'The path is a JPL Horizons orbit from 1807 to 2100, sampled every 30 days.',
+    ],
+    sources: [
+      { label: 'NASA · Vesta', url: 'https://science.nasa.gov/solar-system/asteroids/4-vesta/' },
+      { label: 'NASA · Dawn', url: 'https://science.nasa.gov/mission/dawn/' },
+      { label: 'Wikipedia · 4 Vesta', url: wiki('4_Vesta') },
+      { label: 'JPL Small-Body Database · 4 Vesta', url: sbdb('4') },
+    ],
+  },
 ]
 
 type EventInput = Omit<SmallBodyEvent, 'id' | 'mission'>
@@ -648,5 +676,10 @@ export const smallBodyObjectEvents: SmallBodyEvent[] = [
     { title: 'Sample returns to Earth', epoch: noon('2023-09-24'), dateOnly: true, frame: 'sun', target: 'bennu', summary: 'On September 24, 2023 the sample capsule landed in the Utah desert.' + dateNote, source: 'https://science.nasa.gov/mission/osiris-rex/' },
     { title: 'Closest to Earth 2060', epoch: at('2060-09-23T00:36'), planned: true, frame: 'earth', target: 'bennu', summary: 'On September 23, 2060 Bennu will pass Earth at about 750,000 km, twice the distance to the Moon.' + where, source: wiki('101955_Bennu') },
     { title: 'Closest to Earth 2135', epoch: at('2135-09-25T07:49'), planned: true, frame: 'earth', target: 'bennu', media: ['flyby-2135'], summary: 'On September 25, 2135 Bennu is predicted to pass Earth at about 204,000 km, closer than the Moon. Earth’s gravity will change its orbit, which is what makes later years uncertain.' + where, source: wiki('101955_Bennu') },
+  ]),
+  ...events('vesta', [
+    { title: 'Discovery', epoch: noon('1807-03-29'), dateOnly: true, frame: 'sun', target: 'vesta', summary: 'Heinrich Olbers found Vesta on March 29, 1807 from Bremen. It was the fourth asteroid found, after Ceres, Pallas and Juno.' + dateNote, source: wiki('4_Vesta') },
+    { title: 'Dawn arrives', epoch: noon('2011-07-16'), dateOnly: true, frame: 'target', target: 'vesta', media: ['vesta', 'vesta-hemispheres'], summary: 'NASA’s Dawn entered orbit around Vesta on July 16, 2011, the first spacecraft to orbit a body in the main asteroid belt. The pictures show Vesta in natural color, and the two hemispheres with the huge Rheasilvia basin in the south.' + dateNote, source: 'https://science.nasa.gov/mission/dawn/' },
+    { title: 'Dawn departs', epoch: noon('2012-09-05'), dateOnly: true, frame: 'target', target: 'vesta', summary: 'On September 5, 2012 Dawn left Vesta and set out for Ceres, using its ion engines to spiral away. It reached Ceres in March 2015.' + dateNote, source: 'https://science.nasa.gov/mission/dawn/' },
   ]),
 ]

@@ -1,0 +1,93 @@
+name: Review new observatory releases
+
+on:
+  schedule:
+    - cron: "43 15 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: observatory-release-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Choose a review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch=$(gh pr list --state open --base "$BASE_BRANCH" --limit 100 --json headRefName,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository == false and (.headRefName | test("^automation/release-review-[0-9]+$")))] | first | .headRefName // empty')
+          if [[ -n "$branch" ]]; then
+            git fetch origin "$branch"
+            git switch -c "$branch" FETCH_HEAD
+            git merge --no-edit "origin/$BASE_BRANCH"
+          else
+            branch="automation/release-review-$GITHUB_RUN_ID"
+            git switch -c "$branch"
+          fi
+          echo "REVIEW_BRANCH=$branch" >> "$GITHUB_ENV"
+
+      - name: Verify the inventory and check agency releases
+        id: discovery
+        run: |
+          python3 -m venv "$RUNNER_TEMP/release-venv"
+          "$RUNNER_TEMP/release-venv/bin/python" -m pip install "Pillow==13.0.0"
+          "$RUNNER_TEMP/release-venv/bin/python" scripts/refresh-planet-closeups.py | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/review-catalog-releases.py --report "$RUNNER_TEMP/release-report.md"
+          cat "$RUNNER_TEMP/release-report.md" >> "$GITHUB_STEP_SUMMARY"
+          git add -- src/missions/planet-closeups.json public/planet-gallery
+          if ! git diff --cached --quiet; then
+            echo "media_changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.discovery.outputs.media_changed == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Validate the updated gallery
+        if: steps.discovery.outputs.media_changed == 'true'
+        run: |
+          npm ci
+          npm run build -- --base /skyframe/
+
+      - name: Propose new releases
+        run: |
+          if [[ -f plan-files/RELEASE-REVIEW.md ]]; then
+            git add -- plan-files/RELEASE-REVIEW.md
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          [[ "$REVIEW_BRANCH" == automation/release-review-* ]]
+          git commit -m 'Propose new agency releases and gallery images'
+          git push origin "HEAD:refs/heads/$REVIEW_BRANCH"
+          {
+            echo 'Proposed NASA planet close-ups and official release candidates (plan-files/RELEASE-REVIEW.md when present).'
+            echo
+            echo 'Review imagery rights, mission metadata and replay geometry before adding these releases to the viewer.'
+            echo
+            echo "Inventory and source status: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/release-pr.md"
+          if gh pr view "$REVIEW_BRANCH" --json state --jq .state | grep -qx OPEN; then
+            gh pr edit "$REVIEW_BRANCH" --body-file "$RUNNER_TEMP/release-pr.md"
+          else
+            gh pr create --base "$BASE_BRANCH" --head "$REVIEW_BRANCH" \
+              --title 'Review new observatory releases' --body-file "$RUNNER_TEMP/release-pr.md"
+          fi

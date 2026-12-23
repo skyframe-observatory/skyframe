@@ -1,0 +1,129 @@
+name: Review spacecraft and rover data
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+    - cron: "37 16 3 * *"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Data to refresh
+        type: choice
+        options: [weekly, deep-space]
+        default: weekly
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trajectory-data-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+      SCOPE: ${{ inputs.scope || (github.event.schedule == '37 16 3 * *' && 'deep-space') || 'weekly' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Choose a review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          prefix="automation/trajectory-$SCOPE-"
+          branch=$(gh pr list --state open --base "$BASE_BRANCH" --limit 100 --json headRefName,isCrossRepository \
+            --jq "[.[] | select(.isCrossRepository == false and (.headRefName | startswith(\"$prefix\")))] | first | .headRefName // empty")
+          if [[ -n "$branch" ]]; then
+            git fetch origin "$branch"
+            git switch -c "$branch" FETCH_HEAD
+            git merge --no-edit "origin/$BASE_BRANCH"
+          else
+            branch="$prefix$GITHUB_RUN_ID"
+            git switch -c "$branch"
+          fi
+          echo "REVIEW_BRANCH=$branch" >> "$GITHUB_ENV"
+
+      - name: Refresh spacecraft predictions and Mars traverses
+        if: env.SCOPE == 'weekly'
+        run: |
+          if ! python3 scripts/refresh-trajectories.py; then
+            echo "::warning::No spacecraft prediction could be refreshed"
+          fi
+          if ! python3 scripts/refresh-mars-rovers.py; then
+            echo "::warning::NASA rover refresh failed; retained previous routes"
+          fi
+          git add -- src/telescopes/iss-orbit.json src/telescopes/roman-data.json src/telescopes/telescope-ephemerides.json \
+            src/missions/mars/perseverance-route.json src/missions/mars/curiosity-route.json
+
+      - name: Refresh evolving deep-space ephemerides
+        if: env.SCOPE == 'deep-space'
+        run: |
+          python3 scripts/refresh-deep-space.py
+          git add -- src/scene/bodies/*-ephemeris.json src/scene/bodies/small-body/*.json
+
+      - name: Spot-check current positions against live sources
+        run: |
+          if ! python3 scripts/spotcheck-trajectories.py --current-only | tee "$RUNNER_TEMP/position-checks.txt"; then
+            echo "::warning::One or more live positions need review"
+          fi
+          cat "$RUNNER_TEMP/position-checks.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if ! git diff --cached --quiet; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No data changes to propose." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.changes.outputs.changed == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Validate proposed data
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build -- --base /skyframe/
+
+      - name: Publish a pull request
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          [[ "$REVIEW_BRANCH" == "automation/trajectory-$SCOPE-"* ]]
+          git commit -m "Refresh $SCOPE spacecraft data"
+          git push origin "HEAD:refs/heads/$REVIEW_BRANCH"
+          report="$RUNNER_TEMP/trajectory-review.md"
+          {
+            echo "Proposed $SCOPE spacecraft and rover data refresh using NASA/JSC and JPL Horizons."
+            echo
+            echo "Review coverage dates and updated prediction/encounter geometry before merging."
+            echo
+            echo "Validation and source status: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo 'Current position spot-checks:'
+            echo '~~~'
+            cat "$RUNNER_TEMP/position-checks.txt"
+            echo '~~~'
+            echo
+            echo 'Changed files:'
+            git diff --stat "origin/$BASE_BRANCH...HEAD"
+          } > "$report"
+          if gh pr view "$REVIEW_BRANCH" --json state --jq .state | grep -qx OPEN; then
+            gh pr edit "$REVIEW_BRANCH" --body-file "$report"
+          else
+            gh pr create --base "$BASE_BRANCH" --head "$REVIEW_BRANCH" \
+              --title "Review $SCOPE spacecraft data refresh" --body-file "$report"
+          fi

@@ -69,7 +69,7 @@ function TelescopePath({ id, samples, epoch }: {
   return <primitive object={line} />
 }
 
-export default function TelescopeOrbit({ id, position, date, showPath, modelReady, marker, issOrbit }: {
+export default function TelescopeOrbit({ id, position, date, showPath, marker, issOrbit }: {
   id: AdditionalTelescope; position: number[] | null; date: Date; showPath: boolean; modelReady: boolean
   marker: RefObject<HTMLDivElement | null>; issOrbit: IssOrbit | null
 }) {
@@ -78,6 +78,6 @@ export default function TelescopeOrbit({ id, position, date, showPath, modelRead
   const world = useMemo(() => position ? geocentricScenePosition(position) : null, [position])
   return <>
     {showPath && world && samples && samples.length > 1 && <TelescopePath id={id} samples={samples} epoch={date.getTime()} />}
-    <SceneMarker position={world} anchor={marker} fadeWorldSize={modelReady ? telescopes[id].lengthKm / EARTH_RADIUS_KM : 0} />
+    <SceneMarker id={id} position={world} anchor={marker} fadeWorldSize={telescopes[id].lengthKm / EARTH_RADIUS_KM} />
   </>
 }

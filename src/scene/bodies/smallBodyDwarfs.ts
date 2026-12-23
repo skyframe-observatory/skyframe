@@ -116,7 +116,8 @@ export const smallBodyDwarfs: SmallBodyMission[] = [
         ] },
     ],
     notes: [
-      'No spacecraft has visited Haumea. It is drawn as a smooth ellipsoid with the axes measured from the 2017 star occultation (2,322 × 1,704 × 1,138 km), in a pale color. The ring is not drawn, and the real surface is unknown. Its pole direction is not drawn either: the long axis is fixed in the scene.',
+      'No spacecraft has visited Haumea. It is drawn as a smooth ellipsoid with the axes measured from the 2017 star occultation (2,322 × 1,704 × 1,138 km), in a pale color. The real surface is unknown. Its pole direction is not drawn either: the long axis is fixed in the scene.',
+      'The ring is drawn in the equator, about 2,290 km from the center. The real ring is about 70 km wide, too thin to see at this scale, so the drawn ring is wider. Opening Haumea also frames the moons, so zoom in on Haumea to see the ring. Choosing the ring milestone frames Haumea and the ring.',
       'Hiʻiaka and Namaka are drawn beside Haumea from January 1, 2000 through December 31, 2029. Their shapes are unknown, so each is a sphere at its estimated size.',
       'The ring and the moons are why Haumea is the best known example of how a fast spin and a collision can shape a dwarf planet.',
       'The path is a JPL Horizons orbit from 1600 to 2500, sampled once a year.',

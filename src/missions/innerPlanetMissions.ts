@@ -115,7 +115,7 @@ const mercury: Mission[] = [
 ]
 
 const venus: Mission[] = [
-  venusMission('juice', 'Juice', 2025, 'Orbit and flyby', 'ESA', 'Flew past Venus on August 31, 2025, for a gravity assist on its way to Jupiter.', 'https://www.esa.int/Enabling_Support/Operations/Juice_team_resolves_anomaly_on_approach_to_Venus'),
+  venusMission('juice', 'JUICE', 2025, 'Orbit and flyby', 'ESA', 'Flew past Venus on August 31, 2025, for a gravity assist on its way to Jupiter.', 'https://www.esa.int/Enabling_Support/Operations/Juice_team_resolves_anomaly_on_approach_to_Venus'),
   venusMission('solar-orbiter', 'Solar Orbiter', 2020, 'Orbit and flyby', 'ESA / NASA', 'First flew past Venus in December 2020. Repeated encounters change the inclination of its orbit around the Sun.', 'https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter', ['venus-solar-orbiter']),
   venusMission('bepicolombo', 'BepiColombo', 2020, 'Orbit and flyby', 'ESA / JAXA', 'Used two Venus gravity assists in 2020 and 2021 on the way to Mercury.', nasa + 'bepicolombo/', ['venus-bepicolombo-2020']),
   venusMission('parker', 'Parker Solar Probe', 2018, 'Orbit and flyby', 'NASA', 'Used seven Venus gravity assists from 2018 through 2024 to lower its closest approach to the Sun.', nasa + 'parker-solar-probe/', ['venus-parker-wispr']),

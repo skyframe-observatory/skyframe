@@ -2,7 +2,7 @@ name: Review upcoming missions
 
 on:
   schedule:
-    - cron: "17 15 1 * *"
+    - cron: "17 15 * * 3"
   workflow_dispatch:
 
 permissions:

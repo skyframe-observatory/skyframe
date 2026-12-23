@@ -23,7 +23,7 @@ import TelescopeOrbit, { additionalTelescopes } from '../telescopes/TelescopeOrb
 import type { IssOrbit } from '../telescopes/useIssOrbit'
 import type { AdditionalTelescope } from '../telescopes/TelescopeOrbit'
 import { EARTH_RADIUS_KM, frameBodies, geocentricScenePosition, imagePlane, skyDirection } from './skyGeometry'
-import SceneMarker from './SceneMarker'
+import SceneMarker, { MarkerFocusContext } from './SceneMarker'
 import Roadster from './bodies/Roadster'
 import EarthLaunchOverlay from './bodies/EarthLaunchOverlay'
 import { earthLaunchCamera, earthLaunchPosition } from './bodies/earthLaunchPath'
@@ -36,6 +36,10 @@ import SolarProbeCraft from './bodies/SolarProbeCraft'
 import type { SolarProbeLayer } from './bodies/SolarProbeCraft'
 import { solarProbeEvent, solarProbeOffset, solarProbePath, solarProbeSceneLength } from './bodies/solarProbeTrajectory'
 import type { SolarProbeId } from './bodies/solarProbeTrajectory'
+import JupiterCruiseCraft from './bodies/JupiterCruiseCraft'
+import type { JupiterCruiseLayer } from './bodies/JupiterCruiseCraft'
+import { jupiterCruiseEvent, jupiterCruiseOffset, jupiterCruisePath, jupiterCruiseSceneLength } from './bodies/jupiterCruiseTrajectory'
+import type { JupiterCruiseId } from './bodies/jupiterCruiseTrajectory'
 import SmallBodyLayer, { smallBodyCraftSize } from './bodies/SmallBodyLayer'
 import type { SmallBodyLayerState } from './bodies/SmallBodyLayer'
 import AsteroidBelt from './bodies/AsteroidBelt'
@@ -110,6 +114,7 @@ import { LandingSiteProjection } from '../missions/LandingSites'
 import SurfacePhotoFrame from '../missions/SurfacePhotoFrame'
 import LunarHistoryOverlay from '../missions/lunar/LunarHistoryOverlay'
 import CraftInspectOverlay, { CRAFT_INSPECT_SIZE, craftInspectFrameDistance, craftInspectOffset } from '../missions/CraftInspectOverlay'
+import { modelNearPlane } from '../missions/craftDepth'
 import { modelGuides } from '../missions/modelParts'
 import type { ModelPartLayer } from './ModelPartMarkers'
 import SizeCompareOverlay from './SizeCompareOverlay'
@@ -125,8 +130,8 @@ import type { LunarHistory } from '../missions/lunar/LunarHistory'
 import { au, moonRadius, sunRadius } from './bodies/solarSystem'
 import type { SolarSystemState } from './bodies/solarSystem'
 
-export type ViewAction = 'left' | 'right' | 'up' | 'down' | 'zoom-in' | 'zoom-out' | 'reset' | 'lunar-history' | 'wide' | 'moon' | 'solar' | 'inspect-roman' | `inspect-${AdditionalTelescope}` | 'inspect-roadster' | 'roadster-orbit' | 'roadster-earth-launch' | 'inspect-voyager-1' | 'inspect-voyager-2' | 'voyager-1-path' | 'voyager-2-path' | 'inspect-parker' | 'inspect-solar-orbiter' | 'parker-path' | 'solar-orbiter-path' | 'small-body' | 'inspect-moon' | 'inspect-sun' | 'inspect-craft' | 'size-compare' | 'system' | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`
-export type CameraCommand = { action: ViewAction | 'constellation'; constellation?: Constellation; frameRings?: boolean; closest?: boolean; modelParts?: 'preview' | 'full'; marsSite?: MarsSite; huygensSite?: boolean; showTraverse?: boolean; marsTrack?: MarsTrackId; mercuryTrack?: MercuryTrackId; venusTrack?: VenusTrackId; giantPlanetTrack?: GiantPlanetTrackId; voyagerPhoto?: string; solarProbeEvent?: string; smallBody?: { event?: string; view?: 'path' | 'craft' | 'target'; target?: string }; craftId?: CraftId; innerPlanetSite?: { body: InnerPlanetId | 'jupiter' | 'saturn'; coordinates: InnerPlanetSite['coordinates'] } }
+export type ViewAction = 'left' | 'right' | 'up' | 'down' | 'zoom-in' | 'zoom-out' | 'reset' | 'lunar-history' | 'wide' | 'moon' | 'solar' | 'inspect-roman' | `inspect-${AdditionalTelescope}` | 'inspect-roadster' | 'roadster-orbit' | 'roadster-earth-launch' | 'inspect-voyager-1' | 'inspect-voyager-2' | 'voyager-1-path' | 'voyager-2-path' | 'inspect-parker' | 'inspect-solar-orbiter' | 'parker-path' | 'solar-orbiter-path' | 'inspect-europa-clipper' | 'inspect-juice' | 'europa-clipper-path' | 'juice-path' | 'small-body' | 'inspect-moon' | 'inspect-sun' | 'inspect-craft' | 'size-compare' | 'system' | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`
+export type CameraCommand = { action: ViewAction | 'constellation'; constellation?: Constellation; frameRings?: boolean; closest?: boolean; modelParts?: 'preview' | 'full'; marsSite?: MarsSite; huygensSite?: boolean; showTraverse?: boolean; marsTrack?: MarsTrackId; mercuryTrack?: MercuryTrackId; venusTrack?: VenusTrackId; giantPlanetTrack?: GiantPlanetTrackId; voyagerPhoto?: string; solarProbeEvent?: string; jupiterCruiseEvent?: string; smallBody?: { event?: string; view?: 'path' | 'craft' | 'target'; target?: string }; craftId?: CraftId; innerPlanetSite?: { body: InnerPlanetId | 'jupiter' | 'saturn'; coordinates: InnerPlanetSite['coordinates'] } }
 
 type Props = {
   observation: Observation | null
@@ -177,6 +182,7 @@ type Props = {
   showVoyagerPath: Record<VoyagerId, boolean>
   inspectVoyager: VoyagerId | null
   solarProbes: SolarProbeLayer
+  jupiterCruises: JupiterCruiseLayer
   /** The comet or asteroid mission whose page is open, or null. */
   smallBody: SmallBodyLayerState | null
   beltData: BeltData | null
@@ -206,6 +212,8 @@ type Props = {
   giantPlanetFlight: GiantPlanetReplay | null
   reportSceneLoading: ReportSceneLoading
   flashlight: boolean
+  /** Object whose marker stays visible while the camera is inspecting it. */
+  focusMarker: string | null
   marsMoonMarkers: MarsMoonMarkers
   huygensSiteAnchors: RefObject<(HTMLButtonElement | null)[]>
   saturnMoonMarkers: SaturnMoonMarkers
@@ -235,7 +243,7 @@ type Props = {
 }
 type CaptureLocation = { observer: Vector3; target: Vector3 }
 
-type CameraProps = Pick<Props, 'slewing' | 'command' | 'onArrive' | 'roadsterPosition' | 'earthLaunch' | 'voyagerPositions' | 'solarProbes' | 'smallBody' | 'inspectedCraft' | 'sizeCompare'> & { origin: Vector3 | null; aim: Vector3 | null; bodies: SolarSystemState; roman: Vector3 | null; other: Record<AdditionalTelescope, Vector3 | null>; initialFov: number; fitTelescopeFrame: boolean; orbitRadius: number; maxOrbitRadius?: number; lunarHistory: LunarHistory | null; marsFlight: MarsReplay | null; mercuryFlight: MercuryReplay | null; venusFlight: VenusReplay | null; giantPlanetFlight: GiantPlanetReplay | null; captureLocation: CaptureLocation | null; /** True while the Oort cloud, the scattered disc or the dwarf planet orbits are drawn: the camera may then pull back far enough to see all of it. */ extendedReach: boolean }
+type CameraProps = Pick<Props, 'slewing' | 'command' | 'onArrive' | 'roadsterPosition' | 'earthLaunch' | 'voyagerPositions' | 'solarProbes' | 'jupiterCruises' | 'smallBody' | 'inspectedCraft' | 'sizeCompare'> & { origin: Vector3 | null; aim: Vector3 | null; bodies: SolarSystemState; roman: Vector3 | null; other: Record<AdditionalTelescope, Vector3 | null>; initialFov: number; fitTelescopeFrame: boolean; orbitRadius: number; maxOrbitRadius?: number; lunarHistory: LunarHistory | null; marsFlight: MarsReplay | null; mercuryFlight: MercuryReplay | null; venusFlight: VenusReplay | null; giantPlanetFlight: GiantPlanetReplay | null; captureLocation: CaptureLocation | null; /** True while the Oort cloud, the scattered disc or the dwarf planet orbits are drawn: the camera may then pull back far enough to see all of it. */ extendedReach: boolean }
 
 const earthCenter = new Vector3()
 
@@ -264,7 +272,7 @@ const earthDragSpeed = 0.24
 const replayDragSpeed = (fov: number) => -fov / 420
 const duration = 1.95
 
-function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyagerPositions, solarProbes, smallBody, earthLaunch, inspectedCraft, sizeCompare, initialFov: frameFov, fitTelescopeFrame, orbitRadius, maxOrbitRadius, lunarHistory, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, captureLocation, extendedReach, slewing, command, onArrive }: CameraProps) {
+function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyagerPositions, solarProbes, jupiterCruises, smallBody, earthLaunch, inspectedCraft, sizeCompare, initialFov: frameFov, fitTelescopeFrame, orbitRadius, maxOrbitRadius, lunarHistory, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, captureLocation, extendedReach, slewing, command, onArrive }: CameraProps) {
   const { camera, gl, size } = useThree()
   const aspect = size.width > 0 && size.height > 0 ? size.width / size.height : 1
   const initialFov = fitTelescopeFrame && aspect < 1
@@ -294,10 +302,20 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   const roadsterTarget = useRef(roadsterPosition)
   const voyagerTargets = useRef(voyagerPositions)
   const solarProbeTargets = useRef(solarProbes.positions)
+  const jupiterCruiseTargets = useRef(jupiterCruises.positions)
   const smallBodyLayer = useRef(smallBody)
   /** What the camera follows while a comet or asteroid milestone is framed: the spacecraft or one target. */
   const smallBodyFocus = useRef<string>('craft')
   const smallBodyReady = Boolean(smallBody?.data)
+  const craftFrameReady = !command ? true
+    : command.action === 'inspect-voyager-1' ? Boolean(voyagerPositions['voyager-1'])
+    : command.action === 'inspect-voyager-2' ? Boolean(voyagerPositions['voyager-2'])
+    : command.action === 'inspect-parker' ? Boolean(solarProbes.positions.parker)
+    : command.action === 'inspect-solar-orbiter' ? Boolean(solarProbes.positions['solar-orbiter'])
+    : command.action === 'inspect-europa-clipper' ? Boolean(jupiterCruises.positions['europa-clipper'])
+    : command.action === 'inspect-juice' ? Boolean(jupiterCruises.positions.juice)
+    : command.action === 'inspect-roadster' ? Boolean(roadsterPosition)
+    : true
   const smallBodyFocusPosition = () => {
     const layer = smallBodyLayer.current
     const found = smallBodyFocus.current === 'craft' ? layer?.craft : layer?.targets.find(item => item.key === smallBodyFocus.current)?.position
@@ -324,7 +342,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
       controls.panSpeed = launchControlsActive ? 1.25 : 1.1
     }
   }, [controls, launchControlsActive, sizeCompare])
-  const trackedBody = useRef<'roman' | AdditionalTelescope | 'roadster' | 'roadster-launch' | 'craft-inspect' | 'size-compare' | 'small-body' | 'moon' | 'sun' | VoyagerId | SolarProbeId | PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId | null>(null)
+  const trackedBody = useRef<'roman' | AdditionalTelescope | 'roadster' | 'roadster-launch' | 'craft-inspect' | 'size-compare' | 'small-body' | 'moon' | 'sun' | VoyagerId | SolarProbeId | JupiterCruiseId | PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId | null>(null)
   const craftInspectActive = useRef(false)
   const sizeCompareActive = useRef(false)
   const sizeComparePan = useRef({ minX: 0, maxX: 1, minY: -1, maxY: 1, minZ: -1, maxZ: 1 })
@@ -334,7 +352,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
   const trackedMarsSite = useRef<MarsSite | null>(null)
   const trackedInnerPlanetSite = useRef<CameraCommand['innerPlanetSite']>(undefined)
   const trackingOffset = useMemo(() => new Vector3(), [])
-  useLayoutEffect(() => { system.current = bodies; romanPosition.current = roman; otherPositions.current = other; historicalView.current = lunarHistory; historicalMarsFlight.current = marsFlight; historicalMercuryFlight.current = mercuryFlight; historicalVenusFlight.current = venusFlight; historicalGiantPlanetFlight.current = giantPlanetFlight; roadsterTarget.current = roadsterPosition; voyagerTargets.current = voyagerPositions; solarProbeTargets.current = solarProbes.positions; smallBodyLayer.current = smallBody }, [smallBody, bodies, roman, other, lunarHistory, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, roadsterPosition, voyagerPositions, solarProbes.positions])
+  useLayoutEffect(() => { system.current = bodies; romanPosition.current = roman; otherPositions.current = other; historicalView.current = lunarHistory; historicalMarsFlight.current = marsFlight; historicalMercuryFlight.current = mercuryFlight; historicalVenusFlight.current = venusFlight; historicalGiantPlanetFlight.current = giantPlanetFlight; roadsterTarget.current = roadsterPosition; voyagerTargets.current = voyagerPositions; solarProbeTargets.current = solarProbes.positions; jupiterCruiseTargets.current = jupiterCruises.positions; smallBodyLayer.current = smallBody }, [smallBody, bodies, roman, other, lunarHistory, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, roadsterPosition, voyagerPositions, solarProbes.positions, jupiterCruises.positions])
   const destination = useMemo(() => origin && aim ? origin.clone().addScaledVector(aim, -orbitRadius) : null, [origin, aim, orbitRadius])
   const replay = origin !== null
   const skySurvey = useRef(false)
@@ -578,6 +596,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
         controls.maxDistance = 25_000_000
         controls.target.copy(target)
         view.position.copy(target).addScaledVector(direction, voyagerSceneLength * (parts ? 4.6 : 3.2))
+        view.near = modelNearPlane(voyagerSceneLength * (parts ? 4.6 : 3.2), voyagerSceneLength * 0.6)
       } else if (!inspect && voyagerPath(id).length) {
         const frame = frameBodies(voyagerPath(id).map(offset => offset.clone().add(system.current.sun)), view.aspect, 39)
         trackedBody.current = null
@@ -618,8 +637,51 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
         controls.maxDistance = 25_000_000
         controls.target.copy(target)
         view.position.copy(target).addScaledVector(direction, length * 3.2)
+        view.near = modelNearPlane(length * 3.2, length * 0.6)
       } else if (!inspect && solarProbePath(id).length) {
         const frame = frameBodies([...solarProbePath(id).map(point => point.clone().add(sun)), sun], view.aspect, 39)
+        trackedBody.current = null
+        controls.minDistance = length * 1.4
+        controls.maxDistance = 25_000_000
+        controls.target.copy(frame.target)
+        view.position.copy(frame.camera)
+      } else return
+      view.far = sceneFar
+      view.fov = 39
+    } else if (!replay && (action === 'inspect-europa-clipper' || action === 'inspect-juice' || action === 'europa-clipper-path' || action === 'juice-path')) {
+      const id: JupiterCruiseId = action.includes('juice') ? 'juice' : 'europa-clipper'
+      clearInertia()
+      const event = command.jupiterCruiseEvent ? jupiterCruiseEvent(command.jupiterCruiseEvent) : null
+      const eventPlace = event ? jupiterCruiseOffset(event.craft, event.epoch) : null
+      const inspect = action.startsWith('inspect-')
+      const sun = system.current.sun
+      const length = jupiterCruiseSceneLength(id)
+      const target = eventPlace ? eventPlace.clone().add(sun) : inspect ? jupiterCruiseTargets.current[id] : null
+      if (event && eventPlace && target) {
+        const subject = event.kind === 'venus' ? system.current.planets.venus.position
+          : event.kind === 'mars' ? system.current.planets.mars.position
+          : event.kind === 'jupiter' ? system.current.planets.jupiter.position
+          : event.kind === 'moon' ? system.current.moon
+          : event.kind === 'launch' || event.kind === 'earth' ? earthCenter : sun
+        const frame = frameBodies([target, subject], view.aspect, 39)
+        trackedBody.current = null
+        controls.minDistance = length * 1.4
+        controls.maxDistance = 25_000_000
+        controls.target.copy(frame.target)
+        view.position.copy(frame.camera)
+      } else if (inspect && target) {
+        const toSun = sun.clone().sub(target).normalize()
+        const side = new Vector3(0, 1, 0).cross(toSun)
+        if (side.lengthSq() < 1e-8) side.set(1, 0, 0)
+        const direction = toSun.clone().addScaledVector(side.normalize(), 0.75).add(new Vector3(0, 0.3, 0)).normalize()
+        trackedBody.current = id
+        controls.minDistance = length * 1.4
+        controls.maxDistance = 25_000_000
+        controls.target.copy(target)
+        view.position.copy(target).addScaledVector(direction, length * 2.4)
+        view.near = modelNearPlane(length * 2.4, length * 0.6)
+      } else if (!inspect && jupiterCruisePath(id).length) {
+        const frame = frameBodies([...jupiterCruisePath(id).map(point => point.clone().add(sun)), sun], view.aspect, 39)
         trackedBody.current = null
         controls.minDistance = length * 1.4
         controls.maxDistance = 25_000_000
@@ -662,6 +724,11 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
           margin = Math.max(radius * 2.2, smallBodyCraftSize * 6)
           minimum = Math.max(radius * 1.25, smallBodyCraftSize * 8)
           if (subject.kind === 'dwarf') for (const moon of layer.targets) if (moon.kind === 'moon') points.push(moon.position.clone())
+          if (event.id === 'haumea-the-ring' && target) {
+            points = [target]
+            margin = 2480 / EARTH_RADIUS_KM * 3.2
+            minimum = Math.max(targetSceneRadius(subject.physical) * 1.25, smallBodyCraftSize * 8)
+          }
         } else margin = smallBodyCraftSize * 40
         focus = (planet && craft) || !target || event.frame === 'craft' ? 'craft' : event.target ?? 'craft'
         if (!craft && target) focus = event.target ?? 'craft'
@@ -918,7 +985,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
     }
     view.updateProjectionMatrix()
     controls.update()
-  }, [command, controls, destination, offset, origin, position, replay, surfaceDistanceZoom, slewing, view, clearInertia, initialFov, replayZoomLimit, smallBodyReady])
+  }, [command, controls, destination, offset, origin, position, replay, surfaceDistanceZoom, slewing, view, clearInertia, initialFov, replayZoomLimit, smallBodyReady, craftFrameReady])
 
   // The Oort cloud reaches about 100,000 AU. While it is drawn, let the view pull back that far (and zoom faster out there),
   // then go back to the limit the current view set.
@@ -986,7 +1053,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
       const venusTracking = tracked === 'venus' && venusReplay?.follow
       const giantPlanetReplay = historicalGiantPlanetFlight.current
       const giantPlanetTracking = giantPlanetReplay?.follow && tracked === encounterCenter(giantPlanetReplay.flight.id)
-      const voyagerTracking = tracked === 'voyager-1' || tracked === 'voyager-2' || tracked === 'parker' || tracked === 'solar-orbiter' || tracked === 'small-body'
+      const voyagerTracking = tracked === 'voyager-1' || tracked === 'voyager-2' || tracked === 'parker' || tracked === 'solar-orbiter' || tracked === 'europa-clipper' || tracked === 'juice' || tracked === 'small-body'
       const surfaceSite = trackedInnerPlanetSite.current
       const surfaceTarget = surfaceSite && tracked === surfaceSite.body
         ? innerPlanetSiteOffset(surfaceSite.body, surfaceSite.coordinates, system.current).add(system.current.planets[surfaceSite.body].position)
@@ -996,7 +1063,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
         : venusTracking ? venusTrackPosition(venusReplay.flight.id, venusReplay.elapsed).add(system.current.planets.venus.position)
         : giantPlanetTracking ? encounterTrackPosition(giantPlanetReplay.flight.id, giantPlanetReplay.elapsed).add(encounterPosition(giantPlanetReplay.flight.id, system.current))
         : following ? spacecraftPosition(history, system.current) : tracked === 'roman' ? romanPosition.current :
-        tracked === 'roadster' ? roadsterTarget.current : tracked === 'voyager-1' || tracked === 'voyager-2' ? voyagerTargets.current[tracked] : tracked === 'parker' || tracked === 'solar-orbiter' ? solarProbeTargets.current[tracked] : tracked === 'small-body' ? smallBodyFocusPosition() : trackedTelescope ? otherPositions.current[trackedTelescope] : tracked === 'moon' || tracked === 'sun'
+        tracked === 'roadster' ? roadsterTarget.current : tracked === 'voyager-1' || tracked === 'voyager-2' ? voyagerTargets.current[tracked] : tracked === 'parker' || tracked === 'solar-orbiter' ? solarProbeTargets.current[tracked] : tracked === 'europa-clipper' || tracked === 'juice' ? jupiterCruiseTargets.current[tracked] : tracked === 'small-body' ? smallBodyFocusPosition() : trackedTelescope ? otherPositions.current[trackedTelescope] : tracked === 'moon' || tracked === 'sun'
           ? system.current[tracked] : tracked && isMarsMoonId(tracked) ? system.current.marsMoons[tracked]
             : tracked === "titan" && trackedHuygensSite.current ? huygensSiteOffset(system.current).add(system.current.saturnMoons.titan)
             : tracked && isPlutoMoonId(tracked) ? system.current.plutoMoons[tracked]
@@ -1036,9 +1103,17 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
       controls.zoomSpeed = craftInspecting ? (distance > CRAFT_INSPECT_SIZE * 1.2 ? 2.4 : 1.15)
         : comparingSizes ? (distance > 20 ? 3.2 : distance > 1 ? 2.2 : 1.35)
         : telescopeTracked || giantPlanetTracking || voyagerTracking ? (distance > 0.02 ? 5 : 1.75) : 1.6
-      const near = following || surfaceTarget || telescopeTracked || giantPlanetTracking || voyagerTracking || craftInspecting || comparingSizes || tracked && (isMarsMoonId(tracked) || isJupiterMoonId(tracked) || isSaturnMoonId(tracked) || isUranusMoonId(tracked) || isNeptuneMoonId(tracked) || isPlutoMoonId(tracked)) || tracked === 'mars' && trackedMarsSite.current
-        ? Math.min(0.002, Math.max(distance * (craftInspecting ? 0.04 : comparingSizes ? 0.08 : 0.08), comparingSizes ? 1e-8 : 1e-7))
-        : 0.002
+      const craftRadius = craftInspecting ? CRAFT_INSPECT_SIZE * 0.6
+        : tracked === 'voyager-1' || tracked === 'voyager-2' ? voyagerSceneLength * 0.6
+        : tracked === 'parker' || tracked === 'solar-orbiter' ? solarProbeSceneLength(tracked) * 0.6
+        : tracked === 'europa-clipper' || tracked === 'juice' ? jupiterCruiseSceneLength(tracked) * 0.6
+        : 0
+      const closeModel = craftRadius > 0 || telescopeTracked
+      const near = closeModel
+        ? modelNearPlane(distance, craftRadius || distance * 0.35)
+        : following || surfaceTarget || giantPlanetTracking || voyagerTracking || comparingSizes || tracked && (isMarsMoonId(tracked) || isJupiterMoonId(tracked) || isSaturnMoonId(tracked) || isUranusMoonId(tracked) || isNeptuneMoonId(tracked) || isPlutoMoonId(tracked)) || tracked === 'mars' && trackedMarsSite.current
+          ? Math.min(0.002, Math.max(distance * (comparingSizes ? 0.08 : 0.08), comparingSizes ? 1e-8 : 1e-7))
+          : 0.002
       if (view.near !== near) {
         view.near = near
         view.updateProjectionMatrix()
@@ -1206,7 +1281,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, issPreview, renderPaused, modelParts, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showDwarfOrbits, dwarfMarkers, showConstellations, highlightedConstellation, onSelectConstellation, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, solarProbes, smallBody, beltData, showBelt, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
+export default function SpaceView({ observation, observationPosition, otherTelescopes, issOrbit, issPreview, renderPaused, modelParts, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showDwarfOrbits, dwarfMarkers, showConstellations, highlightedConstellation, onSelectConstellation, showL2Region, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, solarProbes, jupiterCruises, smallBody, beltData, showBelt, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, focusMarker, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [romanModelReady, setRomanModelReady] = useState(false)
@@ -1328,6 +1403,7 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       fallback={<p className="canvas-fallback">3D is unavailable. You can still explore the observation.</p>}
     >
       <FlashlightContext.Provider value={flashlightUniform}>
+      <MarkerFocusContext.Provider value={focusMarker}>
       <color attach="background" args={['#070b15']} />
       <Suspense fallback={null}><MilkyWay /></Suspense>
       {showConstellations && !sizeCompare && (
@@ -1382,12 +1458,13 @@ export default function SpaceView({ observation, observationPosition, otherTeles
         showPath={showVoyagerPath} showModel={inspectVoyager} markers={voyagerMarkers} modelParts={modelParts}
         photoAnchors={voyagerPhotoAnchors} selectedPhoto={selectedVoyagerPhoto} />}
       {!cameraOrigin && !earthLaunch && <SolarProbeCraft sun={bodies.sun} layer={solarProbes} />}
+      {!cameraOrigin && !earthLaunch && <JupiterCruiseCraft sun={bodies.sun} layer={jupiterCruises} />}
       {!cameraOrigin && !earthLaunch && smallBody && <SmallBodyLayer sun={bodies.sun} layer={smallBody} />}
       {!cameraOrigin && !earthLaunch && (showDwarfOrbits || dwarfFocus) && <DwarfOrbits sun={bodies.sun} date={date.getTime()} showAll={showDwarfOrbits} focus={dwarfFocus} markers={dwarfMarkers} />}
       {!cameraOrigin && !earthLaunch && (beltData || showBelt.oort) && <AsteroidBelt sun={bodies.sun} date={date.getTime()} data={beltData} show={showBelt} />}
-      <SceneMarker position={earthCenter} anchor={bodyMarkers.earth} minDistance={12} />
-      <SceneMarker position={bodies.moon} anchor={bodyMarkers.moon} maxDistance={moonMission ? Infinity : 950} fadeWorldSize={moonRadius * 2} />
-      <SceneMarker position={bodies.sun} anchor={bodyMarkers.sun} fadeWorldSize={sunRadius * 2} />
+      <SceneMarker id="earth" position={earthCenter} anchor={bodyMarkers.earth} minDistance={12} fadeWorldSize={1.75} />
+      <SceneMarker id="moon" position={bodies.moon} anchor={bodyMarkers.moon} maxDistance={moonMission ? Infinity : 950} fadeWorldSize={moonRadius * 2} />
+      <SceneMarker id="sun" position={bodies.sun} anchor={bodyMarkers.sun} fadeWorldSize={sunRadius * 2} />
       {!observation && !observer && showL2Region && !lunarHistory && (
         <L2Region sun={bodies.sun} marker={l2Marker} />
       )}
@@ -1474,8 +1551,9 @@ export default function SpaceView({ observation, observationPosition, otherTeles
       </Suspense>}
       </>
       )}
-      <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} roadsterPosition={roadsterPosition} voyagerPositions={voyagerPositions} solarProbes={solarProbes} smallBody={smallBody} earthLaunch={earthLaunch} inspectedCraft={inspectedCraft} sizeCompare={sizeCompare} fitTelescopeFrame={Boolean(observation?.reference && observation.telescope !== 'roman')} initialFov={surface?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} maxOrbitRadius={maxOrbitRadius} lunarHistory={lunarHistory} marsFlight={marsFlight} mercuryFlight={mercuryFlight} venusFlight={venusFlight} giantPlanetFlight={giantPlanetFlight} extendedReach={(showBelt.oort || showBelt.scattered || showDwarfOrbits || dwarfFocus === 'sedna') && !cameraOrigin && !earthLaunch} slewing={slewing} command={command} onArrive={onArrive} />
+      <CameraRig origin={captureLocation ? null : cameraOrigin} aim={aim} captureLocation={captureLocation} bodies={bodies} roman={roman} other={other} roadsterPosition={roadsterPosition} voyagerPositions={voyagerPositions} solarProbes={solarProbes} jupiterCruises={jupiterCruises} smallBody={smallBody} earthLaunch={earthLaunch} inspectedCraft={inspectedCraft} sizeCompare={sizeCompare} fitTelescopeFrame={Boolean(observation?.reference && observation.telescope !== 'roman')} initialFov={surface?.fov ?? (issCapture ? 52 : epic ? 0.92 : imageFov)} orbitRadius={orbitRadius} maxOrbitRadius={maxOrbitRadius} lunarHistory={lunarHistory} marsFlight={marsFlight} mercuryFlight={mercuryFlight} venusFlight={venusFlight} giantPlanetFlight={giantPlanetFlight} extendedReach={(showBelt.oort || showBelt.scattered || showDwarfOrbits || dwarfFocus === 'sedna') && !cameraOrigin && !earthLaunch} slewing={slewing} command={command} onArrive={onArrive} />
       {flashlight && <CameraFlashlight />}
+      </MarkerFocusContext.Provider>
       </FlashlightContext.Provider>
     </Canvas>
   )

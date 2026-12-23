@@ -392,8 +392,8 @@ export default function BodyMission({
   );
   const moonNavigation = parent && (
     <DrawerBack>
-      <button type="button" className="quiet" onClick={() => onSelectBody(parent)}>Back to {bodyName(parent)}</button>
-      <button type="button" className="quiet" onClick={onBack}>Back to missions</button>
+      <button type="button" className="quiet" onClick={() => onSelectBody(parent)}>← {bodyName(parent)}</button>
+      <button type="button" className="quiet" onClick={onBack}>← Missions</button>
     </DrawerBack>
   );
   if (isPlutoMoonId(body)) {

@@ -1,6 +1,6 @@
 import { useFrame, useLoader } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { Box3, Group, Mesh, Vector3 } from 'three'
+import { Box3, DoubleSide, Group, Mesh, Vector3 } from 'three'
 import type { Material } from 'three'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -39,22 +39,16 @@ export default function RomanModel({ position, onReady, id = 'roman', issPreview
       const extras = copy.children.flatMap(node => [node, ...node.children])
       extras.filter(node => /^(bendedtru|pCylinder)/.test(node.name)).forEach(node => node.removeFromParent())
     }
+    copy.traverse(object => {
+      object.frustumCulled = false
+      if (!(object instanceof Mesh)) return
+      const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
+      for (const material of materials) material.side = DoubleSide
+    })
     const bounds = new Box3().setFromObject(copy)
     const size = bounds.getSize(new Vector3())
     const center = bounds.getCenter(new Vector3())
     const scale = (telescopes[id].lengthKm / EARTH_RADIUS_KM) / Math.max(size.x, size.y, size.z)
-    copy.traverse(object => {
-      if (!(object instanceof Mesh)) return
-      const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
-      for (const material of materials) {
-        material.onBeforeCompile = shader => {
-          // Roman is meters across in an Earth-radius scene. Give its local surfaces
-          // more depth precision while the spacecraft is the closest object.
-          shader.vertexShader = shader.vertexShader.replace('#include <logdepthbuf_vertex>',
-            '#include <logdepthbuf_vertex>\n#ifdef USE_LOGARITHMIC_DEPTH_BUFFER\n vFragDepth = 1.0 + gl_Position.w * 400.0;\n#endif')
-        }
-      }
-    })
     return { object: copy, position: center.multiplyScalar(-scale), scale }
   }, [scene, id, modelId])
 

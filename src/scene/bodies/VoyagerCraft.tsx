@@ -1,62 +1,37 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import { useFrame, useLoader } from '@react-three/fiber'
-import { Box3, Mesh, Vector3 } from 'three'
-import type { Material } from 'three'
+import { Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { EARTH_RADIUS_KM } from '../skyGeometry'
 import { orbitLine } from '../orbitLine'
 import { au } from './solarSystem'
 import SceneMarker from '../SceneMarker'
 import ModelPartMarkers from '../ModelPartMarkers'
 import type { ModelPartLayer } from '../ModelPartMarkers'
+import CraftFillLights from '../../missions/CraftFillLights'
+import { prepareCraftScene } from '../../missions/prepareCraftScene'
 import {
   voyagerAttitude, voyagerCraft, voyagerIds, voyagerOffset, voyagerPath, voyagerPhotos, voyagerSceneLength,
 } from './voyagerTrajectory'
 import type { VoyagerId } from './voyagerTrajectory'
 
-function isPlaceholderCube(mesh: Mesh) {
-  if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
-  const size = mesh.geometry.boundingBox?.getSize(new Vector3())
-  return !!size && Math.abs(size.x - 1) < 0.02 && Math.abs(size.y - 1) < 0.02 && Math.abs(size.z - 1) < 0.02
-}
-
 function VoyagerModel({ modelParts }: { modelParts?: ModelPartLayer }) {
   const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + 'jupiter/probes/voyager.glb')
-  const model = useMemo(() => {
-    const copy = scene.clone(true)
-    // The NASA asset is already in meters. Convert to Earth radii without enlarging it.
-    const scale = 0.001 / EARTH_RADIUS_KM
-    copy.traverse(object => {
-      if (!(object instanceof Mesh)) return
-      if (isPlaceholderCube(object)) {
-        const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
-        materials.forEach(material => { material.visible = false })
-        return
-      }
-      const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
-      for (const material of materials) {
-        material.onBeforeCompile = shader => {
-          shader.vertexShader = shader.vertexShader.replace('#include <logdepthbuf_vertex>',
-            '#include <logdepthbuf_vertex>\n#ifdef USE_LOGARITHMIC_DEPTH_BUFFER\n vFragDepth = 1.0 + gl_Position.w * 400.0;\n#endif')
-        }
-      }
-    })
-    const bounds = new Box3().setFromObject(copy)
-    copy.position.copy(bounds.getCenter(new Vector3())).multiplyScalar(-scale)
-    copy.scale.setScalar(scale)
-    return { object: copy, anchorScale: Math.max(...bounds.getSize(new Vector3()).toArray()) * scale / 2 }
-  }, [scene])
+  const model = useMemo(
+    () => prepareCraftScene(scene, voyagerSceneLength, { hidePlaceholderCubes: true }),
+    [scene],
+  )
   return <>
-    <primitive object={model.object} />
-    {modelParts && <ModelPartMarkers layer={modelParts} scale={model.anchorScale} />}
+    <primitive object={model} />
+    {modelParts && <ModelPartMarkers layer={modelParts} scale={voyagerSceneLength / 2} />}
   </>
 }
 
-function VoyagerBody({ position, modelParts }: { position: Vector3; modelParts?: ModelPartLayer }) {
+function VoyagerBody({ position, modelParts, lit }: { position: Vector3; modelParts?: ModelPartLayer; lit: boolean }) {
   const attitude = useMemo(() => voyagerAttitude(position), [position])
   return <>
     <group position={position} quaternion={attitude}>
+      {lit && <CraftFillLights size={voyagerSceneLength} color={voyagerCraft['voyager-1'].color} />}
       <Suspense fallback={null}><VoyagerModel modelParts={modelParts} /></Suspense>
     </group>
   </>
@@ -113,8 +88,8 @@ export default function VoyagerCraft({ sun, positions, showPath, showModel, mark
       const model = path || showModel === id
       return <group key={id}>
         {position && path && <VoyagerPath id={id} sun={sun} />}
-        {position && model && <VoyagerBody position={position} modelParts={modelParts?.id === id ? modelParts : undefined} />}
-        <SceneMarker anchor={markers[id]} position={position} fadeWorldSize={model ? voyagerSceneLength * 4 : 0} offset />
+        {position && model && <VoyagerBody position={position} lit={showModel === id} modelParts={modelParts?.id === id ? modelParts : undefined} />}
+        <SceneMarker id={id} anchor={markers[id]} position={position} fadeWorldSize={voyagerSceneLength} offset keepVisible={model} />
         {path && voyagerPhotos.filter(photo => photo.craft === id).map(photo => {
           const offset = voyagerOffset(id, photo.epoch)
           const point = offset?.add(sun) ?? null

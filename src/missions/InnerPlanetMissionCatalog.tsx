@@ -92,9 +92,10 @@ function VenusEncounterEntry({ encounter, missionName, label, onFlight }: {
   )
 }
 
-export default function InnerPlanetMissionCatalog({ body, initialSelection, onViewSite, onMercuryFlight, onMercuryPhoto, onVenusFlight, onVenusPhoto, onInspectCraft }: {
+export default function InnerPlanetMissionCatalog({ body, initialSelection, solo, onViewSite, onMercuryFlight, onMercuryPhoto, onVenusFlight, onVenusPhoto, onInspectCraft }: {
   body: InnerPlanetId
   initialSelection?: string
+  solo?: boolean
   onViewSite: (body: InnerPlanetId, site: InnerPlanetSite) => void
   onMercuryFlight?: (flight: MercuryFlight) => void
   onMercuryPhoto?: (photo: MercuryPhoto) => void
@@ -111,24 +112,17 @@ export default function InnerPlanetMissionCatalog({ body, initialSelection, onVi
   }, [selected])
 
   return <>
-    <h2 className="mission-subheading">{body === 'mercury' ? 'Mercury' : 'Venus'} missions</h2>
+    {!solo && <h2 className="mission-subheading">{body === 'mercury' ? 'Mercury' : 'Venus'} missions</h2>}
     {innerMissionGroups.map(group => {
-      const entries = missions.filter(mission => mission.group === group)
+      const entries = missions.filter(mission => mission.group === group && (!solo || mission === selected))
         .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
       if (entries.length === 0) return null
 
-      return <details key={group} className="mission-group" data-tone={missionGroupTone(group)}
-        open={selected?.group === group || undefined}>
-        <summary>{group === 'Mission attempts' ? group : group + ' missions'}</summary>
-        <div className="mission-group-list">
+      const list = <div className={solo ? undefined : "mission-group-list"}>
           {entries.map(mission => {
             const { site } = mission
             const encounters = mission.encounters ?? (mission.flight ? [mission.flight] : [])
-            return (
-            <details key={mission.id} className="mission-entry" open={selected === mission || undefined}>
-              <summary ref={selected === mission ? selectedSummary : undefined}>
-                <strong>{mission.name}</strong>{mission.year !== null && <> <small>{mission.year}</small></>}
-              </summary>
+            const entry = (
               <div className="mission-entry-body">
                 <p>{mission.description}</p>
                 {mission.milestones?.map(note => <p key={note} className="muted">{note}</p>)}
@@ -187,10 +181,23 @@ export default function InnerPlanetMissionCatalog({ body, initialSelection, onVi
                   <small className="muted">&middot; {mission.agency}</small>
                 </p>
               </div>
+            )
+            if (solo) return <div key={mission.id}>{entry}</div>
+            return (
+            <details key={mission.id} className="mission-entry" open={selected === mission || undefined}>
+              <summary ref={selected === mission ? selectedSummary : undefined}>
+                <strong>{mission.name}</strong>{mission.year !== null && <> <small>{mission.year}</small></>}
+              </summary>
+              {entry}
             </details>
             )
           })}
         </div>
+      if (solo) return <div key={group}>{list}</div>
+      return <details key={group} className="mission-group" data-tone={missionGroupTone(group)}
+        open={selected?.group === group || undefined}>
+        <summary>{group === 'Mission attempts' ? group : group + ' missions'}</summary>
+        {list}
       </details>
     })}
   </>

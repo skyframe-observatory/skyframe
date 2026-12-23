@@ -43,7 +43,7 @@ export default function JupiterObjects({ system, markers, showAllMoons, hideMoon
           <group key={id}>
             <JupiterMoonModel id={id} position={position} sun={system.sun} active={jupiterActive}
               reportSceneLoading={reportSceneLoading} rotation={rotation} />
-            {markers && <SceneMarker anchor={markers[id]} position={position} maxObjectDistance={4000}
+            {markers && <SceneMarker id={id} anchor={markers[id]} position={position} maxObjectDistance={4000}
               fadeWorldSize={radius * 2} avoid={[jupiter]} />}
           </group>
         )

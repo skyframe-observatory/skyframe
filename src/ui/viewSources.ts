@@ -3,6 +3,7 @@ import { telescopes, trajectorySource } from '../telescopes/observation'
 import { voyagerCraft, voyagerIds } from '../scene/bodies/voyagerTrajectory'
 import { roadsterMissionSource } from '../scene/bodies/roadsterTrajectory'
 import { solarProbeCraft } from '../scene/bodies/solarProbeTrajectory'
+import { jupiterCruiseCraft } from '../scene/bodies/jupiterCruiseTrajectory'
 import { bodyName } from '../missions/BodyMission'
 import { historyViewLabel } from '../missions/lunar/LunarHistory'
 import { galileanMoons, isJupiterMoonId } from '../scene/bodies/jupiterSystem'
@@ -33,6 +34,7 @@ export function viewLabel(view: CurrentView): string {
     case 'telescope':
     case 'voyager':
     case 'solar-probe':
+    case 'jupiter-cruise':
     case 'small-body':
     case 'roadster': return view.label
     case 'sky': return telescopes[view.telescope].name + ' viewpoint'
@@ -66,6 +68,10 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
       return [{ label: 'Voyager 3D model · NASA', url: voyagerCraft[view.id].model }, horizons]
     case 'solar-probe': {
       const craft = solarProbeCraft[view.id]
+      return [craft.model ? { label: craft.name + ' 3D model · NASA', url: craft.model } : { label: craft.name + ' mission · ' + craft.agency, url: craft.missionSource }, horizons]
+    }
+    case 'jupiter-cruise': {
+      const craft = jupiterCruiseCraft[view.id]
       return [craft.model ? { label: craft.name + ' 3D model · NASA', url: craft.model } : { label: craft.name + ' mission · ' + craft.agency, url: craft.missionSource }, horizons]
     }
     case 'small-body':

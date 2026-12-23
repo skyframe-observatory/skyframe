@@ -6,6 +6,7 @@ import { orbitLine } from '../orbitLine'
 import { beltPositions, julianDate, orbitEllipse } from './beltData'
 import orbits from './dwarf-orbits.json'
 import { smallBodyDwarfs } from './smallBodyDwarfs'
+import { EARTH_RADIUS_KM } from '../skyGeometry'
 
 type Elements = { a: number; e: number; i: number; om: number; w: number; ma: number; epoch: number }
 const elements = orbits as Record<string, Elements>
@@ -27,7 +28,7 @@ function Place({ id, sun, marker, day }: { id: string; sun: Vector3; marker: Ref
     const [x, y, z] = beltPositions([row(elements[id])], day)
     return new Vector3(x, y, z).add(sun)
   }, [id, sun, day])
-  return <SceneMarker anchor={marker} position={position} />
+  return <SceneMarker id={id} anchor={marker} position={position} fadeWorldSize={1000 / EARTH_RADIUS_KM} />
 }
 
 /**

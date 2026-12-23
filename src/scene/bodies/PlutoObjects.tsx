@@ -40,7 +40,7 @@ export default function PlutoObjects({ system, markers, activeSystem, hideMoonOr
         rotation={charon ? charonRotation(system) : smallMoonOrientation}
         active={activeSystem}
         reportSceneLoading={reportSceneLoading} />}
-      {visible && markers && <SceneMarker anchor={markers[id]} position={position} maxObjectDistance={Math.max(100, plutoFrameDistance(viewportAspect, 39) * 1.5)} />}
+      {visible && markers && <SceneMarker id={id} anchor={markers[id]} position={position} maxObjectDistance={Math.max(100, plutoFrameDistance(viewportAspect, 39) * 1.5)} fadeWorldSize={radius * 2} />}
       {activeSystem && !hideMoonOrbits && <group position={charon ? center : barycenter}>
         <primitive object={lines[index]} />
       </group>}

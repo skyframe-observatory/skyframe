@@ -100,6 +100,10 @@ export const craftModels = {
     id: 'parker-solar-probe', name: 'Parker Solar Probe', file: 'sun/probes/parker-solar-probe.glb', meters: 6.6,
     color: '#ff9f5a', source: 'https://science.nasa.gov/resource/parker-solar-probe-3d-model/',
   },
+  'europa-clipper': {
+    id: 'europa-clipper', name: 'Europa Clipper', file: 'jupiter/probes/europa-clipper.glb', meters: 30.5,
+    color: '#f0b36a', source: 'https://science.nasa.gov/resource/europa-clipper-3d-model/',
+  },
 } as const satisfies Record<string, CraftModel>
 
 export type CraftId = keyof typeof craftModels
@@ -139,5 +143,6 @@ export function craftForMission(input: {
   if (key.includes('messenger')) return 'messenger'
   if (key.includes('magellan')) return 'magellan'
   if (key.includes('parker')) return 'parker-solar-probe'
+  if (key.includes('europa-clipper') || key.includes('europa clipper')) return 'europa-clipper'
   return null
 }

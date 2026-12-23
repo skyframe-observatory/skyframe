@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import type { RefObject } from 'react'
 import { useLoader } from '@react-three/fiber'
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Float32BufferAttribute, IcosahedronGeometry, Matrix4, Mesh, PointsMaterial, Quaternion, Vector3 } from 'three'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, DoubleSide, Float32BufferAttribute, IcosahedronGeometry, Matrix4, Mesh, PointsMaterial, Quaternion, Vector3 } from 'three'
 import type { Texture } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -233,6 +233,20 @@ function Tail({ target, sun }: { target: SmallBodyTargetState; sun: Vector3 }) {
     <points geometry={dust} material={material} scale={dustLength} frustumCulled={false} />
   </group>
 }
+/** Real ring is about 70 km wide at 2,290 km. Drawn wider so it stays visible, in the equator (short axis is Z). */
+const haumeaRingInnerKm = 2100
+const haumeaRingOuterKm = 2480
+
+function HaumeaRing({ position }: { position: Vector3 }) {
+  const scale = 1 / EARTH_RADIUS_KM
+  return (
+    <mesh position={position} frustumCulled={false}>
+      <ringGeometry args={[haumeaRingInnerKm * scale, haumeaRingOuterKm * scale, 96]} />
+      <meshBasicMaterial color="#d5e4f7" transparent opacity={0.62} side={DoubleSide} depthWrite={false} toneMapped={false} />
+    </mesh>
+  )
+}
+
 function Path({ points, color, opacity, sun }: { points: Vector3[]; color: string; opacity: number; sun: Vector3 }) {
   const line = useMemo(() => orbitLine(points, color, { opacity, fadeNear: 0.05 }), [points, color, opacity])
   useEffect(() => () => { line.geometry.dispose(); line.material.dispose() }, [line])
@@ -246,11 +260,12 @@ export default function SmallBodyLayer({ sun, layer }: { sun: Vector3; layer: Sm
   return <>
     {path.length > 1 && <Path points={path} color={layer.color} opacity={0.85} sun={sun} />}
     {targetPaths.map((points, index) => points.length > 1 && <Path key={pathKeys[index]} points={points} color="#cfd8ff" opacity={0.35} sun={sun} />)}
-    <SceneMarker anchor={layer.craftMarker} position={layer.craft} fadeWorldSize={0} offset />
+    <SceneMarker id={layer.mission} anchor={layer.craftMarker} position={layer.craft} fadeWorldSize={smallBodyCraftSize * 70} offset keepVisible />
     {layer.targets.map((target, index) => <group key={target.key}>
       <Rock target={target} sun={sun} />
+      {target.key === 'haumea' && <HaumeaRing position={target.position} />}
       {target.kind === 'comet' && <Tail target={target} sun={sun} />}
-      {layer.targetMarkers[index] && <SceneMarker anchor={layer.targetMarkers[index]} position={target.position} fadeWorldSize={Math.max(...targetRadii(target.physical)) * 6 / EARTH_RADIUS_KM} offset />}
+      {layer.targetMarkers[index] && <SceneMarker id={target.key} anchor={layer.targetMarkers[index]} position={target.position} fadeWorldSize={Math.max(...targetRadii(target.physical)) * 2 / EARTH_RADIUS_KM} offset />}
     </group>)}
   </>
 }

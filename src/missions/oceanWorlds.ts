@@ -22,7 +22,7 @@ export const oceanWorldNotes: Partial<Record<string, OceanWorldNote>> = {
     paragraphs: [
       'Europa’s icy shell covers a global saltwater ocean that may hold more liquid water than all of Earth’s oceans combined. Magnetometer data from Galileo showed the ice flexes in Jupiter’s magnetic field the way a salty ocean would, and surface geology—chaos terrain, ridges, and young fractures—suggests the ice and ocean exchange material.',
       'Where life could exist is not on the frigid surface, but in the ocean itself. Heat from tidal flexing may drive hydrothermal vents on the rocky seafloor, and chemistry exchanged through cracks or plumes could supply energy and nutrients. Hubble and later spacecraft have found evidence consistent with water-vapor plumes, which would sample ocean chemistry without drilling through the ice.',
-      'NASA’s Europa Clipper, launched in 2024 and due at Jupiter in 2030, will fly by Europa dozens of times to measure ice thickness, ocean composition, and geology. ESA’s Juice mission will also study Europa on its way to orbit Ganymede. Neither lands; both ask whether places below the ice could support life.',
+      'NASA’s Europa Clipper, launched in 2024 and due at Jupiter in 2030, will fly by Europa dozens of times to measure ice thickness, ocean composition, and geology. ESA’s JUICE mission will also study Europa on its way to orbit Ganymede. Neither lands; both ask whether places below the ice could support life.',
     ],
     images: [
       {
@@ -56,7 +56,7 @@ export const oceanWorldNotes: Partial<Record<string, OceanWorldNote>> = {
     headline: 'A buried ocean beneath ice and rock',
     paragraphs: [
       'Ganymede is the largest moon in the solar system and the only one with its own magnetic field. Galileo’s magnetometer found signatures consistent with a deep saltwater ocean sandwiched between layers of ice.',
-      'Unlike Europa’s thinner shell, Ganymede’s ocean may sit under a much thicker ice crust, which makes it harder for ocean chemistry to reach the surface. Still, the combination of liquid water, rock, and an intrinsic magnetic field makes Ganymede a long-term target for habitability studies. ESA’s Juice mission will enter orbit around Ganymede in the 2030s.',
+      'Unlike Europa’s thinner shell, Ganymede’s ocean may sit under a much thicker ice crust, which makes it harder for ocean chemistry to reach the surface. Still, the combination of liquid water, rock, and an intrinsic magnetic field makes Ganymede a long-term target for habitability studies. ESA’s JUICE mission will enter orbit around Ganymede in the 2030s.',
     ],
     images: [
       {

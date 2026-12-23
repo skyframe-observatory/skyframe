@@ -5,6 +5,8 @@ import { voyagerCraft, voyagerIds } from '../scene/bodies/voyagerTrajectory'
 import type { VoyagerId } from '../scene/bodies/voyagerTrajectory'
 import { solarProbeCraft, solarProbeIds } from '../scene/bodies/solarProbeTrajectory'
 import type { SolarProbeId } from '../scene/bodies/solarProbeTrajectory'
+import { jupiterCruiseCraft, jupiterCruiseIds } from '../scene/bodies/jupiterCruiseTrajectory'
+import type { JupiterCruiseId } from '../scene/bodies/jupiterCruiseTrajectory'
 import { smallBodyMissions } from '../scene/bodies/smallBodyMissions'
 import type { SmallBodyMissionId } from '../scene/bodies/smallBodyMissions'
 import type { BodyId, EarthPhoto, MoonPhoto } from '../missions/BodyMission'
@@ -62,7 +64,8 @@ export type SearchTarget =
   | { kind: 'roadster' }
   | { kind: 'voyager'; id: VoyagerId }
   | { kind: 'solar-probe'; id: SolarProbeId }
-  | { kind: 'small-body'; id: SmallBodyMissionId }
+  | { kind: 'jupiter-cruise'; id: JupiterCruiseId }
+  | { kind: 'small-body'; id: SmallBodyMissionId; moon?: string }
   | { kind: 'telescope'; telescope: TelescopeId }
   | { kind: 'observation'; observation: Observation }
   | { kind: 'telescope-image'; photo: TelescopeImage }
@@ -104,11 +107,23 @@ const results: Result[] = [
       : 'ESA NASA Sun poles heliosphere perihelion Venus flyby inclination high latitude',
     target: { kind: 'solar-probe' as const, id },
   })),
+  ...jupiterCruiseIds.map(id => ({
+    id, title: jupiterCruiseCraft[id].name, context: 'Jupiter spacecraft',
+    keywords: id === 'europa-clipper'
+      ? 'NASA Europa Clipper Jupiter Europa ice ocean Falcon Heavy Mars Earth flyby gravity assist'
+      : 'ESA JUICE Juice Jupiter Icy Moons Explorer Ganymede Callisto Europa Venus Earth Moon flyby',
+    target: { kind: 'jupiter-cruise' as const, id },
+  })),
   ...smallBodyMissions.map(mission => ({
     id: mission.id, title: mission.name, context: mission.kind === 'dwarf' ? 'Dwarf planet' : mission.object ? (mission.kind === 'comet' ? 'Famous comet' : 'Famous asteroid') : mission.kind === 'asteroid' ? 'Asteroid mission' : mission.kind === 'comet' ? 'Comet mission' : 'Comet and asteroid mission',
     keywords: [mission.agency, mission.tagline, ...mission.targets.map(target => target.name)].join(' ') + (mission.kind === 'dwarf' ? ' dwarf planet plutoid trans-neptunian kuiper belt orbit moon' : mission.object ? ' asteroid comet small body famous interstellar meteor shower flyby' : ' asteroid comet small body flyby landing sample return impact'),
     target: { kind: 'small-body' as const, id: mission.id },
   })),
+  ...smallBodyMissions.flatMap(mission => mission.targets.filter(target => target.kind === 'moon').map(moon => ({
+    id: mission.id + '-' + moon.key, title: moon.name, context: 'Moon of ' + mission.name,
+    keywords: mission.name + ' dwarf planet moon' + (moon.key === 'hiiaka' ? ' Hiiaka' : ''),
+    target: { kind: 'small-body' as const, id: mission.id, moon: moon.key },
+  }))),
   ...bodies.map(body => ({ id: body, title: bodyName(body), context: 'Mission overview', target: { kind: 'body' as const, body } })),
   ...bodies.flatMap(body => missionMilestoneGroups(body).flatMap(group => group.entries.map(mission => {
     const id = missionMilestoneKey(body, group.key, mission.id)

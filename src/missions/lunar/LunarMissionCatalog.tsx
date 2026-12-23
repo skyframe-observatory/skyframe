@@ -88,20 +88,21 @@ function FlightControls({ mission, history, onView, playing, onTogglePlayback, o
   )
 }
 
-function MissionDetails({ mission, history, onView, onBack, playing, onTogglePlayback, onInspectCraft }: {
-  mission: LunarMission; history: LunarHistory | null; onView: SetView; onBack: () => void; onInspectCraft?: (id: CraftId) => void
+export function LunarMissionDetails({ mission, history, onView, onBack, hideBack, playing, onTogglePlayback, onInspectCraft }: {
+  mission: LunarMission; history: LunarHistory | null; onView: SetView; onBack: () => void; hideBack?: boolean; onInspectCraft?: (id: CraftId) => void
 } & Playback) {
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => { heading.current?.focus() }, [])
+  useEffect(() => { if (!hideBack) heading.current?.focus() }, [hideBack])
   const { departure, landing, orbits } = mission
   const robotic = roboticLunarMissions.includes(mission)
   const craftId = craftForMission({ missionId: mission.id })
 
   return (
     <section className="lunar-mission-detail" aria-label={mission.name}>
-      <button type="button" className="quiet" onClick={onBack}>Back</button>
-      <h2 ref={heading} tabIndex={-1} className="mission-subheading">{mission.name}</h2>
-      <p className="muted">{mission.period} · {mission.status}</p>
+      {!hideBack && <button type="button" className="quiet" onClick={onBack}>Back</button>}
+      {!hideBack && <h2 ref={heading} tabIndex={-1} className="mission-subheading">{mission.name}</h2>}
+      {hideBack && <p className="muted">{mission.period} · {mission.status}</p>}
+      {!hideBack && <p className="muted">{mission.period} · {mission.status}</p>}
       <p>{mission.description}</p>
       {!mission.track && craftId && onInspectCraft && <InspectCraftButton craftId={craftId} onInspect={onInspectCraft} />}
       {mission.track && <FlightControls mission={mission} history={history} onView={onView} playing={playing} onTogglePlayback={onTogglePlayback} onInspectCraft={onInspectCraft} />}
@@ -210,7 +211,7 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
           </details>
         ))}
       </section>
-      {selected && <MissionDetails key={selected.id} mission={selected} history={history} onView={onView}
+      {selected && <LunarMissionDetails key={selected.id} mission={selected} history={history} onView={onView}
         onBack={() => onSelect(null)} playing={playing} onTogglePlayback={onTogglePlayback} onInspectCraft={onInspectCraft} />}
     </>
   )

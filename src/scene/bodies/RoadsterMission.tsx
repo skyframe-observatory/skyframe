@@ -23,8 +23,8 @@ export default function RoadsterMission({ heading, available, distance, earthLau
 }) {
   return <>
     <DrawerBack>
-      <button type="button" className="quiet" onClick={onBackToEarth}>Back to Earth</button>
-      <button type="button" className="quiet" onClick={onBackToMissions}>Back to missions</button>
+      <button type="button" className="quiet" onClick={onBackToEarth}>← Earth</button>
+      <button type="button" className="quiet" onClick={onBackToMissions}>← Missions</button>
     </DrawerBack>
     <p className="eyebrow">Falcon Heavy demonstration flight</p>
     <h1 ref={heading} tabIndex={-1} style={{ color: roadsterColor }}>{roadsterName}</h1>
@@ -46,7 +46,7 @@ export default function RoadsterMission({ heading, available, distance, earthLau
     </p>}
     <p className="muted">Estimated path length around the Sun, starting with the first bundled JPL sample after Earth departure. Coverage {roadsterCoverage}.</p>
     <details className="mission-group" data-tone={missionGroupTone('Fun facts')}>
-      <summary>Fun facts</summary>
+      <summary>Mission notes</summary>
       <div className="mission-entry-body">
         <ul>
           <li>All 27 Merlin first-stage engines fired for liftoff. The two side boosters returned for parallel landings in Florida.</li>

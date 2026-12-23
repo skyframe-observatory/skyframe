@@ -1,4 +1,4 @@
-import { Box3, Color, Mesh, MeshBasicMaterial, Object3D, Vector3 } from 'three'
+import { Box3, Color, DoubleSide, Mesh, MeshBasicMaterial, Object3D, Vector3 } from 'three'
 import type { Material, MeshStandardMaterial } from 'three'
 
 function isPlaceholderCube(mesh: Mesh) {
@@ -18,7 +18,7 @@ function toUnlitMaterial(material: Material) {
     opacity: source.opacity ?? 1,
     alphaMap: source.alphaMap ?? null,
     alphaTest: source.alphaTest ?? 0,
-    side: source.side,
+    side: DoubleSide,
     toneMapped: false,
     depthTest: true,
     depthWrite: true,
@@ -26,12 +26,13 @@ function toUnlitMaterial(material: Material) {
 }
 
 /**
- * Clone a GLTF scene for solar-system scale: center it, apply scale, disable frustum
- * culling, and expand log-depth so metre-scale craft don't vanish when zooming.
+ * Clone a GLTF scene for solar-system scale: center it, apply scale, and disable
+ * frustum culling. Built-in logarithmic depth keeps metre-scale parts stable;
+ * rewriting that depth made thin panels drop out while the camera panned.
  */
 export function prepareCraftScene(scene: Object3D, sceneScale: number, options?: {
   hidePlaceholderCubes?: boolean
-  /** Stronger near-depth bias for museum Inspect zoom. */
+  /** Kept so existing Inspect callers can pass the flag. Depth stays on the built-in log buffer. */
   inspectDepth?: boolean
   /** Convert to unlit materials so Inspect doesn't depend on local lights. */
   unlit?: boolean
@@ -40,9 +41,6 @@ export function prepareCraftScene(scene: Object3D, sceneScale: number, options?:
   const bounds = new Box3().setFromObject(copy)
   const size = bounds.getSize(new Vector3())
   const scale = sceneScale / Math.max(size.x, size.y, size.z, 1e-9)
-  // Keep a decimal in the GLSL source — `${2047.0}` stringifies to "2047" and fails as float*int.
-  const depthBias = options?.inspectDepth ? '0.02' : '0.004'
-  const depthGain = options?.inspectDepth ? '8191.0' : '2047.0'
   copy.traverse(object => {
     object.frustumCulled = false
     if (!(object instanceof Mesh)) return
@@ -59,21 +57,8 @@ export function prepareCraftScene(scene: Object3D, sceneScale: number, options?:
         ? current.map(toUnlitMaterial)
         : toUnlitMaterial(current[0]!)
     }
-    // Skip log-depth patch for Inspect unlit materials — BasicMaterial + log-depth
-    // replace was blanking the craft while a plain marker still drew.
-    if (options?.unlit) return
     const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
-    for (const material of materials) {
-      material.onBeforeCompile = shader => {
-        shader.vertexShader = shader.vertexShader.replace('#include <logdepthbuf_vertex>', `
-          #include <logdepthbuf_vertex>
-          #ifdef USE_LOGARITHMIC_DEPTH_BUFFER
-            vFragDepth = 1.0 + gl_Position.w + clamp(gl_Position.w * ${depthGain}, 0.0, ${depthBias});
-          #endif
-        `)
-      }
-      material.needsUpdate = true
-    }
+    for (const material of materials) material.side = DoubleSide
   })
   const center = bounds.getCenter(new Vector3())
   copy.position.copy(center).multiplyScalar(-scale)

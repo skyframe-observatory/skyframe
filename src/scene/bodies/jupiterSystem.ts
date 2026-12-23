@@ -42,14 +42,14 @@ export const galileanMoons = {
   ganymede: {
     color: '#c4b6a4',
     summary: 'The largest moon in the solar system, bigger than Mercury, and the only moon known to have its own magnetic field. A deep saltwater ocean likely lies between ice layers beneath the surface.',
-    visits: 'Pioneer 10 returned the first close images. Galileo’s first Ganymede encounter was June 26, 1996, and Juno photographed it on June 7, 2021. ESA’s Juice mission will enter Ganymede orbit in the 2030s.',
+    visits: 'Pioneer 10 returned the first close images. Galileo’s first Ganymede encounter was June 26, 1996, and Juno photographed it on June 7, 2021. ESA’s JUICE mission will enter Ganymede orbit in the 2030s.',
     source: 'https://science.nasa.gov/jupiter/jupiter-moons/ganymede/',
     model: 'https://science.nasa.gov/resource/ganymede-3d-model/',
   },
   callisto: {
     color: '#9a9086',
     summary: 'The most heavily cratered large moon. Its ancient surface hides a possible deep salty ocean under a thick icy crust—quieter than Europa, but still part of the outer solar system’s ocean-world story.',
-    visits: 'The Galileo orbiter studied Callisto through 2003. Cassini and New Horizons also observed it. Juice will fly by Callisto many times on the way to Ganymede.',
+    visits: 'The Galileo orbiter studied Callisto through 2003. Cassini and New Horizons also observed it. JUICE will fly by Callisto many times on the way to Ganymede.',
     source: 'https://science.nasa.gov/jupiter/jupiter-moons/callisto/',
     model: 'https://science.nasa.gov/resource/callisto-3d-model/',
   },

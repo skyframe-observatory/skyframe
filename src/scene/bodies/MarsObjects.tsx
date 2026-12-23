@@ -32,7 +32,7 @@ export default function MarsObjects({ system, overlay, markers, marsActive, hide
         return (
           <group key={id}>
             <MarsMoonModel id={id} position={position} mars={mars.position} sun={system.sun} marsActive={marsActive} reportSceneLoading={reportSceneLoading} />
-            {markers && <SceneMarker anchor={markers[id]} position={position} maxObjectDistance={80}
+            {markers && <SceneMarker id={id} anchor={markers[id]} position={position} maxObjectDistance={80}
               fadeWorldSize={radius * 2} avoid={[mars.position]} />}
           </group>
         )

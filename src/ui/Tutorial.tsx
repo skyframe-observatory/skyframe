@@ -80,7 +80,7 @@ const steps = [
     id: 'zoom',
     target: '[data-tour="zoom"]',
     title: 'Zoom and flashlight',
-    body: 'Minus and plus zoom the view. Flashlight lights the night side of a planet or moon. The F key does the same.',
+    body: 'Minus and plus zoom the view. Flashlight lights the night side of a planet or moon, except Earth. The F key does the same.',
   },
   {
     id: 'orbits',
