@@ -557,6 +557,7 @@ function App() {
   const [showIssOrbit, setShowIssOrbit] = useState(true);
   const [showRoadsterOrbit, setShowRoadsterOrbit] = useState(false);
   const [showL2Region, setShowL2Region] = useState(false);
+  const [showPoleField, setShowPoleField] = useState(false);
   const [voyagerPaths, setVoyagerPaths] = useState<Record<VoyagerId, boolean>>({ "voyager-1": false, "voyager-2": false });
   const [selectedVoyagerPhoto, setSelectedVoyagerPhoto] = useState<string | null>(null);
   // The clock override for Voyager pictures and solar-probe milestones. Only one of them is open at a time.
@@ -1279,7 +1280,7 @@ function App() {
     }
   }, [romanPosition, preset, replay]);
 
-  const choosePreset = (requested: CameraPreset, closest = false, modelParts?: CameraCommand["modelParts"]) => {
+  const choosePreset = (requested: CameraPreset, closest = false, modelParts?: CameraCommand["modelParts"], frame?: { body?: boolean; poles?: boolean }) => {
     if (stage === "shuttle") changeStage("earth");
     setMobileViewsOpen(false);
     setInspectedCraft(null);
@@ -1326,6 +1327,7 @@ function App() {
     if (!stayingOnL2) setShowL2Region(false);
     setPreset(next);
     setCommand({ action: next === "earth" ? "reset" : next, closest, modelParts,
+      frameBody: frame?.body, framePoles: frame?.poles,
       frameRings: ringPlanet !== null && next === bodyPreset(ringPlanet) });
   };
 
@@ -2599,6 +2601,7 @@ function App() {
               onSelectConstellation={replay || missionDate || voyagerId || solarProbeId || jupiterCruiseId || smallBodyActive || roadsterView || inspectedCraft
                 ? undefined : selectConstellationFromSky}
               showL2Region={l2RegionActive}
+              poleFieldBody={showPoleField && bodyMission && bodyMission !== "sun" ? bodyMission : null}
               earthMoonActive={earthMoonActive}
               hideMoonOrbits={hideMoonOrbits || constellationView}
               romanMarker={romanMarker}
@@ -3832,7 +3835,14 @@ function App() {
                 initialPhotoId={searchedPhoto?.id}
                 heading={heading}
                 onBack={() => openBodyMission(null)}
-                onInspect={() => choosePreset(bodyPreset(bodyMission), true)}
+                onInspect={() => choosePreset(bodyPreset(bodyMission), false, undefined, { body: true, poles: showPoleField })}
+                showPoleField={showPoleField}
+                onTogglePoleField={() => {
+                  setShowPoleField(shown => {
+                    if (!shown) choosePreset(bodyPreset(bodyMission), false, undefined, { body: true, poles: true });
+                    return !shown;
+                  });
+                }}
                 onSelectBody={selectMission}
                 onMarsFocus={focusMarsSite}
                 onHuygensSite={focusHuygensSite}

@@ -58,6 +58,7 @@ import type { LunarHistory } from "./lunar/LunarHistory";
 import EarthMissionCatalog from "./earth/EarthMissionCatalog";
 import type { EarthObservationPhoto } from "./earth/earthPhotos";
 import { sceneColors } from "../scene/sceneColors";
+import { poleFieldNote } from "../scene/bodies/magneticFields";
 
 export type BodyId = "earth" | "moon" | "sun" | PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId;
 type EpicArchivePhoto = (typeof photos.earth)[number];
@@ -74,6 +75,22 @@ const marsOrbitDistance = new Intl.NumberFormat("en-US", { maximumFractionDigits
 const marsSurfaceGravity = new Intl.NumberFormat("en-US", { minimumFractionDigits: 5, maximumFractionDigits: 5 });
 export function bodyName(id: BodyId) {
   return isPlanetId(id) ? planets[id].name : isMarsMoonId(id) ? marsMoons[id].name : isJupiterMoonId(id) ? jupiterMoonRecord(id).name : isSaturnMoonId(id) ? saturnMoonRecord(id).name : isUranusMoonId(id) ? uranusMoonRecord(id).name : isNeptuneMoonId(id) ? neptuneMoonRecord(id).name : isPlutoMoonId(id) ? plutoMoonRecord(id).name : bodyNames[id];
+}
+
+function PoleFieldToggle({ body, pressed, onToggle }: {
+  body: BodyId;
+  pressed: boolean;
+  onToggle: () => void;
+}) {
+  if (body === "sun") return null;
+  return (
+    <>
+      <button type="button" className="quiet all-moons-toggle" aria-pressed={pressed} onClick={onToggle}>
+        {pressed ? "Hide poles and magnetic field" : "Show poles and magnetic field"}
+      </button>
+      {pressed && <p className="muted">{poleFieldNote(body)}</p>}
+    </>
+  );
 }
 function FactValue({ label, value, alternate }: {
   label: string;
@@ -278,6 +295,8 @@ export default function BodyMission({
   heading,
   onBack,
   onInspect,
+  showPoleField,
+  onTogglePoleField,
   onSelectBody,
   onMarsFocus,
   onHuygensSite,
@@ -326,6 +345,8 @@ export default function BodyMission({
   heading: RefObject<HTMLHeadingElement | null>;
   onBack: () => void;
   onInspect: () => void;
+  showPoleField: boolean;
+  onTogglePoleField: () => void;
   onSelectBody: (body: BodyId) => void;
   onMarsFocus: (overlay: MarsOverlay) => void;
   onHuygensSite: () => void;
@@ -413,6 +434,7 @@ export default function BodyMission({
         <h1 ref={heading} tabIndex={-1} style={{ color: profile.color }}>{moon.name}</h1>
         <p>{profile.summary}</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
+        <PoleFieldToggle body={body} pressed={showPoleField} onToggle={onTogglePoleField} />
         <details open>
           <summary>Facts</summary>
           <dl>
@@ -471,6 +493,7 @@ export default function BodyMission({
         <p>{profile.summary}</p>
         {"visits" in profile && <p>{profile.visits}</p>}
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
+        <PoleFieldToggle body={body} pressed={showPoleField} onToggle={onTogglePoleField} />
         {ringToggle}
         {neptune ? <NeptuneAllMoons pressed={showAllNeptuneMoons} onToggle={onToggleAllNeptuneMoons} />
           : uranus ? <UranusAllMoons pressed={showAllUranusMoons} onToggle={onToggleAllUranusMoons} />
@@ -540,6 +563,7 @@ export default function BodyMission({
         <p>{profile.summary}</p>
         <p>{profile.visits}</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
+        <PoleFieldToggle body={body} pressed={showPoleField} onToggle={onTogglePoleField} />
         {ringToggle}
         <AllMoonsToggle pressed={showAllJupiterMoons} onToggle={onToggleAllJupiterMoons} />
         <details open>
@@ -599,6 +623,7 @@ export default function BodyMission({
         <h1 ref={heading} tabIndex={-1} style={{ color: moon.color }}>{moon.name}</h1>
         <p>{moon.summary}</p>
         <button type="button" className="quiet" onClick={onInspect}>Inspect {moon.name}</button>
+        <PoleFieldToggle body={body} pressed={showPoleField} onToggle={onTogglePoleField} />
         <details open>
           <summary>Facts</summary>
           <dl>
@@ -654,6 +679,7 @@ export default function BodyMission({
         <button className="quiet" onClick={onInspect}>
           Inspect {planet.name}
         </button>
+        <PoleFieldToggle body={body} pressed={showPoleField} onToggle={onTogglePoleField} />
         <details open>
           <summary>Facts</summary>
           <dl>
@@ -802,6 +828,7 @@ export default function BodyMission({
       <button className="quiet" onClick={onInspect}>
         Inspect {bodyNames[body]}
       </button>
+      <PoleFieldToggle body={body} pressed={showPoleField} onToggle={onTogglePoleField} />
       <details>
         <summary>Facts</summary>
         <dl>

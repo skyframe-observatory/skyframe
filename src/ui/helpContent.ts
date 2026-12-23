@@ -45,7 +45,7 @@ export const guide = [
     title: "Move around the 3D view",
     paragraphs: [
       "Drag with a mouse or one finger to rotate around the object, and scroll or pinch to zoom. With the viewer focused, use the arrow keys to rotate, + or − to zoom, and Home to reset. The lower-left buttons also zoom. Flashlight or F lights the night side of a planet or moon, except Earth. Tap the navigation tip to collapse or restore it.",
-      "Choose Inspect for a closer view. Hover or focus an object marker on desktop for its shortcuts. On touch screens, tap the object or use Missions to open its page. Scroll inside a drawer to read without turning the camera.",
+      "Choose Inspect to frame the whole planet or moon. Hover or focus an object marker on desktop for its shortcuts. On touch screens, tap the object or use Missions to open its page. Scroll inside a drawer to read without turning the camera.",
     ],
   },
   {
@@ -61,6 +61,7 @@ export const guide = [
     paragraphs: [
       "Open Orbits to show or hide paths by category and check the line-style legend. The same toggles are at the top of the matching Missions sections. Main moon orbits appear around their parent planet. All moons reveals smaller satellites where offered. Pluto’s five moons are shown together. The moon menu groups moons by planet and lists them from nearest to farthest within each group.",
       "Jupiter, Uranus, and Neptune have a Rings toggle. Saturn’s rings are part of its usual view. On Webb, Roman, and Euclid, Show Sun–Earth L2 adds the Earth–Sun axis and the region where those telescopes orbit.",
+      "On a planet or moon page, Show poles and magnetic field draws the spin axis and a simple magnetic-field sketch. The camera pulls back so the whole body, poles, and field stay in view. The longer end of the pale line is the north pole. The curved arrow around that pole shows which way the body is spinning.",
     ],
   },
   {

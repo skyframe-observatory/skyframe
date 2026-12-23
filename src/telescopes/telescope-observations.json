@@ -39202,5 +39202,2308 @@
         -243657.2098617
       ]
     }
+  },
+  {
+    "id": "potw2050a",
+    "telescope": "hubble",
+    "name": "Molten Ring (GAL-CLUS-022058s)",
+    "program": "13756",
+    "description": "Gravity from a foreground galaxy cluster bends the light of a more distant galaxy into the bright arc around its center.",
+    "source": "https://esahubble.org/images/potw2050a/",
+    "window": "May 2015 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "i V i V H",
+    "credit": "ESA/Hubble & NASA, S. Jha. Acknowledgement: L. Shatz",
+    "wcs": {
+      "dimension": [
+        3547.0,
+        2065.0
+      ],
+      "pixel": [
+        1773.5,
+        1032.5
+      ],
+      "sky": [
+        35.2399763335,
+        -38.5511867292
+      ],
+      "cd": [
+        -4.301356095381378e-06,
+        1.0133359933554503e-05,
+        1.0133359933554503e-05,
+        4.301356095381378e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "icmt01040",
+        "start": "2015-05-15T23:11:34.070Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_13756_01_wfc3_uvis_f555w_icmt01",
+        "start": "2015-05-15T23:11:34.070Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icmt01050",
+        "start": "2015-05-15T23:36:37.077Z",
+        "filter": "F775W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_13756_01_wfc3_uvis_f775w_icmt01",
+        "start": "2015-05-15T23:36:37.078Z",
+        "filter": "F775W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icmt01060",
+        "start": "2015-05-16T00:44:58.563Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_13756_01_wfc3_ir_f160w_icmt01",
+        "start": "2015-05-16T00:44:58.564Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      }
+    ],
+    "reference": {
+      "id": "icmt01050",
+      "start": "2015-05-15T23:36:37.077Z",
+      "position": [
+        6747.0804881,
+        1491.0011174,
+        393.3704635
+      ]
+    }
+  },
+  {
+    "id": "potw1345a",
+    "telescope": "hubble",
+    "name": "Antennae Galaxies (NGC 4038 and NGC 4039)",
+    "program": "11577",
+    "description": "Two colliding galaxies are forming stars where their gas clouds meet. Dust lanes wind between blue clusters and pink clouds of glowing gas.",
+    "source": "https://esahubble.org/images/potw1345a/",
+    "window": "March 2010 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "U V V r B H-alpha + N II I I",
+    "credit": "ESA/Hubble & NASA",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        3973.0
+      ],
+      "pixel": [
+        2000.0,
+        1986.0282593208265
+      ],
+      "sky": [
+        180.474241032,
+        -18.8753800248
+      ],
+      "cd": [
+        -1.166893855166586e-05,
+        8.145722172342753e-09,
+        8.146457241073575e-09,
+        1.1667885643438715e-05
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "jb5u31010",
+        "start": "2010-03-20T17:53:11.060Z",
+        "filter": "F502N",
+        "instrument": "ACS/WFC"
+      },
+      {
+        "id": "hst_11577_31_acs_wfc_f502n_jb5u31",
+        "start": "2010-03-20T17:53:11.060Z",
+        "filter": "F502N",
+        "instrument": "ACS/WFC"
+      }
+    ],
+    "reference": {
+      "id": "hst_11577_31_acs_wfc_f502n_jb5u31",
+      "start": "2010-03-20T17:53:11.060Z",
+      "position": [
+        -1204.4001063,
+        6830.1313809,
+        192.7686883
+      ]
+    },
+    "distanceLy": 65000000
+  },
+  {
+    "id": "potw2049a",
+    "telescope": "hubble",
+    "name": "NGC 1792",
+    "program": "15654",
+    "description": "Blue regions trace young stars across this spiral galaxy. Older stars give its central region a warmer orange glow.",
+    "source": "https://esahubble.org/images/potw2049a/",
+    "window": "May 2019 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "I V B U UV",
+    "credit": "ESA/Hubble & NASA, J. Lee. Acknowledgement: Leo Shatz",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        3764.0
+      ],
+      "pixel": [
+        2000.0,
+        1882.0
+      ],
+      "sky": [
+        76.3082669089,
+        -37.9802159732
+      ],
+      "cd": [
+        9.733214358563441e-06,
+        -5.369099343626606e-06,
+        -5.36859095968034e-06,
+        -9.734136054770627e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "idxr14030",
+        "start": "2019-05-25T03:00:56.780Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_14_wfc3_uvis_f814w_idxr14",
+        "start": "2019-05-25T03:00:56.781Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr14040",
+        "start": "2019-05-25T03:07:58.797Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_14_wfc3_uvis_f438w_idxr14",
+        "start": "2019-05-25T03:07:58.797Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_14_wfc3_uvis_f336w_idxr14",
+        "start": "2019-05-25T03:16:25.804Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr14050",
+        "start": "2019-05-25T03:16:25.807Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr14060",
+        "start": "2019-05-25T03:25:22.797Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_14_wfc3_uvis_f275w_idxr14",
+        "start": "2019-05-25T03:25:22.797Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_14_wfc3_uvis_f555w_idxr14",
+        "start": "2019-05-25T03:40:11.789Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr14070",
+        "start": "2019-05-25T03:40:11.790Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      }
+    ],
+    "reference": {
+      "id": "idxr14070",
+      "start": "2019-05-25T03:40:11.790Z",
+      "position": [
+        -2224.8759733,
+        5665.1364583,
+        3275.2273279
+      ]
+    }
+  },
+  {
+    "id": "potm2510a",
+    "telescope": "webb",
+    "name": "Red Spider Nebula (NGC 6537)",
+    "program": "4571",
+    "description": "Webb looks through dust in Sagittarius to reveal the lobes of gas expelled by a dying star.",
+    "source": "https://esawebb.org/images/potm2510a/",
+    "window": "August 17, 2024 UTC",
+    "instrument": "NIRCam",
+    "filters": "F212N, F444W;F405N, F356W, F150W2;F164N",
+    "credit": "ESA/Webb, NASA & CSA, J. H. Kastner (Rochester Institute of Technology)",
+    "wcs": {
+      "dimension": [
+        3991.0,
+        4000.0
+      ],
+      "pixel": [
+        1995.5,
+        2000.0
+      ],
+      "sky": [
+        271.3060276092633,
+        -19.84177114791183
+      ],
+      "cd": [
+        -3.3661705541507374e-07,
+        -1.0147832251285121e-05,
+        -1.0147192839133614e-05,
+        3.366382669007575e-07
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw04571-o001_t001_nircam_clear-f212n",
+        "start": "2024-08-17T16:33:52.892Z",
+        "filter": "F212N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw04571-o001_t001_nircam_f405n-f444w",
+        "start": "2024-08-17T16:33:52.892Z",
+        "filter": "F444W;F405N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw04571-o001_t001_nircam_clear-f356w",
+        "start": "2024-08-17T17:28:59.833Z",
+        "filter": "F356W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw04571-o001_t001_nircam_f150w2-f164n",
+        "start": "2024-08-17T17:28:59.833Z",
+        "filter": "F150W2;F164N",
+        "instrument": "NIRCam"
+      }
+    ],
+    "reference": {
+      "id": "jw04571-o001_t001_nircam_clear-f356w",
+      "start": "2024-08-17T17:28:59.833Z",
+      "position": [
+        646514.6559058,
+        -1255490.8343353,
+        -590328.6075321
+      ]
+    }
+  },
+  {
+    "id": "potm2208a",
+    "telescope": "webb",
+    "name": "Phantom Galaxy (M74)",
+    "program": "2107",
+    "description": "Mid-infrared light traces threads of dust along the spiral arms of M74. A clearer opening at the center reveals its compact star cluster.",
+    "source": "https://esawebb.org/images/potm2208a/",
+    "window": "July 17, 2022 UTC",
+    "instrument": "MIRI",
+    "filters": "F770W, F1000W, F1130W, F2100W",
+    "credit": "ESA/Webb, NASA & CSA, J. Lee and the PHANGS-JWST Team.. Acknowledgement: J. Schmidt",
+    "wcs": {
+      "dimension": [
+        1977.0,
+        1130.0
+      ],
+      "pixel": [
+        988.0,
+        565.0
+      ],
+      "sky": [
+        24.1734885223478,
+        15.782739448056697
+      ],
+      "cd": [
+        1.0589061987472467e-05,
+        -2.896729908671025e-05,
+        -2.896729908671025e-05,
+        -1.0589061987472467e-05
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw02107-o039_t018_miri_f770w",
+        "start": "2022-07-17T11:08:48.206Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o039_t018_miri_f1000w",
+        "start": "2022-07-17T11:18:14.344Z",
+        "filter": "F1000W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o039_t018_miri_f1130w",
+        "start": "2022-07-17T11:27:07.136Z",
+        "filter": "F1130W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o039_t018_miri_f2100w",
+        "start": "2022-07-17T11:39:39.239Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o040_t018_miri_f770w",
+        "start": "2022-07-17T13:57:17.956Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o040_t018_miri_f1000w",
+        "start": "2022-07-17T14:10:03.839Z",
+        "filter": "F1000W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o040_t018_miri_f1130w",
+        "start": "2022-07-17T14:22:35.893Z",
+        "filter": "F1130W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o040_t018_miri_f2100w",
+        "start": "2022-07-17T14:38:24.990Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      }
+    ],
+    "reference": {
+      "id": "jw02107-o040_t018_miri_f2100w",
+      "start": "2022-07-17T14:38:24.990Z",
+      "position": [
+        470692.96052,
+        -1297221.318764,
+        -1067987.8525334
+      ]
+    },
+    "distanceLy": 32000000
+  },
+  {
+    "id": "potm2209a",
+    "telescope": "webb",
+    "name": "IC 5332",
+    "program": "2107",
+    "description": "Viewed nearly face-on, IC 5332 shows a branching network of gas and dust in mid-infrared light. The same galaxy shows distinct spiral arms in visible light.",
+    "source": "https://esawebb.org/images/potm2209a/",
+    "window": "July 6, 2022 UTC",
+    "instrument": "MIRI",
+    "filters": "F770W, F1000W, F1130W, F2100W",
+    "credit": "ESA/Webb, NASA & CSA, J. Lee and the PHANGS-JWST and PHANGS-HST Teams",
+    "wcs": {
+      "dimension": [
+        1378.0,
+        1147.0
+      ],
+      "pixel": [
+        689.0,
+        573.5
+      ],
+      "sky": [
+        353.61424477084637,
+        -36.099863891709944
+      ],
+      "cd": [
+        9.356504284208827e-07,
+        -3.0800194951991816e-05,
+        -3.0800194951991816e-05,
+        -9.356504284208827e-07
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw02107-o018_t017_miri_f770w",
+        "start": "2022-07-06T20:34:23.497Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o018_t017_miri_f1000w",
+        "start": "2022-07-06T20:43:46.884Z",
+        "filter": "F1000W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o018_t017_miri_f1130w",
+        "start": "2022-07-06T20:52:36.923Z",
+        "filter": "F1130W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02107-o018_t017_miri_f2100w",
+        "start": "2022-07-06T21:05:11.715Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      }
+    ],
+    "reference": {
+      "id": "jw02107-o018_t017_miri_f2100w",
+      "start": "2022-07-06T21:05:11.715Z",
+      "position": [
+        419951.0630704,
+        -1304327.28759,
+        -1084262.9154398
+      ]
+    }
+  },
+  {
+    "id": "potw2108a",
+    "telescope": "hubble",
+    "name": "Black Eye Galaxy (M64)",
+    "program": "15654",
+    "description": "A dark lane of dust curves across the bright core of this spiral galaxy in Coma Berenices.",
+    "source": "https://esahubble.org/images/potw2108a/",
+    "window": "January 2020 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "I V B U UV",
+    "credit": "ESA/Hubble & NASA, J. Lee and the PHANGS-HST Team. Acknowledgement: Judy Schmidt",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        3455.0
+      ],
+      "pixel": [
+        2000.0,
+        1727.5
+      ],
+      "sky": [
+        194.18145180802497,
+        21.68345193258042
+      ],
+      "cd": [
+        8.852282870519147e-06,
+        6.695621006522969e-06,
+        6.694928952672166e-06,
+        -8.85319792973669e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "hst_15654_37_wfc3_uvis_f814w_idxr37",
+        "start": "2020-01-30T19:31:21.565Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr37030",
+        "start": "2020-01-30T19:31:21.567Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_37_wfc3_uvis_f438w_idxr37",
+        "start": "2020-01-30T19:38:25.566Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr37040",
+        "start": "2020-01-30T19:38:25.567Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr37050",
+        "start": "2020-01-30T19:46:52.573Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_37_wfc3_uvis_f336w_idxr37",
+        "start": "2020-01-30T19:46:52.574Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_37_wfc3_uvis_f275w_idxr37",
+        "start": "2020-01-30T19:55:49.565Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr37060",
+        "start": "2020-01-30T19:55:49.567Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_37_wfc3_uvis_f555w_idxr37",
+        "start": "2020-01-30T20:10:38.589Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr37070",
+        "start": "2020-01-30T20:10:38.590Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      }
+    ],
+    "reference": {
+      "id": "idxr37070",
+      "start": "2020-01-30T20:10:38.590Z",
+      "position": [
+        1240.2629213,
+        -6195.9566693,
+        2798.2586112
+      ]
+    }
+  },
+  {
+    "id": "potw1811a",
+    "telescope": "hubble",
+    "name": "NGC 1015",
+    "program": "12880",
+    "description": "Seen face-on, this galaxy has a yellow ring around its central bar. Follow the spiral arms outward from the ends of the bar.",
+    "source": "https://esahubble.org/images/potw1811a/",
+    "window": "October 2013 UTC",
+    "instrument": "WFC3/IR",
+    "filters": "very broad H I V",
+    "credit": "ESA/Hubble & NASA, A. Riess (STScl/JHU)",
+    "wcs": {
+      "dimension": [
+        3462.0,
+        4000.0
+      ],
+      "pixel": [
+        1731.0,
+        2000.0
+      ],
+      "sky": [
+        39.548802881,
+        -1.31862171693
+      ],
+      "cd": [
+        -8.772921841612146e-06,
+        3.5406033637326484e-06,
+        3.5409287902329725e-06,
+        8.772115572573242e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "hst_12880_08_wfc3_uvis_f350lp_ic1308",
+        "start": "2013-08-31T16:13:30.512Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1308010",
+        "start": "2013-08-31T16:13:30.513Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_08_wfc3_uvis_f555w_ic1308",
+        "start": "2013-08-31T17:43:53.488Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1308e6q",
+        "start": "2013-08-31T17:43:53.490Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_08_wfc3_uvis_f814w_ic1308",
+        "start": "2013-08-31T17:54:18.512Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1308e8q",
+        "start": "2013-08-31T17:54:18.513Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_08_wfc3_ir_f160w_ic1308",
+        "start": "2013-08-31T18:07:11.999Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "ic1308020",
+        "start": "2013-08-31T18:19:07.007Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_12880_09_wfc3_uvis_f350lp_ic1309",
+        "start": "2013-09-09T07:34:16.496Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1309010",
+        "start": "2013-09-09T07:34:16.497Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_09_wfc3_uvis_f555w_ic1309",
+        "start": "2013-09-09T09:38:25.488Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1309c1q",
+        "start": "2013-09-09T09:38:25.490Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_09_wfc3_uvis_f814w_ic1309",
+        "start": "2013-09-09T10:39:07.504Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1309c5q",
+        "start": "2013-09-09T10:39:07.507Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1309020",
+        "start": "2013-09-09T10:52:00.990Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_12880_09_wfc3_ir_f160w_ic1309",
+        "start": "2013-09-09T10:52:00.991Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "ic1310010",
+        "start": "2013-09-16T19:42:33.543Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_10_wfc3_uvis_f350lp_ic1310",
+        "start": "2013-09-16T19:42:33.543Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1310lqq",
+        "start": "2013-09-16T21:20:31.560Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_10_wfc3_uvis_f555w_ic1310",
+        "start": "2013-09-16T21:20:31.560Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_10_wfc3_uvis_f814w_ic1310",
+        "start": "2013-09-16T21:30:56.551Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1310lsq",
+        "start": "2013-09-16T21:30:56.553Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1310020",
+        "start": "2013-09-16T21:43:50.037Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_12880_10_wfc3_ir_f160w_ic1310",
+        "start": "2013-09-16T21:43:50.037Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_12880_11_wfc3_uvis_f350lp_ic1311",
+        "start": "2013-09-26T02:57:23.559Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1311010",
+        "start": "2013-09-26T02:57:23.560Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_11_wfc3_uvis_f555w_ic1311",
+        "start": "2013-09-26T04:27:43.559Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1311zwq",
+        "start": "2013-09-26T04:27:43.560Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_11_wfc3_uvis_f814w_ic1311",
+        "start": "2013-09-26T04:38:08.552Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1311zyq",
+        "start": "2013-09-26T04:38:08.553Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1311020",
+        "start": "2013-09-26T04:51:02.037Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_12880_11_wfc3_ir_f160w_ic1311",
+        "start": "2013-09-26T04:51:02.037Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "ic1312010",
+        "start": "2013-10-08T11:39:19.560Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_12_wfc3_uvis_f350lp_ic1312",
+        "start": "2013-10-08T11:39:19.560Z",
+        "filter": "F350LP",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_12_wfc3_uvis_f555w_ic1312",
+        "start": "2013-10-08T13:17:19.559Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1312k3q",
+        "start": "2013-10-08T13:17:19.560Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_12880_12_wfc3_uvis_f814w_ic1312",
+        "start": "2013-10-08T13:27:44.551Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1312k5q",
+        "start": "2013-10-08T13:27:44.553Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ic1312020",
+        "start": "2013-10-08T13:40:38.037Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_12880_12_wfc3_ir_f160w_ic1312",
+        "start": "2013-10-08T13:40:38.038Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      }
+    ],
+    "reference": {
+      "id": "hst_12880_12_wfc3_ir_f160w_ic1312",
+      "start": "2013-10-08T13:40:38.038Z",
+      "position": [
+        1013.8113821,
+        6810.0492579,
+        -799.49803
+      ]
+    },
+    "distanceLy": 120000000
+  },
+  {
+    "id": "potw2114a",
+    "telescope": "hubble",
+    "name": "Messier 61",
+    "program": "15654",
+    "description": "Look for the small red patches along the dusty spiral arms. They mark regions where stars have recently formed.",
+    "source": "https://esahubble.org/images/potw2114a/",
+    "window": "March 2020 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "H-alpha I V B U UV",
+    "credit": "ESA/Hubble & NASA, ESO, J. Lee and the PHANGS-HST Team",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        3903.0
+      ],
+      "pixel": [
+        2000.0,
+        1951.5
+      ],
+      "sky": [
+        185.48053910319808,
+        4.474150881558582
+      ],
+      "cd": [
+        -1.0153903638815462e-05,
+        4.782234706477093e-06,
+        4.782394294626235e-06,
+        1.0153564803790901e-05
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "idxr26030",
+        "start": "2020-03-29T15:57:02.740Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_26_wfc3_uvis_f814w_idxr26",
+        "start": "2020-03-29T15:57:02.740Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_26_wfc3_uvis_f438w_idxr26",
+        "start": "2020-03-29T16:03:55.732Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr26040",
+        "start": "2020-03-29T16:03:55.733Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr26050",
+        "start": "2020-03-29T16:12:22.740Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_26_wfc3_uvis_f336w_idxr26",
+        "start": "2020-03-29T16:12:22.740Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_26_wfc3_uvis_f275w_idxr26",
+        "start": "2020-03-29T16:21:19.732Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr26060",
+        "start": "2020-03-29T16:21:19.733Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "idxr26070",
+        "start": "2020-03-29T16:36:08.723Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_15654_26_wfc3_uvis_f555w_idxr26",
+        "start": "2020-03-29T16:36:08.724Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      }
+    ],
+    "reference": {
+      "id": "hst_15654_26_wfc3_uvis_f555w_idxr26",
+      "start": "2020-03-29T16:36:08.724Z",
+      "position": [
+        -928.1257033,
+        -6383.9929162,
+        2485.0533025
+      ]
+    }
+  },
+  {
+    "id": "potm2502a",
+    "telescope": "webb",
+    "name": "NGC 2283",
+    "program": "3707",
+    "description": "Webb resolves star clusters and dust clouds in a nearby spiral surveyed to study how stars form from interstellar gas.",
+    "source": "https://esawebb.org/images/potm2502a/",
+    "window": "February 8, 2024 UTC",
+    "instrument": "NIRCam",
+    "filters": "F770W, F2100W, F150W, F300M, F187N, F335M",
+    "credit": "ESA/Webb, NASA & CSA, A. Leroy",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        3730.0
+      ],
+      "pixel": [
+        2000.0,
+        1865.0
+      ],
+      "sky": [
+        101.46864540543213,
+        -18.209646183487987
+      ],
+      "cd": [
+        -5.6650948479923175e-06,
+        7.2878780137886265e-06,
+        7.287625213262875e-06,
+        5.665291364541137e-06
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw03707-o023_t014_miri_f770w",
+        "start": "2024-02-08T11:39:18.142Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o023_t014_miri_f2100w",
+        "start": "2024-02-08T11:47:59.851Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o024_t014_miri_f770w",
+        "start": "2024-02-08T12:43:13.339Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o024_t014_nircam_clear-f150w",
+        "start": "2024-02-08T12:43:22.430Z",
+        "filter": "F150W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03707-o024_t014_nircam_clear-f300m",
+        "start": "2024-02-08T12:43:22.430Z",
+        "filter": "F300M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03707-o024_t014_miri_f2100w",
+        "start": "2024-02-08T12:56:07.592Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o024_t014_nircam_clear-f187n",
+        "start": "2024-02-08T12:56:26.235Z",
+        "filter": "F187N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03707-o024_t014_nircam_clear-f335m",
+        "start": "2024-02-08T12:56:26.235Z",
+        "filter": "F335M",
+        "instrument": "NIRCam"
+      }
+    ],
+    "reference": {
+      "id": "jw03707-o024_t014_nircam_clear-f187n",
+      "start": "2024-02-08T12:56:26.235Z",
+      "position": [
+        -530826.5388863,
+        1406275.3524031,
+        432719.5493901
+      ]
+    },
+    "distanceLy": 45000000
+  },
+  {
+    "id": "potm2506a",
+    "telescope": "webb",
+    "name": "Cigar Galaxy (M82)",
+    "program": "1701",
+    "description": "Near-infrared light reveals the crowded starburst at the center of M82, where dust obscures the view in visible light.",
+    "source": "https://esawebb.org/images/potm2506a/",
+    "window": "January 5, 2024 UTC",
+    "instrument": "NIRCam",
+    "filters": "F250M, F150W2;F164N, F212N, F335M, F140M, F360M",
+    "credit": "ESA/Webb, NASA & CSA, A. Bolatto",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        1690.0
+      ],
+      "pixel": [
+        2000.0,
+        845.0
+      ],
+      "sky": [
+        148.96493994013466,
+        69.67969559092788
+      ],
+      "cd": [
+        1.5839844563205506e-05,
+        -1.854508806946202e-05,
+        -1.854607513412002e-05,
+        -1.583900153034581e-05
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw01701-o051_t007_nircam_clear-f250m",
+        "start": "2024-01-05T05:41:08.271Z",
+        "filter": "F250M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01701-o051_t007_nircam_f150w2-f164n",
+        "start": "2024-01-05T05:41:08.271Z",
+        "filter": "F150W2;F164N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01701-o051_t007_nircam_clear-f212n",
+        "start": "2024-01-05T06:39:35.019Z",
+        "filter": "F212N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01701-o051_t007_nircam_clear-f335m",
+        "start": "2024-01-05T06:39:35.083Z",
+        "filter": "F335M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01701-o051_t007_nircam_clear-f140m",
+        "start": "2024-01-05T07:38:42.216Z",
+        "filter": "F140M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01701-o051_t007_nircam_clear-f360m",
+        "start": "2024-01-05T07:38:42.216Z",
+        "filter": "F360M",
+        "instrument": "NIRCam"
+      }
+    ],
+    "reference": {
+      "id": "jw01701-o051_t007_nircam_clear-f140m",
+      "start": "2024-01-05T07:38:42.216Z",
+      "position": [
+        -183468.377746,
+        1664656.7494955,
+        262191.0153611
+      ]
+    },
+    "distanceLy": 12000000
+  },
+  {
+    "id": "potw2110a",
+    "telescope": "hubble",
+    "name": "AFGL 5180",
+    "program": "14465",
+    "description": "Dark dust interrupts the view into this stellar nursery. Light escapes through openings carved into the surrounding cloud.",
+    "source": "https://esahubble.org/images/potw2110a/",
+    "window": "February 2016 UTC",
+    "instrument": "WFC3/IR",
+    "filters": "Fe II H Paschen Beta YJ",
+    "credit": "ESA/Hubble & NASA, J. C. Tan (Chalmers University & University of Virginia), R. Fedriani (Chalmers University). Acknowledgement: Judy Schmidt",
+    "wcs": {
+      "dimension": [
+        1025.0,
+        916.0
+      ],
+      "pixel": [
+        512.5,
+        458.0
+      ],
+      "sky": [
+        92.22493364099907,
+        21.64214027535122
+      ],
+      "cd": [
+        -2.4938350586696414e-05,
+        -2.5412914128022766e-05,
+        -2.5412914128022766e-05,
+        2.4938350586696414e-05
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "id3103010",
+        "start": "2016-02-13T10:16:21.173Z",
+        "filter": "F128N",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_14465_03_wfc3_ir_f128n_id3103",
+        "start": "2016-02-13T10:16:21.173Z",
+        "filter": "F128N",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_14465_03_wfc3_ir_f164n_id3103",
+        "start": "2016-02-13T10:33:02.165Z",
+        "filter": "F164N",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "id3103020",
+        "start": "2016-02-13T10:33:02.167Z",
+        "filter": "F164N",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "id3103jeq",
+        "start": "2016-02-13T10:49:43.157Z",
+        "filter": "F110W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_14465_03_wfc3_ir_f110w_id3103",
+        "start": "2016-02-13T10:49:43.157Z",
+        "filter": "F110W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "id3103jfq",
+        "start": "2016-02-13T10:57:32.180Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      },
+      {
+        "id": "hst_14465_03_wfc3_ir_f160w_id3103",
+        "start": "2016-02-13T10:57:32.181Z",
+        "filter": "F160W",
+        "instrument": "WFC3/IR"
+      }
+    ],
+    "reference": {
+      "id": "id3103jfq",
+      "start": "2016-02-13T10:57:32.180Z",
+      "position": [
+        -6840.4472706,
+        845.7768397,
+        604.0194994
+      ]
+    }
+  },
+  {
+    "id": "potm2505a",
+    "telescope": "webb",
+    "name": "Abell S1063",
+    "program": "3293",
+    "description": "Look for thin arcs around the foreground cluster. Its gravity magnifies distant galaxies and stretches their images across the sky.",
+    "source": "https://esawebb.org/images/potm2505a/",
+    "window": "September 28, 2024 UTC",
+    "instrument": "NIRCam",
+    "filters": "F090W, F410M, F480M, F115W, F444W, F150W, F277W, F200W, F356W",
+    "credit": "ESA/Webb, NASA & CSA, H. Atek, M. Zamani (ESA/Webb). Acknowledgement: R. Endsley",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        3824.0
+      ],
+      "pixel": [
+        2000.0000000000002,
+        1912.0
+      ],
+      "sky": [
+        342.18362785663544,
+        -44.530148057434516
+      ],
+      "cd": [
+        -4.256536204554612e-06,
+        -8.619342957024626e-06,
+        -8.62002051686403e-06,
+        4.256201627858243e-06
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f090w",
+        "start": "2024-09-20T20:58:26.704Z",
+        "filter": "F090W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f410m",
+        "start": "2024-09-20T20:58:26.704Z",
+        "filter": "F410M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f480m",
+        "start": "2024-09-21T16:21:37.676Z",
+        "filter": "F480M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f115w",
+        "start": "2024-09-22T16:33:39.119Z",
+        "filter": "F115W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f444w",
+        "start": "2024-09-22T16:33:39.119Z",
+        "filter": "F444W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f150w",
+        "start": "2024-09-27T07:29:50.029Z",
+        "filter": "F150W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f277w",
+        "start": "2024-09-27T07:29:50.093Z",
+        "filter": "F277W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f200w",
+        "start": "2024-09-28T12:26:55.666Z",
+        "filter": "F200W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03293-o001_t001_nircam_clear-f356w",
+        "start": "2024-09-28T12:26:55.666Z",
+        "filter": "F356W",
+        "instrument": "NIRCam"
+      }
+    ],
+    "reference": {
+      "id": "jw03293-o001_t001_nircam_clear-f200w",
+      "start": "2024-09-28T12:26:55.666Z",
+      "position": [
+        1160052.7232081,
+        112839.0120699,
+        387469.2010115
+      ]
+    },
+    "distanceLy": 4000000000
+  },
+  {
+    "id": "potm2508a",
+    "telescope": "webb",
+    "name": "IRAS 04302+2247",
+    "program": "2562",
+    "description": "An edge-on planet-forming disc cuts a dark band through the light scattered by dust around this young star.",
+    "source": "https://esawebb.org/images/potm2508a/",
+    "window": "February 20, 2023 UTC",
+    "instrument": "MIRI",
+    "filters": "F200W, F444W, F770W, F1280W, F2100W",
+    "credit": "ESA/Webb, NASA & CSA, M. Villenave et al.",
+    "wcs": {
+      "dimension": [
+        3427.0,
+        1991.0
+      ],
+      "pixel": [
+        1713.5,
+        995.5
+      ],
+      "sky": [
+        68.32447326496298,
+        22.891302406543836
+      ],
+      "cd": [
+        8.600978841004501e-06,
+        1.1018108007208246e-06,
+        1.1018108007208246e-06,
+        -8.600978841004501e-06
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw02562-o003_t002_nircam_clear-f200w",
+        "start": "2023-02-20T01:20:47.739Z",
+        "filter": "F200W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw02562-o003_t002_nircam_clear-f444w",
+        "start": "2023-02-20T01:20:47.803Z",
+        "filter": "F444W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw02562-o004_t002_miri_f770w-brightsky",
+        "start": "2023-02-20T02:05:36.238Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02562-o004_t002_miri_f1280w-brightsky",
+        "start": "2023-02-20T02:24:02.093Z",
+        "filter": "F1280W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02562-o004_t002_miri_f2100w-brightsky",
+        "start": "2023-02-20T02:59:03.899Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      }
+    ],
+    "reference": {
+      "id": "jw02562-o004_t002_miri_f2100w-brightsky",
+      "start": "2023-02-20T02:59:03.899Z",
+      "position": [
+        -792343.5716845,
+        1209317.6154441,
+        440355.7921604
+      ]
+    },
+    "distanceLy": 525
+  },
+  {
+    "id": "potm2511a",
+    "telescope": "webb",
+    "name": "NGC 4490 and NGC 4485",
+    "program": "1783",
+    "description": "Webb peers through dust in a pair of interacting dwarf galaxies to reveal regions where new stars are forming.",
+    "source": "https://esawebb.org/images/potm2511a/",
+    "window": "February 12, 2024 UTC",
+    "instrument": "NIRCam",
+    "filters": "F150W, F300M, F187N, F444W;F405N, F115W, F335M, F200W, F444W",
+    "credit": "ESA/Webb, NASA & CSA, A. Adamo (Stockholm University), G. Bortolini, and the FEAST JWST team",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        1518.0
+      ],
+      "pixel": [
+        2000.0,
+        759.0
+      ],
+      "sky": [
+        187.63911314914617,
+        41.662085849071424
+      ],
+      "cd": [
+        -9.406641201257035e-06,
+        2.253022427545958e-05,
+        2.2531470326532367e-05,
+        9.406120988630416e-06
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw01783-o005_t007_nircam_clear-f150w",
+        "start": "2024-02-09T03:41:37.542Z",
+        "filter": "F150W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01783-o005_t007_nircam_clear-f300m",
+        "start": "2024-02-09T03:41:37.542Z",
+        "filter": "F300M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01783-o005_t007_nircam_clear-f187n",
+        "start": "2024-02-12T16:49:46.916Z",
+        "filter": "F187N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01783-o005_t007_nircam_f405n-f444w",
+        "start": "2024-02-12T16:49:46.916Z",
+        "filter": "F444W;F405N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01783-o005_t007_nircam_clear-f115w",
+        "start": "2024-02-12T18:30:41.082Z",
+        "filter": "F115W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01783-o005_t007_nircam_clear-f335m",
+        "start": "2024-02-12T18:30:41.082Z",
+        "filter": "F335M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01783-o005_t007_nircam_clear-f200w",
+        "start": "2024-02-12T19:48:53.686Z",
+        "filter": "F200W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01783-o005_t007_nircam_clear-f444w",
+        "start": "2024-02-12T19:48:53.686Z",
+        "filter": "F444W",
+        "instrument": "NIRCam"
+      }
+    ],
+    "reference": {
+      "id": "jw01783-o005_t007_nircam_clear-f200w",
+      "start": "2024-02-12T19:48:53.686Z",
+      "position": [
+        -606739.5580722,
+        1329363.7998562,
+        458639.8430104
+      ]
+    },
+    "distanceLy": 24000000
+  },
+  {
+    "id": "potw1933a",
+    "telescope": "hubble",
+    "name": "NGC 2371 and NGC 2372",
+    "program": "11093",
+    "description": "Two lobes once cataloged separately belong to a single planetary nebula. The star that shed this gas sits between them.",
+    "source": "https://esahubble.org/images/potw1933a/",
+    "window": "November 2007 UTC",
+    "instrument": "WFPC2/PC",
+    "filters": "V I H-alpha NII",
+    "credit": "ESA/Hubble & NASA, R. Wade et al.",
+    "wcs": {
+      "dimension": [
+        1003.0,
+        1043.0
+      ],
+      "pixel": [
+        501.5,
+        521.5
+      ],
+      "sky": [
+        111.394837484,
+        29.4907867691
+      ],
+      "cd": [
+        -1.908458841968283e-06,
+        -1.3753521676003923e-05,
+        -1.3753521676003923e-05,
+        1.908458841968283e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "hst_11093_03_wfpc2_pc_f656n_u9wx03",
+        "start": "2007-11-15T08:52:17.109Z",
+        "filter": "F656N",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "hst_11093_03_wfpc2_pc_f502n_u9wx03",
+        "start": "2007-11-15T11:59:17.110Z",
+        "filter": "F502N",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "hst_11093_03_wfpc2_pc_f658n_u9wx03",
+        "start": "2007-11-15T13:47:17.110Z",
+        "filter": "F658N",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "hst_11093_03_wfpc2_pc_f673n_u9wx03",
+        "start": "2007-11-15T15:35:17.110Z",
+        "filter": "F673N",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "hst_11093_03_wfpc2_pc_f439w_u9wx03",
+        "start": "2007-11-15T17:11:16.985Z",
+        "filter": "F439W",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "hst_11093_03_wfpc2_pc_f555w_u9wx03",
+        "start": "2007-11-15T17:15:16.985Z",
+        "filter": "F555W",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "hst_11093_03_wfpc2_pc_f675w_u9wx03",
+        "start": "2007-11-15T17:18:16.985Z",
+        "filter": "F675W",
+        "instrument": "WFPC2/PC"
+      }
+    ],
+    "reference": {
+      "id": "hst_11093_03_wfpc2_pc_f675w_u9wx03",
+      "start": "2007-11-15T17:18:16.985Z",
+      "position": [
+        -4316.3406184,
+        5161.243008,
+        -1711.2060643
+      ]
+    }
+  },
+  {
+    "id": "potw1932a",
+    "telescope": "hubble",
+    "name": "NGC 2022",
+    "program": "11599",
+    "description": "A star near the center of this rounded nebula illuminates a shell of gas it expelled as it aged.",
+    "source": "https://esahubble.org/images/potw1932a/",
+    "window": "August 2009 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "V V I I",
+    "credit": "ESA/Hubble & NASA, R. Wade",
+    "wcs": {
+      "dimension": [
+        1018.0,
+        1037.0
+      ],
+      "pixel": [
+        509.0,
+        518.5
+      ],
+      "sky": [
+        85.5260632352,
+        9.08642567973
+      ],
+      "cd": [
+        3.3077161479424596e-06,
+        -1.3486929327569588e-05,
+        -1.3486929327569588e-05,
+        -3.3077161479424596e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "hst_11599_23_acs_wfc_f814w_jb5723",
+        "start": "2009-08-07T02:26:20.636Z",
+        "filter": "F814W",
+        "instrument": "ACS/WFC"
+      },
+      {
+        "id": "jb5723010",
+        "start": "2009-08-07T02:26:20.637Z",
+        "filter": "F814W",
+        "instrument": "ACS/WFC"
+      },
+      {
+        "id": "jb5723020",
+        "start": "2009-08-07T02:28:45.660Z",
+        "filter": "F814W",
+        "instrument": "ACS/WFC"
+      },
+      {
+        "id": "hst_11599_23_acs_wfc_f555w_jb5723",
+        "start": "2009-08-07T02:39:38.652Z",
+        "filter": "F555W",
+        "instrument": "ACS/WFC"
+      },
+      {
+        "id": "jb5723030",
+        "start": "2009-08-07T02:39:38.653Z",
+        "filter": "F555W",
+        "instrument": "ACS/WFC"
+      }
+    ],
+    "reference": {
+      "id": "jb5723030",
+      "start": "2009-08-07T02:39:38.653Z",
+      "position": [
+        -346.4272556,
+        6596.1150428,
+        -2145.1352724
+      ]
+    }
+  },
+  {
+    "id": "potm2601a",
+    "telescope": "webb",
+    "name": "MACS J1149",
+    "program": "1208",
+    "description": "This galaxy cluster acts as a gravitational lens. Look among its members for stretched and curved images of galaxies farther away.",
+    "source": "https://esawebb.org/images/potm2601a/",
+    "window": "May 21, 2023 UTC",
+    "instrument": "NIRCam",
+    "filters": "F090W, F360M, F115W, F410M, F150W, F444W, F210M, F277W, F182M, F335M, F200W, F356W, F300M, F140M",
+    "credit": "ESA/Webb, NASA & CSA, C. Willott (National Research Council Canada), R. Tripodi (INAF - Astronomical Observatory of Rome)",
+    "wcs": {
+      "dimension": [
+        3602.0,
+        3620.0
+      ],
+      "pixel": [
+        1801.0,
+        1810.0
+      ],
+      "sky": [
+        177.40073426465915,
+        22.398472101339305
+      ],
+      "cd": [
+        -9.437370063051445e-06,
+        5.85597902283128e-06,
+        5.85597902283128e-06,
+        9.437370063051445e-06
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f090w",
+        "start": "2023-05-10T18:29:44.651Z",
+        "filter": "F090W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f360m",
+        "start": "2023-05-10T18:29:44.716Z",
+        "filter": "F360M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f115w",
+        "start": "2023-05-10T21:53:33.824Z",
+        "filter": "F115W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f410m",
+        "start": "2023-05-10T21:53:33.824Z",
+        "filter": "F410M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f150w",
+        "start": "2023-05-11T01:17:22.996Z",
+        "filter": "F150W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f444w",
+        "start": "2023-05-11T01:17:23.060Z",
+        "filter": "F444W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f210m",
+        "start": "2023-05-11T04:40:18.664Z",
+        "filter": "F210M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f277w",
+        "start": "2023-05-11T04:40:18.664Z",
+        "filter": "F277W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f182m",
+        "start": "2023-05-11T08:04:07.620Z",
+        "filter": "F182M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o029_t004_nircam_clear-f335m",
+        "start": "2023-05-11T08:04:07.620Z",
+        "filter": "F335M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o030_t004_nircam_clear-f150w",
+        "start": "2023-05-11T17:11:43.588Z",
+        "filter": "F150W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o030_t004_nircam_clear-f277w",
+        "start": "2023-05-11T17:11:43.588Z",
+        "filter": "F277W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o008_t004_nircam_clear-f150w",
+        "start": "2023-05-12T12:18:49.676Z",
+        "filter": "F150W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o008_t004_nircam_clear-f277w",
+        "start": "2023-05-12T12:18:49.740Z",
+        "filter": "F277W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o008_t004_nircam_clear-f200w",
+        "start": "2023-05-12T14:26:57.220Z",
+        "filter": "F200W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o008_t004_nircam_clear-f356w",
+        "start": "2023-05-12T14:26:57.284Z",
+        "filter": "F356W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o008_t004_nircam_clear-f115w",
+        "start": "2023-05-12T16:36:52.156Z",
+        "filter": "F115W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o008_t004_nircam_clear-f444w",
+        "start": "2023-05-12T16:36:52.156Z",
+        "filter": "F444W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o008_t004_nircam_clear-f090w",
+        "start": "2023-05-12T18:45:31.893Z",
+        "filter": "F090W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o008_t004_nircam_clear-f410m",
+        "start": "2023-05-12T18:45:31.893Z",
+        "filter": "F410M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o031_t004_nircam_clear-f300m",
+        "start": "2023-05-21T21:38:30.428Z",
+        "filter": "F300M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw01208-o031_t004_nircam_clear-f140m",
+        "start": "2023-05-21T21:38:30.492Z",
+        "filter": "F140M",
+        "instrument": "NIRCam"
+      }
+    ],
+    "reference": {
+      "id": "jw01208-o031_t004_nircam_clear-f140m",
+      "start": "2023-05-21T21:38:30.492Z",
+      "position": [
+        -83003.9539851,
+        -1435939.2655007,
+        -764024.7123233
+      ]
+    },
+    "distanceLy": 5000000000
+  },
+  {
+    "id": "potw1805a",
+    "telescope": "hubble",
+    "name": "NGC 7331",
+    "program": "14202",
+    "description": "This spiral in Pegasus is tilted toward us, showing dust lanes and spiral arms wrapped around a bright central bulge.",
+    "source": "https://esahubble.org/images/potw1805a/",
+    "window": "August 2015 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "I H-Alpha +NIII V B u uv",
+    "credit": "ESA/Hubble & NASA/D. Milisavljevic (Purdue University)",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        2992.0
+      ],
+      "pixel": [
+        2000.0,
+        1496.0
+      ],
+      "sky": [
+        339.272234733,
+        34.4087283825
+      ],
+      "cd": [
+        -6.199509517402269e-06,
+        9.310986154021152e-06,
+        9.309846033267598e-06,
+        6.2002687339819404e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "hst_14202_01_wfc3_uvis_f438w_icvc01",
+        "start": "2015-08-22T09:32:36.319Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icvc01010",
+        "start": "2015-08-22T09:32:36.320Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icvc01020",
+        "start": "2015-08-22T09:42:50.303Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_14202_01_wfc3_uvis_f814w_icvc01",
+        "start": "2015-08-22T09:42:50.304Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icvc01030",
+        "start": "2015-08-22T11:27:46.303Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_14202_01_wfc3_uvis_f275w_icvc01",
+        "start": "2015-08-22T11:27:46.304Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_14202_01_wfc3_uvis_f657n_icvc01",
+        "start": "2015-08-22T11:38:24.319Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icvc01040",
+        "start": "2015-08-22T11:38:24.320Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icvc01k1q",
+        "start": "2015-08-22T14:18:36.320Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      }
+    ],
+    "reference": {
+      "id": "icvc01k1q",
+      "start": "2015-08-22T14:18:36.320Z",
+      "position": [
+        530.6700784,
+        -6797.9656748,
+        -1176.0344576
+      ]
+    },
+    "distanceLy": 45000000
+  },
+  {
+    "id": "potw1542a",
+    "telescope": "hubble",
+    "name": "Messier 94",
+    "program": "10402",
+    "description": "A bright inner ring surrounds the nucleus of this nearby spiral galaxy and marks a region of intense star formation.",
+    "source": "https://esahubble.org/images/potw1542a/",
+    "window": "May 2005 UTC",
+    "instrument": "WFPC2/PC",
+    "filters": "F555W",
+    "credit": "ESA/Hubble & NASA",
+    "wcs": {
+      "dimension": [
+        1002.0,
+        981.0
+      ],
+      "pixel": [
+        501.0,
+        490.5
+      ],
+      "sky": [
+        192.718840593,
+        41.1222067881
+      ],
+      "cd": [
+        -7.163580700427422e-06,
+        2.6847273228052538e-05,
+        2.6847273228052538e-05,
+        7.163580700427422e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "u96r0601m",
+        "start": "2005-05-24T23:25:16.413Z",
+        "filter": "F336W",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "hst_10402_06_wfpc2_pc_f336w_u96r06",
+        "start": "2005-05-24T23:25:16.413Z",
+        "filter": "F336W",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "u96r0602m",
+        "start": "2005-05-24T23:43:16.413Z",
+        "filter": "F336W",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "u96r0603m",
+        "start": "2005-05-25T00:02:16.413Z",
+        "filter": "F555W",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "hst_10402_06_wfpc2_pc_f555w_u96r06",
+        "start": "2005-05-25T00:02:16.413Z",
+        "filter": "F555W",
+        "instrument": "WFPC2/PC"
+      },
+      {
+        "id": "u96r0604m",
+        "start": "2005-05-25T00:08:16.413Z",
+        "filter": "F555W",
+        "instrument": "WFPC2/PC"
+      }
+    ],
+    "reference": {
+      "id": "hst_10402_06_wfpc2_pc_f555w_u96r06",
+      "start": "2005-05-25T00:02:16.413Z",
+      "position": [
+        -2366.936591,
+        -6497.7491807,
+        -662.6038848
+      ]
+    },
+    "distanceLy": 15000000
+  },
+  {
+    "id": "potm2604a",
+    "telescope": "webb",
+    "name": "Messier 77",
+    "program": "3707",
+    "description": "A bright central region anchors this barred spiral. Webb resolves clusters of stars and patches of dust in the surrounding disc.",
+    "source": "https://esawebb.org/images/potm2604a/",
+    "window": "January 8, 2024 UTC",
+    "instrument": "MIRI",
+    "filters": "F770W, F2100W",
+    "credit": "ESA/Webb, NASA & CSA, A. Leroy",
+    "wcs": {
+      "dimension": [
+        1060.0,
+        1288.0
+      ],
+      "pixel": [
+        530.0,
+        644.0
+      ],
+      "sky": [
+        40.669331127908734,
+        -0.013395755593865206
+      ],
+      "cd": [
+        -2.7566843803620374e-05,
+        -1.3720300318991627e-05,
+        -1.3720300318991627e-05,
+        2.7566843803620374e-05
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw03707-o127_t002_miri_f770w",
+        "start": "2024-01-08T03:12:19.108Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o127_t002_miri_f2100w",
+        "start": "2024-01-08T03:22:13.009Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o128_t002_miri_f770w",
+        "start": "2024-01-08T04:17:26.496Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o128_t002_miri_f2100w",
+        "start": "2024-01-08T04:30:15.181Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      }
+    ],
+    "reference": {
+      "id": "jw03707-o128_t002_miri_f2100w",
+      "start": "2024-01-08T04:30:15.181Z",
+      "position": [
+        -194135.3047599,
+        1658326.7544847,
+        266204.8355035
+      ]
+    },
+    "distanceLy": 45000000
+  },
+  {
+    "id": "potm2602a",
+    "telescope": "webb",
+    "name": "NGC 5134",
+    "program": "3707",
+    "description": "Near- and mid-infrared observations reveal stars and the dusty interstellar material threaded through this spiral galaxy in Virgo.",
+    "source": "https://esawebb.org/images/potm2602a/",
+    "window": "June 5, 2024 UTC",
+    "instrument": "NIRCam",
+    "filters": "F770W, F2100W, F150W, F300M, F200W, F335M",
+    "credit": "ESA/Webb, NASA & CSA, A. Leroy",
+    "wcs": {
+      "dimension": [
+        4000.0,
+        3998.0
+      ],
+      "pixel": [
+        2000.0,
+        1999.0
+      ],
+      "sky": [
+        201.3277775064947,
+        -21.13388750045035
+      ],
+      "cd": [
+        1.8980488542077476e-06,
+        8.779036740829656e-06,
+        8.778823637129617e-06,
+        -1.898094928858567e-06
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw03707-o107_t049_miri_f770w",
+        "start": "2024-06-05T00:09:04.962Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o107_t049_miri_f2100w",
+        "start": "2024-06-05T00:17:46.672Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o108_t049_miri_f770w",
+        "start": "2024-06-05T01:13:36.191Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o108_t049_nircam_clear-f150w",
+        "start": "2024-06-05T01:13:47.267Z",
+        "filter": "F150W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03707-o108_t049_nircam_clear-f300m",
+        "start": "2024-06-05T01:13:47.267Z",
+        "filter": "F300M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03707-o108_t049_miri_f2100w",
+        "start": "2024-06-05T01:26:33.260Z",
+        "filter": "F2100W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw03707-o108_t049_nircam_clear-f200w",
+        "start": "2024-06-05T01:26:51.071Z",
+        "filter": "F200W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw03707-o108_t049_nircam_clear-f335m",
+        "start": "2024-06-05T01:26:51.071Z",
+        "filter": "F335M",
+        "instrument": "NIRCam"
+      }
+    ],
+    "reference": {
+      "id": "jw03707-o108_t049_nircam_clear-f200w",
+      "start": "2024-06-05T01:26:51.071Z",
+      "position": [
+        1564.0396627,
+        -1422771.4610776,
+        -970080.1373682
+      ]
+    },
+    "distanceLy": 65000000
+  },
+  {
+    "id": "potw2144a",
+    "telescope": "hubble",
+    "name": "NGC 6984",
+    "program": "13782",
+    "description": "Dark dust lanes trace the spiral arms of this galaxy in Indus. Bright knots along the arms mark regions of star formation.",
+    "source": "https://esahubble.org/images/potw2144a/",
+    "window": "June 2015 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "H-alpha + N II I V B U UV",
+    "credit": "ESA/Hubble & NASA, D. Milisavljevic",
+    "wcs": {
+      "dimension": [
+        2976.0,
+        3106.0
+      ],
+      "pixel": [
+        1488.0,
+        1553.0
+      ],
+      "sky": [
+        314.4835183386782,
+        -51.87563069618322
+      ],
+      "cd": [
+        6.378039000393119e-06,
+        -8.961516525930413e-06,
+        -8.961516525930413e-06,
+        -6.378039000393119e-06
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "hst_13782_01_wfc3_uvis_f555w_icju01",
+        "start": "2015-06-02T14:40:31.122Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icju01010",
+        "start": "2015-06-02T14:40:31.123Z",
+        "filter": "F555W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icju01020",
+        "start": "2015-06-02T15:27:45.137Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_13782_01_wfc3_uvis_f814w_icju01",
+        "start": "2015-06-02T15:27:45.137Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_13782_01_wfc3_uvis_f336w_icju01",
+        "start": "2015-06-02T16:12:11.122Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icju01030",
+        "start": "2015-06-02T16:12:11.123Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icju01040",
+        "start": "2015-06-02T17:03:32.113Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_13782_01_wfc3_uvis_f438w_icju01",
+        "start": "2015-06-02T17:03:32.114Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_13782_01_wfc3_uvis_f665n_icju01",
+        "start": "2015-06-02T17:49:26.129Z",
+        "filter": "F665N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icju01050",
+        "start": "2015-06-02T17:49:26.130Z",
+        "filter": "F665N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icju01060",
+        "start": "2015-06-02T19:02:52.147Z",
+        "filter": "F665N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_13782_01_wfc3_uvis_f275w_icju01",
+        "start": "2015-06-02T20:25:24.145Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icju01070",
+        "start": "2015-06-02T20:25:24.147Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "icju01080",
+        "start": "2015-06-02T20:52:54.130Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS"
+      }
+    ],
+    "reference": {
+      "id": "icju01070",
+      "start": "2015-06-02T20:25:24.147Z",
+      "position": [
+        -5689.3309411,
+        -3271.0664496,
+        -2207.2669067
+      ]
+    }
   }
 ]

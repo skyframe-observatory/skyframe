@@ -2,11 +2,6 @@
 
 Finished work is removed from this list. Each open item is a checkbox. The other files in this folder are listed in [README.md](README.md).
 
-## Release checks and performance
-
-- [ ] Repeat the Earth, Milky Way, ISS preview and detailed model, and Roman Fornax A checks on a physical midrange phone and a representative desktop. Compare cold startup, camera drag p95, and replay transfer against the [lab baseline and budgets](PERFORMANCE.md).
-- [ ] Before rollout, repeat Voyager 1 Jupiter flyby, ISS Alpenglow in the Himalayas, and a shared Roman Fornax A link on physical iOS and Android. Check system text scaling, VoiceOver and TalkBack, reduced motion, and returning from the app switcher.
-
 ## Telescope galleries and replay
 
 - [ ] Support a labeled sky-only replay when pointing is verified and historical spacecraft position is unavailable. Use an image and notes when pointing is missing. Verify capture intervals, reference timestamps, and shared-link behavior. Decide whether individual exposures should open at midpoint and whether an overlay opacity control would help. Fill available technical details such as integration time, filters, product IDs, colors, and the distinction between capture and publication.
@@ -59,6 +54,7 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 - [ ] Consider a toggleable Science Fiction section in Missions for clearly labeled fictional locations or phenomena, such as the wormhole near Saturn in Interstellar.
 - [ ] Add auroras, for example as photos on every planet that has them.
+- [ ] Add a Viewer number to how many users are on the website, just a counter in like the Help button that shows how many live users are viewing the website at the moment would be sick, anyone who has it loaded can be done simply.
 - [ ] Mars polish carried over from the finished Mars work: sol-timed rover animation with per-vertex sols (the scrubber is approximate), per-flight Ingenuity animation (the path is a waypoint sequence, not a dense track), extra stills for Hope, Mars Express, and Mariner 4 and 9, and a hosted Psyche time-lapse video (only a news page exists now).
 
 ## Reference archives
