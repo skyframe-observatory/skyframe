@@ -133,3 +133,5 @@ Candidate links for human review. Check rights, credits, capture dates, object i
 - [ ] NASA PDS (2026-11-30): [aperiodic data, November 2026](https://pds.nasa.gov/datasearch/subscription-service/SS-20261130.shtml)
 - [ ] NASA PDS (2026-11-19): [Psyche GRNS Release 6](https://pds.nasa.gov/datasearch/subscription-service/SS-20261119.shtml)
 - [ ] NASA PDS (2026-11-17): [JUNO Data Release 35](https://pds.nasa.gov/datasearch/subscription-service/SS-20261117.shtml)
+
+- [ ] NASA (2026-12-25): [APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel](https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel)
