@@ -6,6 +6,7 @@ Every item is listed in MEDIA below with a hand-written caption and credit. Item
   freely licensed. The script reads the license from Commons and keeps it with the item.
 * "nasa": an item in the NASA Image and Video Library (images.nasa.gov), which is where NASA's JPL Photojournal (PIA)
   images live.
+* "esa": an official ESA multimedia download. The key is the file URL, and the page URL is stored with the item.
 
 Photos are shrunk to at most 1280 px wide JPEGs. Videos (and animated GIFs) become short H.264 MP4 clips at most 720 px
 tall without sound. Files go to public/small-bodies/<mission>/ and the catalog to
@@ -34,8 +35,11 @@ MAX_WIDTH = 1280
 MAX_SECONDS = 75
 
 
-def photo(source, key, slug, title, caption, credit, license=None):
-    return dict(kind="photo", source=source, key=key, slug=slug, title=title, caption=caption, credit=credit, license=license)
+def photo(source, key, slug, title, caption, credit, license=None, page=None):
+    item = dict(kind="photo", source=source, key=key, slug=slug, title=title, caption=caption, credit=credit, license=license)
+    if page:
+        item["page"] = page
+    return item
 
 
 def video(source, key, slug, title, caption, credit, license=None, seconds=None, start=0, quality="medium", remote=False):
@@ -148,6 +152,9 @@ MEDIA = {
     "hera": [
         photo("commons", "Hera_spacecraft_design.jpg", "design", "Hera", "ESA's Hera spacecraft, built to survey the Didymos system that DART hit.", "ESA", "CC BY 4.0"),
         photo("commons", "Deimos_Over_Mars,_Terra_Sabaea_-_ESA_Hera_Mission_(54386120493).jpg", "deimos", "Deimos over Mars, seen by Hera", "Hera photographed Deimos on March 12, 2025, while on the way to Didymos.", "ESA/Hera"),
+        photo("esa", "https://media.esa.int/global/public/common/misc/2026/12/b.png?dl", "didymos-aligned", "Dimorphos in front of Didymos", "Hera’s Asteroid Framing Camera photographed Dimorphos passing in front of Didymos on December 7, 2026, from 27 km away.", "ESA", "ESA Standard Licence", "https://www.esa.int/media/dimorphos-moonlet-in-front-of-didymos-asteroid"),
+        photo("esa", "https://media.esa.int/global/public/common/misc/2026/12/ds9-didymos-low-phase-2026-12-14-00-25-afc1-18.png?dl", "didymos-low-phase", "Didymos and Dimorphos in sunlight", "Hera photographed Didymos and Dimorphos from 13.8 km on December 14, 2026, with the Sun behind the spacecraft.", "ESA", "ESA Standard Licence", "https://www.esa.int/media/low-phase-angle-view-of-didymos-and-dimorphos-asteroids"),
+        photo("esa", "https://media.esa.int/global/public/common/misc/2026/12/afc-par-sc-afc1-1-067753288-1.png?dl", "didymos-shadow", "Dimorphos casting a shadow on Didymos", "Hera’s Asteroid Framing Camera recorded Dimorphos casting a shadow across Didymos on December 10, 2026, from 25 to 30 km away.", "ESA", "ESA Standard Licence", "https://www.esa.int/media/still-image-of-dimorphos-casting-shade-on-didymos"),
     ],
     "new-horizons": [
         photo("commons", "Reworked_composite_image_of_Arrokoth.png", "arrokoth", "Arrokoth", "New Horizons photographed this contact binary on January 1, 2019, from 6,700 km.", "NASA/Johns Hopkins APL/Southwest Research Institute/Roman Tkachenko"),
@@ -349,6 +356,8 @@ def nasa_info(nasa_id, quality=None):
 def source_page(item):
     if item["source"] == "commons":
         return "https://commons.wikimedia.org/wiki/File:" + quote(item["key"])
+    if item["source"] == "esa":
+        return item.get("page") or item["key"]
     return "https://images.nasa.gov/details/" + quote(item["key"])
 
 
@@ -356,6 +365,10 @@ def shrink_photo(raw, target):
     from io import BytesIO
     from PIL import Image
     image = Image.open(BytesIO(raw))
+    if image.mode in ("I;16", "I;16B", "I;16L", "I"):
+        # ESA Framing Camera downloads can be 16-bit grayscale. A plain RGB convert
+        # treats those values as 8-bit and washes the asteroids out to white.
+        image = image.point(lambda value: value / 256).convert("L")
     if image.mode in ("RGBA", "LA", "P"):
         background = Image.new("RGB", image.size, (0, 0, 0))
         converted = image.convert("RGBA")
@@ -404,6 +417,8 @@ def main():
             file = folder / (item["slug"] + extension)
             if item["source"] == "commons":
                 url, found_license, *_ = commons_info(item["key"])
+            elif item["source"] == "esa":
+                url, found_license = item["key"], item["license"] or "ESA Standard Licence"
             else:
                 url, found_license = nasa_info(item["key"], item.get("quality") if item["kind"] == "video" else None)
             license = item["license"] or found_license

@@ -39,6 +39,10 @@
     "verdict": "VALIDATED (manual)",
     "note": "X-ray image, so there are no stars. The archive WCS is north up. The catalog preview shows the bright arc across the top of the remnant and the protrusion on the right, matching the published Chandra Kepler image whose bright arc is the northern rim. A 180 degree turn would put that arc at the bottom."
   },
+  "chandra-mg-b2016-obs-28141": {
+    "verdict": "VALIDATED (manual)",
+    "note": "X-ray image, so there are no stars. The archive WCS is north up. A contrast stretch of the catalog preview around the field center shows one source above and left of a brighter pair, matching the published Chandra X-ray image of MG B2016+112. A 180 degree turn would put the isolated source below and right of the pair."
+  },
   "webb-centaurus-a-crop-nircam-and-miri-image": {
     "verdict": "VALIDATED (manual)",
     "note": "The NASA compass crop shows east up and to the left, and north to the right and slightly up. Arrows drawn from the catalog WCS point the same way. A 180 degree turn would reverse both arrows."

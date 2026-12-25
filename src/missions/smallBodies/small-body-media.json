@@ -788,6 +788,39 @@
     "source": "https://commons.wikimedia.org/wiki/File:Deimos_Over_Mars%2C_Terra_Sabaea_-_ESA_Hera_Mission_%2854386120493%29.jpg",
     "width": 1280,
     "height": 1280
+   },
+   {
+    "id": "didymos-aligned",
+    "file": "small-bodies/hera/didymos-aligned.jpg",
+    "title": "Dimorphos in front of Didymos",
+    "caption": "Hera’s Asteroid Framing Camera photographed Dimorphos passing in front of Didymos on December 7, 2026, from 27 km away.",
+    "credit": "ESA",
+    "license": "ESA Standard Licence",
+    "source": "https://www.esa.int/media/dimorphos-moonlet-in-front-of-didymos-asteroid",
+    "width": 1020,
+    "height": 1020
+   },
+   {
+    "id": "didymos-low-phase",
+    "file": "small-bodies/hera/didymos-low-phase.jpg",
+    "title": "Didymos and Dimorphos in sunlight",
+    "caption": "Hera photographed Didymos and Dimorphos from 13.8 km on December 14, 2026, with the Sun behind the spacecraft.",
+    "credit": "ESA",
+    "license": "ESA Standard Licence",
+    "source": "https://www.esa.int/media/low-phase-angle-view-of-didymos-and-dimorphos-asteroids",
+    "width": 1020,
+    "height": 1020
+   },
+   {
+    "id": "didymos-shadow",
+    "file": "small-bodies/hera/didymos-shadow.jpg",
+    "title": "Dimorphos casting a shadow on Didymos",
+    "caption": "Hera’s Asteroid Framing Camera recorded Dimorphos casting a shadow across Didymos on December 10, 2026, from 25 to 30 km away.",
+    "credit": "ESA",
+    "license": "ESA Standard Licence",
+    "source": "https://www.esa.int/media/still-image-of-dimorphos-casting-shade-on-didymos",
+    "width": 1020,
+    "height": 1020
    }
   ],
   "videos": []

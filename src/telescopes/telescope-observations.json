@@ -41505,5 +41505,857 @@
         -2207.2669067
       ]
     }
+  },
+  {
+    "id": "heic2614b",
+    "telescope": "hubble",
+    "name": "Cat’s Head Nebula",
+    "program": "18206",
+    "description": "Cat’s Head Nebula (Hubble WFC3 image)",
+    "source": "https://esahubble.org/images/heic2614b/",
+    "window": "January 2026 UTC",
+    "instrument": "WFC3/UVIS",
+    "filters": "O III g H-alpha I S II",
+    "credit": "NASA, ESA, STScI. Image Processing: J. Depasquale (STScI).",
+    "wcs": {
+      "dimension": [
+        2716.0,
+        4000.0
+      ],
+      "pixel": [
+        1358.0,
+        2000.0
+      ],
+      "sky": [
+        161.49925447869404,
+        -60.10668626081337
+      ],
+      "cd": [
+        -1.4390721521089763e-05,
+        1.6497976076042944e-06,
+        1.6497934589199888e-06,
+        1.4390757708989649e-05
+      ]
+    },
+    "productVersion": "HST calibrated exposure",
+    "exposures": [
+      {
+        "id": "ifra11suq",
+        "start": "2026-01-15T04:10:42.200Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_11_wfc3_uvis_f475w_ifra11",
+        "start": "2026-01-15T04:10:42.201Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_11_wfc3_uvis_f502n_ifra11",
+        "start": "2026-01-15T04:14:51.192Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra11swq",
+        "start": "2026-01-15T04:14:51.193Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_11_wfc3_uvis_f657n_ifra11",
+        "start": "2026-01-15T04:27:28.184Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra11syq",
+        "start": "2026-01-15T04:27:28.187Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_11_wfc3_uvis_f673n_ifra11",
+        "start": "2026-01-15T04:35:08.185Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra11t1q",
+        "start": "2026-01-15T04:35:08.187Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_11_wfc3_uvis_f814w_ifra11",
+        "start": "2026-01-15T04:52:53.176Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra11t3q",
+        "start": "2026-01-15T04:52:53.177Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_12_wfc3_uvis_f475w_ifra12",
+        "start": "2026-01-15T05:44:52.184Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra12t6q",
+        "start": "2026-01-15T05:44:52.187Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra12t8q",
+        "start": "2026-01-15T05:49:01.177Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_12_wfc3_uvis_f502n_ifra12",
+        "start": "2026-01-15T05:49:01.177Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_12_wfc3_uvis_f657n_ifra12",
+        "start": "2026-01-15T06:01:38.169Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra12taq",
+        "start": "2026-01-15T06:01:38.170Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra12tdq",
+        "start": "2026-01-15T06:09:18.200Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_12_wfc3_uvis_f673n_ifra12",
+        "start": "2026-01-15T06:09:18.201Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra12tfq",
+        "start": "2026-01-15T06:27:03.193Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_12_wfc3_uvis_f814w_ifra12",
+        "start": "2026-01-15T06:27:03.193Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra14vsq",
+        "start": "2026-01-15T16:43:49.177Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_14_wfc3_uvis_f475w_ifra14",
+        "start": "2026-01-15T16:43:49.177Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra14vuq",
+        "start": "2026-01-15T16:47:58.200Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_14_wfc3_uvis_f502n_ifra14",
+        "start": "2026-01-15T16:47:58.201Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra14vwq",
+        "start": "2026-01-15T17:00:35.193Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_14_wfc3_uvis_f657n_ifra14",
+        "start": "2026-01-15T17:00:35.193Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra14vzq",
+        "start": "2026-01-15T17:08:15.193Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_14_wfc3_uvis_f673n_ifra14",
+        "start": "2026-01-15T17:08:15.193Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_14_wfc3_uvis_f814w_ifra14",
+        "start": "2026-01-15T17:26:00.184Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra14w1q",
+        "start": "2026-01-15T17:26:00.187Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_16_wfc3_uvis_f475w_ifra16",
+        "start": "2026-01-21T18:38:30.169Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra16oyq",
+        "start": "2026-01-21T18:38:30.170Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra16p0q",
+        "start": "2026-01-21T18:42:39.193Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_16_wfc3_uvis_f502n_ifra16",
+        "start": "2026-01-21T18:42:39.193Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_16_wfc3_uvis_f657n_ifra16",
+        "start": "2026-01-21T18:55:16.184Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra16p2q",
+        "start": "2026-01-21T18:55:16.187Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_16_wfc3_uvis_f673n_ifra16",
+        "start": "2026-01-21T19:02:56.185Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra16p5q",
+        "start": "2026-01-21T19:02:56.187Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_16_wfc3_uvis_f814w_ifra16",
+        "start": "2026-01-21T19:20:41.176Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra16p7q",
+        "start": "2026-01-21T19:20:41.177Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra15udq",
+        "start": "2026-01-22T18:10:27.193Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_15_wfc3_uvis_f475w_ifra15",
+        "start": "2026-01-22T18:10:27.193Z",
+        "filter": "F475W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_15_wfc3_uvis_f502n_ifra15",
+        "start": "2026-01-22T18:14:36.184Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra15ufq",
+        "start": "2026-01-22T18:14:36.187Z",
+        "filter": "F502N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_15_wfc3_uvis_f657n_ifra15",
+        "start": "2026-01-22T18:27:13.176Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra15uhq",
+        "start": "2026-01-22T18:27:13.177Z",
+        "filter": "F657N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra15ukq",
+        "start": "2026-01-22T18:34:53.177Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_15_wfc3_uvis_f673n_ifra15",
+        "start": "2026-01-22T18:34:53.177Z",
+        "filter": "F673N",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "ifra15umq",
+        "start": "2026-01-22T18:52:38.200Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      },
+      {
+        "id": "hst_18206_15_wfc3_uvis_f814w_ifra15",
+        "start": "2026-01-22T18:52:38.200Z",
+        "filter": "F814W",
+        "instrument": "WFC3/UVIS"
+      }
+    ],
+    "reference": {
+      "id": "hst_18206_15_wfc3_uvis_f814w_ifra15",
+      "start": "2026-01-22T18:52:38.200Z",
+      "position": [
+        1396.7435795,
+        -5953.2014425,
+        -3104.8419127
+      ]
+    }
+  },
+  {
+    "id": "chandra-orion-a-obs-634",
+    "telescope": "chandra",
+    "name": "Orion A · ACIS observation",
+    "window": "2000-01-01 13:05:23 to 2000-01-02 14:37:58 UTC",
+    "program": "Chandra Data Archive · ObsID 634",
+    "description": "Chandra records X-rays from young stars in the Orion A star-forming cloud.",
+    "source": "https://cxc.cfa.harvard.edu/cdaftp/byobsid/4/634/primary/",
+    "wcs": {
+      "dimension": [
+        1025,
+        1024
+      ],
+      "pixel": [
+        513.0,
+        512.5
+      ],
+      "sky": [
+        83.83302887568351,
+        -5.091475438486451
+      ],
+      "cd": [
+        -0.00013666666666667,
+        0.0,
+        0.0,
+        0.00013666666666667
+      ]
+    },
+    "instrument": "ACIS",
+    "filters": "Broadband X-ray counts",
+    "credit": "NASA / Chandra X-ray Center / Smithsonian Astrophysical Observatory",
+    "detectorPreview": false,
+    "linearizedFrame": false,
+    "productVersion": "N005",
+    "exposures": [
+      {
+        "id": "acisf00634N005_cntr_img2",
+        "start": "2000-01-01T13:05:23.000Z",
+        "instrument": "ACIS"
+      }
+    ],
+    "reference": {
+      "id": "acisf00634N005_cntr_img2",
+      "start": "2000-01-01T13:05:23.000Z",
+      "position": [
+        -22354.3691782,
+        -92596.4919919,
+        51630.7174893
+      ]
+    }
+  },
+  {
+    "id": "chandra-ic1805-obs-7033",
+    "telescope": "chandra",
+    "name": "Heart Nebula · ACIS observation",
+    "window": "2006-11-25 23:09:34 to 2006-11-26 21:58:21 UTC",
+    "program": "Chandra Data Archive · ObsID 7033",
+    "description": "This Chandra observation records X-rays from young stars in the Heart Nebula, IC 1805.",
+    "source": "https://cxc.cfa.harvard.edu/cdaftp/byobsid/3/7033/primary/",
+    "wcs": {
+      "dimension": [
+        1025,
+        1025
+      ],
+      "pixel": [
+        513.0,
+        513.0
+      ],
+      "sky": [
+        38.176652839958805,
+        61.45620513145792
+      ],
+      "cd": [
+        -0.00013666666666667,
+        0.0,
+        0.0,
+        0.00013666666666667
+      ]
+    },
+    "instrument": "ACIS",
+    "filters": "Broadband X-ray counts",
+    "credit": "NASA / Chandra X-ray Center / Smithsonian Astrophysical Observatory",
+    "detectorPreview": false,
+    "linearizedFrame": false,
+    "productVersion": "N003",
+    "exposures": [
+      {
+        "id": "acisf07033N003_cntr_img2",
+        "start": "2006-11-25T23:09:34.000Z",
+        "instrument": "ACIS"
+      }
+    ],
+    "reference": {
+      "id": "acisf07033N003_cntr_img2",
+      "start": "2006-11-25T23:09:34.000Z",
+      "position": [
+        -58271.0753591,
+        -1366.2179189,
+        104161.6402597
+      ]
+    }
+  },
+  {
+    "id": "chandra-sh2-106-obs-1893",
+    "telescope": "chandra",
+    "name": "Sharpless 2-106 · ACIS observation",
+    "window": "2001-11-03 00:08:14 to 13:14:36 UTC",
+    "program": "Chandra Data Archive · ObsID 1893",
+    "description": "Chandra records X-rays from the massive star driving the bipolar nebula Sharpless 2-106.",
+    "source": "https://cxc.cfa.harvard.edu/cdaftp/byobsid/3/1893/primary/",
+    "wcs": {
+      "dimension": [
+        1024,
+        1024
+      ],
+      "pixel": [
+        512.5,
+        512.5
+      ],
+      "sky": [
+        306.8560785880813,
+        37.3803306165637
+      ],
+      "cd": [
+        -0.00013666666666667,
+        0.0,
+        0.0,
+        0.00013666666666667
+      ]
+    },
+    "instrument": "ACIS",
+    "filters": "Broadband X-ray counts",
+    "credit": "NASA / Chandra X-ray Center / Smithsonian Astrophysical Observatory",
+    "detectorPreview": false,
+    "linearizedFrame": false,
+    "productVersion": "N004",
+    "exposures": [
+      {
+        "id": "acisf01893N004_cntr_img2",
+        "start": "2001-11-03T00:08:14.000Z",
+        "instrument": "ACIS"
+      }
+    ],
+    "reference": {
+      "id": "acisf01893N004_cntr_img2",
+      "start": "2001-11-03T00:08:14.000Z",
+      "position": [
+        -46667.4578978,
+        -31480.2501429,
+        47013.8004654
+      ]
+    }
+  },
+  {
+    "id": "chandra-mg-b2016-obs-28141",
+    "telescope": "chandra",
+    "name": "MG B2016+112 · ACIS observation",
+    "window": "2024-10-15 17:10:55 to 2024-10-16 00:58:15 UTC",
+    "program": "Chandra Data Archive · ObsID 28141",
+    "description": "A deep Chandra exposure of the gravitationally lensed system MG B2016+112, used to separate a close pair of growing black holes.",
+    "source": "https://cxc.cfa.harvard.edu/cdaftp/byobsid/1/28141/primary/",
+    "wcs": {
+      "dimension": [
+        1024,
+        1025
+      ],
+      "pixel": [
+        512.5,
+        513.0
+      ],
+      "sky": [
+        304.8252768722683,
+        11.453872630559143
+      ],
+      "cd": [
+        -0.00013666666666667,
+        0.0,
+        0.0,
+        0.00013666666666667
+      ]
+    },
+    "instrument": "ACIS",
+    "filters": "Broadband X-ray counts",
+    "credit": "NASA / Chandra X-ray Center / Smithsonian Astrophysical Observatory",
+    "detectorPreview": false,
+    "linearizedFrame": false,
+    "productVersion": "N002",
+    "exposures": [
+      {
+        "id": "acisf28141N002_cntr_img2",
+        "start": "2024-10-15T17:10:55.000Z",
+        "instrument": "ACIS"
+      }
+    ],
+    "reference": {
+      "id": "acisf28141N002_cntr_img2",
+      "start": "2024-10-15T17:10:55.000Z",
+      "position": [
+        -30890.3382354,
+        -36923.1398935,
+        45696.8112517
+      ]
+    }
+  },
+  {
+    "id": "chandra-carina-cliffs-obs-13613",
+    "telescope": "chandra",
+    "name": "Carina Cosmic Cliffs · ACIS observation",
+    "window": "2012-10-08 20:20:42 to 2012-10-09 16:43:01 UTC",
+    "program": "Chandra Data Archive · ObsID 13613",
+    "description": "Chandra records X-rays from young stars along the Cosmic Cliffs in the Carina Nebula.",
+    "source": "https://cxc.cfa.harvard.edu/cdaftp/byobsid/3/13613/primary/",
+    "wcs": {
+      "dimension": [
+        1025,
+        1024
+      ],
+      "pixel": [
+        513.0,
+        512.5
+      ],
+      "sky": [
+        159.4162728026984,
+        -58.691530753987195
+      ],
+      "cd": [
+        -0.00013666666666667,
+        0.0,
+        0.0,
+        0.00013666666666667
+      ]
+    },
+    "instrument": "ACIS",
+    "filters": "Broadband X-ray counts",
+    "credit": "NASA / Chandra X-ray Center / Smithsonian Astrophysical Observatory",
+    "detectorPreview": false,
+    "linearizedFrame": false,
+    "productVersion": "N005",
+    "exposures": [
+      {
+        "id": "acisf13613N005_cntr_img2",
+        "start": "2012-10-08T20:20:42.000Z",
+        "instrument": "ACIS"
+      }
+    ],
+    "reference": {
+      "id": "acisf13613N005_cntr_img2",
+      "start": "2012-10-08T20:20:42.000Z",
+      "position": [
+        32193.9868215,
+        12573.8937307,
+        49017.6496894
+      ]
+    }
+  },
+  {
+    "id": "weic2624a",
+    "telescope": "webb",
+    "name": "Cas A",
+    "program": "1947",
+    "description": "Cassiopeia A (MIRI image)",
+    "source": "https://esawebb.org/images/weic2624a/",
+    "window": "November 21, 2022 UTC",
+    "instrument": "MIRI",
+    "filters": "F1500W, F770W, F560W",
+    "credit": "NASA, ESA, CSA, T. Temim (Columbia University), R. Arendt (UMBC), D. Milisavljevic (Purdue University). Image Processing: J. DePasquale (STScI).",
+    "wcs": {
+      "dimension": [
+        2898.0,
+        2645.0
+      ],
+      "pixel": [
+        1449.0,
+        1322.5
+      ],
+      "sky": [
+        350.85823609742494,
+        58.81753571741255
+      ],
+      "cd": [
+        -2.327323007023839e-05,
+        2.038852707129329e-05,
+        2.038852707129329e-05,
+        2.327323007023839e-05
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw01947-o004_t002_miri_f1500w",
+        "start": "2022-11-21T06:33:22.613Z",
+        "filter": "F1500W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw01947-o004_t002_miri_f770w",
+        "start": "2022-11-21T06:52:09.331Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw01947-o004_t002_miri_f560w",
+        "start": "2022-11-21T07:10:39.346Z",
+        "filter": "F560W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw01947-o005_t008_miri_f1500w",
+        "start": "2022-11-21T07:40:54.257Z",
+        "filter": "F1500W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw01947-o005_t008_miri_f770w",
+        "start": "2022-11-21T07:59:32.656Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw01947-o005_t008_miri_f560w",
+        "start": "2022-11-21T08:17:51.599Z",
+        "filter": "F560W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw01947-o006_t009_miri_f1500w",
+        "start": "2022-11-21T08:44:38.381Z",
+        "filter": "F1500W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw01947-o006_t009_miri_f770w",
+        "start": "2022-11-21T09:03:22.284Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw01947-o006_t009_miri_f560w",
+        "start": "2022-11-21T09:21:46.795Z",
+        "filter": "F560W",
+        "instrument": "MIRI"
+      }
+    ],
+    "reference": {
+      "id": "jw01947-o005_t008_miri_f560w",
+      "start": "2022-11-21T08:17:51.599Z",
+      "position": [
+        84114.4639685,
+        1464890.7956239,
+        541144.6732854
+      ]
+    }
+  },
+  {
+    "id": "weic2622e",
+    "telescope": "webb",
+    "name": "Cat’s Head Nebula",
+    "program": "12591",
+    "description": "Cat’s Head Nebula (Webb NIRCam image)",
+    "source": "https://esawebb.org/images/weic2622e/",
+    "window": "May 27, 2026 UTC",
+    "instrument": "NIRCam",
+    "filters": "F187N, F335M, F212N, F444W;F470N, F090W, F277W",
+    "credit": " NASA, ESA, CSA, STScI. Image Processing: J. Depasquale (STScI)",
+    "wcs": {
+      "dimension": [
+        2716.0,
+        4000.0
+      ],
+      "pixel": [
+        1358.0,
+        2000.0
+      ],
+      "sky": [
+        161.49925447869404,
+        -60.10668626081337
+      ],
+      "cd": [
+        -1.4390721521089763e-05,
+        1.6497976076042944e-06,
+        1.6497934589199888e-06,
+        1.4390757708989649e-05
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw12591-o003_t001_nircam_clear-f187n",
+        "start": "2026-05-27T02:51:17.536Z",
+        "filter": "F187N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw12591-o003_t001_nircam_clear-f335m",
+        "start": "2026-05-27T02:51:17.536Z",
+        "filter": "F335M",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw12591-o003_t001_nircam_clear-f212n",
+        "start": "2026-05-27T03:36:44.700Z",
+        "filter": "F212N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw12591-o003_t001_nircam_f444w-f470n",
+        "start": "2026-05-27T03:36:44.700Z",
+        "filter": "F444W;F470N",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw12591-o003_t001_nircam_clear-f090w",
+        "start": "2026-05-27T04:22:11.876Z",
+        "filter": "F090W",
+        "instrument": "NIRCam"
+      },
+      {
+        "id": "jw12591-o003_t001_nircam_clear-f277w",
+        "start": "2026-05-27T04:22:11.876Z",
+        "filter": "F277W",
+        "instrument": "NIRCam"
+      }
+    ],
+    "reference": {
+      "id": "jw12591-o003_t001_nircam_clear-f090w",
+      "start": "2026-05-27T04:22:11.876Z",
+      "position": [
+        -265782.8251021,
+        -1423047.0247974,
+        -954042.143716
+      ]
+    }
+  },
+  {
+    "id": "potm2612a",
+    "telescope": "webb",
+    "name": "Bringing hidden stars to light",
+    "program": "2662",
+    "description": "Bringing hidden stars to light",
+    "source": "https://esawebb.org/images/potm2612a/",
+    "window": "July 20, 2023 UTC",
+    "instrument": "MIRI",
+    "filters": "F770W, F1000W, F1130W, F1500W, F2550W",
+    "credit": "ESA/Webb, NASA & CSA, P. Zeidler, E. Sabbi, A. Nota",
+    "wcs": {
+      "dimension": [
+        2016.0,
+        1323.0
+      ],
+      "pixel": [
+        1008.0,
+        661.5
+      ],
+      "sky": [
+        22.37481163751564,
+        -73.56116892214189
+      ],
+      "cd": [
+        -3.083066431285634e-05,
+        1.2382873942190403e-06,
+        1.2382873942190403e-06,
+        3.083066431285634e-05
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jw02662-o004_t001_miri_f770w",
+        "start": "2023-07-20T08:28:16.463Z",
+        "filter": "F770W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02662-o004_t001_miri_f1000w",
+        "start": "2023-07-20T08:41:49.582Z",
+        "filter": "F1000W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02662-o004_t001_miri_f1130w",
+        "start": "2023-07-20T08:54:18.854Z",
+        "filter": "F1130W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02662-o004_t001_miri_f1500w",
+        "start": "2023-07-20T09:08:47.436Z",
+        "filter": "F1500W",
+        "instrument": "MIRI"
+      },
+      {
+        "id": "jw02662-o004_t001_miri_f2550w",
+        "start": "2023-07-20T09:22:14.982Z",
+        "filter": "F2550W",
+        "instrument": "MIRI"
+      }
+    ],
+    "reference": {
+      "id": "jw02662-o004_t001_miri_f2550w",
+      "start": "2023-07-20T09:22:14.982Z",
+      "position": [
+        325402.9282966,
+        -1349938.5537156,
+        -1028128.4418019
+      ]
+    },
+    "distanceLy": 200000
   }
 ]
