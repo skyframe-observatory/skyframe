@@ -3979,7 +3979,7 @@ function App() {
                       <a href={import.meta.env.BASE_URL + "constellations/LICENSE.txt"}>BSD 3-Clause license</a></p>
                   </div>
                 </details>
-                <details open className="mission-menu">
+                <details className="mission-menu">
                   <summary>Telescopes</summary>
                   <div className="mission-toggles">
                     <MissionToggle pressed={showTelescopeOrbits} disabled={!viewAvailable}
@@ -3992,7 +3992,7 @@ function App() {
                     </button>
                   ))}
                 </details>
-                <details open className="mission-menu">
+                <details className="mission-menu">
                   <summary>Spacecraft</summary>
                   <div className="mission-toggles">
                     <MissionToggle pressed={showIssOrbit} disabled={!viewAvailable} color={sceneColors.iss}
@@ -4095,7 +4095,7 @@ function App() {
                     </Fragment>
                   ))}
                 </details>
-                <details open className="mission-menu">
+                <details className="mission-menu">
                   <summary>Planets &amp; Pluto</summary>
                   <div className="mission-toggles">
                     <MissionToggle pressed={showPlanetOrbits} disabled={!viewAvailable}
