@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { CSSProperties, RefObject } from 'react'
 import DrawerBack from '../../ui/DrawerBack'
+import GalleryMore, { galleryInitial } from '../../ui/GalleryMore'
 import MissionImage from '../MissionImage'
 import MissionMedia from '../MissionMedia'
 import { shuttleClips } from '../missionAudioCatalog'
@@ -92,7 +93,7 @@ function EnterpriseTests({ tests }: { tests: typeof enterpriseFreeFlights }) {
 }
 
 function ShuttleFeaturedGallery() {
-  const [visibleCount, setVisibleCount] = useState(6)
+  const [visibleCount, setVisibleCount] = useState(galleryInitial)
   const [selected, setSelected] = useState<typeof shuttleFeaturedPhotos[number] | null>(null)
   const photoPath = base + 'shuttle/gallery/'
 
@@ -107,11 +108,11 @@ function ShuttleFeaturedGallery() {
         </button>
       ))}
     </div>
-    {visibleCount < shuttleFeaturedPhotos.length && (
-      <button type="button" className="quiet gallery-more" onClick={() => setVisibleCount(count => count + 6)}>
-        Show more Shuttle photos
-      </button>
-    )}
+    <GalleryMore remaining={shuttleFeaturedPhotos.length - visibleCount}
+      moreLabel="Show more Shuttle photos"
+      allLabel="Open all"
+      onMore={count => setVisibleCount(countVisible => countVisible + count)}
+      onAll={() => setVisibleCount(shuttleFeaturedPhotos.length)} />
     {selected && <MissionImage key={selected.file} src={photoPath + selected.file}
       alt={selected.caption} title={selected.title} onClose={() => setSelected(null)}
       caption={<>

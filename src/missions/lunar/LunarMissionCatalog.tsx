@@ -1,3 +1,4 @@
+import GalleryMore, { galleryInitial } from '../../ui/GalleryMore'
 import MissionImage from '../MissionImage'
 import PlaybackIcon from '../../ui/PlaybackIcon'
 import { useEffect, useRef, useState } from 'react'
@@ -180,7 +181,7 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
   onInspectCraft?: (id: CraftId) => void
 } & Playback) {
   const openedFrom = useRef<HTMLButtonElement | null>(null)
-  const [visible, setVisible] = useState({ Apollo: 8, Artemis: 8, 'Robotic missions': 8 })
+  const [visible, setVisible] = useState({ Apollo: galleryInitial, Artemis: galleryInitial, 'Robotic missions': galleryInitial })
 
   useEffect(() => {
     if (selected === null) openedFrom.current?.focus()
@@ -203,10 +204,12 @@ export default function LunarMissionCatalog({ history, onView, selected, onSelec
                 <span><strong>{mission.name}</strong><small>{mission.period} - {mission.status}</small></span>
               </button>
             ))}
-            {visible[program.label] < program.list.length && (
-              <button type="button" className="quiet gallery-more" aria-label={'Load more ' + program.label + ' missions'}
-                onClick={() => setVisible(counts => ({ ...counts, [program.label]: counts[program.label] + 8 }))}>Load More</button>
-            )}
+            <GalleryMore remaining={program.list.length - visible[program.label]}
+              moreLabel="Load More"
+              moreAria={'Load more ' + program.label}
+              allAria={'Open all ' + program.label}
+              onMore={count => setVisible(counts => ({ ...counts, [program.label]: counts[program.label] + count }))}
+              onAll={() => setVisible(counts => ({ ...counts, [program.label]: program.list.length }))} />
             </div>
           </details>
         ))}

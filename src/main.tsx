@@ -13,6 +13,7 @@ import {
 } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from "react";
 import DrawerBack, { DrawerBackSlot } from "./ui/DrawerBack";
+import GalleryMore, { galleryInitial } from "./ui/GalleryMore";
 import { createRoot } from "react-dom/client";
 import SpaceView from "./scene/SpaceView";
 import type { CameraCommand, ViewAction } from "./scene/SpaceView";
@@ -561,7 +562,7 @@ function App() {
   }, []);
   const [telescopeImage, setTelescopeImage] = useState<TelescopeImage | null>(null);
   const [issCrewPhoto, setIssCrewPhoto] = useState<IssCrewPhoto | null>(null);
-  const [issCrewLimit, setIssCrewLimit] = useState(8);
+  const [issCrewLimit, setIssCrewLimit] = useState(galleryInitial);
   const [selectedTelescope, setSelectedTelescope] = useState<TelescopeId>("roman");
   const [observation, setObservation] = useState<Observation>(observations[0]);
   const [showTelescopeOrbits, setShowTelescopeOrbits] = useState(true);
@@ -977,7 +978,7 @@ function App() {
   const telescopePositions = { roman: romanPosition, ...otherTelescopes };
   const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
-  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 7, hubble: 6, webb: 6, chandra: 6, euclid: 6, tess: 6, spitzer: 6, iss: 6 });
+  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: galleryInitial, hubble: galleryInitial, webb: galleryInitial, chandra: galleryInitial, euclid: galleryInitial, tess: galleryInitial, spitzer: galleryInitial, iss: galleryInitial });
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
@@ -4344,13 +4345,16 @@ function App() {
                     ))}
                   </div>
                 </>}
-                {hiddenPhotoCount > 0 && (
-                  <button className="quiet" onClick={() => setTelescopePhotoLimits(limits => ({
-                    ...limits, [selectedTelescope]: limits[selectedTelescope] + 6,
-                  }))}>
-                    Load more ({hiddenPhotoCount} remaining)
-                  </button>
-                )}
+                <GalleryMore remaining={hiddenPhotoCount}
+                  onMore={count => setTelescopePhotoLimits(limits => ({
+                    ...limits, [selectedTelescope]: limits[selectedTelescope] + count,
+                  }))}
+                  onAll={() => setTelescopePhotoLimits(limits => ({
+                    ...limits,
+                    [selectedTelescope]: stationGallery
+                      ? issPhotos.length
+                      : Math.max(telescopePhotos.length, releasePhotos.length),
+                  }))} />
                 {stationGallery && <>
                   <p className="muted">Crew and station photos</p>
                   <div className="featured-list">
@@ -4362,11 +4366,9 @@ function App() {
                       </button>
                     ))}
                   </div>
-                  {issCrewLimit < issCrewPhotos.length && (
-                    <button className="quiet" onClick={() => setIssCrewLimit(limit => limit + 8)}>
-                      Load more ({issCrewPhotos.length - issCrewLimit} remaining)
-                    </button>
-                  )}
+                  <GalleryMore remaining={issCrewPhotos.length - issCrewLimit}
+                    onMore={count => setIssCrewLimit(limit => limit + count)}
+                    onAll={() => setIssCrewLimit(issCrewPhotos.length)} />
                 </>}
               </>
             ) : (

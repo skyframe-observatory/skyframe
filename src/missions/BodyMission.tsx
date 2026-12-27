@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { RefObject } from "react";
 import DrawerBack from "../ui/DrawerBack";
+import GalleryMore, { galleryInitial } from "../ui/GalleryMore";
 import photos from "./solar-photos.json";
 import moonGallery from "./moon-selected-photos.json";
 
@@ -397,7 +398,7 @@ export default function BodyMission({
   const [selectedMoonImage, setSelectedMoonImage] = useState(() =>
     body === "moon" ? moonGallery.find(photo => photo.id === initialPhotoId) ?? null : null,
   );
-  const [visiblePhotos, setVisiblePhotos] = useState(6);
+  const [visiblePhotos, setVisiblePhotos] = useState(galleryInitial);
   const replayMarsEncounter = (id: MarsTrackId) => {
     const mission = marsMissions.find(item => item.flight?.id === id);
     if (mission?.flight) onMarsFlight({ ...mission.flight, name: mission.name });
@@ -903,9 +904,12 @@ export default function BodyMission({
               </button>
             ))}
           </div>
-          {visiblePhotos < bodyPhotos.length + gallery.length && (
-            <button type="button" className="quiet gallery-more" aria-label={body === "earth" ? "Load more Earth replays" : undefined} onClick={() => setVisiblePhotos(count => count + 6)}>Load More</button>
-          )}
+          <GalleryMore remaining={bodyPhotos.length + gallery.length - visiblePhotos}
+            moreLabel="Load More"
+            moreAria={body === "earth" ? "Load more Earth replays" : undefined}
+            allAria={body === "earth" ? "Open all Earth replays" : undefined}
+            onMore={count => setVisiblePhotos(visible => visible + count)}
+            onAll={() => setVisiblePhotos(bodyPhotos.length + gallery.length)} />
           {selectedMoonImage && <CloseupViewer photo={selectedMoonImage} onClose={() => setSelectedMoonImage(null)} />}
           {body === "sun" && selectedSunPhoto && (
             <MissionImage key={selectedSunPhoto.file} src={asset(selectedSunPhoto.file)} alt={selectedSunPhoto.alt}

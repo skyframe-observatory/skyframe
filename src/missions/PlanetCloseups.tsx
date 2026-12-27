@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import GalleryMore, { galleryInitial } from '../ui/GalleryMore'
 import MissionImage from './MissionImage'
 import closeups from './planet-closeups.json'
 import type { PlanetId } from '../scene/bodies/planets'
@@ -44,7 +45,7 @@ export default function PlanetCloseups({ body, initialPhotoId, onMarsPhoto }: {
     closeups[body].find(photo => photo.id === initialPhotoId) ?? null,
   )
 
-  const [visible, setVisible] = useState(6)
+  const [visible, setVisible] = useState(galleryInitial)
   // Framed Earth-observation replays live under Earth missions; keep close-ups for lightbox-only gallery images.
   const photos: Closeup[] = body === 'earth'
     ? closeups.earth.filter(photo => !Object.hasOwn(earthObservationPhotoById, photo.id))
@@ -81,9 +82,12 @@ export default function PlanetCloseups({ body, initialPhotoId, onMarsPhoto }: {
         )
       })}
     </div>
-    {visible < photos.length && (
-      <button type="button" className="quiet gallery-more" aria-label={body === "earth" ? "Load more Earth close-ups" : undefined} onClick={() => setVisible(count => count + 6)}>Load More</button>
-    )}
+    <GalleryMore remaining={photos.length - visible}
+      moreLabel="Load More"
+      moreAria={body === "earth" ? "Load more Earth close-ups" : undefined}
+      allAria={body === "earth" ? "Open all Earth close-ups" : undefined}
+      onMore={count => setVisible(countVisible => countVisible + count)}
+      onAll={() => setVisible(photos.length)} />
     {selected && <CloseupViewer photo={selected} onClose={() => setSelected(null)} />}
   </>
 }
