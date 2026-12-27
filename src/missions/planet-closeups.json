@@ -416,6 +416,21 @@
   ],
   "mars": [
     {
+      "id": "mars-record-drive",
+      "title": "Record-breaking drive",
+      "mission": "Perseverance / Navcam",
+      "alt": "A two-panel view: a navigation-camera frame of rocky Martian ground on the left, and an orbital map with a dark drive line on the right.",
+      "caption": "NASA’s still from Perseverance’s record-drive release shows a navigation-camera frame of the landscape on the left and an orbital map of the drive on the right. On Oct. 11, 2026 (sol 2,006) the rover covered about 91 meters and reached 45.22 kilometers, passing Opportunity’s Mars driving record of 45.16 kilometers.",
+      "credit": "NASA/JPL-Caltech",
+      "source": "https://science.nasa.gov/photojournal/perseverance-captures-a-record-breaking-drive/",
+      "capture": {
+        "date": "2026-10-11",
+        "instrument": "Navcam",
+        "region": "Record-drive landscape",
+        "detail": "Sol 2,006; still from the drive movie"
+      }
+    },
+    {
       "id": "mars-pumbe",
       "title": "Pumbe abrasion patch",
       "mission": "Perseverance / WATSON",

@@ -130,7 +130,24 @@ export const oceanWorldNotes: Partial<Record<string, OceanWorldNote>> = {
       'Voyager 2 found cantaloupe terrain, nitrogen frost, and dark plumes on Triton—signs of a young, active surface. Models of Triton’s capture and tidal heating leave open the possibility of a subsurface ocean today.',
       'Triton is less explored than Europa or Enceladus, but it sits on the same habitability map: an icy outer-solar-system world where liquid water may persist under the ice, waiting for a dedicated mission.',
     ],
-    images: [],
+    images: [
+      {
+        file: 'neptune/ocean/triton-mosaic.jpg',
+        title: 'Global color mosaic of Triton',
+        alt: 'Voyager 2 color mosaic of Triton showing a pink south polar cap, dark streaks, and mottled icy terrain.',
+        caption: 'Voyager 2 took the frames for this global color mosaic during its 1989 flyby. Dark streaks on the pink south polar cap are deposits from geyser-like plumes, some of which were active during the encounter.',
+        credit: 'NASA/JPL/USGS',
+        source: 'https://science.nasa.gov/photojournal/global-color-mosaic-of-triton/',
+      },
+      {
+        file: 'neptune/ocean/triton-plume.jpg',
+        title: 'A dark plume on Triton',
+        alt: 'Two Voyager 2 panels of Triton’s limb, with a narrow dark plume rising from the surface in the unmarked view and labeled in the annotated view.',
+        caption: 'Voyager 2 photographed a geyser-like eruption of dark material rising nearly eight kilometers from Triton’s surface on August 24, 1989. The same frame is shown twice; the lower panel marks the plume and its drifting cloud.',
+        credit: 'NASA/JPL',
+        source: 'https://science.nasa.gov/photojournal/tritons-dark-plume/',
+      },
+    ],
     source: 'https://science.nasa.gov/neptune/moons/triton/',
   },
   mimas: {
@@ -139,7 +156,16 @@ export const oceanWorldNotes: Partial<Record<string, OceanWorldNote>> = {
       'Cassini’s measurements of Mimas’s wobble and libration suggest a young subsurface ocean may exist under its icy shell—surprising for a small, heavily cratered moon dominated by Herschel crater.',
       'If confirmed, Mimas would widen the list of ocean worlds and show that liquid water can hide even in places that look geologically quiet from afar.',
     ],
-    images: [],
+    images: [
+      {
+        file: 'saturn/ocean/mimas-herschel.jpg',
+        title: 'Mimas and Herschel crater',
+        alt: 'Cassini mosaic of Mimas dominated by the large Herschel crater on the right side of the moon.',
+        caption: 'Cassini photographed Mimas on February 13, 2010, during its closest flyby. Herschel crater, 130 kilometers across, covers much of the right side of this mosaic.',
+        credit: 'NASA/JPL-Caltech/Space Science Institute',
+        source: 'https://science.nasa.gov/photojournal/flying-by-the-death-star-moon/',
+      },
+    ],
     source: 'https://science.nasa.gov/saturn/moons/mimas/',
   },
 }

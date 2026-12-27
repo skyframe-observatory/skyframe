@@ -11,7 +11,7 @@ Candidate links for human review. Check rights, credits, capture dates, object i
 - [x] NASA Photojournal / sun (2026-12-08): [Perseverance Captures Close-Up of ‘Mafotini’ Impact Breccia](https://science.nasa.gov/photojournal/perseverance-captures-close-up-of-mafotini-impact-breccia)
 - [x] NASA Photojournal / sun (2026-12-08): [Perseverance’s Close-Up of ‘Pumbe’ Abrasion Patch](https://science.nasa.gov/photojournal/perseverances-close-up-of-pumbe-abrasion-patch)
 - [ ] NASA Photojournal / sun (2026-12-08): [Technicians Prepare Electra-Lite Radio for NASA’s Perseverance](https://science.nasa.gov/photojournal/technicians-prepare-electra-lite-radio-for-nasas-perseverance)
-- [ ] NASA Photojournal / sun (2026-12-08): [Perseverance Captures a Record-Breaking Drive](https://science.nasa.gov/photojournal/perseverance-captures-a-record-breaking-drive)
+- [x] NASA Photojournal / sun (2026-12-08): [Perseverance Captures a Record-Breaking Drive](https://science.nasa.gov/photojournal/perseverance-captures-a-record-breaking-drive)
 - [ ] NASA (2026-12-24): [NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere](https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere)
 - [x] NASA (2026-12-24): [APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays](https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays)
 - [ ] NASA (2026-12-23): [Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars](https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars)
