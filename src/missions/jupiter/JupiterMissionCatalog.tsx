@@ -91,14 +91,16 @@ function MissionEntry({ mission, moon, open, solo, onFlight, onPhoto, onEntry, o
         )}
         {flight && track && (
           <div className="mars-flight-entry">
-            <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
-              {giantPlanetFlightLabel(flight.kind)}
-            </button>
-            {onInspectCraft && craftForMission({ missionId: mission.id, flightId: flight.id }) && (
-              <InspectCraftButton
-                craftId={craftForMission({ missionId: mission.id, flightId: flight.id })!}
-                onInspect={onInspectCraft} />
-            )}
+            <div className="mission-action-row">
+              <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
+                {giantPlanetFlightLabel(flight.kind)}
+              </button>
+              {onInspectCraft && craftForMission({ missionId: mission.id, flightId: flight.id }) && (
+                <InspectCraftButton
+                  craftId={craftForMission({ missionId: mission.id, flightId: flight.id })!}
+                  onInspect={onInspectCraft} />
+              )}
+            </div>
             <p className="muted">{trackDate.format(track.start)} UTC / {archivedSpan(flight.id)} of archived positions</p>
             <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Jupiter-centered</small></p>
             <p><a href={

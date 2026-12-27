@@ -1,5 +1,7 @@
 import { observations } from '../telescopes/observation'
 import type { Observation } from '../telescopes/observation'
+import { telescopeGalleryImages } from '../telescopes/telescopeGallery'
+import type { TelescopeImage } from '../telescopes/telescopeGallery'
 import { issPhotos } from '../telescopes/issPhotos'
 import type { EarthPhoto, MoonPhoto } from './BodyMission'
 import photos from './solar-photos.json'
@@ -24,6 +26,7 @@ import type { EarthObservationPhoto } from './earth/earthPhotos'
 
 type ReplayLink =
   | { kind: 'observation'; observation: Observation; visitIndex: number | null }
+  | { kind: 'telescope-image'; photo: TelescopeImage }
   | { kind: 'earth' | 'iss'; photo: EarthPhoto }
   | { kind: 'earth-observation'; photo: EarthObservationPhoto }
   | { kind: 'moon'; photo: MoonPhoto }
@@ -50,6 +53,9 @@ export function resolveReplayLink(hash: string): { replay: ReplayLink | null; me
       message: visit !== null && index < 0 ? 'That exposure is unavailable. Showing the full image.' : undefined,
     }
   }
+
+  const galleryPhoto = telescopeGalleryImages.find(photo => photo.id === id)
+  if (galleryPhoto) return { replay: { kind: 'telescope-image', photo: galleryPhoto } }
 
   const stationPhoto = issPhotos.find(photo => photo.file === id)
   if (stationPhoto) return { replay: { kind: 'iss', photo: stationPhoto } }

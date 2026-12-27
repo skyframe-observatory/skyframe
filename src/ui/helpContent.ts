@@ -8,13 +8,13 @@ export const about = [
   {
     title: 'About SkyFrame Observatory',
     paragraphs: [
-      'SkyFrame Observatory is an interactive 3D observatory. Explore the Solar System in the present, then revisit archived views from space telescopes, the ISS, planetary probes, and lunar missions. An observation replay moves the camera to the recorded or reconstructed viewpoint and sets the clock to the capture time or reference observation.',
+      'SkyFrame Observatory is an interactive 3D observatory. Explore the Solar System in the present, then revisit archived views from space telescopes, the ISS, planetary probes, and lunar missions. An observation replay sets the clock to the capture time or reference observation. When the historical spacecraft position is known, the camera moves to that viewpoint. When pointing is verified and the spacecraft position is unavailable, a labeled sky-only replay places the image on the sky.',
     ],
   },
   {
     title: 'Why there is a white frame',
     paragraphs: [
-      'The frame puts an observation image in context. For telescope replays it shows where the instrument was pointed, how the image was oriented, and how much of the sky it covers. Zoom out to see where the field sits among the surrounding stars. For dated spacecraft surface photos, the default is a textured image frame along the reconstructed sightline (ISS, Earth observation, Mercury, Venus, Mars, and outer-planet viewpoints). A surface footprint outline is used only when the observation is large enough to read as an area on the globe, such as LROC strips on the Moon. The published image may be a crop within a larger footprint.',
+      'The frame puts an observation image in context. For telescope replays it shows where the instrument was pointed, how the image was oriented, and how much of the sky it covers. A sky-only replay uses the same frame when the historical spacecraft position is unavailable. Zoom out to see where the field sits among the surrounding stars. For dated spacecraft surface photos, the default is a textured image frame along the reconstructed sightline (ISS, Earth observation, Mercury, Venus, Mars, and outer-planet viewpoints). A surface footprint outline is used only when the observation is large enough to read as an area on the globe, such as LROC strips on the Moon. The published image may be a crop within a larger footprint.',
     ],
   },
   {
@@ -97,14 +97,14 @@ export const guide = [
   {
     title: "Replay a photo and read its frame",
     paragraphs: [
-      "A replay sets the scene to the capture time or a documented reference observation. For telescope photos, the white frame shows the pointing, orientation, and field of view in the sky. For surface photos it places the textured image along the reconstructed line of sight. Some lunar LROC observations instead draw a footprint on the Moon.",
-      "For ISS imagery, Show capture location gives an exterior view of the camera sightline. A replay can use an approximate photo center when the precise location is unavailable. If offered, Skip camera move jumps straight to the view, Return to frame restores the composition, and Share replay creates a link to that observation or visit.",
+      "A replay sets the scene to the capture time or a documented reference observation. For telescope photos, the white frame shows the pointing, orientation, and field of view in the sky. A sky-only replay uses that same frame when the historical spacecraft position is unavailable. Overlay opacity fades the image so the surrounding stars stay visible. For surface photos it places the textured image along the reconstructed line of sight. Some lunar LROC observations instead draw a footprint on the Moon.",
+      "When pointing is missing, the gallery opens the image and its notes. For ISS imagery, Show capture location gives an exterior view of the camera sightline. A replay can use an approximate photo center when the precise location is unavailable. If offered, Skip camera move jumps straight to the view, Return to frame restores the composition, and Share replay creates a link to that observation, visit, or release image.",
     ],
   },
   {
     title: "Compare telescope views and browse galleries",
     paragraphs: [
-      "Open a featured image from a telescope’s page. Full image shows the published mosaic. For Roman mosaics, choose an archive visit to see its exact UTC span, its detector footprints, and, for most visits, a checked single-detector preview drawn over the mosaic; the label marks it as partial coverage, and Full mosaic returns to the published image. Technical details records the available times, instrument, filters, geometry, and sources. Compare telescope views switches between available instruments for the same subject.",
+      "Open a featured image from a telescope’s page. Full image shows the published mosaic. For Roman mosaics, choose an archive visit to see its exact UTC span, its detector footprints, and, for most visits, a checked single-detector preview drawn over the mosaic; the label marks it as partial coverage, and Full mosaic returns to the published image. Individual visits and single exposures open at the midpoint of the recorded interval. Technical details records the available capture interval, reference timestamp, publication date, instrument, filters, product IDs, colors, geometry, and sources. Compare telescope views switches between available instruments for the same subject.",
       "Planet close-ups and solar images can open in a larger gallery viewer with captions and credits. Solar gallery images open without moving the scene camera. Roman’s Beta Carinae movie includes a narrated tour with captions and a starlight cancellation animation.",
     ],
   },
@@ -118,7 +118,7 @@ export const guide = [
   {
     title: "Read the clock and the top banner",
     paragraphs: [
-      "Now returns to Earth at the current time. During a replay the clock follows the pictured observation or the selected point along the flight. Replay reference identifies a viewpoint based on a reference observation, such as one visit in a published mosaic. The time zone button switches between UTC and your local display without changing the moment.",
+      "Now returns to Earth at the current time. During a replay the clock follows the pictured observation or the selected point along the flight. Replay reference identifies a viewpoint based on a reference observation, such as one visit in a published mosaic. Sky-only replay marks a pointing replay whose historical spacecraft position is unavailable. The time zone button switches between UTC and your local display without changing the moment.",
       "Info opens the readout on mobile. Depending on the view, the banner can show distance, light time, altitude, sky direction, gravity, or surface conditions. A range label with a two-way arrow switches between Earth and Sun references. The pin keeps the full banner open. When it collapses, the expand button, speaker, and pin remain available.",
     ],
   },

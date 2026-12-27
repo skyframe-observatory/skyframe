@@ -71,7 +71,7 @@ export default function SolarProbeMission({ id, heading, clock, position, sun, s
       <p>On December 24, 2024 it passed about 6.1 million km above the visible surface, moving at about 190 km/s, the closest approach and the fastest speed of any spacecraft. It has repeated that orbit every 88 days since. A carbon-composite shield 11.4 cm thick keeps the instruments in shadow while its Sun-facing side reaches nearly 1,400 °C.</p>
     </> : <>
       <p>Solar Orbiter is an ESA mission with NASA taking part. It launched on the night of February 9, 2020 and carries ten instruments that look at the Sun and sample the solar wind. Gravity assists at Venus and Earth have pulled its orbit in to about 0.29 AU, inside the orbit of Mercury.</p>
-      <p>Venus flybys also tilt the orbit out of the plane of the planets, so the cameras can look at the Sun’s poles, which Earth never sees. The February 18, 2025 flyby raised the tilt from about 7.7° to about 17°. The December 24, 2026 flyby {now > Date.UTC(2026, 11, 25) ? 'was planned' : 'is planned'} to raise it to about 24°, and later flybys are planned to reach 33°.</p>
+      <p>Venus flybys also tilt the orbit out of the plane of the planets, so the cameras can look at the Sun’s poles, which Earth never sees. The February 18, 2025 flyby raised the tilt from about 7.7° to about 17°. Solar Orbiter flew past Venus again on December 24, 2026. ESA’s plan for that flyby was to raise the tilt to about 24° and start the high-latitude part of the mission. Later flybys are planned to reach 33°.</p>
     </>}
     {entry?.image && (
       <MissionImage src={import.meta.env.BASE_URL + 'mission-history/' + entry.image.file} title={entry.image.title} alt={entry.image.title}
@@ -123,11 +123,11 @@ export default function SolarProbeMission({ id, heading, clock, position, sun, s
     </details>
     <p className="muted">{id === 'parker'
       ? 'The 3D model is NASA’s Parker Solar Probe model.'
-      : 'The 3D shape is a simplified drawing made for this viewer. It is not an ESA or NASA model, and its parts are only roughly to scale.'}</p>
+      : 'The 3D model is ESA’s Solar Orbiter model from SciFleet.'}</p>
     <p className="sources">
       <a href={craft.missionSource}>{craft.agency === 'NASA' ? 'NASA mission page' : 'NASA Solar Orbiter page'}</a>
       {id === 'solar-orbiter' && <a href={solarOrbiterFlybySource}>ESA perihelia and flybys</a>}
-      {craft.model && <a href={craft.model}>NASA 3D model</a>}
+      {craft.model && <a href={craft.model}>{id === 'parker' ? 'NASA 3D model' : 'ESA SciFleet 3D model'}</a>}
       <a href={solarProbeHorizonsSource}>JPL Horizons · object {craft.horizons}</a>
     </p>
   </>

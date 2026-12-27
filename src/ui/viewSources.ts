@@ -69,11 +69,11 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
       return [{ label: 'Voyager 3D model · NASA', url: voyagerCraft[view.id].model }, horizons]
     case 'solar-probe': {
       const craft = solarProbeCraft[view.id]
-      return [craft.model ? { label: craft.name + ' 3D model · NASA', url: craft.model } : { label: craft.name + ' mission · ' + craft.agency, url: craft.missionSource }, horizons]
+      return [craft.model ? { label: craft.name + ' 3D model · ' + (view.id === 'solar-orbiter' ? 'ESA SciFleet' : 'NASA'), url: craft.model } : { label: craft.name + ' mission · ' + craft.agency, url: craft.missionSource }, horizons]
     }
     case 'jupiter-cruise': {
       const craft = jupiterCruiseCraft[view.id]
-      return [craft.model ? { label: craft.name + ' 3D model · NASA', url: craft.model } : { label: craft.name + ' mission · ' + craft.agency, url: craft.missionSource }, horizons]
+      return [craft.model ? { label: craft.name + ' 3D model · ' + (view.id === 'juice' ? 'ESA' : 'NASA'), url: craft.model } : { label: craft.name + ' mission · ' + craft.agency, url: craft.missionSource }, horizons]
     }
     case 'small-body':
       return [{ label: view.mission.object ? view.mission.name : view.mission.name + ' mission · ' + view.mission.agency, url: view.mission.sources[0].url }, horizons]

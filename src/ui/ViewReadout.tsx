@@ -54,7 +54,7 @@ type Equatorial = { ra: number; dec: number }
 export type CurrentView =
   | { kind: 'body'; id: PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId | 'earth' | 'sun' | 'moon'; label?: string }
   | { kind: 'telescope'; position: number[] | null; label: string; telescope: TelescopeId }
-  | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[]; telescope: TelescopeId; source: string }
+  | { kind: 'sky'; label: string; pointing: Equatorial; visit: boolean; position: number[] | null; telescope: TelescopeId; source: string; skyOnly: boolean }
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'earth-observation-photo'; photo: EarthObservationPhoto }
   | { kind: 'moon-photo'; photo: MoonPhoto }
@@ -263,7 +263,9 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
     case 'sky':
       return { title: view.label, metrics: [
         { label: view.visit ? 'Visit pointing (J2000)' : 'Image center (J2000)', value: equatorial(view.pointing) },
-        rangeFrom(geocentricScenePosition(view.position), telescopes[view.telescope].name + ' range'),
+        view.skyOnly || !view.position
+          ? { label: 'Replay', value: 'Sky-only · spacecraft position unavailable' }
+          : rangeFrom(geocentricScenePosition(view.position), telescopes[view.telescope].name + ' range'),
       ] }
     case 'moon-photo':
       return { title: 'Moon from LRO', metrics: [

@@ -20,6 +20,7 @@ export function TelescopeImageViewer({ photo, onSelect, onClose, onReplay }: {
       </nav>}
       <p><strong>{telescopeImageLabel(photo)}</strong>{photo.date && ' · ' + (photo.dateLabel ?? 'Observed') + ' ' + photo.date}</p>
       <p>{photo.caption}</p>
+      {!photo.observation && <p className="muted">Sky pointing is unavailable for this release image, so it is shown with its notes.</p>}
       <MissionMedia key={photo.id} clips={imageClips(photo.title)} label="Image sonification" />
       {matches.length > 1 && <p>Each telescope’s image keeps its original framing.</p>}
       <p>{photo.credit} · <a href={photo.source}>Official image and credits</a>{photo.licence && <> · {photo.licence} · Resized</>}</p>

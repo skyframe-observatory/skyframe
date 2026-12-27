@@ -24,11 +24,18 @@ import {
   archiveSource,
   currentCoverage,
   currentRomanPosition,
+  formatCaptureInterval,
   formatDistance,
+  formatDuration,
+  formatStamp,
   formatTargetDistance,
   formatVisit,
   formatVisitSpan,
+  integrationTime,
+  isSkyOnlyReplay,
   observations,
+  replayTimestamp,
+  spacecraftPosition,
   telescopeIds,
   telescopes,
   trajectorySource,
@@ -625,6 +632,7 @@ function App() {
     [],
   );
   const [visitIndex, setVisitIndex] = useState<number | null>(null);
+  const [overlayOpacity, setOverlayOpacity] = useState(1);
   const [visitsPlaying, setVisitsPlaying] = useState(false);
   useEffect(() => {
     const pauseHiddenReplays = () => {
@@ -773,7 +781,7 @@ function App() {
         : venusReplay && venusPhoto ? replayHash(venusPhoto.id)
         : marsPhotoReplay && marsReplayPhoto ? replayHash(marsReplayPhoto.id)
         : !surfaceReplay ? replayHash(observation.id, activeVisit?.id) : null
-    : null;
+    : telescopeImage && !telescopeImage.observation ? replayHash(telescopeImage.id) : null;
   const romanParts = useDataset(romanComponents, activeVisit !== null && observation.telescope === "roman");
   const activeParts = activeVisit ? romanParts?.observations[observation.id]?.visits[activeVisit.id] : undefined;
   const pointing = useMemo(
@@ -781,6 +789,8 @@ function App() {
     [activeVisit, observation],
   );
   const originVisit = activeVisit ?? observation.visits[0] ?? observation.reference!;
+  const replayPosition = spacecraftPosition(observation, activeVisit);
+  const skyOnly = isSkyOnlyReplay(observation, activeVisit);
   const observationTelescope = telescopes[observation.telescope];
   const lastVisitIndex = observation.visits.length - 1;
 
@@ -810,7 +820,7 @@ function App() {
             ? venusPhoto.date
             : marsPhotoReplay && marsReplayPhoto
               ? marsReplayPhoto.date
-        : originVisit.start;
+        : replayTimestamp(observation, activeVisit) || originVisit.start;
   const replayDate = useMemo(() => new Date(replayStamp), [replayStamp]);
   const missionEpoch = lunarHistory ? historyEpoch(lunarHistory)
     : marsFlight ? trackFor(marsFlight.flight.id).start + marsFlight.elapsed
@@ -1092,9 +1102,10 @@ function App() {
         label: observation.name,
         pointing,
         visit: activeVisit !== null,
-        position: originVisit.position,
+        position: replayPosition,
         telescope: observation.telescope,
         source: observation.source,
+        skyOnly,
       } as const;
     if (extraTelescope) return {
       kind: "telescope", position: otherTelescopes[extraTelescope], telescope: extraTelescope, label: telescopes[extraTelescope].name,
@@ -1267,6 +1278,8 @@ function App() {
     setObservation(item);
     setPreset("earth");
     setVisitIndex(linkedVisit);
+    setOverlayOpacity(1);
+    setTelescopeImage(null);
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -1983,6 +1996,10 @@ function App() {
     if (linked) {
       showMissions();
       if (linked.kind === "observation") startReplay(linked.observation, linked.visitIndex, true);
+      else if (linked.kind === "telescope-image") {
+        selectTelescopeMission(linked.photo.telescope);
+        setTelescopeImage(linked.photo);
+      }
       else if (linked.kind === "moon") startMoonPhoto(linked.photo, true);
       else if (linked.kind === "jupiter") startJupiterPhoto(linked.photo, true);
       else if (linked.kind === "saturn") startSaturnPhoto(linked.photo, true);
@@ -2278,6 +2295,7 @@ function App() {
           date={sceneDate}
           showDate={voyagerDate !== null}
           replay={replay || lunarHistory !== null || marsFlight !== null || mercuryFlight !== null || venusFlight !== null || giantPlanetFlight !== null || earthLaunch !== null || voyagerDate !== null}
+          skyOnly={replay && !surfaceReplay && skyOnly}
           reference={
             lunarHistory
               ? lunarHistory.kind !== "track"
@@ -2565,7 +2583,8 @@ function App() {
           >
             <SpaceView
               observation={replay && !surfaceReplay ? observation : null}
-              observationPosition={replay && !surfaceReplay ? originVisit.position : null}
+              observationPosition={replay && !surfaceReplay ? replayPosition : null}
+              observationOpacity={overlayOpacity}
               otherTelescopes={otherTelescopes}
               issOrbit={issOrbit}
               issPreview={issPreview}
@@ -2961,7 +2980,9 @@ function App() {
           )}
           {!replayLinkMessage && stage === "replay" && (
             <p className="frame-note">
-              {activeVisit
+              {skyOnly
+                ? "Sky-only replay: the white frame shows the verified pointing. The historical spacecraft position is unavailable."
+                : activeVisit
                 ? "Marker shows the visit pointing center"
                 : observation.approximateFrame
                   ? "Approximate field centered on the published star position"
@@ -4290,7 +4311,7 @@ function App() {
                         {item.telescope !== "roman" && item.reference && (
                           <small>{item.instrument} · {formatVisit(item.reference)}</small>
                         )}
-                        <small>Replay observation →</small>
+                        <small>{isSkyOnlyReplay(item) ? "Sky-only replay →" : "Replay observation →"}</small>
                       </span>
                     </button>
                   ))}
@@ -4322,7 +4343,7 @@ function App() {
                     Back to {observationTelescope.name} gallery
                   </button>
                 </DrawerBack>
-                <p className="eyebrow">Observation replay</p>
+                <p className="eyebrow">{skyOnly ? "Sky-only replay" : "Observation replay"}</p>
                 <h1 ref={heading} tabIndex={-1}>
                   {observation.name}
                 </h1>
@@ -4334,6 +4355,15 @@ function App() {
                   </p>
                 )}
                 <p>{observation.description}</p>
+                {skyOnly && (
+                  <p className="muted">This sky-only replay places the image on the sky from the verified pointing. The historical spacecraft position is unavailable.</p>
+                )}
+                <label className="overlay-opacity" htmlFor="overlay-opacity">
+                  Overlay opacity
+                  <input id="overlay-opacity" type="range" min="0.15" max="1" step="0.05" value={overlayOpacity}
+                    aria-valuetext={Math.round(overlayOpacity * 100) + "%"}
+                    onChange={event => setOverlayOpacity(Number(event.currentTarget.value))} />
+                </label>
                 <figure>
                   <MissionImage src={observation.image} title={observation.name}
                     alt={observationTelescope.name + " release image of " + observation.name}
@@ -4447,7 +4477,9 @@ function App() {
                 )}
                 <details ref={technical}>
                   <summary>Technical details</summary>
-                  {observation.reference && <p className="muted">{observation.detectorPreview
+                  {observation.reference && <p className="muted">{skyOnly
+                    ? "This sky-only replay uses the verified pointing and the recorded capture time. The historical spacecraft position is unavailable."
+                    : observation.detectorPreview
                     ? "This is a single-detector archive preview. The camera starts at the spacecraft position for that exposure."
                     : observation.approximateFrame
                       ? "This still has no calibrated footprint. The frame uses the published star position and the coronagraph's narrow field stop. The camera uses a JPL position during the published observing window."
@@ -4465,24 +4497,49 @@ function App() {
                       </div>
                     )}
                     <div>
+                      <dt>Capture interval</dt>
+                      <dd>{formatCaptureInterval(observation, activeVisit)}</dd>
+                    </div>
+                    <div>
                       <dt>Observing window</dt>
                       <dd>{observation.window}</dd>
                     </div>
+                    {observation.published && (
+                      <div>
+                        <dt>Published</dt>
+                        <dd>{observation.published}</dd>
+                      </div>
+                    )}
                     <div>
                       <dt>Camera reference</dt>
                       <dd>
                         {activeVisit
-                          ? "Selected visit start"
+                          ? (activeVisit.end ? "Selected visit midpoint" : "Selected visit start")
                           : observation.approximateFrame ? "Sampled during the published window"
+                          : replayTimestamp(observation, activeVisit) !== (observation.reference?.start ?? originVisit.start)
+                            ? "Exposure midpoint"
                           : observation.reference ? "Reference exposure start" : "First listed visit start"}
                         <br />
-                        {formatVisit(originVisit)}
+                        {formatStamp(replayTimestamp(observation, activeVisit) || originVisit.start)}
                       </dd>
                     </div>
+                    {observation.reference && (
+                      <div>
+                        <dt>Reference timestamp</dt>
+                        <dd>{formatVisit(observation.reference)}</dd>
+                      </div>
+                    )}
+                    {replayPosition ? (
                     <div>
                       <dt>{observationTelescope.name} range from Earth</dt>
-                      <dd>{formatDistance(originVisit.position)}</dd>
+                      <dd>{formatDistance(replayPosition)}</dd>
                     </div>
+                    ) : (
+                    <div>
+                      <dt>{observationTelescope.name} position</dt>
+                      <dd>Historical spacecraft position unavailable</dd>
+                    </div>
+                    )}
                     <div>
                       <dt>
                         {activeVisit
@@ -4517,8 +4574,14 @@ function App() {
                     )}
                     {observation.productVersion && (
                       <div>
-                        <dt>Product version</dt>
+                        <dt>Product ID</dt>
                         <dd>{observation.productVersion}</dd>
+                      </div>
+                    )}
+                    {integrationTime(observation, activeVisit) !== null && (
+                      <div>
+                        <dt>Integration time</dt>
+                        <dd>{formatDuration(integrationTime(observation, activeVisit)!)}</dd>
                       </div>
                     )}
                     {observation.exposures && observation.exposures.length > 0 && (
@@ -4559,7 +4622,7 @@ function App() {
                     : observation.telescope === "euclid" ? "IRSA Euclid archive ↗"
                     : "STScI archive ↗"
                   }</a>
-                  <a href={trajectorySource}>JPL Horizons ↗</a>
+                  {!skyOnly && <a href={trajectorySource}>JPL Horizons ↗</a>}
                 </div>
               </>
             )}

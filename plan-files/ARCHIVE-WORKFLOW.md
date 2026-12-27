@@ -15,9 +15,10 @@ The catalog is `src/telescopes/telescope-observations.json`. Previews are in `pu
 | `instrument`, `filters` | What took the data | From the release's own metadata. If it has none, use the archive band and say so (`(archive reference band)`). |
 | `wcs` | TAN projection: `dimension`, `pixel`, `sky`, `cd` | Must pass the checks in [Registration](#registration). |
 | `window` | When the data were taken, in UTC | The archive's exposure start and end, not the release date. Entries from the Roman, Webb, and Hubble importers only have a date (Roman, Webb) or a month (Hubble); `reference.start` has the exact UTC start. Chandra, Euclid, and TESS importer entries have both ends. |
-| `reference.id`, `reference.start`, `reference.position` | The archive observation the replay is anchored to, its UTC start, and the spacecraft position from JPL Horizons | `reference.id` must be a real public archive ID. |
+| `reference.id`, `reference.start`, `reference.position` | The archive observation the replay is anchored to, its UTC start, and the spacecraft position from JPL Horizons | `reference.id` must be a real public archive ID. Record `reference.end` when the archive gives an exposure end. If Horizons has no usable position, omit `reference.position`. The app then opens a labeled sky-only replay from the verified pointing. |
+| `published` | Release date | The official publication date, kept apart from the capture interval. |
 | `productVersion` | Processing or calibration version of the archive product | From the product name or MAST calibration level. |
-| `exposures` | The matching archive exposures behind the image | Each item has `id` and UTC `start`. Composite releases keep the full matching list, not only the reference exposure. |
+| `exposures` | The matching archive exposures behind the image | Each item has `id` and UTC `start`. Record `end` and `duration` when the archive gives them. Composite releases keep the full matching list, not only the reference exposure. |
 | `distanceLy` | Distance to the object | Only when the release states one. Omit it otherwise. |
 | `detectorPreview`, `linearizedFrame` | Hand-built archive previews | Set for TESS, Euclid and Roman detector previews. See the mission sections. |
 
@@ -117,6 +118,7 @@ The embedded WCS has been wrong once: for `heic0707a` the file claimed a field t
 - **Restricted or non-imaging records.** Never add an entry anchored to a proprietary exposure. Spectra, calibration frames, and anything without a footprint are not images and are skipped. A release image that is annotated, a compass, an artist's illustration, a context or comparison image, an animation, or a video goes to manual review, because it has no clean footprint.
 - **Missing previews.** With no official still image, no entry is created. The release is listed as needing review. If only an oversized file exists (above 24 megapixels), use an official rendition. For archive-only products (Chandra, Euclid, TESS), render a preview from the FITS and note the product in `reference.id`. Never take an image from a third-party site.
 - **Missing credit, WCS or archive match.** All three hold the release back. A manual entry needs all three too.
+- **Missing historical spacecraft position.** If pointing is verified and Horizons has no usable position, keep the catalog entry and omit `reference.position`. The app shows a labeled sky-only replay. If pointing is missing, keep the image as a gallery still with its notes.
 
 ## Adding an image by hand
 
@@ -124,7 +126,7 @@ The embedded WCS has been wrong once: for `heic0707a` the file claimed a field t
 2. Find the archive observation: public, imaging, footprint covers the release center, taken before release. Note its ID and UTC start and end.
 3. Get the sky alignment. Prefer the product header over a release image's AVM. Compare it with the page.
 4. Fetch the preview, check its size, and write the two WebP files with the same quality settings as the importers (2200 px at 88, 420 px at 81).
-5. Get the spacecraft position from JPL Horizons at the reference start and check it against the expected distance.
+5. Get the spacecraft position from JPL Horizons at the reference start and check it against the expected distance. If Horizons has no usable position, omit `reference.position` so the app opens a sky-only replay.
 6. Add the catalog entry, run `python scripts/validate-sky-registration.py --report`, and look at anything that is not validated.
 7. Run `npm run typecheck`, build, and open the image in the app.
 8. Refresh the coverage table below.

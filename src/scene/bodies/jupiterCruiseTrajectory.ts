@@ -46,8 +46,8 @@ export const jupiterCruiseCraft = {
     arrival: Date.UTC(2031, 6, 21, 0, 0),
     arrivalLabel: 'July 2031',
     meters: 27,
-    model: null,
-    modelFile: null,
+    model: 'https://juicesoc.esac.esa.int/help/82_spacecraft_model.html',
+    modelFile: 'jupiter/probes/juice.glb',
     missionSource: 'https://www.esa.int/Science_Exploration/Space_Science/Juice',
   },
 } as const

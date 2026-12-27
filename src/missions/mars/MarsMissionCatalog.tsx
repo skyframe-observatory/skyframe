@@ -94,14 +94,16 @@ export default function MarsMissionCatalog({ onFocus, onFlight, onMarsPhoto, ini
                 </>}
                 {flight && (
                   <div className="mars-flight-entry">
-                    <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
-                      {marsFlightLabel(flight.kind)}
-                    </button>
-                    {onInspectCraft && craftForMission({ missionName: mission.name, flightId: flight.id }) && (
-                      <InspectCraftButton
-                        craftId={craftForMission({ missionName: mission.name, flightId: flight.id })!}
-                        onInspect={onInspectCraft} />
-                    )}
+                    <div className="mission-action-row">
+                      <button type="button" className="quiet" onClick={() => onFlight({ ...flight, name: mission.name })}>
+                        {marsFlightLabel(flight.kind)}
+                      </button>
+                      {onInspectCraft && craftForMission({ missionName: mission.name, flightId: flight.id }) && (
+                        <InspectCraftButton
+                          craftId={craftForMission({ missionName: mission.name, flightId: flight.id })!}
+                          onInspect={onInspectCraft} />
+                      )}
+                    </div>
                     {track ? <>
                       <p className="muted">{trackDate.format(track.start)} UTC / {whole.format(trackDuration(flight.id) / 60000)} min of archived positions</p>
                       <p><a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a> / <small>{track.solution} / ICRF, Mars-centered</small></p>

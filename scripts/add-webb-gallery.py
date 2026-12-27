@@ -404,11 +404,13 @@ def archive_rows_for(slug, wcs, tags):
                 continue
             ra, dec = float(row["s_ra"]), float(row["s_dec"])
             time = datetime(1858, 11, 17, tzinfo=timezone.utc) + timedelta(days=float(row["t_min"]))
+            end = datetime(1858, 11, 17, tzinfo=timezone.utc) + timedelta(days=float(row["t_max"])) if row.get("t_max") not in (None, "") else None
+            duration = float(row["t_exptime"]) if row.get("t_exptime") not in (None, "") else None
             proposal = str(row.get("proposal_id") or "").strip()
             obs = row.get("obs_id")
             if not proposal or not obs or not inside_footprint(ra, dec, wcs):
                 continue
-            rows.append((angular_offset(ra, dec, wcs["sky"]), time, obs, band, INSTRUMENTS[name], proposal))
+            rows.append((angular_offset(ra, dec, wcs["sky"]), time, obs, band, INSTRUMENTS[name], proposal, end, duration))
         except (KeyError, TypeError, ValueError, OverflowError):
             continue
     return rows
@@ -437,9 +439,15 @@ def archive_reference(slug, wcs, tags, released):
         if same_campaign:
             chosen = same_campaign
     reference = min(chosen, key=lambda row: (round(row[0], 4), abs((latest - row[1]).total_seconds()), row[2]))
-    exposures = [dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-                      filter=band, instrument=instrument)
-                 for _, time, obs, band, instrument, _ in sorted(chosen, key=lambda row: (row[1], row[2]))]
+    exposures = []
+    for _, time, obs, band, instrument, _, end, duration in sorted(chosen, key=lambda row: (row[1], row[2])):
+        exposure = dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                        filter=band, instrument=instrument)
+        if end:
+            exposure["end"] = end.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        if duration:
+            exposure["duration"] = duration
+        exposures.append(exposure)
     return reference, program, exposures
 
 
@@ -489,7 +497,7 @@ def prepare(slug, current, since=None):
     if any(row["id"] == slug for row in current):
         return None
     release = load_release(slug, since)
-    (separation, time, obs, band, instrument, program), program_id, exposures = archive_reference(
+    (separation, time, obs, band, instrument, program, *_), program_id, exposures = archive_reference(
         slug, release["wcs"], release["tags"], release["released"]
     )
     del separation
@@ -514,12 +522,19 @@ def prepare(slug, current, since=None):
         wcs=release["wcs"],
         productVersion="MAST calibration level 3",
         exposures=exposures,
+        published=release["released"].date().isoformat(),
         reference=dict(
             id=obs,
             start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-            position=telescope_vector(time),
         ),
     )
+    reference_exposure = next((item for item in exposures if item["id"] == obs), None)
+    if reference_exposure and reference_exposure.get("end"):
+        row["reference"]["end"] = reference_exposure["end"]
+    try:
+        row["reference"]["position"] = telescope_vector(time)
+    except ReviewRequired:
+        pass
     if release["distance_ly"]:
         row["distanceLy"] = release["distance_ly"]
     if duplicate(row, current):

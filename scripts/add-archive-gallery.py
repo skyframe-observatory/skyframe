@@ -221,6 +221,7 @@ def prepare_chandra(candidate):
         end = utc_stamp(header.get("DATE-END") or header.get("DATE_END") or start)
         wcs = image_wcs(header, data.shape)
         instrument = str(header.get("INSTRUME") or "ACIS")
+        ontime = header.get("ONTIME") or header.get("EXPTIME")
     version = re.search(r"N\d{3}", product)
     product_id = product.replace(".fits.gz", "")
     row = dict(
@@ -232,9 +233,13 @@ def prepare_chandra(candidate):
         detectorPreview=False, linearizedFrame=False,
         productVersion=version.group(0) if version else product_id,
         exposures=[{"id": product_id, "start": start.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                    "end": end.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
                     "instrument": instrument}],
-        reference=dict(id=product_id, start=start.isoformat(timespec="milliseconds").replace("+00:00", "Z")),
+        reference=dict(id=product_id, start=start.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                       end=end.isoformat(timespec="milliseconds").replace("+00:00", "Z")),
     )
+    if ontime not in (None, ""):
+        row["exposures"][0]["duration"] = float(ontime)
     return row, preview_assets(candidate["id"], stretch(data))
 
 
@@ -263,6 +268,7 @@ def prepare_euclid(candidate):
             stamp = re.search(r"__([0-9T.Z]+)\.fits$", filename)
             product_id = filename.replace(".fits", "") + f":{candidate['quadrant']}.SCI"
             version = stamp.group(1) if stamp else filename
+            exptime = header.get("EXPTIME")
     finally:
         if path.exists():
             path.unlink()
@@ -277,10 +283,14 @@ def prepare_euclid(candidate):
         detectorPreview=True, linearizedFrame=True,
         productVersion=version, exposures=[{
             "id": product_id, "start": start.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+            "end": end.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
             "instrument": "VIS", "filter": "VIS",
         }],
-        reference=dict(id=product_id, start=start.isoformat(timespec="milliseconds").replace("+00:00", "Z")),
+        reference=dict(id=product_id, start=start.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                       end=end.isoformat(timespec="milliseconds").replace("+00:00", "Z")),
     )
+    if exptime not in (None, ""):
+        row["exposures"][0]["duration"] = float(exptime)
     return row, preview_assets(candidate["id"], stretch(data))
 
 
@@ -297,6 +307,7 @@ def prepare_tess(candidate):
             start = utc_stamp(header.get("DATE-OBS") or hdul[0].header.get("DATE-OBS") or header.get("TSTART"))
             end_value = header.get("DATE-END") or hdul[0].header.get("DATE-END")
             end = utc_stamp(end_value) if end_value else start + timedelta(minutes=30)
+            exptime = header.get("EXPTIME") or hdul[0].header.get("EXPTIME")
             wcs = image_wcs(header, data.shape)
     finally:
         if path.exists():
@@ -314,10 +325,14 @@ def prepare_tess(candidate):
         productVersion=release.group(1) if release else product_id,
         exposures=[{
             "id": product_id, "start": start.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+            "end": end.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
             "instrument": f"Camera {candidate['camera']} CCD {candidate['ccd']}",
         }],
-        reference=dict(id=product_id, start=start.isoformat(timespec="milliseconds").replace("+00:00", "Z")),
+        reference=dict(id=product_id, start=start.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                       end=end.isoformat(timespec="milliseconds").replace("+00:00", "Z")),
     )
+    if exptime not in (None, ""):
+        row["exposures"][0]["duration"] = float(exptime)
     return row, preview_assets(candidate["id"], stretch(data))
 
 
@@ -355,7 +370,10 @@ def main():
             row, assets = PREPARE[candidate["telescope"]](candidate)
             if duplicate(row, [*current, *additions]):
                 raise ReviewRequired("An entry with this archive ID already exists")
-            row["reference"]["position"] = telescope_vector(row["telescope"], utc_stamp(row["reference"]["start"]))
+            try:
+                row["reference"]["position"] = telescope_vector(row["telescope"], utc_stamp(row["reference"]["start"]))
+            except ReviewRequired:
+                pass
             if any(path.exists() for path in assets) and not args.dry_run:
                 raise ReviewRequired("An asset already exists without a matching catalog entry")
             additions.append(row)

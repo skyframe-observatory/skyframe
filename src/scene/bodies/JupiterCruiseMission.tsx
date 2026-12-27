@@ -125,10 +125,10 @@ export default function JupiterCruiseMission({ id, heading, clock, position, sun
     </details>
     <p className="muted">{id === 'europa-clipper'
       ? 'Inspect opens NASA’s Europa Clipper model at the spacecraft’s current place on the cruise.'
-      : 'Inspect opens a simplified JUICE model at the spacecraft’s current place on the cruise. The shape follows the deployed solar arrays, dish, and booms.'}</p>
+      : 'Inspect opens ESA’s JUICE model at the spacecraft’s current place on the cruise.'}</p>
     <p className="sources">
       <a href={craft.missionSource}>{id === 'europa-clipper' ? 'NASA mission page' : 'ESA mission page'}</a>
-      {craft.model && <a href={craft.model}>NASA 3D model</a>}
+      {craft.model && <a href={craft.model}>{id === 'europa-clipper' ? 'NASA 3D model' : 'ESA 3D model'}</a>}
       <a href={jupiterCruiseHorizonsSource}>JPL Horizons · object {craft.horizons}</a>
     </p>
   </>

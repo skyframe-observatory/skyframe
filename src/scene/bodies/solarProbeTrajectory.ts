@@ -44,10 +44,10 @@ export const solarProbeCraft = {
     color: '#7fd1ff',
     horizons: -144,
     launched: 'February 9, 2020 (February 10 UTC)',
-    /** The shape drawn for this viewer is schematic; this sets its overall size. */
-    meters: 13,
-    model: null,
-    modelFile: null,
+    /** Longest published dimension with the solar arrays deployed. */
+    meters: 18,
+    model: 'https://scifleet.esa.int/#/model-downloads',
+    modelFile: 'sun/probes/solar-orbiter.glb',
     missionSource: 'https://science.nasa.gov/mission/solar-orbiter/',
   },
 } as const
@@ -195,7 +195,10 @@ const fixedEvents: SolarProbeEvent[] = [
     [Date.UTC(2021, 10, 27, 4, 31), 'Earth flyby', 'earth', 'A gravity assist at Earth, about 6,800 km from its center, set up the following Venus flybys.'],
     [Date.UTC(2022, 8, 4, 1, 26), 'Venus flyby 3', 'venus', 'The third Venus gravity assist, which brought the orbit down to about 0.29 AU.'],
     [Date.UTC(2025, 1, 18, 20, 49), 'Venus flyby 4', 'venus', 'ESA reports a pass within 379 km of Venus. It tilted the orbit from about 7.7° to about 17° to the Sun’s equator, so the cameras could see the Sun’s south pole.'],
-    [Date.UTC(2026, 11, 24, 22, 58), 'Venus flyby 5', 'venus', 'ESA plans this flyby to raise the tilt to about 24° and start the high-latitude part of the mission. Later flybys are planned to reach 33°.'],
+    [Date.UTC(2026, 11, 24, 22, 58), 'Venus flyby 5', 'venus', 'Solar Orbiter flew past Venus on December 24, 2026. ESA’s plan for this flyby was to raise the tilt to about 24° and start the high-latitude part of the mission. Later flybys are planned to reach 33°.'],
+    [Date.UTC(2028, 2, 18, 8, 16), 'Venus flyby 6', 'venus', 'ESA lists this planned flyby for March 18, 2028, one of the later passes that raise the orbit toward 33°.'],
+    [Date.UTC(2029, 5, 10, 17, 41), 'Venus flyby 7', 'venus', 'ESA lists this planned flyby for June 10, 2029.'],
+    [Date.UTC(2030, 8, 3, 2, 58), 'Venus flyby 8', 'venus', 'The Horizons prediction places this planned flyby on September 3, 2030. ESA’s table lists September 2, and says the dates can change.'],
   ] as const).map(([epoch, title, kind, summary]): SolarProbeEvent => ({
     id: 'solar-orbiter-' + title.toLowerCase().replace(/\s+/g, '-'), craft: 'solar-orbiter', title, kind, epoch,
     summary: summary + ' ' + horizonsClosestApproach, source: solarOrbiterFlybySource,

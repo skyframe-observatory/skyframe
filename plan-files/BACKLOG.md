@@ -2,20 +2,16 @@
 
 Finished work is removed from this list. Each open item is a checkbox. The other files in this folder are listed in [README.md](README.md).
 
-## Telescope galleries and replay
-
-- [ ] Support a labeled sky-only replay when pointing is verified and historical spacecraft position is unavailable. Use an image and notes when pointing is missing. Verify capture intervals, reference timestamps, and shared-link behavior. Decide whether individual exposures should open at midpoint and whether an overlay opacity control would help. Fill available technical details such as integration time, filters, product IDs, colors, and the distinction between capture and publication.
-
 ## Expansion ideas: more space to add
 
 Check each item against the existing catalogs before starting. Trajectories come from JPL Horizons or NAIF SPICE, and images from the mission archives under Reference archives. Suggested first picks are marked (start here).
 
 ### Spacecraft
 
-- [ ] Solar Orbiter: replace the schematic model if ESA or NASA publishes a 3D model, and refresh its trajectory after each flyby (`scripts/cache-solar-probe-ephemeris.py`).
-- [ ] Spacecraft that met comets and asteroids but have no Horizons trajectory, so the craft itself is not drawn: Vega 1 and 2, Suisei, Sakigake, ICE (the Giacobini-Zinner flyby), and Tianwen-2. Giotto (Halley) and Chang'e 2 (Toutatis) have a milestone on those objects' pages that shows only the comet or asteroid. Their positions could be built from the comet or asteroid ephemeris plus published flyby distances.
-- [ ] Shape models for the comets and asteroids that still draw a lumpy stand-in: Didymos and Dimorphos (the DART shape bundle on the PDS), Phaethon, Steins, Lutetia, Borrelly, Braille, Annefrank, the Lucy targets, 'Oumuamua, Borisov, and the famous comets with no measured nucleus. Add each to `scripts/fetch-small-body-models.py` and rerun it. Also 3D models of the probes that visited them.
-- [ ] Comet and asteroid gaps: NEAR Shoemaker has no landing video (only still images exist), Hayabusa has no touchdown video, and active missions (Lucy, Psyche, Hera, Hayabusa2, OSIRIS-APEX) need their trajectories rebuilt as predictions shift (`scripts/cache-small-body-ephemeris.py`).
+- [ ] Solar Orbiter: refresh its trajectory after each later Venus flyby (`scripts/cache-solar-probe-ephemeris.py --craft solar-orbiter`). ESA lists planned flybys on 18 March 2028, 10 June 2029, and 3 September 2030.
+- [ ] Spacecraft that met comets and asteroids but have no Horizons trajectory, so the craft itself is not drawn: Vega 1 and 2, Suisei, Sakigake, ICE (the Giacobini-Zinner flyby), and Tianwen-2. Giotto (Halley) and Chang'e 2 (Toutatis) have a milestone on those objects' pages that shows only the comet or asteroid. Their positions could be built from the comet or asteroid ephemeris plus published flyby distances. Halley's 1986 page currently records only Giotto; add dated notes for Vega 1 (March 6), Vega 2 (March 9), Suisei (March 8), Sakigake (March 11), and ICE, which flew through the tail on March 28 after its 1985 Giacobini-Zinner pass.
+- [ ] Shape models for the comets and asteroids that still draw a lumpy stand-in: Didymos and Dimorphos (the DART shape bundle on the PDS), Phaethon, Steins, Lutetia, Borrelly, Braille, Annefrank, the Lucy targets, 'Oumuamua, Borisov, and the famous comets with no measured nucleus. Add each to `scripts/fetch-small-body-models.py` and rerun it. Also 3D models of the probes that visited them. ESA SciFleet publishes Giotto, Rosetta, and Philae models.
+- [ ] Comet and asteroid landings, sample returns, and diversions already on the mission pages: NEAR landed on Eros (February 12, 2001); Hayabusa touched down twice on Itokawa and returned samples in 2010; Hayabusa2 touched down twice on Ryugu, made an artificial crater, and returned samples in 2020; OSIRIS-REx sampled Bennu at Nightingale and returned 121.6 g in 2023; Philae landed on 67P on November 12, 2014, and Rosetta landed on the comet on September 30, 2016; Stardust caught Wild 2 dust and landed the capsule in 2006; Deep Impact hit Tempel 1 on July 4, 2005; DART hit Dimorphos on September 26, 2022 and shortened its orbit by 32 minutes. Still to add: Hayabusa2's MINERVA-II1 hoppers (September 21, 2018), MASCOT lander (October 3, 2018), and MINERVA-II2 (October 3, 2019) as dated Ryugu milestones; Hera's planned Juventas and Milani cubesats; NEAR Shoemaker has no landing video (only still images exist); Hayabusa has no touchdown video; and active missions (Lucy, Psyche, Hera, Hayabusa2, OSIRIS-APEX) need their trajectories rebuilt as predictions shift (`scripts/cache-small-body-ephemeris.py`).
 - [ ] Deep-space tracks: Pioneer 10 and 11, the Voyagers leaving the solar system, IBEX, and the heliopause.
 - [ ] Stations and crewed craft: Tiangong, Mir, Apollo, Artemis, and Starship test flights.
 

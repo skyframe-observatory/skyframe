@@ -1280,6 +1280,15 @@ dd {
   margin: 0;
   font-size: 0.83rem;
 }
+.overlay-opacity {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.81rem;
+  color: var(--muted);
+}
+.overlay-opacity input {
+  width: 100%;
+}
 .constellation-picker {
   --picker-control-size: 2.25rem;
   display: grid;
@@ -2903,13 +2912,20 @@ dd {
 .beta-carinae-movie-trigger {
   margin-block-end: 0.6rem;
 }
+.mission-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block: 0.4rem;
+}
 .inspect-craft {
   /* One calm amber for every craft; the craft's own color is only used for the dot. */
   --inspect-amber: #e6c36a;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin: 0.4rem 0.6rem 0.4rem 0;
+  margin: 0.4rem 0;
   padding: 0.45rem 0.7rem;
   border: 1px solid color-mix(in srgb, var(--inspect-amber) 45%, transparent);
   background: color-mix(in srgb, var(--inspect-amber) 8%, #111a2c);
@@ -2919,8 +2935,9 @@ dd {
   vertical-align: middle;
   cursor: pointer;
 }
-.quiet + .inspect-craft {
-  margin-inline-start: 0.6rem;
+.mission-action-row .inspect-craft,
+.lunar-actions .inspect-craft {
+  margin: 0;
 }
 .inspect-craft:is(:hover, :focus-visible) {
   border-color: var(--inspect-amber);

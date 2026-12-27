@@ -168,3 +168,7 @@ __pycache__/
 
 # Downloaded sources for scripts/fetch-small-body-models.py
 scripts/.small-body-model-cache/
+
+# Downloaded ESA SciFleet Solar Orbiter sources
+scripts/.solar-orbiter-model-cache/
+scripts/.juice-model-cache/

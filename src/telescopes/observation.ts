@@ -22,13 +22,14 @@ export const telescopes = {
     modelSource: 'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/' },
 } as const
 
-export type Visit = { id: string; start: string; end?: string; filters: string; ra: number; dec: number; position: number[] }
-export type ArchiveExposure = { id: string; start: string; filter?: string; instrument?: string }
+export type Visit = { id: string; start: string; end?: string; filters: string; ra: number; dec: number; position?: number[] }
+export type ArchiveExposure = { id: string; start: string; end?: string; duration?: number; filter?: string; instrument?: string }
 export type Observation = {
   id: string; telescope: TelescopeId; name: string; window: string; program: string; description: string;
   image: string; thumb?: string; source: string; wcs: ImageWcs; visits: readonly Visit[];
   filters: string; instrument: string; color?: string; credit: string;
-  reference?: { start: string; position: number[]; id: string };
+  reference?: { start: string; end?: string; position?: number[]; id: string };
+  published?: string;
   productVersion?: string;
   exposures?: readonly ArchiveExposure[];
   detectorPreview?: boolean;
@@ -103,6 +104,125 @@ export function currentRomanPosition(time: number) {
 
 export function formatVisit(visit: { start: string }) {
   return visit.start.slice(0, 19).replace('T', ' ') + ' UTC'
+}
+
+export function formatStamp(stamp: string) {
+  return stamp.slice(0, 19).replace('T', ' ') + ' UTC'
+}
+
+function finitePosition(position?: number[] | null): position is number[] {
+  return Array.isArray(position) && position.length === 3 && position.every(Number.isFinite)
+}
+
+export function spacecraftPosition(observation: Observation, visit?: Visit | null) {
+  if (visit) return finitePosition(visit.position) ? visit.position : null
+  const visitPosition = observation.visits[0]?.position
+  if (finitePosition(visitPosition)) return visitPosition
+  const referencePosition = observation.reference?.position
+  return finitePosition(referencePosition) ? referencePosition : null
+}
+
+export function isSkyOnlyReplay(observation: Observation, visit?: Visit | null) {
+  return spacecraftPosition(observation, visit) === null
+}
+
+function parseUtc(stamp: string) {
+  const value = Date.parse(stamp)
+  return Number.isFinite(value) ? value : null
+}
+
+function isoStamp(time: number) {
+  return new Date(time).toISOString()
+}
+
+export function midpointStamp(start: string, end: string) {
+  const from = parseUtc(start)
+  const to = parseUtc(end)
+  if (from === null || to === null || to <= from) return start
+  return isoStamp((from + to) / 2)
+}
+
+export function parseWindowInterval(window: string) {
+  const sameDay = window.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) to (\d{2}:\d{2}:\d{2}) UTC$/)
+  if (sameDay) return { start: sameDay[1] + 'T' + sameDay[2] + 'Z', end: sameDay[1] + 'T' + sameDay[3] + 'Z' }
+  const span = window.match(/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) to (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) UTC$/)
+  if (span) return { start: span[1].replace(' ', 'T') + 'Z', end: span[2].replace(' ', 'T') + 'Z' }
+  return null
+}
+
+function exposureEnd(exposure: ArchiveExposure) {
+  if (exposure.end) return exposure.end
+  if (exposure.duration && exposure.duration > 0) {
+    const start = parseUtc(exposure.start)
+    if (start !== null) return isoStamp(start + exposure.duration * 1000)
+  }
+  return null
+}
+
+export function captureInterval(observation: Observation, visit?: Visit | null) {
+  if (visit) return { start: visit.start, end: visit.end ?? visit.start }
+  const window = parseWindowInterval(observation.window)
+  if (window) return window
+  if (observation.reference?.end) return { start: observation.reference.start, end: observation.reference.end }
+  const exposures = [...(observation.exposures ?? [])].sort((a, b) => a.start.localeCompare(b.start))
+  if (exposures.length) {
+    const first = exposures[0]
+    const last = exposures[exposures.length - 1]
+    return { start: first.start, end: exposureEnd(last) ?? last.start }
+  }
+  if (observation.reference) return { start: observation.reference.start, end: observation.reference.start }
+  if (observation.visits[0]) return { start: observation.visits[0].start, end: observation.visits[0].end ?? observation.visits[0].start }
+  return null
+}
+
+export function formatCaptureInterval(observation: Observation, visit?: Visit | null) {
+  const interval = captureInterval(observation, visit)
+  if (!interval) return observation.window
+  if (interval.start === interval.end) return formatStamp(interval.start)
+  return formatVisitSpan(interval)
+}
+
+/** Individual visits and single exposures open at the midpoint of the recorded interval. Composites keep the reference start. */
+export function replayTimestamp(observation: Observation, visit?: Visit | null) {
+  if (visit?.end) return midpointStamp(visit.start, visit.end)
+  if (visit) return visit.start
+  const exposures = observation.exposures ?? []
+  const single = exposures.length <= 1 && observation.visits.length === 0
+  if (single) {
+    const interval = captureInterval(observation)
+    if (interval && interval.end !== interval.start) return midpointStamp(interval.start, interval.end)
+  }
+  return observation.reference?.start ?? observation.visits[0]?.start ?? ''
+}
+
+export function formatDuration(seconds: number) {
+  if (seconds >= 3600) {
+    const hours = seconds / 3600
+    return (Math.round(hours * 100) / 100).toLocaleString('en-US') + (hours === 1 ? ' hour' : ' hours')
+  }
+  if (seconds >= 60) {
+    const minutes = seconds / 60
+    return (Math.round(minutes * 100) / 100).toLocaleString('en-US') + (minutes === 1 ? ' minute' : ' minutes')
+  }
+  return (Math.round(seconds * 100) / 100).toLocaleString('en-US') + (seconds === 1 ? ' second' : ' seconds')
+}
+
+export function integrationTime(observation: Observation, visit?: Visit | null) {
+  const exposures = observation.exposures ?? []
+  const durations = exposures.map(exposure => exposure.duration).filter((value): value is number => typeof value === 'number' && value > 0)
+  if (!visit && durations.length && durations.length === exposures.length) return durations.reduce((sum, value) => sum + value, 0)
+  if (!visit && exposures.length === 1) {
+    const end = exposureEnd(exposures[0])
+    const start = parseUtc(exposures[0].start)
+    const stop = end ? parseUtc(end) : null
+    if (start !== null && stop !== null && stop > start) return (stop - start) / 1000
+  }
+  if (!visit && observation.reference?.end && (exposures.length <= 1)) {
+    const start = parseUtc(observation.reference.start)
+    const end = parseUtc(observation.reference.end)
+    if (start !== null && end !== null && end > start) return (end - start) / 1000
+  }
+  return null
 }
 
 /** Pause between visits while playing: unhurried for a few visits, brisk for a long program. */

@@ -14,8 +14,9 @@ the mission pages quote, so the dates in the app can be checked against the data
 
 Horizons stops predicting Parker Solar Probe in December 2030 and Solar Orbiter in November 2030.
 Run it by hand (python scripts/cache-solar-probe-ephemeris.py), like the Voyager cache. It is not part of the weekly
-Pages refresh.
+Pages refresh. Pass --craft solar-orbiter to rebuild only that file after a flyby.
 """
+import argparse
 import csv
 from datetime import datetime, timedelta, timezone
 import json
@@ -184,10 +185,17 @@ def cache_craft(key, target, name, start, stop, coarse_hours, window_days):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Cache Parker Solar Probe and Solar Orbiter Horizons trajectories.")
+    parser.add_argument("--craft", choices=[item[0] for item in CRAFT], help="rebuild only this spacecraft")
+    parser.add_argument("--skip-check", action="store_true", help="skip the Horizons midpoint interpolation check")
+    args = parser.parse_args()
     for craft in CRAFT:
         key, target, name = craft[:3]
+        if args.craft and key != args.craft:
+            continue
         samples = cache_craft(*craft)
-        interpolation_check(key, target, name, samples)
+        if not args.skip_check:
+            interpolation_check(key, target, name, samples)
         print(key, "planet encounters", flush=True)
         encounters(target, name, samples)
         found = sorted(perihelia({row[0]: row[1:] for row in samples}))

@@ -283,6 +283,8 @@ def archive_reference(telescope, program, wcs, tags, published, exposure_date):
                 ra = (wcs["sky"][0] + sum((value - wcs["sky"][0] + 180) % 360 - 180 for value in coords[::2]) / 4) % 360
                 dec = sum(coords[1::2]) / 4
                 time = utc(row["exposure_start_time"])
+                end = utc(row["exposure_end_time"]) if row.get("exposure_end_time") else None
+                duration = float(row["exposure_time"]) if row.get("exposure_time") not in (None, "") else None
                 obs, band, instrument = row["fileSetName"], row["optical_element"], "Wide Field Instrument"
             else:
                 mode = (row.get("instrument_name") or "").upper()
@@ -291,10 +293,12 @@ def archive_reference(telescope, program, wcs, tags, published, exposure_date):
                     continue
                 ra, dec = float(row["s_ra"]), float(row["s_dec"])
                 time = datetime(1858, 11, 17, tzinfo=timezone.utc) + timedelta(days=float(row["t_min"]))
+                end = datetime(1858, 11, 17, tzinfo=timezone.utc) + timedelta(days=float(row["t_max"])) if row.get("t_max") not in (None, "") else None
+                duration = float(row["t_exptime"]) if row.get("t_exptime") not in (None, "") else None
                 obs, band, instrument = row["obs_id"], row["filters"], INSTRUMENTS[name]
             separation = angular_offset(ra, dec, wcs["sky"])
             if inside_footprint(ra, dec, wcs) and time <= published and obs and band and band != "detection":
-                rows.append((separation, time, obs, band, instrument))
+                rows.append((separation, time, obs, band, instrument, end, duration))
         except (KeyError, ValueError, TypeError, OverflowError):
             continue
     if exposure_date is not None:
@@ -306,9 +310,15 @@ def archive_reference(telescope, program, wcs, tags, published, exposure_date):
     if telescope == "webb" and not allowed and len({row[4] for row in rows}) > 1:
         raise ReviewRequired("Webb archive match spans multiple instruments without an image instrument tag")
     chosen = min(rows, key=lambda row: (round(row[0], 4), row[1], row[2]))
-    exposures = [dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
-                      filter=band, instrument=instrument)
-                 for _, time, obs, band, instrument in sorted(rows, key=lambda row: (row[1], row[2]))]
+    exposures = []
+    for _, time, obs, band, instrument, end, duration in sorted(rows, key=lambda row: (row[1], row[2])):
+        exposure = dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                        filter=band, instrument=instrument)
+        if end:
+            exposure["end"] = end.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        if duration:
+            exposure["duration"] = duration
+        exposures.append(exposure)
     return chosen, exposures
 
 
@@ -362,7 +372,7 @@ def prepare(url, since, current, now):
         raise ReviewRequired("Context image or other release material needs manual review")
     program = program_number(page, raw)
     image, tags, wcs = load_image(page)
-    (_, time, obs, band, instrument), exposures = archive_reference(
+    (_, time, obs, band, instrument, end, duration), exposures = archive_reference(
         telescope, program, wcs, tags, published, published_exposure_date(raw)
     )
     bands = tags.get("Spectral.Bandpass", "")
@@ -373,10 +383,16 @@ def prepare(url, since, current, now):
                instrument=instrument, credit=tags["Credit"],
                productVersion="MAST product level 2" if telescope == "roman" else "JWST calibrated exposure",
                exposures=exposures,
+               published=published.date().isoformat(),
                reference=dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z")))
+    if end:
+        row["reference"]["end"] = end.isoformat(timespec="milliseconds").replace("+00:00", "Z")
     if duplicate(row, current):
         return None
-    row["reference"]["position"] = telescope_vector(telescope, time)
+    try:
+        row["reference"]["position"] = telescope_vector(telescope, time)
+    except ReviewRequired:
+        pass
     assets = {}
     for suffix, size, quality in ((".webp", 2200, 88), ("-thumb.webp", 420, 81)):
         output = BytesIO()

@@ -104,6 +104,10 @@ export const craftModels = {
     id: 'europa-clipper', name: 'Europa Clipper', file: 'jupiter/probes/europa-clipper.glb', meters: 30.5,
     color: '#f0b36a', source: 'https://science.nasa.gov/resource/europa-clipper-3d-model/',
   },
+  juice: {
+    id: 'juice', name: 'JUICE', file: 'jupiter/probes/juice.glb', meters: 27,
+    color: '#8fd4a8', source: 'https://juicesoc.esac.esa.int/help/82_spacecraft_model.html',
+  },
 } as const satisfies Record<string, CraftModel>
 
 export type CraftId = keyof typeof craftModels
@@ -144,5 +148,6 @@ export function craftForMission(input: {
   if (key.includes('magellan')) return 'magellan'
   if (key.includes('parker')) return 'parker-solar-probe'
   if (key.includes('europa-clipper') || key.includes('europa clipper')) return 'europa-clipper'
+  if (key === 'juice' || key.includes('juice')) return 'juice'
   return null
 }
