@@ -977,7 +977,7 @@ function App() {
   const telescopePositions = { roman: romanPosition, ...otherTelescopes };
   const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
-  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 7, hubble: 6, webb: 6, chandra: 6, euclid: 6, tess: 6, iss: 6 });
+  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: 7, hubble: 6, webb: 6, chandra: 6, euclid: 6, tess: 6, spitzer: 6, iss: 6 });
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
@@ -3092,7 +3092,7 @@ function App() {
                             const style =
                               id === "chandra" || id === "tess"
                                 ? "solid"
-                                : id === "webb" || id === "euclid" || id === "roman"
+                                : id === "webb" || id === "euclid" || id === "roman" || id === "spitzer"
                                   ? "dash"
                                   : "fine-dash";
                             const styleLabel =
@@ -4299,6 +4299,7 @@ function App() {
                   label="Observation sonifications" />
                 {hasTelescopeGallery(selectedTelescope) && <TelescopeGalleryFacts telescope={selectedTelescope} />}
                 {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
+                {selectedTelescope === "spitzer" && <p className="muted">The path shows Spitzer's positions relative to Earth over the cached trajectory window.</p>}
                 {l2RegionActive && (
                   <p className="muted">
                     The gold dashed axis tracks the live Sun–Earth line. Rings mark the shared L2 halo band (~1.15–1.75 million km from Earth) used by Webb, Roman, and Euclid.
@@ -4588,7 +4589,7 @@ function App() {
                       <dt>Instrument</dt>
                       <dd>{observation.instrument}</dd>
                     </div>
-                    {(observation.telescope === "webb" || observation.telescope === "hubble") && (
+                    {(observation.telescope === "webb" || observation.telescope === "hubble" || observation.telescope === "spitzer") && (
                       <div>
                         <dt>Image field of view</dt>
                         <dd>{imageFieldArcminutes(observation.wcs).map(value => value.toFixed(2)).join(" × ")} arcmin</dd>
@@ -4648,10 +4649,12 @@ function App() {
                     : observation.telescope === "chandra" ? "https://cxc.harvard.edu/cda/"
                     : observation.telescope === "euclid" ? "https://irsa.ipac.caltech.edu/Missions/euclid.html"
                     : observation.telescope === "tess" ? "https://archive.stsci.edu/tess/"
+                    : observation.telescope === "spitzer" ? "https://irsa.ipac.caltech.edu/Missions/spitzer.html"
                     : "https://archive.stsci.edu/"
                   }>{
                     observation.telescope === "chandra" ? "Chandra archive ↗"
                     : observation.telescope === "euclid" ? "IRSA Euclid archive ↗"
+                    : observation.telescope === "spitzer" ? "IRSA Spitzer archive ↗"
                     : "STScI archive ↗"
                   }</a>
                   {!skyOnly && <a href={trajectorySource}>JPL Horizons ↗</a>}

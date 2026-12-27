@@ -61,6 +61,10 @@ export const telescopeOverview = {
     orbit: 'Highly elliptical Earth orbit, in resonance with the Moon',
     description: 'Four wide-field cameras track the brightness of stars. Repeated dips can reveal planets crossing in front of their host stars.',
     source: 'https://science.nasa.gov/mission/tess/' },
+  spitzer: { focus: 'Infrared astronomy', date: 'August 25, 2003 UTC', launch: 'Delta II · Cape Canaveral',
+    orbit: 'Earth-trailing heliocentric orbit',
+    description: 'Spitzer observed infrared light from planets, stars, nebulae, and galaxies. The mission ended on January 30, 2020, and the archive is complete.',
+    source: 'https://science.nasa.gov/mission/spitzer/' },
 }
 export type GalleryTelescope = keyof typeof telescopeOverview
 export function hasTelescopeGallery(id: TelescopeId): id is GalleryTelescope {

@@ -3,7 +3,7 @@ import data from './roman-data.json'
 import extraObservations from './telescope-observations.json'
 import type { ImageWcs } from '../scene/skyGeometry'
 
-export const telescopeIds = ['roman', 'hubble', 'webb', 'chandra', 'euclid', 'tess', 'iss'] as const
+export const telescopeIds = ['roman', 'hubble', 'webb', 'chandra', 'euclid', 'tess', 'spitzer', 'iss'] as const
 export type TelescopeId = typeof telescopeIds[number]
 export const telescopes = {
   roman: { name: 'Roman', fullName: 'Nancy Grace Roman Space Telescope', lengthKm: 0.0127,
@@ -18,6 +18,8 @@ export const telescopes = {
     modelSource: 'https://scifleet.esa.int/model-downloads' },
   tess: { name: 'TESS', fullName: 'Transiting Exoplanet Survey Satellite', lengthKm: 0.0039,
     modelSource: 'https://asd.gsfc.nasa.gov/archive/tess/3d_model.html' },
+  spitzer: { name: 'Spitzer', fullName: 'Spitzer Space Telescope', lengthKm: 0.00445,
+    modelSource: 'https://science.nasa.gov/3d-resources/spitzer-space-telescope/' },
   iss: { name: 'ISS', fullName: 'International Space Station', lengthKm: 0.109,
     modelSource: 'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/' },
 } as const
@@ -190,7 +192,15 @@ export function replayTimestamp(observation: Observation, visit?: Visit | null) 
   const single = exposures.length <= 1 && observation.visits.length === 0
   if (single) {
     const interval = captureInterval(observation)
-    if (interval && interval.end !== interval.start) return midpointStamp(interval.start, interval.end)
+    if (interval && interval.end !== interval.start) {
+      const start = parseUtc(interval.start)
+      const end = parseUtc(interval.end)
+      // A mosaic campaign is a composite, so the replay stays on the archive reference time.
+      if (start !== null && end !== null && end - start > 2 * 86_400_000) {
+        return observation.reference?.start ?? interval.start
+      }
+      return midpointStamp(interval.start, interval.end)
+    }
   }
   return observation.reference?.start ?? observation.visits[0]?.start ?? ''
 }

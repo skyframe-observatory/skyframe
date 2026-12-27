@@ -172,3 +172,6 @@ scripts/.small-body-model-cache/
 # Downloaded ESA SciFleet Solar Orbiter sources
 scripts/.solar-orbiter-model-cache/
 scripts/.juice-model-cache/
+
+# Cached Spitzer gallery pages and archive queries
+tmp/spitzer-import/

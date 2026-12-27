@@ -11,7 +11,7 @@ import { lazyDataset, useDataset } from '../lazyDataset'
 import type { IssOrbit } from './useIssOrbit'
 
 export type AdditionalTelescope = Exclude<TelescopeId, 'roman'>
-export const additionalTelescopes = ['hubble', 'webb', 'chandra', 'euclid', 'tess', 'iss'] as const
+export const additionalTelescopes = ['hubble', 'webb', 'chandra', 'euclid', 'tess', 'spitzer', 'iss'] as const
 
 // Sampled ephemerides for the other observatories. The file is large, so it loads as its own chunk.
 export const telescopeTracks = lazyDataset(() => import('./telescope-ephemerides.json').then(module => module.default))
@@ -51,7 +51,7 @@ function TelescopePath({ id, samples, epoch }: {
     })
     return orbitLine(points, sceneColors[id], {
       opacity: 0.75, fadeNear: 0.075,
-      dash: orbitPeriod ? undefined : id === 'webb' || id === 'euclid' ? { size: 2, gap: 0.8 } : { size: 0.065, gap: 0.03 },
+      dash: orbitPeriod ? undefined : id === 'webb' || id === 'euclid' || id === 'spitzer' ? { size: 2, gap: 0.8 } : { size: 0.065, gap: 0.03 },
     })
   }, [id, orbitPeriod, samples, subdivisions])
 

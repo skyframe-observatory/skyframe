@@ -14,7 +14,7 @@ The weekly PR-only refresh proposes ISS and JPL prediction updates; a failed sou
 Retrieval sources:
 
 - **ISS** — NASA/JSC CCSDS OEM (`ISS.OEM_J2K_EPH.txt`), Earth-centered EME2000/ICRF, km and km/s, UTC
-- **Hubble, Webb, Roman, Chandra, Euclid, TESS** — JPL Horizons vectors, Earth center `500@399`, ICRF, KM-S, UT
+- **Hubble, Webb, Roman, Chandra, Euclid, TESS, Spitzer** — JPL Horizons vectors, Earth center `500@399`, ICRF, KM-S, UT
 
 Per-craft failure handling: exceptions are caught independently. Successful crafts are written; failed crafts keep the previous file contents. Exit code is non-zero only if every craft fails, or if `--check` sees any failure. Local verification: `python scripts/refresh-trajectories.py --check` and `python scripts/verify-trajectory-refresh.py`.
 
@@ -31,6 +31,7 @@ Horizons window starts on the UTC date of the refresh and extends for the listed
 | Chandra | Horizons `-151` | 20 min | 10 days | HEO prediction | 2026-12-15 → 2026-12-25 |
 | Euclid | Horizons `-680` | 6 h | 100 days | L2 prediction | 2026-12-15 → 2027-03-25 |
 | TESS | Horizons `-95` | 1 h | 50 days | Elliptical Earth prediction | 2026-12-15 → 2027-02-03 |
+| Spitzer | Horizons `-79` | 6 h | 100 days | Earth-trailing heliocentric track | 2026-12-27 → 2027-04-06 |
 
 Roadster and Voyager use longer bundled heliocentric ephemerides (not replaced by the weekly PR refresh). Spot-checks still compare them to Horizons at Sun center `500@10`.
 
@@ -49,6 +50,7 @@ Hermite interpolation in `trajectory.ts` / `scripts/spotcheck-trajectories.py`. 
 | ISS | EME2000/ICRF, km | 5 km | Against live NASA OEM |
 | Hubble | ICRF, km | 5 km | Fast LEO; compare at sample epoch |
 | Webb, Roman, Euclid, TESS | ICRF, km | 25 km | Slow halo / high Earth orbits |
+| Spitzer | ICRF, km | 50 km | Earth-trailing heliocentric orbit; 6 h samples |
 | Chandra | ICRF, km | 50 km | 20 min samples; elliptical HEO |
 | Roadster | Heliocentric ICRF, km | 1000 km | Coarse day-scale path |
 | Voyager 1 | Heliocentric ICRF, km | 2000 km | Day-step ephemeris |

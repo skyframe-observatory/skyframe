@@ -163,6 +163,7 @@ def main():
             ("chandra", tel["chandra"], -151, "500@399", "'5 m'", 30, 50),
             ("euclid", tel["euclid"], -680, "500@399", "'1 m'", 2, 25),
             ("tess", tel["tess"], -95, "500@399", "'1 m'", 2, 25),
+            ("spitzer", tel["spitzer"], -79, "500@399", "'1 m'", 2, 50),
             ("roadster", road, -143205, "500@10", "'1 h'", 360, 1000),
             ("voyager-1", v1, -31, "500@10", "'1 d'", 2160, 2000),
         ]
@@ -194,6 +195,7 @@ def main():
         "chandra": datetime(2026, 12, 18, 0, 0, tzinfo=timezone.utc),
         "euclid": datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc),
         "tess": datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc),
+        "spitzer": datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc),
         "iss": datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc),
         "roadster": datetime(2020, 1, 1, 0, 0, tzinfo=timezone.utc),
         "voyager-1": datetime(2012, 8, 25, 0, 0, tzinfo=timezone.utc),
@@ -220,6 +222,8 @@ def main():
         check("euclid", tel["euclid"], -680, tolerance_km=25, epoch=historical["euclid"]),
         check("tess", tel["tess"], -95, tolerance_km=25),
         check("tess", tel["tess"], -95, tolerance_km=25, epoch=historical["tess"]),
+        check("spitzer", tel["spitzer"], -79, tolerance_km=50),
+        check("spitzer", tel["spitzer"], -79, tolerance_km=50, epoch=historical["spitzer"]),
         check_iss(iss, tolerance_km=5),
         check_iss(iss, tolerance_km=5, epoch=historical["iss"]),
         check(

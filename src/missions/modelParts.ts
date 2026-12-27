@@ -86,6 +86,17 @@ export const modelGuides: Record<ModelPartsId, ModelGuide> = {
       { name: 'Communications antenna', position: [-0.52, -0.88, 0.28], detail: 'The dish links Euclid with ground stations so it can send science data and receive commands.' },
     ],
   },
+  spitzer: {
+    camera: [2.2, 1.5, 2.6],
+    source: 'https://science.nasa.gov/mission/spitzer/',
+    parts: [
+      { name: 'Telescope aperture', position: [0, 0.38, 0.02], detail: 'The 85-centimeter telescope collected infrared light. A dust cover ejected after launch, and the aperture door opened the next day.' },
+      { name: 'Outer shell', position: [0.34, 0.18, 0.08], detail: 'The outer shell shielded the cold telescope from sunlight. Spitzer flew with its solar panel facing the Sun and the telescope pointed away.' },
+      { name: 'Solar panel', position: [0.02, 0.42, -0.40], detail: 'The solar panel generated electricity and also served as a sunshield, keeping the telescope in shadow.' },
+      { name: 'Cryogenic telescope assembly', position: [0, 0.06, 0.04], detail: 'Liquid helium cooled the telescope and instruments to a few degrees above absolute zero until the coolant ran out in May 2009.' },
+      { name: 'Spacecraft bus', position: [0, -0.82, 0.02], detail: 'The bus carried computers, pointing control, communications, and the antenna that sent data back to Earth.' },
+    ],
+  },
   tess: {
     camera: [1.65, -2.5, 2.85],
     source: 'https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/',

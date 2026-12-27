@@ -17,7 +17,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 ### Telescopes
 
-- [ ] Spitzer (infrared, retired in 2020, so the archive is complete).
 - [ ] Gaia, which also supplies the stars used by the sky-registration check.
 - [ ] Kepler and its planet discoveries.
 - [ ] SOHO and SDO as solar observatories with public images and timing data.

@@ -77,6 +77,14 @@ const missionSignals = {
     staticLevel: 0.21,
     wave: "sine",
   },
+  spitzer: {
+    from: 480,
+    to: 760,
+    carrier: 1_280,
+    duration: 0.23,
+    staticLevel: 0.18,
+    wave: "sine",
+  },
   iss: {
     from: 610,
     to: 360,
