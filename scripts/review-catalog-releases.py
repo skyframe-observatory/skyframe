@@ -357,11 +357,12 @@ def main():
                 "# Official release review queue\n\n"
                 "Candidate links for human review. Check rights, credits, capture dates, "
                 "object identity and replay geometry before importing. Remove a line after "
-                "its release has been incorporated; leave declined candidates marked reviewed.\n")
+                "its release has been incorporated. Keep declined links in the file so they "
+                "are not queued again.\n")
             lines = [note for note in queue_notes if note not in previous]
             for label, link, title, date in additions:
                 title = re.sub(r"[\[\]<>\x60]", "", title)[:180]
-                lines.append(f"- [ ] {label} ({date}): [{title}]({link})")
+                lines.append(f"- {label} ({date}): [{title}]({link})")
             if lines:
                 QUEUE.write_text(previous.rstrip() + "\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
         report.append(f"\nNew review candidates: {len(additions)}")

@@ -358,6 +358,7 @@ const craftMissions: SmallBodyMission[] = [
     intro: [
       'Hera is the European follow-up to DART. It was launched on October 7, 2024 to study Didymos and Dimorphos up close, and to measure exactly how much the DART impact changed Dimorphos, including the size and shape of the crater.',
       'It reached the asteroids in late 2026 and, in December, moved to within about 13–25 km of them to begin a detailed survey. In January 2027 it is planned to release two cubesats: Juventas, which will sound the interior of Dimorphos with radar and later attempt a landing, and Milani, which will map surface materials and dust.',
+      'ESA later approved an extended mission. After the Didymos work, Hera is planned to cruise for 11 months and fly past the 12 km asteroid Benguella on May 8, 2028, then return to Didymos and Dimorphos at the end of that year.',
     ],
     targets: [
       { key: 'didymos', name: '65803 Didymos', kind: 'asteroid', blurb: 'The main body of the system DART hit in 2022, about 780 m across, with Dimorphos at about 1.2 km.' },
@@ -366,6 +367,7 @@ const craftMissions: SmallBodyMission[] = [
       'On the way, Hera flew past Mars on March 12, 2025 and photographed its small moon Deimos.',
       'Juventas is planned for release on January 16, 2027. It will fly a nominal 2 km from the asteroids, use low-frequency radar to probe an asteroid interior for the first time, and later attempt a landing on Dimorphos.',
       'Milani is planned for release two weeks after Juventas. It will prospect asteroid materials and surrounding dust, flying a planned 3.3 km away.',
+      'The current six-month exploration is scheduled to conclude in June 2027. The extension then includes further proximity work until September, an 11-month cruise, a one-day flyby of Benguella on May 8, 2028, and a return to Didymos and Dimorphos at the end of 2028.',
       'Any Hera trajectory beyond the present is a prediction and changes with each maneuver.',
     ],
     sources: [
@@ -373,6 +375,7 @@ const craftMissions: SmallBodyMission[] = [
       { label: 'ESA · Hera’s CubeSats', url: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-cubesats' },
       { label: 'ESA · Hera asteroid mission versus boulders', url: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next' },
       { label: 'ESA · Hera closes in on worldlet in motion', url: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion' },
+      { label: 'ESA · Extended Hera mission', url: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid' },
     ],
   },
   {
@@ -529,6 +532,7 @@ const craftEvents: SmallBodyEvent[] = [
     { title: 'Close survey begins', epoch: noon('2026-12-13'), dateOnly: true, frame: 'both', target: 'didymos', media: ['didymos-low-phase'], summary: 'In mid-December 2026 Hera moved to 13–25 km for its detailed characterisation phase. On December 13 it photographed Dimorphos from about 17 km, at a resolution of about 1.7 m per pixel. A date without a published hour is placed at 12:00 UTC.', source: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion' },
     { title: 'Juventas release', epoch: noon('2027-01-16'), dateOnly: true, planned: true, frame: 'both', target: 'didymos', summary: 'Hera is planned to release the Juventas cubesat on January 16, 2027. Juventas will use low-frequency radar to probe an asteroid interior for the first time, circling a nominal 2 km from the asteroids before eventually attempting a landing on Dimorphos. A date without a published hour is placed at 12:00 UTC.', source: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next' },
     { title: 'Milani release', epoch: noon('2027-01-30'), dateOnly: true, planned: true, frame: 'both', target: 'didymos', summary: 'ESA listed Milani’s release two weeks after Juventas. The cubesat will prospect asteroid materials and surrounding dust, flying a planned 3.3 km away. The clock is set to January 30, 2027, two weeks after the published Juventas date, at 12:00 UTC.', source: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next' },
+    { title: 'Benguella flyby', epoch: noon('2028-05-08'), dateOnly: true, planned: true, frame: 'craft', summary: 'After the Didymos work and an 11-month cruise, Hera is planned to fly past the 12 km asteroid Benguella on May 8, 2028. ESA says the visit will last a single day. Benguella is not drawn here, and no flyby distance has been published. A date without a published hour is placed at 12:00 UTC.', source: 'https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid' },
   ]),
   ...events('new-horizons', [
     { title: 'First sighting', epoch: noon('2018-08-16'), dateOnly: true, frame: 'both', target: 'arrokoth', summary: 'New Horizons first picked out its target in its camera on August 16, 2018, as a point of light among the background stars. A date without a published hour is placed at 12:00 UTC.', source: nasa('mission/new-horizons/') },

@@ -23,7 +23,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 - [ ] SOHO and SDO as solar observatories with public images and timing data.
 - [ ] High-energy telescopes next to Chandra: Fermi, Swift, XMM-Newton, NuSTAR, and IXPE.
 - [ ] Microwave and far-infrared missions: Planck, Herschel, WMAP, and COBE.
-- [ ] Upcoming "coming soon" entries: Ariel, PLATO, and the Habitable Worlds Observatory.
 
 ### Planets and other bodies
 

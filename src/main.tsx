@@ -45,6 +45,8 @@ import {
 import { romanComponents } from "./telescopes/romanComponents";
 import type { Observation, TelescopeId } from "./telescopes/observation";
 import { issPhotos } from "./telescopes/issPhotos";
+import { issCrewPhotos } from "./telescopes/issCrewPhotos";
+import type { IssCrewPhoto } from "./telescopes/issCrewPhotos";
 import { useIssOrbit } from "./telescopes/useIssOrbit";
 import { additionalTelescopes, telescopeCoverage, telescopePosition, telescopeTracks } from "./telescopes/TelescopeOrbit";
 import { prefetchWhenIdle, useDataset } from "./lazyDataset";
@@ -558,6 +560,8 @@ function App() {
     setSceneLoading(current => ({ ...current, [asset]: Math.max(0, (current[asset] ?? 0) + (loading ? 1 : -1)) }));
   }, []);
   const [telescopeImage, setTelescopeImage] = useState<TelescopeImage | null>(null);
+  const [issCrewPhoto, setIssCrewPhoto] = useState<IssCrewPhoto | null>(null);
+  const [issCrewLimit, setIssCrewLimit] = useState(8);
   const [selectedTelescope, setSelectedTelescope] = useState<TelescopeId>("roman");
   const [observation, setObservation] = useState<Observation>(observations[0]);
   const [showTelescopeOrbits, setShowTelescopeOrbits] = useState(true);
@@ -2051,6 +2055,10 @@ function App() {
         selectTelescopeMission(target.photo.telescope);
         setTelescopeImage(target.photo);
         break;
+      case "iss-crew-photo":
+        selectTelescopeMission("iss");
+        setIssCrewPhoto(target.photo);
+        break;
       case "observation": startReplay(target.observation); break;
       case "earth-photo": startEarthPhoto(target.photo); break;
       case "earth-observation-photo": startEarthObservationPhoto(target.photo); break;
@@ -2242,6 +2250,13 @@ function App() {
         title={earthPhoto.title}
         caption="NASA/JSC Crew Earth Observations"
         onClose={() => setIssImageOpen(false)}
+      />}
+      {issCrewPhoto && <MissionImage
+        src={import.meta.env.BASE_URL + issCrewPhoto.image}
+        alt={issCrewPhoto.alt}
+        title={issCrewPhoto.title}
+        caption={<>{issCrewPhoto.caption} {issCrewPhoto.credit} · <a href={issCrewPhoto.source}>Image source</a></>}
+        onClose={() => setIssCrewPhoto(null)}
       />}
       <div className="topbar-slot">
       <header
@@ -4335,6 +4350,23 @@ function App() {
                     Load more ({hiddenPhotoCount} remaining)
                   </button>
                 )}
+                {stationGallery && <>
+                  <p className="muted">Crew and station photos</p>
+                  <div className="featured-list">
+                    {issCrewPhotos.slice(0, issCrewLimit).map(photo => (
+                      <button key={photo.id} type="button" className="featured" aria-haspopup="dialog"
+                        onClick={() => setIssCrewPhoto(photo)}>
+                        <img src={import.meta.env.BASE_URL + photo.thumb} alt="" loading="lazy" />
+                        <span><strong>{photo.title}</strong><small>{photo.date}</small></span>
+                      </button>
+                    ))}
+                  </div>
+                  {issCrewLimit < issCrewPhotos.length && (
+                    <button className="quiet" onClick={() => setIssCrewLimit(limit => limit + 8)}>
+                      Load more ({issCrewPhotos.length - issCrewLimit} remaining)
+                    </button>
+                  )}
+                </>}
               </>
             ) : (
               <>

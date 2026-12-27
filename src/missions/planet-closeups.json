@@ -416,6 +416,21 @@
   ],
   "mars": [
     {
+      "id": "mars-curiosity-longest",
+      "title": "Longest-operating surface mission",
+      "mission": "Curiosity / MAHLI and Mastcam",
+      "alt": "Curiosity’s dust-covered rover deck and wheels sit in a rocky valley, with a butte and hazy crater rim behind.",
+      "caption": "Curiosity took this selfie on December 11 and 17, 2026 (sols 5,101 and 5,106) in Valle Grande, with the butte nicknamed Cordillera behind it. On December 23, 2026 (sol 5,112) the rover became the longest-operating mission on the Martian surface, one sol longer than Opportunity.",
+      "credit": "NASA / JPL-Caltech / MSSS",
+      "source": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission",
+      "capture": {
+        "date": "2026-12-11",
+        "instrument": "MAHLI and Mastcam",
+        "region": "Valle Grande, Gale Crater",
+        "detail": "MAHLI frames from sol 5,101; Mastcam scenery from sol 5,106"
+      }
+    },
+    {
       "id": "mars-record-drive",
       "title": "Record-breaking drive",
       "mission": "Perseverance / Navcam",

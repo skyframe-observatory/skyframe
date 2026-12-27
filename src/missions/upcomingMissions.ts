@@ -195,3 +195,26 @@ export const upcomingMissions: Partial<Record<BodyId, MissionMilestone[]>> = {
   ],
 }
 
+export const upcomingTelescopes: MissionMilestone[] = [
+  {
+    id: 'plato', name: 'PLATO', agency: 'ESA',
+    milestone: 'Planned · April 2027 launch',
+    until: '2027-04-30',
+    description: 'Twenty-six cameras will search for terrestrial exoplanets around Sun-like stars and measure the sizes of those worlds. The spacecraft is planned to fly a halo orbit around Sun–Earth L2 after an Ariane 6 launch from French Guiana.',
+    source: 'https://www.esa.int/missions/about-us/directorates/science/plato',
+  },
+  {
+    id: 'ariel', name: 'Ariel', agency: 'ESA',
+    milestone: 'Planned · 2031 launch',
+    until: '2031-12-31',
+    description: 'Ariel will inspect the atmospheres of about a thousand exoplanets, from rocky worlds to gas giants, and follow how those atmospheres change. ESA lists a 2031 Ariane 6 launch to a halo orbit around Sun–Earth L2.',
+    source: 'https://www.esa.int/missions/about-us/directorates/science/ariel/ariel',
+  },
+  {
+    id: 'hwo', name: 'Habitable Worlds Observatory', agency: 'NASA',
+    milestone: 'In development · Next flagship after Roman',
+    description: 'NASA’s planned large infrared, optical, and ultraviolet telescope is meant to search for signs of life on planets around other stars. It is the next flagship astrophysics mission after the Nancy Grace Roman Space Telescope. NASA has not published a launch date.',
+    source: 'https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/',
+  },
+]
+

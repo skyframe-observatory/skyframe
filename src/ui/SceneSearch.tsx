@@ -14,6 +14,8 @@ import { roboticLunarMissions } from '../missions/lunar/roboticLunarMissions'
 import { apolloMissions, artemisMissions } from '../missions/lunar/lunarMissions'
 import type { LunarMission } from '../missions/lunar/lunarMissions'
 import { issPhotos } from '../telescopes/issPhotos'
+import { issCrewPhotos } from '../telescopes/issCrewPhotos'
+import type { IssCrewPhoto } from '../telescopes/issCrewPhotos'
 import { telescopeGalleryImages } from '../telescopes/telescopeGallery'
 import type { TelescopeImage } from '../telescopes/telescopeGallery'
 import { observations, telescopeIds, telescopes } from '../telescopes/observation'
@@ -69,6 +71,7 @@ export type SearchTarget =
   | { kind: 'telescope'; telescope: TelescopeId }
   | { kind: 'observation'; observation: Observation }
   | { kind: 'telescope-image'; photo: TelescopeImage }
+  | { kind: 'iss-crew-photo'; photo: IssCrewPhoto }
   | { kind: 'moon-photo'; photo: MoonPhoto }
   | { kind: 'jupiter-photo'; photo: JupiterPhoto }
   | { kind: 'saturn-photo'; photo: SaturnPhoto }
@@ -250,6 +253,7 @@ const results: Result[] = [
   })),
   ...photos.moon.map(photo => ({ id: photo.file, title: photo.title, context: 'Moon photo replay', keywords: photo.alt, target: { kind: 'moon-photo' as const, photo } })),
   ...issPhotos.map(photo => ({ id: photo.file, title: photo.title, context: 'ISS photo replay', keywords: photo.alt + ' ' + photo.file + ' International Space Station', target: { kind: 'earth-photo' as const, photo } })),
+  ...issCrewPhotos.map(photo => ({ id: photo.id, title: photo.title, context: 'ISS crew photo', keywords: photo.caption + ' ' + photo.credit + ' International Space Station', target: { kind: 'iss-crew-photo' as const, photo } })),
   ...photos.earth.map(photo => ({ id: photo.file, title: photo.title, context: 'Earth photo replay', keywords: 'DSCOVR EPIC ' + photo.alt + ' ' + photo.date + ' ' + photo.epic.archiveId, target: { kind: 'earth-photo' as const, photo } })),
   ...photos.sun.map(photo => ({
     id: photo.file, title: photo.title, context: 'Sun photo',

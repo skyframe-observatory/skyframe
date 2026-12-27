@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { artemisMissions } from '../missions/lunar/lunarMissions'
-import { milestoneIsCurrent, upcomingMissions } from '../missions/upcomingMissions'
+import { milestoneIsCurrent, upcomingMissions, upcomingTelescopes } from '../missions/upcomingMissions'
 
 const launchApi = 'https://ll.thespacedevs.com/2.3.0/launches/'
 const schedules = ['lsp__id=121', 'lsp__id=44', 'mission__agency__ids=44']
@@ -11,7 +11,7 @@ const lunarMilestones = artemisMissions
     id: mission.id, name: mission.name, agency: 'NASA',
     milestone: mission.period, source: mission.source,
   }))
-const plannedMissions = [...new Map([...lunarMilestones, ...Object.values(upcomingMissions).flat()]
+const plannedMissions = [...new Map([...lunarMilestones, ...Object.values(upcomingMissions).flat(), ...upcomingTelescopes]
   .map(mission => [mission.id, mission])).values()]
 
 type LaunchLink = {

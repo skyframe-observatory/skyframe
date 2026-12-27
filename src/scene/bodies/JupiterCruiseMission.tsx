@@ -76,6 +76,9 @@ export default function JupiterCruiseMission({ id, heading, clock, position, sun
       <MissionImage src={import.meta.env.BASE_URL + 'jupiter/clipper-captures-crescent-earth.webp'} title="Crescent Earth from Europa Clipper"
         alt="A thin, bright crescent Earth against dark space"
         caption={<>After the December 2026 Earth gravity assist, a star tracker looked back and captured Earth’s sunlit limb. NASA / JPL-Caltech · <a href="https://science.nasa.gov/photojournal/nasas-europa-clipper-captures-crescent-earth/">Image source</a></>} />
+      <MissionImage src={import.meta.env.BASE_URL + 'jupiter/clipper-palomar.webp'} title="Europa Clipper from Palomar"
+        alt="A star field with a faint streak of light across the center"
+        caption={<>About 36 hours after the December 3, 2026 Earth flyby, the WaSP camera on the 200-inch Hale Telescope at Palomar Observatory recorded Europa Clipper as a bright spot moving across the stars. This still is from that sequence. R. DeColibus / B. Buratti, NASA / JPL-Caltech / Palomar Observatory · <a href="https://science.nasa.gov/missions/europa-clipper/nasas-europa-clipper-spotted-by-palomar-observatory-hale-telescope">Image source</a></>} />
     </>}
     <div className="roadster-launch-chapters">
       <button type="button" className="quiet" disabled={!available} onClick={onInspect}>Inspect {craft.name}</button>
