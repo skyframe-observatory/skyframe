@@ -23,20 +23,35 @@ CATALOG = ROOT / "src" / "telescopes" / "telescope-observations.json"
 ASSETS = ROOT / "public" / "telescopes"
 NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?"
 
-# Iconic Top 100 releases that are not already in the catalog.
+SKIP_TITLE = re.compile(
+    r"\b(?:annotated|compass|artist|illustration|context|comparison|animation|video|spectrum|spectra|north[- ]up|calendar|workshop|newsletter)\b",
+    re.I,
+)
+
+# Curated ESA/Hubble releases. Run with --new-objects to skip fields already in the catalog.
 CANDIDATES = [
-    "heic0406a",  # Hubble Ultra Deep Field
-    "heic0707a",  # Carina Nebula
-    "heic1105a",  # Tarantula Nebula
-    "heic1509a",  # Westerlund 2
-    "heic1502a",  # Andromeda mosaic
-    "heic1110a",  # Centaurus A
-    "heic0604a",  # Messier 82
-    "heic0109a",  # Red Spider Nebula
-    "heic1518a",  # Twin Jet Nebula
-    "heic1302a",  # Messier 106
-    "heic0817a",  # NGC 1275
-    "heic0206b",  # merging galaxies
+    "heic0715a",  # NGC 3603
+    "heic0702a",  # NGC 602
+    "heic0514a",  # NGC 346
+    "heic0503a",  # V838 Monocerotis
+    "heic0206a",  # Tadpole Galaxy
+    "heic0206c",  # Cone Nebula
+    "heic2105a",  # AG Carinae
+    "heic0910s",  # NGC 6217
+    "heic0910i",  # Stephan's Quintet
+    "heic0719a",  # Phantom Galaxy (M74)
+    "opo0624a",  # NGC 5866
+    "heic0411a",  # N11B
+    "opo0010a",  # NGC 1999
+    "potw1850a",  # Messier 100
+    "potw1849a",  # Coma Cluster
+    "heic1323a",  # RS Puppis
+    "potw2044a",  # UGCA 193
+    "potw1940a",  # NGC 3717
+    "potw1924a",  # IC 10
+    "heic2604a",  # Egg Nebula
+    "heic2507a",  # Eagle Nebula spire
+    "heic2413a",  # R Aquarii
 ]
 
 # Wide mosaics overwhelm anonymous cone searches; pin the published HST program.
@@ -61,6 +76,7 @@ class ReviewRequired(ValueError):
     pass
 
 
+from html import unescape
 from html.parser import HTMLParser
 
 
@@ -231,16 +247,18 @@ def clean_name(title, object_name):
         flags=re.I,
     ).strip()
     name = re.sub(r"\s*[—-]\s*Hubble.*$", "", name, flags=re.I).strip()
-    # Prefer the public title when it carries a common name.
-    if re.search(r"\b(Nebula|Galaxy|Cluster|Field|Pillars|Spider|Tarantula|Andromeda|Carina|Messier|Westerlund)\b", name, re.I):
-        return name[:90] or title
-    if object_name:
-        primary = re.split(r"\s*,\s*", object_name)[0]
-        primary = re.sub(r"\s+", " ", primary).strip(" .")
-        # Prefer a titled common name over a catalog-only object label.
-        if primary and len(primary) < 80 and not re.fullmatch(r"(?:NGC|IC|Gum|ESO)[\s-]?\d+[A-Z]?", primary, re.I):
-            return primary
-    return name[:90] or title
+    name = re.sub(r"^(?:the|an?)\s+", "", name, flags=re.I).strip()
+    names = [re.sub(r"\s+", " ", part).strip(" .") for part in re.split(r"\s*,\s*", object_name or "")]
+    names = [part for part in names if part and len(part) < 80 and not part.startswith("[")]
+    if names:
+        # Prefer a common name such as "Tadpole Galaxy" over a catalog number.
+        common = next((part for part in names if re.search(r"\b(Nebula|Galaxy|Cluster|Quintet|Group)\b", part, re.I)), None)
+        if common:
+            return common
+        if names[0].lower() in name.lower() and len(name) <= 40:
+            return name[:1].upper() + name[1:]
+        return names[0]
+    return (name[:1].upper() + name[1:])[:90] or title
 
 
 def short_description(meta_description, name):
@@ -248,6 +266,21 @@ def short_description(meta_description, name):
     if len(text) > 160:
         text = text[:157].rsplit(" ", 1)[0] + "…"
     return text
+
+
+def page_caption(raw):
+    """The first paragraph of the release caption below the page heading."""
+    start = raw.find("<h1")
+    end = raw.find("Credit:", start)
+    if start < 0 or end < 0:
+        return None
+    for paragraph in re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", raw[start:end], re.S):
+        paragraph = re.sub(r"<br\s*/?>", " ", paragraph)
+        text = unescape(re.sub(r"<[^>]+>", "", paragraph))
+        text = " ".join(text.split())
+        if len(text) > 60:
+            return text
+    return None
 
 
 def load_release(slug, since=None):
@@ -259,6 +292,11 @@ def load_release(slug, since=None):
     if since is not None and published < since:
         raise ReviewRequired("Release predates the review window")
     title = (page.meta.get("og:title") or slug).strip()
+    if SKIP_TITLE.search(title) or SKIP_TITLE.search(slug.replace("-", " ")):
+        raise ReviewRequired("Context image or other release material needs manual review")
+    kind = re.search(r"\bId:\s*\S+\s+Type:\s*([A-Za-z]+)", text)
+    if kind and kind.group(1).lower() != "observation":
+        raise ReviewRequired(f"Release type {kind.group(1)} is not a sky observation")
     candidates = []
     for link in page.links:
         full = urljoin(url, link)
@@ -278,12 +316,15 @@ def load_release(slug, since=None):
     last_error = ReviewRequired("No downloadable JPEG with credit and verified sky alignment")
     for image_url in candidates:
         try:
-            blob = download(image_url)
+            blob = download(image_url, limit=40 * 1024 ** 2)
             with Image.open(BytesIO(blob)) as image:
                 xmp = image.info.get("xmp") or image.info.get("XML:com.adobe.xmp")
                 tags = xmp_tags(blob, xmp)
                 if not tags.get("Credit"):
                     continue
+                facility = tags.get("Facility", "")
+                if re.sub(r"hubble space telescope|none", "", facility, flags=re.I).strip():
+                    raise ReviewRequired("Release image combines Hubble with another observatory")
                 wcs = image_metadata(image, tags)
                 check_against_release_page(text, wcs)
                 preview = image.convert("RGB")
@@ -291,8 +332,8 @@ def load_release(slug, since=None):
                 return dict(
                     url=url,
                     title=title,
-                    object_name=table_value(text, "Name") or table_value(text, "Object Name"),
-                    description=page.meta.get("og:description") or title,
+                    object_name=table_value(text, "Name") or table_value(text, "Object Name") or tags.get("subject"),
+                    description=page_caption(raw) or page.meta.get("og:description") or title,
                     released=published,
                     distance_ly=parse_distance_ly(text),
                     tags=tags,
@@ -314,41 +355,83 @@ def instrument_names(tags):
     return names
 
 
-def mast_invoke(payload, limit=24 * 1024 ** 2):
-    body = urlencode({"request": json.dumps(payload)}).encode()
-    data = json.loads(download(
-        "https://mast.stsci.edu/api/v0/invoke",
-        body,
-        "application/x-www-form-urlencoded",
-        limit=limit,
-    ))
-    if data.get("status") not in {None, "COMPLETE"} and not data.get("data"):
+TAP_URL = "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync"
+TAP_COLUMNS = "obs_collection,dataproduct_type,instrument_name,filters,s_ra,s_dec,t_min,t_max,t_exptime,proposal_id,obs_id,calib_level,em_min,em_max,proposal_pi,target_name,obs_title"
+
+
+def mast_tap(where):
+    """Search public MAST imaging products through the archive's TAP service."""
+    query = (f"SELECT TOP 20000 {TAP_COLUMNS} FROM dbo.ObsPointing WHERE obs_collection='HST' "
+             f"AND dataproduct_type='image' AND datarights='PUBLIC' AND intenttype='science' "
+             f"AND calib_level>=2 AND {where}")
+    url = TAP_URL + "?" + urlencode(dict(REQUEST="doQuery", LANG="ADQL", FORMAT="json", QUERY=query))
+    data = json.loads(download(url, limit=48 * 1024 ** 2))
+    if "info" not in data or "data" not in data:
         raise ReviewRequired("MAST search failed")
-    return data.get("data") or []
+    names = [column["name"] for column in data["info"]]
+    return [dict(zip(names, row)) for row in data["data"]]
 
 
 def mast_cone(ra, dec, radius_deg):
-    return mast_invoke(dict(
-        service="Mast.Caom.Cone",
-        format="json",
-        pagesize=2000,
-        params=dict(ra=ra, dec=dec, radius=radius_deg),
-    ), limit=24 * 1024 ** 2)
+    span = min(180.0, radius_deg / max(cos(radians(dec)), 0.01))
+    low, high = ra - span, ra + span
+    if low < 0:
+        ra_box = f"(s_ra>={low + 360:.6f} OR s_ra<={high:.6f})"
+    elif high > 360:
+        ra_box = f"(s_ra>={low:.6f} OR s_ra<={high - 360:.6f})"
+    else:
+        ra_box = f"s_ra BETWEEN {low:.6f} AND {high:.6f}"
+    return mast_tap(f"{ra_box} AND s_dec BETWEEN {dec - radius_deg:.6f} AND {dec + radius_deg:.6f}")
 
 
 def mast_program(program):
-    return mast_invoke(dict(
-        service="Mast.Caom.Filtered",
-        format="json",
-        pagesize=2000,
-        params=dict(
-            columns="*",
-            filters=[
-                {"paramName": "proposal_id", "values": [program]},
-                {"paramName": "obs_collection", "values": ["HST"]},
-            ],
-        ),
-    ))
+    if not re.fullmatch(r"\d+", str(program)):
+        raise ReviewRequired("Unknown archive program")
+    return mast_tap(f"proposal_id='{program}'")
+
+
+OWN_INSTRUMENTS = set(INSTRUMENT_ALIASES)
+
+
+def release_wavelengths(tags):
+    """Central wavelengths (nm) of the release bands taken by this telescope."""
+    values = tags.get("Spectral.CentralWavelength", "").split()
+    instruments = tags.get("Instrument", "").upper().split()
+    if len(instruments) != len(values):
+        instruments = [""] * len(values)
+    wavelengths = []
+    for value, instrument in zip(values, instruments):
+        if instrument and instrument != "NONE" and instrument not in OWN_INSTRUMENTS:
+            continue
+        try:
+            nm = float(value)
+        except ValueError:
+            continue
+        band = (nm, instrument if instrument in OWN_INSTRUMENTS else "")
+        if nm > 0 and band not in wavelengths:
+            wavelengths.append(band)
+    return wavelengths
+
+
+def filter_wavelength(band, instrument, em_min=None, em_max=None):
+    tokens = re.findall(r"F(\d{3,4})(?:W2|W|M|N|LP|X|C)?", band.upper())
+    if tokens:
+        value = float(tokens[-1])
+        mode = instrument.upper()
+        if mode.startswith(("WFC3/IR", "NICMOS")) and value < 300:
+            value *= 10
+        return value
+    if em_min and em_max:
+        return (float(em_min) + float(em_max)) / 2
+    return None
+
+
+def covers(row, band):
+    nm, instrument = band
+    band_nm = row[8]
+    if instrument and not row[4].upper().startswith(instrument):
+        return False
+    return band_nm is not None and abs(band_nm - nm) <= max(6.0, nm * 0.008)
 
 
 def archive_rows_for(slug, wcs, tags):
@@ -362,11 +445,15 @@ def archive_rows_for(slug, wcs, tags):
         radius = max(0.04, min(0.2, span * 1.2))
         source_rows = mast_cone(*wcs["sky"], radius)
     rows = []
+    engineering = {str(row.get("proposal_id") or "").strip() for row in source_rows
+                   if "POMS" in (row.get("obs_title") or "").upper()}
     for row in source_rows:
         try:
             if row.get("obs_collection") != "HST" or row.get("dataproduct_type") != "image":
                 continue
             mode = (row.get("instrument_name") or "").upper()
+            if not mode.startswith(tuple(INSTRUMENT_ALIASES)):
+                continue
             if allowed:
                 tokens = {alias.split("/")[0].upper() for alias in allowed}
                 if not any(token in mode for token in tokens):
@@ -374,18 +461,33 @@ def archive_rows_for(slug, wcs, tags):
             band = row.get("filters") or ""
             if not band or band == "detection":
                 continue
+            # Skip parallel and engineering exposures.
+            if (row.get("target_name") or "").upper() == "ANY":
+                continue
             ra, dec = float(row["s_ra"]), float(row["s_dec"])
             time = datetime(1858, 11, 17, tzinfo=timezone.utc) + timedelta(days=float(row["t_min"]))
             end = datetime(1858, 11, 17, tzinfo=timezone.utc) + timedelta(days=float(row["t_max"])) if row.get("t_max") not in (None, "") else None
             duration = float(row["t_exptime"]) if row.get("t_exptime") not in (None, "") else None
             proposal = str(row.get("proposal_id") or "").strip()
             obs = row.get("obs_id")
-            if not proposal or not obs or not inside_footprint(ra, dec, wcs):
+            if not proposal or not obs or proposal in engineering or not inside_footprint(ra, dec, wcs):
                 continue
-            rows.append((angular_offset(ra, dec, wcs["sky"]), time, obs, band, row.get("instrument_name") or "HST", proposal, end, duration))
+            rows.append((angular_offset(ra, dec, wcs["sky"]), time, obs, band, row.get("instrument_name") or "HST", proposal, end, duration,
+                         filter_wavelength(band, mode, row.get("em_min"), row.get("em_max")),
+                         row.get("proposal_pi"), row.get("calib_level")))
         except (KeyError, TypeError, ValueError, OverflowError):
             continue
     return rows
+
+
+def single_products(rows):
+    """Drop combined visit products that repeat exposures already listed."""
+    def key(row):
+        band = "+".join(part for part in row[3].split(";") if not part.upper().startswith("CLEAR"))
+        return row[4], band
+    combined = lambda row: re.match(r"hst_", row[2]) is not None
+    plain = {key(row) for row in rows if not combined(row)}
+    return [row for row in rows if not (combined(row) and key(row) in plain)]
 
 
 def archive_reference(slug, wcs, tags, released):
@@ -398,16 +500,66 @@ def archive_reference(slug, wcs, tags, released):
         rows = archive_rows_for(slug, wcs, tags)
     if not rows:
         raise ReviewRequired("No public HST archive exposure matches the release footprint")
-    counts = Counter(row[5] for row in rows)
-    program, count = counts.most_common(1)[0]
-    if slug not in KNOWN_PROGRAMS and len(counts) > 1 and count < max(2, int(len(rows) * 0.18)):
-        raise ReviewRequired("Archive footprint matches span multiple programs without a clear primary")
-    chosen = [row for row in rows if row[5] == program]
-    latest = max(row[1] for row in chosen)
-    chosen = [row for row in chosen if abs((latest - row[1]).total_seconds()) < 40 * 86400]
+    wavelengths = release_wavelengths(tags)
+    credit = tags.get("Credit", "").lower()
+    scored = []
+    if wavelengths:
+        by_program = {}
+        for row in rows:
+            by_program.setdefault(row[5], []).append(row)
+        for program_id, members in by_program.items():
+            hits = sum(any(covers(row, nm) for row in members) for nm in wavelengths)
+            if not hits:
+                continue
+            surname = (members[0][9] or "").split(",")[0].strip().lower()
+            credited = len(surname) > 2 and surname in credit
+            latest_seen = max(row[1] for row in members)
+            scored.append((hits, credited, latest_seen, program_id))
+        scored.sort(reverse=True)
+    if scored:
+        hits, _, _, program = scored[0]
+        if hits < len(wavelengths) * 0.75:
+            raise ReviewRequired("No public archive program covers the release filters")
+        chosen = [row for row in rows if row[5] == program and any(covers(row, nm) for nm in wavelengths)]
+        level3 = [row for row in chosen if row[10] == 3]
+        if level3 and len({row[3] for row in level3}) >= len({row[3] for row in chosen}):
+            chosen = level3
+        # Use the observing run that covers the most release filters, newest first on a tie.
+        best = None
+        for anchor in sorted({row[1] for row in chosen}, reverse=True)[:400]:
+            run = [row for row in chosen if 0 <= (anchor - row[1]).total_seconds() < 40 * 86400]
+            covered = sum(any(covers(row, nm) for row in run) for nm in wavelengths)
+            if best is None or covered > best[0]:
+                best = (covered, anchor, run)
+            if covered == hits:
+                break
+        covered, latest, run = best
+        # Keep the whole program when its filters were taken across separate visits.
+        chosen = run if covered == hits else chosen
+        latest = max(row[1] for row in chosen)
+    else:
+        if wavelengths:
+            raise ReviewRequired("No public archive program covers the release filters")
+        if not instrument_names(tags):
+            raise ReviewRequired("Release does not name its instrument")
+        counts = Counter(row[5] for row in rows)
+        program, count = counts.most_common(1)[0]
+        if slug not in KNOWN_PROGRAMS and len(counts) > 1 and count < max(2, int(len(rows) * 0.18)):
+            raise ReviewRequired("Archive footprint matches span multiple programs without a clear primary")
+        chosen = [row for row in rows if row[5] == program]
+        spectral = set(tags.get("Spectral.Band", "").lower().split()) - {"none", "-"}
+        bandpass = tags.get("Spectral.Bandpass", "").lower()
+        optical_lines = re.search(r"h-alpha|oiii|o iii|sii|s ii", bandpass) and not re.search(r"(?:^|\s)(?:ir|near-ir|j|h|y|yj)(?:\s|$)", bandpass)
+        if (spectral and "infrared" not in spectral) or optical_lines:
+            chosen = [row for row in chosen if not row[4].upper().startswith(("WFC3/IR", "NICMOS"))]
+            if not chosen:
+                raise ReviewRequired("Archive exposures do not match the release's spectral band")
+        latest = max(row[1] for row in chosen)
+        chosen = [row for row in chosen if abs((latest - row[1]).total_seconds()) < 40 * 86400]
+    chosen = single_products(chosen)
     reference = min(chosen, key=lambda row: (round(row[0], 4), abs((latest - row[1]).total_seconds()), row[2]))
     exposures = []
-    for _, time, obs, band, instrument, _, end, duration in sorted(chosen, key=lambda row: (row[1], row[2])):
+    for _, time, obs, band, instrument, _, end, duration, *_ in sorted(chosen, key=lambda row: (row[1], row[2])):
         exposure = dict(id=obs, start=time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
                         filter=band, instrument=instrument)
         if end:
@@ -460,16 +612,24 @@ def duplicate(candidate, current):
     return False
 
 
-def prepare(slug, current, since=None):
+def prepare(slug, current, since=None, new_objects=False):
     if any(row["id"] == slug for row in current):
         return None
     release = load_release(slug, since)
-    (separation, time, obs, band, instrument, program, *_), program_id, exposures = archive_reference(
+    if new_objects:
+        for row in current:
+            if row["telescope"] == "hubble" and (inside_footprint(*release["wcs"]["sky"], row["wcs"])
+                                                 or inside_footprint(*row["wcs"]["sky"], release["wcs"])):
+                return None
+    (separation, time, obs, band, instrument, program, *_, level), program_id, exposures = archive_reference(
         slug, release["wcs"], release["tags"], release["released"]
     )
     del separation
     bands = release["tags"].get("Spectral.Bandpass", "")
-    filters = bands if bands and "None" not in bands else band
+    if bands and "None" not in bands:
+        filters = " ".join(token for token in bands.split() if token != "-")
+    else:
+        filters = ", ".join(dict.fromkeys(item["filter"] for item in exposures)) or band
     name = clean_name(release["title"], release["object_name"])
     row = dict(
         id=slug,
@@ -479,11 +639,11 @@ def prepare(slug, current, since=None):
         description=short_description(release["description"], name),
         source=release["url"],
         window=format_window(time),
-        instrument=instrument,
+        instrument=" + ".join(dict.fromkeys(item["instrument"] for item in exposures)) or instrument,
         filters=filters,
-        credit=release["tags"]["Credit"].replace("\xa0", " "),
+        credit=re.sub(r"(?<=\S)(Acknowledg(?:e)?ment)", r" \1", release["tags"]["Credit"].replace("\xa0", " ")).strip(),
         wcs=release["wcs"],
-        productVersion="HST calibrated exposure",
+        productVersion=f"MAST calibration level {level}" if level else "HST calibrated exposure",
         exposures=exposures,
         published=release["released"].date().isoformat(),
         reference=dict(
@@ -517,6 +677,8 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--slug", action="append", dest="slugs")
     parser.add_argument("--limit", type=int, default=12)
+    parser.add_argument("--new-objects", action="store_true",
+                        help="Skip releases whose field overlaps an image already in the catalog")
     parser.add_argument("--discover-recent", type=int, metavar="DAYS",
                         help="Review recent releases from the official ESA/Hubble archive")
     args = parser.parse_args()
@@ -548,7 +710,7 @@ def main():
         if len(additions) >= args.limit:
             break
         try:
-            result = prepare(slug, [*current, *additions], since)
+            result = prepare(slug, [*current, *additions], since, args.new_objects)
             if not result:
                 review.append(f"- [{slug}](https://esahubble.org/images/{slug}/) — already present or duplicate.")
                 continue

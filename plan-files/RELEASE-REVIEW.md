@@ -6,7 +6,6 @@ Candidate links for human review. Check rights, credits, capture dates, object i
 - Compare Saturn moon inventory (bundled 292, JPL/IAU 293): [JPL satellite discoveries](https://ssd.jpl.nasa.gov/sats/discovery.html)
 - NASA Photojournal / sun (2026-12-21): [NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel](https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel)
 - NASA Photojournal / sun (2026-12-08): [Technicians Prepare Electra-Lite Radio for NASA’s Perseverance](https://science.nasa.gov/photojournal/technicians-prepare-electra-lite-radio-for-nasas-perseverance)
-- NASA (2026-12-24): [NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere](https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere)
 - NASA (2026-12-23): [Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars](https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars)
 - NASA (2026-12-23): [NASA’s MoonFall Lunar Drones Taking Shape at JPL](https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl)
 - NASA (2026-12-23): [APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7](https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7)
@@ -91,6 +90,7 @@ Candidate links for human review. Check rights, credits, capture dates, object i
 
 These Hubble and Webb releases are artwork, charts, or collages, so they stay out of the sky catalog.
 
+- https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere
 - https://esahubble.org/images/heic2615a
 - https://esahubble.org/images/sci26009a
 - https://esahubble.org/images/sci26008a
