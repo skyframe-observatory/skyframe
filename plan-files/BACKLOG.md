@@ -37,7 +37,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 ### App features
 
 - [ ] More sonification clips for telescopes. Kepler now has transit clips for Kepler-7, Kepler-11, and Kepler-12 (`scripts/make-kepler-sonifications.py`). TESS and the other telescopes still need more.
-- [ ] Scale tools: a distance and light-travel-time ruler, and a "how long to get there" calculator.
 
 ## Optional ideas
 

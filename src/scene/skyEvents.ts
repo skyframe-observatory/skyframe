@@ -51,6 +51,8 @@ export type SkyEvent = {
   bodies: SkyBody[]
   radiant?: { ra: number; dec: number; label: string }
   shadow?: number
+  distanceKm?: number
+  speedKmPerSecond?: number
   fov: number
   highlight: boolean
   source: { label: string; url: string }
@@ -170,7 +172,7 @@ function buildEvent(record: SkyEventRecord, file: SkyEventFile): SkyEvent {
       return {
         ...base, group: 'meteor', name: shower.name, summary: shower.zhr ? 'Meteor shower · ' + shower.zhr + ' per hour' : 'Meteor shower',
         description, facts, bodies: [], radiant: { ra: shower.ra, dec: shower.dec, label: shower.name + ' radiant' },
-        fov: 50, highlight: !daytime && (shower.zhr ?? 0) >= 15, source: skyEventSources.meteors,
+        speedKmPerSecond: shower.speed, fov: 50, highlight: !daytime && (shower.zhr ?? 0) >= 15, source: skyEventSources.meteors,
       }
     }
     case 'conjunction': {
@@ -254,7 +256,7 @@ function buildEvent(record: SkyEventRecord, file: SkyEventFile): SkyEvent {
       return {
         ...base, group: 'asteroid', name: asteroid.name, summary: 'Asteroid flyby · ' + kilometers(asteroid.au), facts,
         description: 'This asteroid makes its closest approach to Earth.',
-        bodies: [], radiant: { ra: record.ra!, dec: record.dec!, label: asteroid.name }, fov: 12,
+        bodies: [], radiant: { ra: record.ra!, dec: record.dec!, label: asteroid.name }, distanceKm: asteroid.au * KM_PER_AU, speedKmPerSecond: asteroid.speed, fov: 12,
         highlight: lunarDistances < 2 || (record.v ?? 99) < 12,
         source: { label: 'JPL Small-Body Database', url: 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=' + encodeURIComponent(asteroid.des) },
       }

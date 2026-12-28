@@ -161,6 +161,7 @@ import { missionBannerActions } from "./missions/missionBannerActions";
 import type { MissionBannerAction } from "./missions/missionBannerActions";
 import SceneClock from "./ui/SceneClock";
 import AudioSettings from "./ui/AudioSettings";
+import ScaleTools from "./ui/ScaleTools";
 import Tutorial, { rememberTutorial, tutorialStatus } from "./ui/Tutorial";
 import MissionImage from "./missions/MissionImage";
 import ConstellationArtwork from "./missions/ConstellationArtwork";
@@ -2321,6 +2322,7 @@ function App() {
   }, []);
 
   const topbarHasPlayback = !!(earthLaunch || giantPlanetFlight || marsFlight || mercuryFlight || venusFlight || playable);
+  const replayMode = replay || lunarHistory !== null || marsFlight !== null || mercuryFlight !== null || venusFlight !== null || giantPlanetFlight !== null || earthLaunch !== null || voyagerDate !== null;
   useEffect(() => {
     const el = topbarPlayback.current;
     if (!el) return;
@@ -2411,7 +2413,7 @@ function App() {
           onSizeCompare={openSizeCompare}
           date={sceneDate}
           showDate={voyagerDate !== null || skyEventDate !== null}
-          replay={replay || lunarHistory !== null || marsFlight !== null || mercuryFlight !== null || venusFlight !== null || giantPlanetFlight !== null || earthLaunch !== null || voyagerDate !== null}
+          replay={replayMode}
           skyOnly={replay && !surfaceReplay && skyOnly}
           reference={
             lunarHistory
@@ -2580,7 +2582,7 @@ function App() {
         <TopBarMissionActions actions={topBannerMissionActions} onAction={runMissionBannerAction} />
         {shareHash && !slewing && <ShareReplay hash={shareHash} />}
         </div>
-        {(replay || lunarHistory || marsFlight || mercuryFlight || venusFlight || giantPlanetFlight || earthLaunch || voyagerDate) && (
+        {replayMode && (
           <button
             className="quiet replay-return"
             onClick={returnToNow}
@@ -2590,6 +2592,8 @@ function App() {
         )}
         </div>
         <div className="topbar-fixed-actions">
+        {!replayMode && <ScaleTools view={viewFocus} observation={observation} system={bodies} epoch={sceneDate.getTime()} telescopes={telescopePositions}
+          smallBodyFocus={smallBodyFocusTarget?.key} smallBodyEvent={selectedSmallBodyEvent} />}
         <AudioSettings />
         <button
           type="button"

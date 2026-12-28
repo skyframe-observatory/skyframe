@@ -47,6 +47,11 @@ function imageProjection(wcs: ImageWcs) {
   }
 }
 
+/** Sky direction at a point on the image. u runs left to right and v runs bottom to top. */
+export function imageDirection(wcs: ImageWcs, u: number, v: number) {
+  return imageProjection(wcs)(u, v).normalize()
+}
+
 export function imageCenter(wcs: ImageWcs) {
   return imageProjection(wcs)(0.5, 0.5).normalize()
 }

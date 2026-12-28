@@ -87,6 +87,13 @@ export const guide = [
     ],
   },
   {
+    title: "Scale tools",
+    paragraphs: [
+      "Scale tools in the top banner, available in the main view, measures the distance between any two objects and how long light takes to cross it. It starts with whatever you are viewing. Choose new objects, swap them, enter your own distance, or drag the marker along the ruler.",
+      "How long to get there times a trip at everyday and spacecraft speeds, or at a speed you enter. Image scale shows the distance and coverage of telescope, planet, and spacecraft images. Click two points on a telescope image to measure between them.",
+    ],
+  },
+  {
     title: "Spacecraft and telescope model parts",
     paragraphs: [
       "Inspect a telescope, ISS, or Voyager, then choose Explore model parts. Select a yellow circle on the model to open a part description, or choose it from Parts list in the top banner. Close the description with its X. Hide model parts removes the yellow circles.",
