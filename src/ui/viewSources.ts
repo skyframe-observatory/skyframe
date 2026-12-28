@@ -34,6 +34,7 @@ export function viewLabel(view: CurrentView): string {
     case 'size-compare': return 'Planet sizes'
     case 'constellation': return view.constellation.name
     case 'exoplanet': return exoplanetName(view.system)
+    case 'sky-event': return view.event.name
     case 'telescope':
     case 'voyager':
     case 'solar-probe':
@@ -65,6 +66,7 @@ export function viewSources(view: CurrentView): { label: string; url: string }[]
   switch (view.kind) {
     case 'constellation': return [{ label: 'Sky figures · d3-celestial', url: constellationSource }]
     case 'exoplanet': return [{ label: 'Planet data · NASA Exoplanet Archive', url: exoplanetUrl(view.system) }]
+    case 'sky-event': return [{ label: 'Sky event · ' + view.event.source.label, url: view.event.source.url }]
     case 'telescope':
       return [{ label: '3D model source', url: telescopes[view.telescope].modelSource },
         view.telescope === 'iss' ? { label: 'Station data · NASA/JSC', url: 'https://www.nasa.gov/general/spaceflight-nasa-gov-has-been-retired/' } : horizons]

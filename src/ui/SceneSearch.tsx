@@ -62,6 +62,9 @@ import moonGallery from '../missions/moon-selected-photos.json'
 import { constellations } from '../scene/constellations'
 import { exoplanetName, featuredExoplanets, planetCount } from '../scene/exoplanets'
 import type { ExoplanetSystem } from '../scene/exoplanets'
+import { formatSkyEventDay, skyEventCatalog } from '../scene/skyEvents'
+import type { SkyEvent } from '../scene/skyEvents'
+import { useDataset } from '../lazyDataset'
 
 export type SearchTarget =
   | { kind: 'body'; body: BodyId }
@@ -92,6 +95,7 @@ export type SearchTarget =
   | { kind: 'inner-planet-mission'; body: InnerPlanetId; missionId: string }
   | { kind: 'mission-milestone'; body: BodyId; missionId: string }
   | { kind: 'exoplanet'; system: ExoplanetSystem }
+  | { kind: 'sky-event'; event: SkyEvent }
 
 type Result<T = SearchTarget> = {
   id: string; title: string; context: string; keywords?: string; target: T; searchOnly?: boolean
@@ -288,9 +292,41 @@ function normalize(value: string) {
   return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim()
 }
 
+function skyEventResult<T>(event: SkyEvent, target: T): Result<T> {
+  return {
+    id: 'sky-event-' + event.id, title: event.name, context: 'Sky event · ' + formatSkyEventDay(event.time),
+    keywords: 'sky event ' + event.summary, target, searchOnly: true,
+  }
+}
+
 export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTarget) => void }) {
-  return <SearchDialog items={results} onSelect={onSelect} title="Search missions and images"
-    inputLabel="Mission or image name" emptyMessage="No matching missions or images." shortcut />
+  const [opened, setOpened] = useState(false)
+  const skyEvents = useDataset(skyEventCatalog, opened)
+  const items = useMemo(() => {
+    if (!skyEvents) return results
+    const now = Date.now()
+    const seen = new Map<string, number>()
+    const upcoming = skyEvents.filter(event => {
+      if (!event.highlight || event.time < now) return false
+      const count = seen.get(event.name) ?? 0
+      seen.set(event.name, count + 1)
+      return count < 2
+    })
+    return [...results, ...upcoming.map(event => skyEventResult<SearchTarget>(event, { kind: 'sky-event', event }))]
+  }, [skyEvents])
+  return <SearchDialog items={items} onSelect={onSelect} title="Search missions and images"
+    inputLabel="Mission or image name" emptyMessage="No matching missions or images." shortcut onOpen={() => setOpened(true)} />
+}
+
+export function SkyEventSearch({ events, onSelect }: { events: readonly SkyEvent[]; onSelect: (event: SkyEvent) => void }) {
+  const items = useMemo(() => {
+    const now = Date.now()
+    const upcoming = events.filter(event => event.time >= now)
+    const past = events.filter(event => event.time < now).reverse()
+    return [...upcoming, ...past].map((event, index) => ({ ...skyEventResult(event, event), searchOnly: index >= 20 }))
+  }, [events])
+  return <SearchDialog items={items} onSelect={onSelect} title="Search sky events"
+    inputLabel="Event name or year" emptyMessage="No matching sky events." limit={100} />
 }
 
 const constellationResults: Result<string>[] = constellations.flatMap(item => [
@@ -318,8 +354,8 @@ export function ConstellationSearch({ onSelect }: { onSelect: (id: string) => vo
     inputLabel="Constellation or star name" emptyMessage="No matching constellations or stars." />
 }
 
-function SearchDialog<T>({ items, onSelect, title, inputLabel, emptyMessage, shortcut = false, limit }: {
-  items: Result<T>[]; onSelect: (target: T) => void; title: string; inputLabel: string; emptyMessage: string; shortcut?: boolean; limit?: number
+function SearchDialog<T>({ items, onSelect, title, inputLabel, emptyMessage, shortcut = false, limit, onOpen }: {
+  items: Result<T>[]; onSelect: (target: T) => void; title: string; inputLabel: string; emptyMessage: string; shortcut?: boolean; limit?: number; onOpen?: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -327,6 +363,7 @@ function SearchDialog<T>({ items, onSelect, title, inputLabel, emptyMessage, sho
   const resultList = useRef<HTMLDivElement>(null)
 
   const open = () => {
+    onOpen?.()
     dialog.current?.showModal()
     input.current?.focus()
   }

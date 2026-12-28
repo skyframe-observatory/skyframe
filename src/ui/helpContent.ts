@@ -39,7 +39,7 @@ export const guide = [
     paragraphs: [
       "The top magnifying glass searches objects, missions, and images. Press / to open it with the keyboard. Open a result to jump to its page or replay. Select the current object name in the upper-right scene label to reopen its page without moving the camera, or use the square beside it to hide or restore the label.",
       "For constellations, use the dedicated search beside the constellation dropdown in Missions. It also matches the names of connected stars.",
-      "The top search also finds featured exoplanet systems. To find any confirmed system, use the search beside the exoplanet dropdown in Missions.",
+      "The top search also finds featured exoplanet systems and upcoming sky events. To find any confirmed system, use the search beside the exoplanet dropdown in Missions. The search inside Sky events covers every listed event.",
     ],
   },
   {
@@ -77,6 +77,13 @@ export const guide = [
     paragraphs: [
       "Turn on Exoplanets in Orbits, or in the Missions Exoplanets section, to mark every star with confirmed planets. Colors show which observatory found them: Kepler, K2, TESS, or other observatories. Rings mark featured systems.",
       "On desktop, hover over a marker and click it to open that system. You can also choose a system in Missions and select View on the sky. The Kepler page lists Kepler and K2 discoveries with the same details.",
+    ],
+  },
+  {
+    title: "Sky events",
+    paragraphs: [
+      "Open Sky events in Missions to browse eclipses, transits, meteor showers, conjunctions, planet events, full Moons, seasons, and asteroid flybys from 2001 through 2099. Filter by type, choose a year, or switch between highlights and all events.",
+      "View on the sky moves the scene to that date and looks toward the event from Earth. Select Now to return to the present. Upcoming also lists sky events for the next year, and Sky events in Orbits marks the next highlights on the sky.",
     ],
   },
   {

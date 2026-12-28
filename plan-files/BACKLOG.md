@@ -36,7 +36,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 ### App features
 
-- [ ] Sky events with dates: eclipses, conjunctions, meteor showers, and transits.
 - [ ] More sonification clips for telescopes. Kepler now has transit clips for Kepler-7, Kepler-11, and Kepler-12 (`scripts/make-kepler-sonifications.py`). TESS and the other telescopes still need more.
 - [ ] Scale tools: a distance and light-travel-time ruler, and a "how long to get there" calculator.
 
@@ -51,5 +50,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 - [MAST](https://archive.stsci.edu/datadownloads.html), [Roman commissioning datasets](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets), and [Roman First Images](https://science.nasa.gov/mission/roman-space-telescope/first-images/)
 - [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) and [MAST Kepler archive](https://archive.stsci.edu/missions-and-data/kepler)
+- [IMO Meteor Shower Calendar](https://www.imo.net/calendar/) and [JPL close approaches](https://cneos.jpl.nasa.gov/ca/)
 - [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), [JPL satellite catalog](https://ssd.jpl.nasa.gov/sats/discovery.html), [NAIF SPICE archives](https://naif.jpl.nasa.gov/naif/data_pds_archived.html), and [NASA Planetary Data System](https://pds.nasa.gov/)
 - [NASA Earth Science missions](https://science.nasa.gov/earth-science/missions/), [NASA Landsat](https://science.nasa.gov/mission/landsat/), and [Voyager planetary voyage](https://science.nasa.gov/mission/voyager/planetary-voyage/)

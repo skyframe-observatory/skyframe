@@ -10,7 +10,8 @@ export type ConstellationPath = { figure: number; vertices: Vector3[] }
 const earthCenter = new Vector3()
 const hitRadius = 8
 const clickDrift = 5
-const priorityPicks = new WeakMap<HTMLCanvasElement, (event: PointerEvent) => number>()
+const priorityPicks = new WeakMap<HTMLCanvasElement, Map<string, (event: PointerEvent) => number>>()
+const pickOrder = ['sky-event-hover', 'exoplanet-hover', 'constellation-hover']
 
 export function useConstellationPointer(
   paths: ConstellationPath[],
@@ -103,23 +104,26 @@ export function useConstellationPointer(
       const down = pointerDown
       pointerDown = null
       if (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > clickDrift) return
-      // Exoplanet markers sit on top of constellation lines, so they take the click.
-      const priority = priorityPicks.get(canvas)
-      if (hoverClass === 'constellation-hover' && priority && priority(event) >= 0) return
+      // Markers drawn on top take the click.
+      const picks = priorityPicks.get(canvas)
+      const above = pickOrder.slice(0, Math.max(0, pickOrder.indexOf(hoverClass)))
+      if (picks && above.some(name => (picks.get(name)?.(event) ?? -1) >= 0)) return
       if (pick(event) === down.figure) select(down.figure)
     }
     const cancel = () => {
       pointerDown = null
       clear()
     }
-    if (hoverClass === 'exoplanet-hover') priorityPicks.set(canvas, pick)
+    const picks = priorityPicks.get(canvas) ?? new Map<string, (event: PointerEvent) => number>()
+    picks.set(hoverClass, pick)
+    priorityPicks.set(canvas, picks)
     canvas.addEventListener('pointermove', move)
     canvas.addEventListener('pointerdown', down)
     canvas.addEventListener('pointerup', up)
     canvas.addEventListener('pointerleave', cancel)
     canvas.addEventListener('pointercancel', cancel)
     return () => {
-      if (priorityPicks.get(canvas) === pick) priorityPicks.delete(canvas)
+      if (picks.get(hoverClass) === pick) picks.delete(hoverClass)
       canvas.removeEventListener('pointermove', move)
       canvas.removeEventListener('pointerdown', down)
       canvas.removeEventListener('pointerup', up)

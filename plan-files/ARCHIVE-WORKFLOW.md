@@ -149,6 +149,14 @@ The embedded WCS has been wrong once: for `heic0707a` the file claimed a field t
 - **Exoplanets.** `scripts/fetch-exoplanets.py` refreshes `src/scene/exoplanets.json` and `src/scene/exoplanets-featured.json` from the NASA Exoplanet Archive `pscomppars` table. Featured systems and their notes are listed in that script. An observation whose name matches a featured system is linked from that system’s details.
 - **Tooling.** `scripts/add-kepler-gallery.py` (`--dry-run` previews the import without writing), `scripts/add-kepler-releases.py`, and `scripts/make-kepler-sonifications.py`.
 
+### Sky events
+
+- **Source.** `node scripts/build-sky-events.mjs` writes `src/scene/sky-events.json` for 2001 through 2099, with Mercury and Venus transits through 2125.
+- **Calculated events.** Eclipses, transits, conjunctions, oppositions, elongations, Venus peak brightness, Saturn ring-plane crossings, full Moons, seasons, and Earth’s perihelion and aphelion come from astronomy-engine, the model the scene uses.
+- **Conjunctions.** Planet pairs within 3° and Moon–planet pairs within 2°, at least 12° from the Sun, timed at closest approach.
+- **Meteor showers.** The IMO 2026 working list. Peak times use each shower’s J2000 solar longitude.
+- **Asteroid flybys.** JPL close approaches within 0.05 AU with H ≤ 18, or within 0.01 AU with H ≤ 21. Sky positions come from JPL Horizons.
+
 ## Duplicates, restricted records, missing previews
 
 - **Duplicates.** The importers skip a release whose ID, source URL, or reference observation ID already exists, or whose normalized title matches an existing entry within 0.02 degrees. By hand: keep one entry per object release. If a later reduction replaces an earlier one, update the existing entry in place and keep its `id`, so shared links still work. Two entries may not share `reference.id`.

@@ -1,4 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useDataset } from '../lazyDataset'
+import { skyEventCatalog, skyEventGroups } from '../scene/skyEvents'
+import type { SkyEvent } from '../scene/skyEvents'
+import GalleryMore, { galleryInitial } from './GalleryMore'
 import { artemisMissions } from '../missions/lunar/lunarMissions'
 import { milestoneIsCurrent, upcomingMissions, upcomingTelescopes } from '../missions/upcomingMissions'
 
@@ -319,7 +323,40 @@ function libraryUrl(id: string) {
   return launchApi + encodeURIComponent(id) + '/'
 }
 
-export default function UpcomingPanel() {
+function UpcomingSkyEvents({ now, onOpen }: { now: number; onOpen: (event: SkyEvent) => void }) {
+  const catalog = useDataset(skyEventCatalog)
+  const [limit, setLimit] = useState(galleryInitial)
+  const [all, setAll] = useState(false)
+  const minute = Math.floor(now / 60000)
+  const events = useMemo(() => {
+    const start = minute * 60000
+    const end = start + 365 * 86400000
+    return (catalog ?? []).filter(event => event.time >= start && event.time < end && (all || event.highlight))
+  }, [all, catalog, minute])
+  return <>
+    <h2>Sky events</h2>
+    <p>Eclipses, meteor showers, conjunctions, and other sky events over the next year.</p>
+    <div className="visit-actions">
+      <button type="button" className="quiet mission-toggle" aria-pressed={!all} onClick={() => { setAll(false); setLimit(galleryInitial) }}>Highlights</button>
+      <button type="button" className="quiet mission-toggle" aria-pressed={all} onClick={() => { setAll(true); setLimit(galleryInitial) }}>All events</button>
+    </div>
+    {!catalog && <p role="status">Loading sky events…</p>}
+    <ul className="upcoming-list">
+      {events.slice(0, limit).map(event => (
+        <li key={event.id}>
+          <strong style={{ color: skyEventGroups[event.group].color }}>{event.name}</strong>
+          <small>{event.summary}</small>
+          <time dateTime={new Date(event.time).toISOString()}>{localTime.format(event.time)}</time>
+          <span className="upcoming-countdown">In {countdown(event.time - now)}</span>
+          <button type="button" className="quiet sky-event-open" onClick={() => onOpen(event)}>Open sky event</button>
+        </li>
+      ))}
+    </ul>
+    <GalleryMore remaining={events.length - limit} onMore={count => setLimit(value => value + count)} onAll={() => setLimit(events.length)} />
+  </>
+}
+
+export default function UpcomingPanel({ onSkyEvent }: { onSkyEvent: (event: SkyEvent) => void }) {
   const [schedule, setSchedule] = useState<Schedule | null>(null)
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
@@ -384,6 +421,7 @@ export default function UpcomingPanel() {
         <a href="https://www.nasa.gov/event-type/launch-schedule/">NASA schedule</a>
         <a href="https://www.spacex.com/launches">SpaceX schedule</a>
       </p>
+      <UpcomingSkyEvents now={now} onOpen={onSkyEvent} />
       <h2>Planned missions and milestones</h2>
       <ul className="upcoming-list">
         {missions.map(mission => <li key={mission.id}>

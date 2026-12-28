@@ -50,6 +50,8 @@ import { constellationCoordinates } from '../scene/constellations'
 import type { Constellation } from '../scene/constellations'
 import { exoplanetCoordinates, exoplanetName, formatExoplanetDistance, planetCount } from '../scene/exoplanets'
 import type { ExoplanetSystem } from '../scene/exoplanets'
+import { formatSkyEventTime } from '../scene/skyEvents'
+import type { SkyEvent } from '../scene/skyEvents'
 import type { SmallBodyMission } from '../scene/bodies/smallBodyMissions'
 
 type Equatorial = { ra: number; dec: number }
@@ -72,6 +74,7 @@ export type CurrentView =
   | { kind: 'galaxy' }
   | { kind: 'constellation'; constellation: Constellation }
   | { kind: 'exoplanet'; system: ExoplanetSystem }
+  | { kind: 'sky-event'; event: SkyEvent }
   | { kind: 'size-compare' }
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
   | { kind: 'voyager'; id: 'voyager-1' | 'voyager-2'; position: Vector3 | null; speed: number | null; label: string }
@@ -176,6 +179,11 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
           : { label: 'System', value: planetCount(view.system) },
       ] }
     }
+    case 'sky-event':
+      return { title: view.event.name, metrics: [
+        { label: 'Date', value: formatSkyEventTime(view.event.time), detail: view.event.summary },
+        ...view.event.facts.slice(0, 2).map(fact => ({ label: fact.label, value: fact.value })),
+      ] }
     case 'giant-planet-flight': {
       const { flight, elapsed } = view.replay
       const offset = encounterTrackPosition(flight.id, elapsed)

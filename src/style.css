@@ -537,7 +537,7 @@ a {
 .viewport canvas:active {
   cursor: grabbing;
 }
-.viewport canvas:is(.constellation-hover, .exoplanet-hover) {
+.viewport canvas:is(.constellation-hover, .exoplanet-hover, .sky-event-hover) {
   cursor: pointer;
 }
 .scene-asset-loading {
@@ -1312,6 +1312,40 @@ dd {
   .constellation-picker > select {
     font-size: 1rem;
   }
+}
+.sky-events-panel {
+  scroll-margin-top: 0.5rem;
+}
+.sky-event-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sky-event-list .sky-event-row {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  text-align: start;
+  font-size: 0.83rem;
+}
+.sky-event-row small {
+  color: var(--muted);
+}
+.sky-event-row[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.sky-event-details {
+  display: grid;
+  gap: 0.45rem;
+}
+.sky-event-details .mission-facts {
+  margin: 0;
+}
+.upcoming-list .sky-event-open {
+  justify-self: start;
+  font-size: 0.78rem;
 }
 .exoplanet-list {
   display: grid;

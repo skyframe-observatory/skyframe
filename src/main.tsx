@@ -23,6 +23,9 @@ import type { Constellation } from "./scene/constellations";
 import { exoplanetCatalog, exoplanetGroupIds, exoplanetGroups, exoplanetName, featuredExoplanets } from "./scene/exoplanets";
 import type { ExoplanetGroup, ExoplanetSystem } from "./scene/exoplanets";
 import { ExoplanetCredit, ExoplanetDetails, KeplerDiscoveries } from "./telescopes/ExoplanetPanel";
+import { skyEventCatalog, skyEventGroupIds, skyEventGroups } from "./scene/skyEvents";
+import type { SkyEvent, SkyEventGroup } from "./scene/skyEvents";
+import SkyEventsPanel from "./ui/SkyEventsPanel";
 import { constellationNamesSource, constellationOrigins, constellationOriginsSource } from "./scene/constellationOrigins";
 import {
   archiveSource,
@@ -602,6 +605,13 @@ function App() {
   const [selectedExoplanet, setSelectedExoplanet] = useState<ExoplanetSystem | null>(null);
   const [exoplanetMenuOpen, setExoplanetMenuOpen] = useState(false);
   const exoplanetSystems = useDataset(exoplanetCatalog, showExoplanets || exoplanetMenuOpen) ?? featuredExoplanets;
+  const [showSkyEvents, setShowSkyEvents] = useState(false);
+  const [shownSkyEventGroups, setShownSkyEventGroups] = useState<readonly SkyEventGroup[]>(skyEventGroupIds);
+  const [skyEventChoice, setSkyEventChoice] = useState<SkyEvent | null>(null);
+  const [selectedSkyEvent, setSelectedSkyEvent] = useState<SkyEvent | null>(null);
+  const [skyEventMenuOpen, setSkyEventMenuOpen] = useState(false);
+  const skyEvents = useDataset(skyEventCatalog, showSkyEvents || skyEventMenuOpen || skyEventChoice !== null);
+  const viewedSkyEvent = constellationView ? selectedSkyEvent : null;
   const romanMarker = useRef<HTMLDivElement>(null);
   const l2Marker = useRef<HTMLDivElement>(null);
   const roadsterMarker = useRef<HTMLDivElement>(null);
@@ -668,6 +678,7 @@ function App() {
   const heading = useRef<HTMLHeadingElement>(null);
   const constellationMenu = useRef<HTMLDetailsElement>(null);
   const exoplanetMenu = useRef<HTMLDetailsElement>(null);
+  const skyEventMenu = useRef<HTMLDetailsElement>(null);
   const missionsToggle = useRef<HTMLButtonElement>(null);
   const upcomingToggle = useRef<HTMLButtonElement>(null);
   const drawerToggles = useRef<HTMLDivElement>(null);
@@ -852,7 +863,11 @@ function App() {
     () => (voyagerMoment === null ? null : new Date(voyagerMoment)),
     [voyagerMoment],
   );
-  const sceneDate = missionDate ?? (replay ? replayDate : voyagerDate ?? time);
+  const skyEventDate = useMemo(
+    () => (viewedSkyEvent ? new Date(viewedSkyEvent.time) : null),
+    [viewedSkyEvent],
+  );
+  const sceneDate = missionDate ?? (replay ? replayDate : voyagerDate ?? skyEventDate ?? time);
   // Large ephemeris chunks load on demand. The values are memo dependencies so positions refresh on arrival.
   const voyagerRows = useDataset(voyagerEphemerides, preset.includes("voyager") || voyagerPaths["voyager-1"] || voyagerPaths["voyager-2"]);
   const solarProbeRows = useDataset(solarProbeEphemerides, preset.includes("parker") || preset.includes("solar-orbiter") || solarProbePaths.parker || solarProbePaths["solar-orbiter"]);
@@ -1060,7 +1075,7 @@ function App() {
   const visibleRings = ringPlanet === ringSystem ? ringPlanet : null;
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
   const bodyView =
-    (preset === "constellation" ? (selectedExoplanet ? exoplanetName(selectedExoplanet) : selectedConstellation?.name) : undefined) ??
+    (preset === "constellation" ? (selectedSkyEvent?.name ?? (selectedExoplanet ? exoplanetName(selectedExoplanet) : selectedConstellation?.name)) : undefined) ??
     (voyagerId ? voyagerCraft[voyagerId].name : undefined) ??
     (solarProbeId ? solarProbeCraft[solarProbeId].name : undefined) ??
     (jupiterCruiseId ? jupiterCruiseCraft[jupiterCruiseId].name : undefined) ??
@@ -1146,6 +1161,7 @@ function App() {
     }
     if (roadsterView) return { kind: "roadster", position: roadsterPosition, distance: roadsterDistance, label: roadsterName } as const;
     if (preset === "size-compare") return { kind: "size-compare" } as const;
+    if (viewedSkyEvent) return { kind: "sky-event", event: viewedSkyEvent } as const;
     if (preset === "constellation" && selectedExoplanet) return { kind: "exoplanet", system: selectedExoplanet } as const;
     if (preset === "constellation" && selectedConstellation) return { kind: "constellation", constellation: selectedConstellation } as const;
     if (preset === "system") return { kind: "system" } as const;
@@ -1355,6 +1371,7 @@ function App() {
       next === "inspect-roman" ||
       next === "inspect-euclid";
     if (!stayingOnL2) setShowL2Region(false);
+    setSelectedSkyEvent(null);
     setPreset(next);
     setCommand({ action: next === "earth" ? "reset" : next, closest, modelParts,
       frameBody: frame?.body, framePoles: frame?.poles,
@@ -1382,6 +1399,7 @@ function App() {
 
   const selectConstellationFromSky = (figure: number) => {
     const constellation = constellations[figure];
+    setSelectedSkyEvent(null);
     setSelectedConstellation(constellation);
     setSelectedExoplanet(null);
     setConstellationSelection(constellation.id);
@@ -1410,6 +1428,7 @@ function App() {
 
   const openExoplanet = (system: ExoplanetSystem, fromSearch = false) => {
     if (fromSearch && (replay || stage !== "earth")) changeStage("earth");
+    setSelectedSkyEvent(null);
     setSelectedConstellation(null);
     setSelectedExoplanet(system);
     setExoplanetChoice(system);
@@ -1428,6 +1447,37 @@ function App() {
       ? (showExoplanets ? groups.filter(item => item !== group) : groups)
       : [...groups, group]);
     setShowExoplanets(true);
+  };
+
+  const viewSkyEvent = (event: SkyEvent) => {
+    choosePreset("earth");
+    setPreset("constellation");
+    setSelectedConstellation(null);
+    setSelectedExoplanet(null);
+    setSelectedSkyEvent(event);
+    setSkyEventChoice(event);
+    setCommand({ action: "constellation", skyEvent: event });
+    setMissionsOpen(false);
+    viewport.current?.focus({ preventScroll: true });
+  };
+
+  const openSkyEvent = (event: SkyEvent, fromSearch = false) => {
+    if (fromSearch && (replay || stage !== "earth")) changeStage("earth");
+    setSelectedConstellation(null);
+    setSelectedExoplanet(null);
+    setSkyEventChoice(event);
+    setBodyMission(null);
+    setDestinationPage(null);
+    setStage("earth");
+    showMissions();
+    requestAnimationFrame(() => {
+      if (skyEventMenu.current) skyEventMenu.current.open = true;
+      skyEventMenu.current?.scrollIntoView({ block: "start" });
+    });
+  };
+
+  const toggleSkyEventGroup = (group: SkyEventGroup) => {
+    setShownSkyEventGroups(groups => groups.includes(group) ? groups.filter(item => item !== group) : [...groups, group]);
   };
 
   const jumpToBody = (body: BodyId) => {
@@ -2111,6 +2161,7 @@ function App() {
         break;
       case "observation": startReplay(target.observation); break;
       case "exoplanet": openExoplanet(target.system, true); break;
+      case "sky-event": openSkyEvent(target.event, true); break;
       case "earth-photo": startEarthPhoto(target.photo); break;
       case "earth-observation-photo": startEarthObservationPhoto(target.photo); break;
       case "moon-photo": startMoonPhoto(target.photo); break;
@@ -2359,7 +2410,7 @@ function App() {
           onStartTutorial={openTutorial}
           onSizeCompare={openSizeCompare}
           date={sceneDate}
-          showDate={voyagerDate !== null}
+          showDate={voyagerDate !== null || skyEventDate !== null}
           replay={replay || lunarHistory !== null || marsFlight !== null || mercuryFlight !== null || venusFlight !== null || giantPlanetFlight !== null || earthLaunch !== null || voyagerDate !== null}
           skyOnly={replay && !surfaceReplay && skyOnly}
           reference={
@@ -2690,6 +2741,11 @@ function App() {
               highlightedExoplanet={selectedExoplanet?.id}
               onSelectExoplanet={replay || missionDate || voyagerId || solarProbeId || jupiterCruiseId || smallBodyActive || roadsterView || inspectedCraft
                 ? undefined : openExoplanet}
+              showSkyEvents={showSkyEvents}
+              skyEventGroups={shownSkyEventGroups}
+              skyEvent={viewedSkyEvent ?? undefined}
+              onSelectSkyEvent={replay || missionDate || voyagerId || solarProbeId || jupiterCruiseId || smallBodyActive || roadsterView || inspectedCraft
+                ? undefined : openSkyEvent}
               showL2Region={l2RegionActive}
               poleFieldBody={showPoleField && bodyMission && bodyMission !== "sun" ? bodyMission : null}
               earthMoonActive={earthMoonActive}
@@ -3132,6 +3188,11 @@ function App() {
                         <input type="checkbox" checked={showExoplanets} disabled={!viewAvailable}
                           onChange={event => setShowExoplanets(event.currentTarget.checked)} />
                         Exoplanets
+                      </label>
+                      <label>
+                        <input type="checkbox" checked={showSkyEvents} disabled={!viewAvailable}
+                          onChange={event => setShowSkyEvents(event.currentTarget.checked)} />
+                        Sky events
                       </label>
                     </div>
                     <div className="orbit-group">
@@ -3615,7 +3676,7 @@ function App() {
             Upcoming
           </button>
         </div>
-        {upcomingOpen && <UpcomingPanel />}
+        {upcomingOpen && <UpcomingPanel onSkyEvent={event => openSkyEvent(event, true)} />}
         <DrawerBackSlot.Provider value={missionsOpen ? backSlot : null}>
         <aside
           ref={missionsDrawer}
@@ -4072,6 +4133,22 @@ function App() {
                     <p>Each marker is a star with confirmed planets. Rings mark featured systems. Use search to find any confirmed system.</p>
                     <ExoplanetCredit />
                   </div>
+                </details>
+                <details ref={skyEventMenu} className="mission-menu" open={skyEventChoice ? true : undefined}
+                  onToggle={event => setSkyEventMenuOpen(event.currentTarget.open)}>
+                  <summary>Sky events</summary>
+                  <div className="mission-toggles">
+                    <MissionToggle pressed={showSkyEvents} disabled={!viewAvailable}
+                      onToggle={() => setShowSkyEvents(shown => !shown)}>Sky event markers</MissionToggle>
+                  </div>
+                  <div className="mission-toggles" role="group" aria-label="Sky event types">
+                    {skyEventGroupIds.map(group => (
+                      <MissionToggle key={group} pressed={shownSkyEventGroups.includes(group)} disabled={false}
+                        color={skyEventGroups[group].color} onToggle={() => toggleSkyEventGroup(group)}>{skyEventGroups[group].label}</MissionToggle>
+                    ))}
+                  </div>
+                  <SkyEventsPanel events={skyEvents} groups={shownSkyEventGroups} choice={skyEventChoice}
+                    viewAvailable={viewAvailable} onChoose={setSkyEventChoice} onView={viewSkyEvent} />
                 </details>
                 <details className="mission-menu">
                   <summary>Telescopes</summary>
