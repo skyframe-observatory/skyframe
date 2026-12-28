@@ -157,6 +157,13 @@ The embedded WCS has been wrong once: for `heic0707a` the file claimed a field t
 - **Meteor showers.** The IMO 2026 working list. Peak times use each shower’s J2000 solar longitude.
 - **Asteroid flybys.** JPL close approaches within 0.05 AU with H ≤ 18, or within 0.01 AU with H ≤ 21. Sky positions come from JPL Horizons.
 
+### Planetary atlas
+
+- **Source.** `python scripts/fetch-surface-features.py` writes `src/scene/surface-features.json` from the IAU Gazetteer of Planetary Nomenclature center-point files. Lettered satellite craters are left out. Wikidata sitelinks rank how well known each feature is.
+- **Photos.** NASA Photojournal images from the NASA Image and Video Library go to `public/surface-features/`. A photo is matched when its title names the feature and its keywords name the world. `PINNED` and `SITE_PHOTOS` in the script choose specific images.
+- **Descriptions and landing sites.** Short descriptions are in `src/scene/surfaceFeatureNotes.ts`. `src/scene/surfaceFeatureCatalog.ts` adds landing sites from the mission catalogs and reuses matching gallery photos.
+- **Alignment.** `mapTurn` in `src/scene/bodies/JupiterMoonModel.tsx` turns moon models so their maps match gazetteer longitudes.
+
 ## Duplicates, restricted records, missing previews
 
 - **Duplicates.** The importers skip a release whose ID, source URL, or reference observation ID already exists, or whose normalized title matches an existing entry within 0.02 degrees. By hand: keep one entry per object release. If a later reduction replaces an earlier one, update the existing entry in place and keep its `id`, so shared links still work. Two entries may not share `reference.id`.

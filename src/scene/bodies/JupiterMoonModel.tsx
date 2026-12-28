@@ -1,7 +1,7 @@
 import { flashlightFragment, flashlightPosition, flashlightVertex, useFlashlight } from '../CameraFlashlight'
 import { useLoader } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo } from 'react'
-import { Box3, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3 } from 'three'
+import { Box3, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, Vector3 } from 'three'
 import type { Quaternion } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import SceneAssetPending from '../SceneAssetPending'
@@ -9,6 +9,14 @@ import type { ReportSceneLoading } from '../SceneAssetPending'
 import { jupiterMoonRadius } from './jupiterSystem'
 import type { JupiterMoonId } from './jupiterSystem'
 import { galileanMoons } from './jupiterSystem'
+
+// Longitude of the prime meridian in each model's own frame. Turning the model by this much puts it on +X.
+const mapTurn: Record<string, number> = {
+  io: 90, europa: 90, ganymede: 90, callisto: 90,
+  enceladus: 90, tethys: 90, dione: 90, rhea: 90, titan: 90, iapetus: 90,
+  triton: 90, charon: -104.6,
+}
+const up = new Vector3(0, 1, 0)
 
 function MoonSurface({ file, radius, sunlight, partialMap }: { file: string; radius: number; sunlight: Vector3; partialMap: boolean }) {
   const { scene } = useLoader(GLTFLoader, import.meta.env.BASE_URL + file)
@@ -65,7 +73,8 @@ export function MoonModel({ id, file, radius, modelRadius = radius, color, posit
   active: boolean; reportSceneLoading: ReportSceneLoading; rotation: Quaternion
   partialMap?: boolean
 }) {
-  const sunlight = sun.clone().sub(position).normalize().applyQuaternion(rotation.clone().invert())
+  const turn = MathUtils.degToRad(mapTurn[id] ?? 0)
+  const sunlight = sun.clone().sub(position).normalize().applyQuaternion(rotation.clone().invert()).applyAxisAngle(up, turn)
   const fallback = (
     <mesh>
       <sphereGeometry args={[radius, 24, 16]} />
@@ -76,7 +85,9 @@ export function MoonModel({ id, file, radius, modelRadius = radius, color, posit
     <group position={position} quaternion={rotation}>
       {active && file ? (
         <Suspense fallback={<>{fallback}<SceneAssetPending asset={id} report={reportSceneLoading} /></>}>
-          <MoonSurface file={file} radius={modelRadius} sunlight={sunlight} partialMap={partialMap} />
+          <group rotation-y={-turn}>
+            <MoonSurface file={file} radius={modelRadius} sunlight={sunlight} partialMap={partialMap} />
+          </group>
         </Suspense>
       ) : fallback}
     </group>

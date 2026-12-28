@@ -46,6 +46,8 @@ import { GALACTIC_CENTER_LY, LY_AU, galacticCenterDir, ly } from '../scene/galax
 import { nearbyStars } from '../scene/galaxy/nearbyStars'
 import { EARTH_RADIUS_KM, geocentricScenePosition, imageCenter, imageFieldArcminutes, skyDirection } from '../scene/skyGeometry'
 import type { ImageWcs } from '../scene/skyGeometry'
+import type { SurfaceFeature } from '../scene/surfaceFeatures'
+import { surfacePosition, surfaceRadiusKm } from '../scene/surfaceGeometry'
 import { issPhotos } from '../telescopes/issPhotos'
 import { observations, telescopeIds, telescopes } from '../telescopes/observation'
 import type { Observation, TelescopeId } from '../telescopes/observation'
@@ -172,6 +174,14 @@ export function exoplanetObject(system: ExoplanetSystem): ScaleObject {
       sizeKm: system.starR !== undefined ? km(2 * sunRadius) * system.starR : undefined,
       sizeLabel: 'Star diameter',
     }),
+  }
+}
+
+export function surfaceObject(feature: SurfaceFeature): ScaleObject {
+  return {
+    id: 'feature:' + feature.id, name: feature.name, group: 'Surface features',
+    detail: bodyLabel(feature.body) + ' · ' + (feature.sizeKm ? formatDistance(feature.sizeKm) + ' across' : feature.kind),
+    place: ({ system }) => ({ position: surfacePosition(feature, system), sizeKm: feature.sizeKm, sizeLabel: 'Size' }),
   }
 }
 
@@ -435,11 +445,26 @@ export function constellationSpan(constellation: Constellation) {
   return widest * 180 / Math.PI
 }
 
+export function surfaceFeatureImage(feature: SurfaceFeature): ScaleImage | null {
+  if (!feature.photo) return null
+  const body = bodyLabel(feature.body)
+  return {
+    id: 'feature:' + feature.id, title: feature.photo.title, group: 'Surface feature photos', detail: feature.name + ' · ' + body,
+    src: asset(feature.photo.file), object: 'feature:' + feature.id,
+    note: 'The size of the area in this photo is not recorded.',
+    facts: () => [
+      ...(feature.sizeKm ? [{ label: feature.name + ' size', km: feature.sizeKm }] : []),
+      { label: body + ' diameter', km: 2 * surfaceRadiusKm(feature.body) },
+    ],
+  }
+}
+
 export type ScaleStart = {
   from: string
   to: string
   extra?: ScaleObject
   image?: string
+  ruler?: { km: number; label: string }
   note?: string
   speed?: { label: string; kmPerSecond: number }
 }
@@ -449,14 +474,26 @@ export type ScaleView = {
   observation: Observation
   smallBodyFocus?: string
   smallBodyEvent?: string | null
+  surfaceFeature?: SurfaceFeature | null
+  surfaceRuler?: boolean
 }
 
 function current(name: string, position: Vector3 | null, dataset?: LazyDataset<unknown>, speed?: number): ScaleObject {
   return { id: 'current', name, group: 'Current view', dataset, place: () => ({ position, speed }) }
 }
 
-export function scaleStart({ view, observation, smallBodyFocus, smallBodyEvent }: ScaleView, system: SolarSystemState): ScaleStart {
+export function scaleStart({ view, observation, smallBodyFocus, smallBodyEvent, surfaceFeature, surfaceRuler }: ScaleView, system: SolarSystemState): ScaleStart {
   const to = (id: string, from = 'body:earth'): ScaleStart => ({ from, to: id })
+  if (surfaceFeature) {
+    const extra = surfaceObject(surfaceFeature)
+    const body = 'body:' + surfaceFeature.body
+    return {
+      from: 'body:earth', to: extra.id, extra,
+      image: surfaceFeature.photo ? extra.id : scaleImages.find(item => item.object === body)?.id,
+      ruler: surfaceRuler && surfaceFeature.sizeKm ? { km: surfaceFeature.sizeKm, label: surfaceFeature.name + ' size' } : undefined,
+      note: surfaceFeature.sizeKm ? undefined : 'No size is recorded for ' + surfaceFeature.name + '.',
+    }
+  }
   const live = (name: string, position: Vector3 | null, from: string, dataset?: LazyDataset<unknown>): ScaleStart =>
     ({ from, to: 'current', extra: current(name, position, dataset) })
   const photo = (file: string, body: BodyId, prefix = 'surface:'): ScaleStart =>

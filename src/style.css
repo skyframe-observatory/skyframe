@@ -2797,6 +2797,57 @@ dd {
   display: block;
 }
 
+.surface-label {
+  --surface-color: #f2c879;
+  position: absolute;
+  top: -11px;
+  left: -6px;
+  visibility: hidden;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 4px 0 2px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--surface-color);
+  font-size: 0.74rem;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 0 1px 2px #000;
+  will-change: transform;
+}
+.surface-label::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface-color);
+  box-shadow: 0 0 0 1.5px #000a;
+}
+.surface-label:hover,
+.surface-label:focus-visible,
+.surface-label[data-selected="true"] {
+  z-index: 3;
+  background: #0c1220d9;
+}
+.surface-label[data-selected="true"] {
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+.surface-details figure {
+  margin: 0;
+}
+.surface-details .replay-photo-trigger img {
+  height: clamp(9rem, 30dvh, 14rem);
+}
+.surface-details figcaption {
+  margin-top: 0.35rem;
+}
+
 .overview-scale-label {
   position: absolute;
   z-index: 1;

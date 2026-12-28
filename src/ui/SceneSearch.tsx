@@ -64,6 +64,8 @@ import { exoplanetName, featuredExoplanets, planetCount } from '../scene/exoplan
 import type { ExoplanetSystem } from '../scene/exoplanets'
 import { formatSkyEventDay, skyEventCatalog } from '../scene/skyEvents'
 import type { SkyEvent } from '../scene/skyEvents'
+import { surfaceCatalog, surfaceSummary } from '../scene/surfaceFeatures'
+import type { SurfaceFeature } from '../scene/surfaceFeatures'
 import { useDataset } from '../lazyDataset'
 
 export type SearchTarget =
@@ -96,6 +98,7 @@ export type SearchTarget =
   | { kind: 'mission-milestone'; body: BodyId; missionId: string }
   | { kind: 'exoplanet'; system: ExoplanetSystem }
   | { kind: 'sky-event'; event: SkyEvent }
+  | { kind: 'surface-feature'; feature: SurfaceFeature }
 
 type Result<T = SearchTarget> = {
   id: string; title: string; context: string; keywords?: string; target: T; searchOnly?: boolean
@@ -302,8 +305,11 @@ function skyEventResult<T>(event: SkyEvent, target: T): Result<T> {
 export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTarget) => void }) {
   const [opened, setOpened] = useState(false)
   const skyEvents = useDataset(skyEventCatalog, opened)
+  const surfaces = useDataset(surfaceCatalog, opened)
   const items = useMemo(() => {
-    if (!skyEvents) return results
+    const places = surfaces?.features.filter(feature => feature.highlight && !feature.landed)
+      .map(feature => surfaceResult<SearchTarget>(feature, { kind: 'surface-feature', feature })) ?? []
+    if (!skyEvents) return places.length ? [...results, ...places] : results
     const now = Date.now()
     const seen = new Map<string, number>()
     const upcoming = skyEvents.filter(event => {
@@ -312,10 +318,25 @@ export default function SceneSearch({ onSelect }: { onSelect: (target: SearchTar
       seen.set(event.name, count + 1)
       return count < 2
     })
-    return [...results, ...upcoming.map(event => skyEventResult<SearchTarget>(event, { kind: 'sky-event', event }))]
-  }, [skyEvents])
+    return [...results, ...places, ...upcoming.map(event => skyEventResult<SearchTarget>(event, { kind: 'sky-event', event }))]
+  }, [skyEvents, surfaces])
   return <SearchDialog items={items} onSelect={onSelect} title="Search missions and images"
     inputLabel="Mission or image name" emptyMessage="No matching missions or images." shortcut onOpen={() => setOpened(true)} />
+}
+
+function surfaceResult<T>(feature: SurfaceFeature, target: T): Result<T> {
+  return {
+    id: 'surface-' + feature.id, title: feature.name,
+    context: (feature.body === 'moon' ? 'Moon' : bodyName(feature.body)) + ' · ' + surfaceSummary(feature),
+    keywords: 'surface feature ' + feature.type, target, searchOnly: true,
+  }
+}
+
+export function SurfaceFeatureSearch({ features, onSelect }: { features: readonly SurfaceFeature[]; onSelect: (feature: SurfaceFeature) => void }) {
+  const items = useMemo(() => [...features].sort((a, b) => b.rank - a.rank)
+    .map((feature, index) => ({ ...surfaceResult(feature, feature), searchOnly: index >= 20 })), [features])
+  return <SearchDialog items={items} onSelect={onSelect} title="Search surface features"
+    inputLabel="Place, world, or type" emptyMessage="No matching surface features." limit={100} />
 }
 
 export function SkyEventSearch({ events, onSelect }: { events: readonly SkyEvent[]; onSelect: (event: SkyEvent) => void }) {

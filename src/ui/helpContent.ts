@@ -87,6 +87,13 @@ export const guide = [
     ],
   },
   {
+    title: "Planetary atlas",
+    paragraphs: [
+      "Planetary atlas in the Missions tab lists thousands of named craters, mountains, plains, and landing sites on planets and moons. Choose a world, filter by type, or search for a place. Selecting a place flies the camera there and shows a description, a photo or map view, and its size.",
+      "Show Planetary atlas on a planet or moon page opens the places for that world. Surface labels names places directly on the world you are viewing. Select a label to open that place. Measure in Scale tools puts the place’s size on the ruler.",
+    ],
+  },
+  {
     title: "Scale tools",
     paragraphs: [
       "Scale tools in the top banner, available in the main view, measures the distance between any two objects and how long light takes to cross it. It starts with whatever you are viewing. Choose new objects, swap them, enter your own distance, or drag the marker along the ruler.",

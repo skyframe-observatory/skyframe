@@ -6,10 +6,11 @@ import type { LazyDataset } from '../lazyDataset'
 import type { SolarSystemState } from '../scene/bodies/solarSystem'
 import { exoplanetCatalog } from '../scene/exoplanets'
 import { EARTH_RADIUS_KM, imageDirection } from '../scene/skyGeometry'
+import { surfaceCatalog } from '../scene/surfaceFeatures'
 import type { TelescopeId } from '../telescopes/observation'
 import {
   KM_PER_LY, KM_PER_MILE, LIGHT_KM_S, SECONDS_PER_YEAR, amount, distanceDetails, exoplanetObject, formatAngle, formatDistance,
-  formatDuration, formatSpeed, imageField, lightTime, scaleImageById, scaleImages, scaleObjectById, scaleObjects, scaleStart, spanAt, travelSpeeds,
+  formatDuration, formatSpeed, imageField, lightTime, scaleImageById, scaleImages, scaleObjectById, scaleObjects, scaleStart, spanAt, surfaceFeatureImage, surfaceObject, travelSpeeds,
 } from './scaleData'
 import type { ScaleContext, ScaleImage, ScaleObject, ScalePlace, ScaleView } from './scaleData'
 
@@ -179,7 +180,8 @@ export default function ScaleToolsPanel({ system, epoch, telescopes, ...view }: 
   const start = scaleStart(view, system)
   const [from, setFrom] = useState(start.from)
   const [to, setTo] = useState(start.to)
-  const [custom, setCustom] = useState<{ value: string; unit: string; label: string } | null>(null)
+  const [custom, setCustom] = useState<{ value: string; unit: string; label: string } | null>(() => start.ruler
+    ? { value: String(start.ruler.km), unit: 'km', label: start.ruler.label } : null)
   const [marker, setMarker] = useState(1)
   const [speedId, setSpeedId] = useState('voyager')
   const [customSpeed, setCustomSpeed] = useState('30')
@@ -190,21 +192,29 @@ export default function ScaleToolsPanel({ system, epoch, telescopes, ...view }: 
     ?? 'obs:' + view.observation.id)
   const [searching, setSearching] = useState(false)
   const catalog = useDataset(exoplanetCatalog, searching)
+  const surfaces = useDataset(surfaceCatalog, searching || Boolean(view.surfaceFeature))
   const [extra] = useState(start.extra)
 
   const objects = useMemo(() => {
     const list = [...scaleObjects]
     if (extra && !scaleObjectById.has(extra.id)) list.unshift(extra)
+    if (surfaces) for (const feature of surfaces.features) {
+      if (extra?.id !== 'feature:' + feature.id) list.push(surfaceObject(feature))
+    }
     if (catalog) for (const system of catalog) {
       if (system.ly !== undefined && !scaleObjectById.has('exo:' + system.id) && extra?.id !== 'exo:' + system.id) list.push(exoplanetObject(system))
     }
     return list
-  }, [catalog, extra])
+  }, [catalog, surfaces, extra])
   const byId = useMemo(() => new Map(objects.map(object => [object.id, object])), [objects])
   const find = (id: string): ScaleObject | undefined => id === start.extra?.id ? start.extra : byId.get(id) ?? scaleObjectById.get(id)
   const origin = find(from)
   const target = find(to)
-  const image = scaleImageById.get(imageId)
+  const images = useMemo(() => surfaces
+    ? [...scaleImages, ...surfaces.features.flatMap(feature => surfaceFeatureImage(feature) ?? [])]
+    : scaleImages, [surfaces])
+  const imageById = useMemo(() => new Map(images.map(item => [item.id, item])), [images])
+  const image = imageById.get(imageId)
   useDatasets(origin?.dataset, target?.dataset, image?.dataset)
 
   const place = (object?: ScaleObject): ScalePlace => object ? object.place(context) : { position: null }
@@ -240,15 +250,15 @@ export default function ScaleToolsPanel({ system, epoch, telescopes, ...view }: 
   }
   const pickImage = (id: string) => {
     setImageId(id)
-    const object = scaleImageById.get(id)?.object
-    if (object && scaleObjectById.has(object)) {
+    const object = imageById.get(id)?.object
+    if (object && (scaleObjectById.has(object) || byId.has(object))) {
       setFrom(object === 'body:earth' ? 'body:moon' : 'body:earth')
       setTo(object)
       setCustom(null)
       setMarker(1)
     }
   }
-  const imageChoices = useMemo(() => scaleImages.map(item => ({ id: item.id, name: item.title, group: item.group, detail: item.detail })), [])
+  const imageChoices = useMemo(() => images.map(item => ({ id: item.id, name: item.title, group: item.group, detail: item.detail })), [images])
 
   return <div className="scale-tools">
     {start.note && <p className="scale-note">{start.note}</p>}
@@ -319,7 +329,7 @@ export default function ScaleToolsPanel({ system, epoch, telescopes, ...view }: 
       </>}
     </section>
 
-    {!custom && (a.sizeKm || b.sizeKm) ? <section aria-labelledby="scale-size-title">
+    {(!custom || target?.group === 'Surface features') && (a.sizeKm || b.sizeKm) ? <section aria-labelledby="scale-size-title">
       <h3 id="scale-size-title">Size</h3>
       <Facts facts={[
         ...([[origin, a], [target, b]] as const).flatMap(([object, where]) => object && where.sizeKm
@@ -328,14 +338,16 @@ export default function ScaleToolsPanel({ system, epoch, telescopes, ...view }: 
           label: 'Compared',
           value: a.sizeKm >= b.sizeKm ? origin!.name + ' is ' + amount(a.sizeKm / b.sizeKm) + '× ' + target!.name
             : target!.name + ' is ' + amount(b.sizeKm / a.sizeKm) + '× ' + origin!.name,
-          detail: distance && b.sizeKm ? amount(distance / b.sizeKm) + ' ' + target!.name + ' widths fit between them' : undefined,
+          detail: !custom && distance && b.sizeKm ? amount(distance / b.sizeKm) + ' ' + target!.name + ' widths fit between them' : undefined,
         }] : []),
       ]} />
+      {target && b.sizeKm && target.group === 'Surface features' ? <button type="button" className="quiet"
+        onClick={() => useDistance(b.sizeKm!, target.name + ' size')}>Put {target.name}’s size on the ruler</button> : null}
     </section> : null}
 
     <section aria-labelledby="scale-image-title">
       <h3 id="scale-image-title">Image scale</h3>
-      <Picker label="Image" value={image?.title ?? 'Choose an image'} choices={imageChoices} onPick={pickImage} />
+      <Picker label="Image" value={image?.title ?? 'Choose an image'} choices={imageChoices} onPick={pickImage} onSearch={setSearching} />
       {image ? <ImageScale key={image.id} image={image} onUse={useDistance} />
         : <p className="muted">Pick a telescope, planet, or spacecraft image to see how far away it is and how much it covers.</p>}
     </section>

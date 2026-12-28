@@ -29,7 +29,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 ### Moon and planet details
 
 - [ ] Interior cutaway diagrams for Europa, Enceladus, Titan, and Ganymede.
-- [ ] Named surface features and maps: Olympus Mons, Tycho and the Apollo sites on the Moon, Io's volcanoes, and Pluto's Sputnik Planitia.
 - [ ] Orbit details: tidal locking, the Io, Europa, and Ganymede resonance, and eclipse and transit timing.
 - [ ] Rings and small moons: Saturn's shepherd moons, Neptune's ring arcs, and the Uranus ring system.
 - [ ] Atmosphere and weather: the size of Jupiter's Great Red Spot over time, Saturn's north polar hexagon, and Neptune's Great Dark Spot.
