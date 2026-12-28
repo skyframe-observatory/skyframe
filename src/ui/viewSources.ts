@@ -17,6 +17,7 @@ import { marsMissions } from '../missions/mars/marsMissions'
 import { saturnMissions } from '../missions/saturn/saturnMissions'
 import { encounterPlanet } from '../missions/giantPlanetTracks'
 import { constellationSource } from '../scene/constellations'
+import { exoplanetName, exoplanetUrl } from '../scene/exoplanets'
 
 const horizons = { label: 'Trajectory · JPL Horizons', url: trajectorySource }
 const moonElements = { label: 'Moon orbits · JPL', url: 'https://ssd.jpl.nasa.gov/sats/elem/' }
@@ -32,6 +33,7 @@ export function viewLabel(view: CurrentView): string {
     case 'galaxy': return 'Galaxy View'
     case 'size-compare': return 'Planet sizes'
     case 'constellation': return view.constellation.name
+    case 'exoplanet': return exoplanetName(view.system)
     case 'telescope':
     case 'voyager':
     case 'solar-probe':
@@ -62,6 +64,7 @@ export function viewLabel(view: CurrentView): string {
 export function viewSources(view: CurrentView): { label: string; url: string }[] {
   switch (view.kind) {
     case 'constellation': return [{ label: 'Sky figures · d3-celestial', url: constellationSource }]
+    case 'exoplanet': return [{ label: 'Planet data · NASA Exoplanet Archive', url: exoplanetUrl(view.system) }]
     case 'telescope':
       return [{ label: '3D model source', url: telescopes[view.telescope].modelSource },
         view.telescope === 'iss' ? { label: 'Station data · NASA/JSC', url: 'https://www.nasa.gov/general/spaceflight-nasa-gov-has-been-retired/' } : horizons]

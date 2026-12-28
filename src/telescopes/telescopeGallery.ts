@@ -69,6 +69,10 @@ export const telescopeOverview = {
     orbit: 'Heliocentric disposal orbit after leaving Sun–Earth L2 in March 2025',
     description: 'Gaia mapped the positions, motions, brightness, and colours of stars across the Milky Way. Science observations ended on January 25, 2025.',
     source: 'https://sci.esa.int/web/gaia/' },
+  kepler: { focus: 'Exoplanet transit survey', date: 'March 7, 2009 UTC', launch: 'Delta II · Cape Canaveral',
+    orbit: 'Earth-trailing heliocentric orbit',
+    description: 'Kepler watched the brightness of stars to catch the small dips made by planets crossing in front of them. Its K2 mission later surveyed fields along the ecliptic. NASA retired Kepler on October 30, 2018.',
+    source: 'https://science.nasa.gov/mission/kepler/' },
 }
 export type GalleryTelescope = keyof typeof telescopeOverview
 export function hasTelescopeGallery(id: TelescopeId): id is GalleryTelescope {

@@ -165,6 +165,7 @@ def main():
             ("tess", tel["tess"], -95, "500@399", "'1 m'", 2, 25),
             ("spitzer", tel["spitzer"], -79, "500@399", "'1 m'", 2, 50),
             ("gaia", tel["gaia"], -139479, "500@399", "'1 m'", 2, 50),
+            ("kepler", tel["kepler"], -227, "500@399", "'1 m'", 2, 50),
             ("roadster", road, -143205, "500@10", "'1 h'", 360, 1000),
             ("voyager-1", v1, -31, "500@10", "'1 d'", 2160, 2000),
         ]
@@ -198,6 +199,7 @@ def main():
         "tess": datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc),
         "spitzer": datetime(2026, 12, 20, 0, 0, tzinfo=timezone.utc),
         "gaia": datetime(2026, 12, 30, 0, 0, tzinfo=timezone.utc),
+        "kepler": datetime(2026, 12, 30, 0, 0, tzinfo=timezone.utc),
         "iss": datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc),
         "roadster": datetime(2020, 1, 1, 0, 0, tzinfo=timezone.utc),
         "voyager-1": datetime(2012, 8, 25, 0, 0, tzinfo=timezone.utc),
@@ -228,6 +230,8 @@ def main():
         check("spitzer", tel["spitzer"], -79, tolerance_km=50, epoch=historical["spitzer"]),
         check("gaia", tel["gaia"], -139479, tolerance_km=50),
         check("gaia", tel["gaia"], -139479, tolerance_km=50, epoch=historical["gaia"]),
+        check("kepler", tel["kepler"], -227, tolerance_km=50),
+        check("kepler", tel["kepler"], -227, tolerance_km=50, epoch=historical["kepler"]),
         check_iss(iss, tolerance_km=5),
         check_iss(iss, tolerance_km=5, epoch=historical["iss"]),
         check(

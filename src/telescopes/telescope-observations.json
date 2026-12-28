@@ -60924,5 +60924,4295 @@
       ]
     },
     "distanceLy": 60000000
+  },
+  {
+    "id": "kepler-ngc-6791",
+    "telescope": "kepler",
+    "name": "NGC 6791",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "NGC 6791 is one of the oldest open star clusters in the Milky Way. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        290.5056177153354,
+        38.336894894460514
+      ],
+      "cd": [
+        0.0009256362990666164,
+        0.0006023339666781555,
+        0.0006029113511757732,
+        -0.0009259302565794
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 2 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:2.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 2 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:2.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-ngc-6819",
+    "telescope": "kepler",
+    "name": "NGC 6819",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "NGC 6819 is an open star cluster about 2.5 billion years old. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        294.9881524862436,
+        40.46053357959057
+      ],
+      "cd": [
+        -0.0009560674275956,
+        0.0005536620843351929,
+        -0.0005532898261115,
+        -0.0009558797801496
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 3 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:3.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 3 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:3.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-ngc-6811",
+    "telescope": "kepler",
+    "name": "NGC 6811",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "NGC 6811 is an open star cluster where Kepler found two planets. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        294.42970839275546,
+        46.83841042138524
+      ],
+      "cd": [
+        0.0005576219564985696,
+        -0.0009538337164732,
+        -0.0009535204564955,
+        -0.0005570684471991
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 14 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:14.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 14 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:14.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-ngc-6866",
+    "telescope": "kepler",
+    "name": "NGC 6866",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "NGC 6866 is a young open star cluster in Cygnus. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        300.77497909770346,
+        44.595875204936284
+      ],
+      "cd": [
+        -0.0004805434122237,
+        -0.0009944996205675,
+        0.0009946051160232856,
+        -0.0004809784556907
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 10 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:10.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 10 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:10.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-pleiades",
+    "telescope": "kepler",
+    "name": "Pleiades",
+    "window": "2015-02-20 12:41:08 to 13:10:33 UTC",
+    "program": "K2 · Campaign 4",
+    "description": "The Pleiades is a young open star cluster in Taurus. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2015051131033-c04_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        56.71193615944969,
+        24.62139406944546
+      ],
+      "cd": [
+        -0.00099180156240968,
+        0.000486702483262974,
+        -0.0004861146089387,
+        -0.0009916919274289
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 15 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 33",
+    "exposures": [
+      {
+        "id": "ktwo2015051131033-c04_ffi-cal:15.4",
+        "start": "2015-02-20T12:41:08.235Z",
+        "end": "2015-02-20T13:10:33.695Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 15 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2015051131033-c04_ffi-cal:15.4",
+      "start": "2015-02-20T12:41:08.235Z",
+      "end": "2015-02-20T13:10:33.695Z",
+      "position": [
+        76928300.5802066,
+        60588804.7678063,
+        25421380.4567225
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-praesepe",
+    "telescope": "kepler",
+    "name": "Praesepe",
+    "window": "2017-12-10 21:14:45 to 21:44:11 UTC",
+    "program": "K2 · Campaign 16",
+    "description": "Praesepe, the Beehive Cluster, is an open star cluster in Cancer. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2017344214411-c16_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        130.06580097263995,
+        19.224932046444284
+      ],
+      "cd": [
+        -1.801534659047e-05,
+        0.001104556956934,
+        -0.001104532761347,
+        -1.75375249133e-05
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 8 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 23",
+    "exposures": [
+      {
+        "id": "ktwo2017344214411-c16_ffi-cal:8.4",
+        "start": "2017-12-10T21:14:45.871Z",
+        "end": "2017-12-10T21:44:11.330Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 8 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2017344214411-c16_ffi-cal:8.4",
+      "start": "2017-12-10T21:14:45.871Z",
+      "end": "2017-12-10T21:44:11.330Z",
+      "position": [
+        115640694.1287258,
+        -95561565.1522751,
+        -42267269.1813014
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-messier-67",
+    "telescope": "kepler",
+    "name": "Messier 67",
+    "window": "2015-05-07 09:04:26 to 09:33:52 UTC",
+    "program": "K2 · Campaign 5",
+    "description": "Messier 67 is an old open star cluster in Cancer. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2015127093352-c05_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        132.35344876640846,
+        11.674136719109278
+      ],
+      "cd": [
+        0.001104059676332,
+        -2.928769009714e-05,
+        -2.878083441215e-05,
+        -0.001104160382057
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 6 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 31",
+    "exposures": [
+      {
+        "id": "ktwo2015127093352-c05_ffi-cal:6.1",
+        "start": "2015-05-07T09:04:26.547Z",
+        "end": "2015-05-07T09:33:52.007Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 6 output 1"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2015127093352-c05_ffi-cal:6.1",
+      "start": "2015-05-07T09:04:26.547Z",
+      "end": "2015-05-07T09:33:52.007Z",
+      "position": [
+        -46799719.712139,
+        82886433.2726545,
+        36635352.1109908
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-messier-80",
+    "telescope": "kepler",
+    "name": "Messier 80",
+    "window": "2014-08-28 03:59:18 to 04:28:43 UTC",
+    "program": "K2 · Campaign 2",
+    "description": "Messier 80 is a dense globular star cluster in Scorpius. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2014240042843-c02_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        243.7303438406755,
+        -23.203427399613112
+      ],
+      "cd": [
+        -6.4285188598e-05,
+        -0.001102590769945,
+        0.001102623490590877,
+        -6.471922745695e-05
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 18 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 21",
+    "exposures": [
+      {
+        "id": "ktwo2014240042843-c02_ffi-cal:18.2",
+        "start": "2014-08-28T03:59:18.024Z",
+        "end": "2014-08-28T04:28:43.484Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 18 output 2"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2014240042843-c02_ffi-cal:18.2",
+      "start": "2014-08-28T03:59:18.024Z",
+      "end": "2014-08-28T04:28:43.484Z",
+      "position": [
+        -65319648.1529041,
+        -68470146.1967567,
+        -28887098.9838679
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-ngc-1647",
+    "telescope": "kepler",
+    "name": "NGC 1647",
+    "window": "2017-03-20 07:26:04 to 07:55:30 UTC",
+    "program": "K2 · Campaign 13",
+    "description": "NGC 1647 is an open star cluster in Taurus. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2017079075530-c13_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        70.77840725043195,
+        19.425766270391268
+      ],
+      "cd": [
+        -0.0003943679681428,
+        -0.001031541796459,
+        0.001031711994985,
+        -0.0003947814611662
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 18 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 24",
+    "exposures": [
+      {
+        "id": "ktwo2017079075530-c13_ffi-cal:18.2",
+        "start": "2017-03-20T07:26:04.546Z",
+        "end": "2017-03-20T07:55:30.005Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 18 output 2"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2017079075530-c13_ffi-cal:18.2",
+      "start": "2017-03-20T07:26:04.546Z",
+      "end": "2017-03-20T07:55:30.005Z",
+      "position": [
+        64080542.8732669,
+        109639567.0030286,
+        46929401.2199127
+      ]
+    },
+    "variedDistance": true
+  },
+  {
+    "id": "kepler-186",
+    "telescope": "kepler",
+    "name": "Kepler-186",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-186 f was the first Earth-sized planet found in the habitable zone of another star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        299.2548105635263,
+        44.05522581932508
+      ],
+      "cd": [
+        -0.0004999270181814,
+        0.0009854354720871766,
+        0.000985068805766401,
+        0.0004994518994122421
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 10 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:10.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 10 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:10.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 579
+  },
+  {
+    "id": "kepler-452",
+    "telescope": "kepler",
+    "name": "Kepler-452",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-452 b orbits a Sun-like star in its habitable zone, with a year close to Earth’s. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        296.4442453947518,
+        44.35602192919251
+      ],
+      "cd": [
+        0.0005355544955878235,
+        -0.0009663449964621,
+        -0.0009661232380072,
+        -0.0005350264761888
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 9 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:9.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 9 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:9.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 1799
+  },
+  {
+    "id": "kepler-22",
+    "telescope": "kepler",
+    "name": "Kepler-22",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-22 b was the first planet Kepler confirmed in the habitable zone of a Sun-like star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        288.6146284474573,
+        47.72306667036506
+      ],
+      "cd": [
+        -0.0009113376803268,
+        0.0006246987921955291,
+        -0.000624309211930757,
+        -0.0009110645832623
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 18 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:18.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 18 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:18.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 635
+  },
+  {
+    "id": "kepler-16",
+    "telescope": "kepler",
+    "name": "Kepler-16",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-16 b was the first confirmed planet found orbiting two stars at once. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        289.7906133869208,
+        51.683814611390694
+      ],
+      "cd": [
+        -0.0009203677160194,
+        0.0006115510988141443,
+        -0.0006112274268408,
+        -0.0009201427728295
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 24 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:24.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 24 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:24.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 245
+  },
+  {
+    "id": "kepler-11",
+    "telescope": "kepler",
+    "name": "Kepler-11",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Six tightly packed planets cross in front of this Sun-like star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        296.8640587059738,
+        41.26498376044115
+      ],
+      "cd": [
+        0.0009676925887659302,
+        0.0005325454199808502,
+        0.0005329224610082601,
+        -0.000967956250954563
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 4 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:4.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 4 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:4.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 2108
+  },
+  {
+    "id": "kepler-62",
+    "telescope": "kepler",
+    "name": "Kepler-62",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-62 e and Kepler-62 f orbit in the habitable zone of this orange dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        283.83937112296485,
+        45.31866810980748
+      ],
+      "cd": [
+        0.0006778627829523091,
+        0.0008721020533031486,
+        -0.00087231180227324,
+        0.0006781352481941743
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 17 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:17.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 17 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:17.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 981
+  },
+  {
+    "id": "kepler-10",
+    "telescope": "kepler",
+    "name": "Kepler-10",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-10 b was the first rocky planet confirmed by Kepler. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        286.09823710480435,
+        50.05343320603564
+      ],
+      "cd": [
+        -0.0008905423730972,
+        0.0006541351743805058,
+        -0.0006536348070303,
+        -0.0008902619025945
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 23 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:23.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 23 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:23.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 605
+  },
+  {
+    "id": "kepler-20",
+    "telescope": "kepler",
+    "name": "Kepler-20",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-20 e and Kepler-20 f were the first Earth-sized planets confirmed around a Sun-like star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        287.1928557137288,
+        42.04860558330922
+      ],
+      "cd": [
+        -0.0006396043209741,
+        0.0009009113479970907,
+        0.0009005846054862111,
+        0.0006392181697689138
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 12 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:12.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 12 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:12.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 922
+  },
+  {
+    "id": "kepler-4",
+    "telescope": "kepler",
+    "name": "Kepler-4",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-4 b was one of the first planets announced from Kepler data. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        286.10154545994305,
+        50.04977342340364
+      ],
+      "cd": [
+        -0.0008904161530579,
+        0.000654217058009491,
+        -0.0006537508319003,
+        -0.0008901943858328
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 15 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:15.4",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 15 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:15.4",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 1591
+  },
+  {
+    "id": "kepler-5",
+    "telescope": "kepler",
+    "name": "Kepler-5",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-5 b is a hot Jupiter from Kepler’s first group of discoveries. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        299.25694442155856,
+        44.04982838927656
+      ],
+      "cd": [
+        -0.0005004763845052,
+        0.0009850731999444865,
+        0.0009847544088891337,
+        0.0004998588986004963
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 2 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:2.1",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 2 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:2.1",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 2935
+  },
+  {
+    "id": "kepler-6",
+    "telescope": "kepler",
+    "name": "Kepler-6",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-6 b is a hot Jupiter from Kepler’s first group of discoveries. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        296.5348682408951,
+        47.648153721601545
+      ],
+      "cd": [
+        0.0005327458659257295,
+        0.0009675433888241584,
+        -0.0009677625767709,
+        0.0005331719788735831
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 15 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:15.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 15 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:15.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 1915
+  },
+  {
+    "id": "kepler-7",
+    "telescope": "kepler",
+    "name": "Kepler-7",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-7 b is a puffed-up hot Jupiter. Kepler data was used to map clouds on its dayside. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        288.44439977662756,
+        40.70547850488186
+      ],
+      "cd": [
+        0.0009097649701968332,
+        0.0006261066105377937,
+        0.0006265477802763017,
+        -0.0009100017193381
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 7 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:7.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 7 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:7.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 3009
+  },
+  {
+    "id": "kepler-8",
+    "telescope": "kepler",
+    "name": "Kepler-8",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-8 b is a hot Jupiter from Kepler’s first group of discoveries. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        281.79026568025574,
+        42.58690746785868
+      ],
+      "cd": [
+        -0.0006976113761596,
+        0.0008569160457936019,
+        0.0008564849531453107,
+        0.0006972170879551113
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 16 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:16.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 16 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:16.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 3333
+  },
+  {
+    "id": "kepler-12",
+    "telescope": "kepler",
+    "name": "Kepler-12",
+    "window": "2010-05-20 09:47:06 to 10:16:31 UTC",
+    "program": "Prime mission · Quarter 5",
+    "description": "Kepler-12 b is a large, low-density hot Jupiter. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2010140101631_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        286.1032536542943,
+        50.05590713032921
+      ],
+      "cd": [
+        -0.0008905180434536,
+        0.0006541727684360537,
+        -0.0006537275351671,
+        -0.0008903982873334
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 11 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2010140101631_ffi-cal:11.4",
+        "start": "2010-05-20T09:47:06.190Z",
+        "end": "2010-05-20T10:16:31.650Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 11 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2010140101631_ffi-cal:11.4",
+      "start": "2010-05-20T09:47:06.190Z",
+      "end": "2010-05-20T10:16:31.650Z",
+      "position": [
+        -17731474.0754982,
+        5872555.2171843,
+        3833085.3728089
+      ]
+    },
+    "distanceLy": 2875
+  },
+  {
+    "id": "kepler-18",
+    "telescope": "kepler",
+    "name": "Kepler-18",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Three planets orbit close to this Sun-like star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        298.4751478226367,
+        45.13664024521354
+      ],
+      "cd": [
+        0.0005095116436003832,
+        0.0009800579618269624,
+        -0.0009801482382604,
+        0.000509875661650616
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 10 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:10.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 10 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:10.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 1412
+  },
+  {
+    "id": "kepler-19",
+    "telescope": "kepler",
+    "name": "Kepler-19",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Changes in the timing of Kepler-19 b’s transits revealed a second planet. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        290.5107218408081,
+        38.331089250934156
+      ],
+      "cd": [
+        0.0009253561848644208,
+        0.0006026186681935524,
+        0.0006031041661009652,
+        -0.0009257739446484
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 16 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:16.1",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 16 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:16.1",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 713
+  },
+  {
+    "id": "kepler-30",
+    "telescope": "kepler",
+    "name": "Kepler-30",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Three planets orbit in line with the equator of their young star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        285.4080252206665,
+        39.05191460122461
+      ],
+      "cd": [
+        0.0006563327858248836,
+        0.0008883021370183104,
+        -0.0008885109480561,
+        0.0006568021429672962
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 6 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:6.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 6 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:6.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 2982
+  },
+  {
+    "id": "kepler-33",
+    "telescope": "kepler",
+    "name": "Kepler-33",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Five planets orbit close to this star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        288.16252933677276,
+        46.0308032687495
+      ],
+      "cd": [
+        0.0009066255343019064,
+        -0.0006313420403392,
+        0.000630968777654484,
+        0.0009063598696039954
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 18 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:18.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 18 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:18.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 3944
+  },
+  {
+    "id": "kepler-34",
+    "telescope": "kepler",
+    "name": "Kepler-34",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-34 b is a gas giant that orbits a pair of stars. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        296.4443022159983,
+        44.35186401745257
+      ],
+      "cd": [
+        0.0005352751251528073,
+        -0.0009665682842474,
+        -0.0009662408671098,
+        -0.0005347823123422
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 7 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:7.3",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 7 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:7.3",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 5873
+  },
+  {
+    "id": "kepler-36",
+    "telescope": "kepler",
+    "name": "Kepler-36",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "A rocky planet and a gaseous planet orbit unusually close to each other. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        292.2219653338206,
+        49.285140014497934
+      ],
+      "cd": [
+        -0.0009386983795079,
+        0.0005826111546150753,
+        -0.0005822182287265,
+        -0.0009385159331877
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 19 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:19.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 19 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:19.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 1722
+  },
+  {
+    "id": "kepler-37",
+    "telescope": "kepler",
+    "name": "Kepler-37",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-37 b is one of the smallest known exoplanets, smaller than Mercury. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        284.8819922794856,
+        44.35377773674984
+      ],
+      "cd": [
+        -0.0006662294085788,
+        0.0008814875669051972,
+        0.0008811786088408285,
+        0.0006658596542926551
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 17 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:17.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 17 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:17.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 208
+  },
+  {
+    "id": "kepler-42",
+    "telescope": "kepler",
+    "name": "Kepler-42",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Three planets smaller than Earth circle this red dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        291.8377574407584,
+        44.315685552081156
+      ],
+      "cd": [
+        -0.0005881294633692,
+        -0.0009346909101099,
+        0.0009349587981366144,
+        -0.0005885809437565
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 13 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:13.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 13 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:13.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 131
+  },
+  {
+    "id": "kepler-51",
+    "telescope": "kepler",
+    "name": "Kepler-51",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "The planets here are extremely low in density and are often called super-puffs. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        296.96792440871235,
+        49.660680762752555
+      ],
+      "cd": [
+        -0.0005228642766031,
+        -0.0009729378791281,
+        0.0009732166194843035,
+        -0.0005233458393759
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 20 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:20.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 20 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:20.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 2557
+  },
+  {
+    "id": "kepler-56",
+    "telescope": "kepler",
+    "name": "Kepler-56",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Two planets orbit at a tilt around this red giant star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        293.8827901882675,
+        41.87695904598579
+      ],
+      "cd": [
+        -0.000949087120666419,
+        -0.0005645059575265,
+        -0.0005650712715138,
+        0.0009494234228563395
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 8 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:8.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 8 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:8.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 2978
+  },
+  {
+    "id": "kepler-60",
+    "telescope": "kepler",
+    "name": "Kepler-60",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Three planets are locked in a chain of orbital resonances. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        288.54050119692255,
+        42.74452624235694
+      ],
+      "cd": [
+        -0.000624681625874866,
+        -0.000910748154588643,
+        0.0009109929694818407,
+        -0.000625150501826181
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 12 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:12.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 12 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:12.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 3343
+  },
+  {
+    "id": "kepler-68",
+    "telescope": "kepler",
+    "name": "Kepler-68",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Small inner planets and larger outer planets share this system. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        290.65957719630563,
+        48.63323200947816
+      ],
+      "cd": [
+        0.0009255887529078738,
+        0.0006023306801891902,
+        0.0006027639392416049,
+        -0.0009259316100627
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 19 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:19.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 19 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:19.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 470
+  },
+  {
+    "id": "kepler-69",
+    "telescope": "kepler",
+    "name": "Kepler-69",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-69 c is a super-Earth near the inner edge of its star’s habitable zone. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        293.8080241422032,
+        45.17328648164875
+      ],
+      "cd": [
+        -0.0005641916014797,
+        0.0009501015946314724,
+        0.0009498970631990311,
+        0.0005638167165989898
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 14 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:14.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 14 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:14.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 2383
+  },
+  {
+    "id": "kepler-79",
+    "telescope": "kepler",
+    "name": "Kepler-79",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Four planets orbit in a near-resonant chain. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        300.7812381588676,
+        44.59096074764889
+      ],
+      "cd": [
+        -0.0004807558558266,
+        -0.0009944403062761,
+        0.0009945148962678596,
+        -0.000481098168385
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 2 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:2.4",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 2 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:2.4",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 3329
+  },
+  {
+    "id": "kepler-80",
+    "telescope": "kepler",
+    "name": "Kepler-80",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "A chain of planets orbits in resonance. Machine learning helped find Kepler-80 g. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        295.7774780563551,
+        39.40796802883874
+      ],
+      "cd": [
+        -0.0009607071298,
+        -0.0005449658033587,
+        -0.0005453932589252,
+        0.0009610803046856384
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 3 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:3.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 3 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:3.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 1205
+  },
+  {
+    "id": "kepler-87",
+    "telescope": "kepler",
+    "name": "Kepler-87",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-87 c is a very low-density planet. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        297.38711672543167,
+        46.57988221642053
+      ],
+      "cd": [
+        -0.000521840269043435,
+        0.000973868972683973,
+        0.000973604794764111,
+        0.0005214301085833698
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 15 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:15.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 15 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:15.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 4021
+  },
+  {
+    "id": "kepler-90",
+    "telescope": "kepler",
+    "name": "Kepler-90",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Eight planets orbit this star, the same number as in our Solar System. The archive lists the star as KOI-351. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        284.5953591121671,
+        49.32381847824339
+      ],
+      "cd": [
+        0.0008763752726245211,
+        0.0006722907541135292,
+        0.0006726191084615332,
+        -0.0008766742523104
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 23 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:23.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 23 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:23.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 2767
+  },
+  {
+    "id": "kepler-93",
+    "telescope": "kepler",
+    "name": "Kepler-93",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-93 b has one of the most precisely measured sizes of any exoplanet. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        291.81658447685487,
+        38.99241926724331
+      ],
+      "cd": [
+        -0.0009347331007731,
+        0.0005888952731226815,
+        -0.000588549215387286,
+        -0.0009345550950483
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 2 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:2.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 2 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:2.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 313
+  },
+  {
+    "id": "kepler-102",
+    "telescope": "kepler",
+    "name": "Kepler-102",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Five small planets orbit close to this orange dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        281.2487716104192,
+        47.54460721867863
+      ],
+      "cd": [
+        0.0008477775955270504,
+        0.0007080375984555836,
+        0.0007082790896167878,
+        -0.0008480360565527
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 22 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:22.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 22 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:22.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 352
+  },
+  {
+    "id": "kepler-138",
+    "telescope": "kepler",
+    "name": "Kepler-138",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-138 c and Kepler-138 d may be rich in water. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        290.41706291519233,
+        43.65898860649249
+      ],
+      "cd": [
+        -0.0006049212130908,
+        0.000924529940519223,
+        0.000924205928477232,
+        0.0006045236346235926
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 13 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:13.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 13 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:13.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 218
+  },
+  {
+    "id": "kepler-167",
+    "telescope": "kepler",
+    "name": "Kepler-167",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-167 e is a Jupiter-sized planet on a long orbit beyond three smaller planets. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        292.6402084163388,
+        37.95925007067056
+      ],
+      "cd": [
+        -0.0009399874090777,
+        -0.000579735783677257,
+        -0.0005801953007304,
+        0.0009404173255485533
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 2 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:2.3",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 2 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:2.3",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 1115
+  },
+  {
+    "id": "kepler-223",
+    "telescope": "kepler",
+    "name": "Kepler-223",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Four planets are locked in a chain of orbital resonances. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        298.96279580995105,
+        47.14344247586189
+      ],
+      "cd": [
+        -0.0005009165942091,
+        -0.0009844267055054,
+        0.000984561733808551,
+        -0.0005014260636993
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 15 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:15.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 15 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:15.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 6066
+  },
+  {
+    "id": "kepler-289",
+    "telescope": "kepler",
+    "name": "Kepler-289",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Citizen scientists helped find planets in this system. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        297.2533427742487,
+        43.28985662127006
+      ],
+      "cd": [
+        -0.0005251295941282,
+        -0.0009715099612836,
+        0.0009717698576087173,
+        -0.0005255660657029
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 9 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:9.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 9 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:9.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 2298
+  },
+  {
+    "id": "kepler-385",
+    "telescope": "kepler",
+    "name": "Kepler-385",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "A large family of planets orbits this Sun-like star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        294.3978962574786,
+        50.12552132885359
+      ],
+      "cd": [
+        0.0005576181225474303,
+        0.0009535075144255479,
+        -0.0009537444730419,
+        0.0005580753513799799
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 20 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:20.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 20 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:20.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 4673
+  },
+  {
+    "id": "kepler-411",
+    "telescope": "kepler",
+    "name": "Kepler-411",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Four planets orbit this active orange dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        287.19735269612005,
+        49.068508214269734
+      ],
+      "cd": [
+        -0.000899471783496102,
+        -0.0006409380517764,
+        -0.0006412822353291,
+        0.000899869071638042
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 23 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:23.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 23 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:23.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 501
+  },
+  {
+    "id": "kepler-421",
+    "telescope": "kepler",
+    "name": "Kepler-421",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-421 b is a cold planet near the snow line of its star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        283.84022509809574,
+        45.31414656354447
+      ],
+      "cd": [
+        0.000677362137046465,
+        0.0008722978830990331,
+        -0.0008725163922017,
+        0.0006776887737325729
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 19 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:19.4",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 19 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:19.4",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 1137
+  },
+  {
+    "id": "kepler-432",
+    "telescope": "kepler",
+    "name": "Kepler-432",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Giant planets orbit this red giant star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        293.1861534328747,
+        48.24640504308084
+      ],
+      "cd": [
+        -0.0009455948341048,
+        -0.0005704382828581,
+        -0.0005709217512263,
+        0.0009458762308975001
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 19 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:19.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 19 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:19.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 2766
+  },
+  {
+    "id": "kepler-438",
+    "telescope": "kepler",
+    "name": "Kepler-438",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-438 b is a near-Earth-sized planet in the habitable zone of a red dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        281.79089674182524,
+        42.582339351259016
+      ],
+      "cd": [
+        -0.0006976518759421,
+        0.0008570583592527085,
+        0.0008566229857879946,
+        0.0006971877548332283
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 24 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:24.3",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 24 output 3"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:24.3",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 639
+  },
+  {
+    "id": "kepler-442",
+    "telescope": "kepler",
+    "name": "Kepler-442",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-442 b is a super-Earth in the habitable zone of an orange dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        285.4152356529129,
+        39.04854381351818
+      ],
+      "cd": [
+        0.0006569982495263026,
+        0.0008877391695982155,
+        -0.0008880263942518,
+        0.0006575313350618493
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 22 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:22.4",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 22 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:22.4",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 1194
+  },
+  {
+    "id": "kepler-444",
+    "telescope": "kepler",
+    "name": "Kepler-444",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Five planets smaller than Earth orbit one of the oldest known planet-hosting stars. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        289.7792690484736,
+        41.38657851350209
+      ],
+      "cd": [
+        -0.0009198752437563,
+        0.0006118364315397188,
+        -0.0006114831037732,
+        -0.0009196266692162
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 7 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:7.2",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 7 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:7.2",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 119
+  },
+  {
+    "id": "kepler-445",
+    "telescope": "kepler",
+    "name": "Kepler-445",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Three planets orbit close to this small red dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        298.96325537878204,
+        47.13898673941827
+      ],
+      "cd": [
+        -0.0005008714878218,
+        -0.0009844554170433,
+        0.000984614830909301,
+        -0.0005012848779737
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 3 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:3.4",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 3 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:3.4",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 415
+  },
+  {
+    "id": "kepler-1229",
+    "telescope": "kepler",
+    "name": "Kepler-1229",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-1229 b is a super-Earth in the habitable zone of a red dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        297.3898527774577,
+        46.5758417885324
+      ],
+      "cd": [
+        -0.0005212779716813,
+        0.0009741787355920339,
+        0.0009738664448375545,
+        0.0005207955305688427
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 3 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:3.1",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 3 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:3.1",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 866
+  },
+  {
+    "id": "kepler-1520",
+    "telescope": "kepler",
+    "name": "Kepler-1520",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-1520 b appears to be breaking apart and trailing dust. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        289.7962994357072,
+        51.67636950747028
+      ],
+      "cd": [
+        -0.0009207533732102,
+        0.0006106549297312143,
+        -0.000610270670712083,
+        -0.0009205447094951
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 10 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:10.4",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 10 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:10.4",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 1983
+  },
+  {
+    "id": "kepler-1544",
+    "telescope": "kepler",
+    "name": "Kepler-1544",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-1544 b is a super-Earth in its star’s habitable zone. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        296.9705219722291,
+        49.65554111344864
+      ],
+      "cd": [
+        -0.0005233395937034,
+        -0.0009724688216003,
+        0.0009727320480612416,
+        -0.0005238479595163
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 4 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:4.4",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 4 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:4.4",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 1093
+  },
+  {
+    "id": "kepler-1638",
+    "telescope": "kepler",
+    "name": "Kepler-1638",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-1638 b orbits in the habitable zone of a Sun-like star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        295.3338227637351,
+        49.071978713678185
+      ],
+      "cd": [
+        -0.0005453286220816,
+        0.0009610410733604535,
+        0.0009608374132081154,
+        0.0005450041495041664
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 20 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:20.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 20 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:20.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 4976
+  },
+  {
+    "id": "kepler-1647",
+    "telescope": "kepler",
+    "name": "Kepler-1647",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-1647 b is a Jupiter-sized planet orbiting two stars. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        297.6302192030081,
+        40.19689739832146
+      ],
+      "cd": [
+        0.0009729900876882249,
+        -0.000523466903985,
+        0.0005229639194106883,
+        0.000972709964516952
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 4 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:4.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 4 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:4.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 3954
+  },
+  {
+    "id": "kepler-1649",
+    "telescope": "kepler",
+    "name": "Kepler-1649",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-1649 c is an Earth-sized planet in the habitable zone of a red dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        292.49402215290564,
+        41.24640469323901
+      ],
+      "cd": [
+        0.0009396225686001563,
+        -0.0005810408761884,
+        0.0005806560764255095,
+        0.0009393423449350426
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 8 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:8.4",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 8 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:8.4",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 301
+  },
+  {
+    "id": "kepler-1652",
+    "telescope": "kepler",
+    "name": "Kepler-1652",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-1652 b is a super-Earth in the habitable zone of a red dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        294.40074377359684,
+        50.11970317927613
+      ],
+      "cd": [
+        0.0005582421513926596,
+        0.0009531270251516976,
+        -0.000953312006642,
+        0.0005586379493187428
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 4 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:4.2",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 4 output 2"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:4.2",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 822
+  },
+  {
+    "id": "kepler-1661",
+    "telescope": "kepler",
+    "name": "Kepler-1661",
+    "window": "2009-08-19 19:19:05 to 19:48:31 UTC",
+    "program": "Prime mission · Quarter 2",
+    "description": "Kepler-1661 b orbits a pair of stars. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009231194831_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        284.44192099554175,
+        42.055928050805086
+      ],
+      "cd": [
+        0.0006685966940821627,
+        -0.0008796839595181,
+        -0.0008792990731694,
+        -0.0006682353220615
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 11 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009231194831_ffi-cal:11.1",
+        "start": "2009-08-19T19:19:05.713Z",
+        "end": "2009-08-19T19:48:31.173Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 11 output 1"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009231194831_ffi-cal:11.1",
+      "start": "2009-08-19T19:19:05.713Z",
+      "end": "2009-08-19T19:48:31.173Z",
+      "position": [
+        -7645861.110116,
+        -13547932.6717349,
+        -5561558.0697489
+      ]
+    },
+    "distanceLy": 1339
+  },
+  {
+    "id": "kepler-1708",
+    "telescope": "kepler",
+    "name": "Kepler-1708",
+    "window": "2009-11-18 23:01:21 to 23:30:47 UTC",
+    "program": "Prime mission · Quarter 3",
+    "description": "Kepler-1708 b is a cold gas giant studied for a possible exomoon. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/pub/kepler/ffi/kplr2009322233047_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        297.2530385364355,
+        43.285559374157074
+      ],
+      "cd": [
+        -0.0005249908846194,
+        -0.0009717583523948,
+        0.0009719357246448553,
+        -0.0005253202019521
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 7 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 25",
+    "exposures": [
+      {
+        "id": "kplr2009322233047_ffi-cal:7.4",
+        "start": "2009-11-18T23:01:21.605Z",
+        "end": "2009-11-18T23:30:47.064Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 7 output 4"
+      }
+    ],
+    "reference": {
+      "id": "kplr2009322233047_ffi-cal:7.4",
+      "start": "2009-11-18T23:01:21.605Z",
+      "end": "2009-11-18T23:30:47.064Z",
+      "position": [
+        12196019.054355,
+        -9324807.3148829,
+        -5243840.7464582
+      ]
+    },
+    "distanceLy": 5436
+  },
+  {
+    "id": "kepler-k2-3",
+    "telescope": "kepler",
+    "name": "K2-3",
+    "window": "2014-06-06 00:31:29 to 01:00:55 UTC",
+    "program": "K2 · Campaign 1",
+    "description": "Three super-Earths orbit this nearby red dwarf, one of the first K2 discoveries. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2014157010055-c01_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        172.77289888391496,
+        -1.9057634772720518
+      ],
+      "cd": [
+        0.001089757440415,
+        0.0001802767744643,
+        -0.0001807200970516,
+        0.001089819786641
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 12 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 32",
+    "exposures": [
+      {
+        "id": "ktwo2014157010055-c01_ffi-cal:12.4",
+        "start": "2014-06-06T00:31:29.726Z",
+        "end": "2014-06-06T01:00:55.186Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 12 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2014157010055-c01_ffi-cal:12.4",
+      "start": "2014-06-06T00:31:29.726Z",
+      "end": "2014-06-06T01:00:55.186Z",
+      "position": [
+        -76530833.8636888,
+        39122130.0808791,
+        18178483.8011735
+      ]
+    },
+    "distanceLy": 144
+  },
+  {
+    "id": "kepler-k2-18",
+    "telescope": "kepler",
+    "name": "K2-18",
+    "window": "2014-06-06 00:31:29 to 01:00:55 UTC",
+    "program": "K2 · Campaign 1",
+    "description": "K2-18 b is a sub-Neptune in the habitable zone of a red dwarf and a target for atmosphere studies. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2014157010055-c01_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        172.74640835901897,
+        8.017198565039566
+      ],
+      "cd": [
+        -0.001090055392955,
+        -0.0001789710462856,
+        0.0001798666643859,
+        -0.001089952318692
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 20 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 32",
+    "exposures": [
+      {
+        "id": "ktwo2014157010055-c01_ffi-cal:20.4",
+        "start": "2014-06-06T00:31:29.726Z",
+        "end": "2014-06-06T01:00:55.186Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 20 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2014157010055-c01_ffi-cal:20.4",
+      "start": "2014-06-06T00:31:29.726Z",
+      "end": "2014-06-06T01:00:55.186Z",
+      "position": [
+        -76530833.8636888,
+        39122130.0808791,
+        18178483.8011735
+      ]
+    },
+    "distanceLy": 124
+  },
+  {
+    "id": "kepler-k2-22",
+    "telescope": "kepler",
+    "name": "K2-22",
+    "window": "2014-06-06 00:31:29 to 01:00:55 UTC",
+    "program": "K2 · Campaign 1",
+    "description": "K2-22 b appears to be disintegrating as it circles its star. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2014157010055-c01_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        168.98925347513662,
+        2.8409155724709665
+      ],
+      "cd": [
+        -0.0001763669231154,
+        -0.001090383293593,
+        -0.001090682944844,
+        0.0001765589712992
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 23 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 32",
+    "exposures": [
+      {
+        "id": "ktwo2014157010055-c01_ffi-cal:23.1",
+        "start": "2014-06-06T00:31:29.726Z",
+        "end": "2014-06-06T01:00:55.186Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 23 output 1"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2014157010055-c01_ffi-cal:23.1",
+      "start": "2014-06-06T00:31:29.726Z",
+      "end": "2014-06-06T01:00:55.186Z",
+      "position": [
+        -76530833.8636888,
+        39122130.0808791,
+        18178483.8011735
+      ]
+    },
+    "distanceLy": 795
+  },
+  {
+    "id": "kepler-k2-24",
+    "telescope": "kepler",
+    "name": "K2-24",
+    "window": "2014-08-28 03:59:18 to 04:28:43 UTC",
+    "program": "K2 · Campaign 2",
+    "description": "Two low-density planets orbit in a near resonance. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2014240042843-c02_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        242.49622832262045,
+        -24.905782272782357
+      ],
+      "cd": [
+        0.001103373991163,
+        5.205014791258141e-05,
+        5.270049715239508e-05,
+        -0.001103391054524
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 17 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 21",
+    "exposures": [
+      {
+        "id": "ktwo2014240042843-c02_ffi-cal:17.1",
+        "start": "2014-08-28T03:59:18.024Z",
+        "end": "2014-08-28T04:28:43.484Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 17 output 1"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2014240042843-c02_ffi-cal:17.1",
+      "start": "2014-08-28T03:59:18.024Z",
+      "end": "2014-08-28T04:28:43.484Z",
+      "position": [
+        -65319648.1529041,
+        -68470146.1967567,
+        -28887098.9838679
+      ]
+    },
+    "distanceLy": 556
+  },
+  {
+    "id": "kepler-k2-25",
+    "telescope": "kepler",
+    "name": "K2-25",
+    "window": "2015-02-20 12:41:08 to 13:10:33 UTC",
+    "program": "K2 · Campaign 4",
+    "description": "K2-25 b orbits a young star in the Hyades cluster. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2015051131033-c04_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        63.4265906181116,
+        14.950320308633582
+      ],
+      "cd": [
+        0.001008665140695,
+        0.0004493755681402,
+        0.000449950528875276,
+        -0.001008990795426
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 6 output 1",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 33",
+    "exposures": [
+      {
+        "id": "ktwo2015051131033-c04_ffi-cal:6.1",
+        "start": "2015-02-20T12:41:08.235Z",
+        "end": "2015-02-20T13:10:33.695Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 6 output 1"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2015051131033-c04_ffi-cal:6.1",
+      "start": "2015-02-20T12:41:08.235Z",
+      "end": "2015-02-20T13:10:33.695Z",
+      "position": [
+        76928300.5802066,
+        60588804.7678063,
+        25421380.4567225
+      ]
+    },
+    "distanceLy": 147
+  },
+  {
+    "id": "kepler-k2-32",
+    "telescope": "kepler",
+    "name": "K2-32",
+    "window": "2014-08-28 03:59:18 to 04:28:43 UTC",
+    "program": "K2 · Campaign 2",
+    "description": "Four planets orbit close to this orange dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2014240042843-c02_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        252.6414230473853,
+        -19.623397296593918
+      ],
+      "cd": [
+        -0.0001250975062644,
+        -0.001097354493776,
+        0.001097386939364,
+        -0.0001257122003478
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 4 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 21",
+    "exposures": [
+      {
+        "id": "ktwo2014240042843-c02_ffi-cal:4.4",
+        "start": "2014-08-28T03:59:18.024Z",
+        "end": "2014-08-28T04:28:43.484Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 4 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2014240042843-c02_ffi-cal:4.4",
+      "start": "2014-08-28T03:59:18.024Z",
+      "end": "2014-08-28T04:28:43.484Z",
+      "position": [
+        -65319648.1529041,
+        -68470146.1967567,
+        -28887098.9838679
+      ]
+    },
+    "distanceLy": 514
+  },
+  {
+    "id": "kepler-k2-33",
+    "telescope": "kepler",
+    "name": "K2-33",
+    "window": "2014-08-28 03:59:18 to 04:28:43 UTC",
+    "program": "K2 · Campaign 2",
+    "description": "K2-33 b is one of the youngest known exoplanets. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2014240042843-c02_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        242.19556228584298,
+        -19.20263472847229
+      ],
+      "cd": [
+        5.364300936028e-05,
+        0.001103159700057808,
+        -0.001103062270373,
+        5.409782066232272e-05
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 19 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 21",
+    "exposures": [
+      {
+        "id": "ktwo2014240042843-c02_ffi-cal:19.4",
+        "start": "2014-08-28T03:59:18.024Z",
+        "end": "2014-08-28T04:28:43.484Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 19 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2014240042843-c02_ffi-cal:19.4",
+      "start": "2014-08-28T03:59:18.024Z",
+      "end": "2014-08-28T04:28:43.484Z",
+      "position": [
+        -65319648.1529041,
+        -68470146.1967567,
+        -28887098.9838679
+      ]
+    },
+    "distanceLy": 454
+  },
+  {
+    "id": "kepler-k2-72",
+    "telescope": "kepler",
+    "name": "K2-72",
+    "window": "2014-11-27 19:57:04 to 20:26:30 UTC",
+    "program": "K2 · Campaign 3",
+    "description": "Four small planets orbit this red dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2014331202630-c03_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        334.8636511120038,
+        -9.584688465377344
+      ],
+      "cd": [
+        0.0009144929667416974,
+        -0.0006199209191128,
+        0.0006195350228727409,
+        0.0009143715865424576
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 14 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 26",
+    "exposures": [
+      {
+        "id": "ktwo2014331202630-c03_ffi-cal:14.2",
+        "start": "2014-11-27T19:57:04.591Z",
+        "end": "2014-11-27T20:26:30.050Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 14 output 2"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2014331202630-c03_ffi-cal:14.2",
+      "start": "2014-11-27T19:57:04.591Z",
+      "end": "2014-11-27T20:26:30.050Z",
+      "position": [
+        74380193.0561964,
+        -66948974.6899413,
+        -29991743.3275143
+      ]
+    },
+    "distanceLy": 217
+  },
+  {
+    "id": "kepler-k2-136",
+    "telescope": "kepler",
+    "name": "K2-136",
+    "window": "2017-03-20 07:26:04 to 07:55:30 UTC",
+    "program": "K2 · Campaign 13",
+    "description": "Three planets orbit a star in the Hyades cluster. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2017079075530-c13_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        67.97087927092329,
+        22.771528695531266
+      ],
+      "cd": [
+        0.0004131100861970712,
+        0.001024180002376,
+        -0.001024355018179,
+        0.0004136664665176
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 19 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 24",
+    "exposures": [
+      {
+        "id": "ktwo2017079075530-c13_ffi-cal:19.4",
+        "start": "2017-03-20T07:26:04.546Z",
+        "end": "2017-03-20T07:55:30.005Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 19 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2017079075530-c13_ffi-cal:19.4",
+      "start": "2017-03-20T07:26:04.546Z",
+      "end": "2017-03-20T07:55:30.005Z",
+      "position": [
+        64080542.8732669,
+        109639567.0030286,
+        46929401.2199127
+      ]
+    },
+    "distanceLy": 193
+  },
+  {
+    "id": "kepler-k2-137",
+    "telescope": "kepler",
+    "name": "K2-137",
+    "window": "2016-07-17 02:31:43 to 03:01:08 UTC",
+    "program": "K2 · Campaign 10b",
+    "description": "K2-137 b completes an orbit in about 4.3 hours. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2016199030108-c102_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        187.01072547355153,
+        -6.3501801789735035
+      ],
+      "cd": [
+        -0.001089864301328,
+        -0.0001789397569273,
+        0.0001794750011182681,
+        -0.001089971272539
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 12 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 37",
+    "exposures": [
+      {
+        "id": "ktwo2016199030108-c102_ffi-cal:12.2",
+        "start": "2016-07-17T02:31:43.427Z",
+        "end": "2016-07-17T03:01:08.886Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 12 output 2"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2016199030108-c102_ffi-cal:12.2",
+      "start": "2016-07-17T02:31:43.427Z",
+      "end": "2016-07-17T03:01:08.886Z",
+      "position": [
+        -126162327.5036151,
+        -5527716.2780175,
+        -1069401.3857222
+      ]
+    },
+    "distanceLy": 322
+  },
+  {
+    "id": "kepler-k2-138",
+    "telescope": "kepler",
+    "name": "K2-138",
+    "window": "2016-12-26 03:27:03 to 03:56:29 UTC",
+    "program": "K2 · Campaign 12",
+    "description": "Citizen scientists found this chain of planets in K2 data. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2016361035629-c12_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        349.537365119433,
+        -10.902539256504609
+      ],
+      "cd": [
+        -0.000647535550518243,
+        -0.0008943854998443,
+        0.0008948294015738466,
+        -0.0006479260979791
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 22 output 2",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 39",
+    "exposures": [
+      {
+        "id": "ktwo2016361035629-c12_ffi-cal:22.2",
+        "start": "2016-12-26T03:27:03.822Z",
+        "end": "2016-12-26T03:56:29.281Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 22 output 2"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2016361035629-c12_ffi-cal:22.2",
+      "start": "2016-12-26T03:27:03.822Z",
+      "end": "2016-12-26T03:56:29.281Z",
+      "position": [
+        127677850.8624583,
+        -49901245.6632152,
+        -22763094.4964122
+      ]
+    },
+    "distanceLy": 661
+  },
+  {
+    "id": "kepler-k2-141",
+    "telescope": "kepler",
+    "name": "K2-141",
+    "window": "2016-12-26 03:27:03 to 03:56:29 UTC",
+    "program": "K2 · Campaign 12",
+    "description": "K2-141 b is a lava world that orbits in under 7 hours. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2016361035629-c12_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        351.4330901318021,
+        -0.9812655263228073
+      ],
+      "cd": [
+        0.0008919230999980953,
+        0.0006510053375448081,
+        0.0006514586864930638,
+        -0.0008921224641176
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 9 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 39",
+    "exposures": [
+      {
+        "id": "ktwo2016361035629-c12_ffi-cal:9.3",
+        "start": "2016-12-26T03:27:03.822Z",
+        "end": "2016-12-26T03:56:29.281Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 9 output 3"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2016361035629-c12_ffi-cal:9.3",
+      "start": "2016-12-26T03:27:03.822Z",
+      "end": "2016-12-26T03:56:29.281Z",
+      "position": [
+        127677850.8624583,
+        -49901245.6632152,
+        -22763094.4964122
+      ]
+    },
+    "distanceLy": 202
+  },
+  {
+    "id": "kepler-k2-155",
+    "telescope": "kepler",
+    "name": "K2-155",
+    "window": "2017-03-20 07:26:04 to 07:55:30 UTC",
+    "program": "K2 · Campaign 13",
+    "description": "Three super-Earths orbit this red dwarf. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2017079075530-c13_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        65.12392958199534,
+        21.676965640739557
+      ],
+      "cd": [
+        0.0004306891799281444,
+        0.001017137224453,
+        -0.001017355764819,
+        0.0004312079485161
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 24 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 24",
+    "exposures": [
+      {
+        "id": "ktwo2017079075530-c13_ffi-cal:24.4",
+        "start": "2017-03-20T07:26:04.546Z",
+        "end": "2017-03-20T07:55:30.005Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 24 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2017079075530-c13_ffi-cal:24.4",
+      "start": "2017-03-20T07:26:04.546Z",
+      "end": "2017-03-20T07:55:30.005Z",
+      "position": [
+        64080542.8732669,
+        109639567.0030286,
+        46929401.2199127
+      ]
+    },
+    "distanceLy": 237
+  },
+  {
+    "id": "kepler-k2-266",
+    "telescope": "kepler",
+    "name": "K2-266",
+    "window": "2017-06-11 11:52:43 to 12:22:09 UTC",
+    "program": "K2 · Campaign 14",
+    "description": "The innermost planet orbits at a steep tilt to the others. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2017162122209-c14_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        157.56140419743033,
+        0.9086409085867587
+      ],
+      "cd": [
+        -0.001093817903304,
+        0.0001538801816343,
+        0.000153382622399,
+        0.001093784654267665
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 16 output 3",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 40",
+    "exposures": [
+      {
+        "id": "ktwo2017162122209-c14_ffi-cal:16.3",
+        "start": "2017-06-11T11:52:43.838Z",
+        "end": "2017-06-11T12:22:09.298Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 16 output 3"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2017162122209-c14_ffi-cal:16.3",
+      "start": "2017-06-11T11:52:43.838Z",
+      "end": "2017-06-11T12:22:09.298Z",
+      "position": [
+        -112411875.1034916,
+        73241300.7629241,
+        32791480.1182449
+      ]
+    },
+    "distanceLy": 253
+  },
+  {
+    "id": "kepler-k2-288-b",
+    "telescope": "kepler",
+    "name": "K2-288 B",
+    "window": "2015-02-20 12:41:08 to 13:10:33 UTC",
+    "program": "K2 · Campaign 4",
+    "description": "Citizen scientists found K2-288 B b around the smaller star of a binary pair. This is one detector channel from a 30-minute full-frame image.",
+    "source": "https://archive.stsci.edu/missions/k2/ffi/ktwo2015051131033-c04_ffi-cal.fits",
+    "wcs": {
+      "dimension": [
+        1100,
+        1024
+      ],
+      "pixel": [
+        550.5,
+        512.5
+      ],
+      "sky": [
+        55.51093138284217,
+        17.693169790496977
+      ],
+      "cd": [
+        0.000490712466248221,
+        0.000989472074363464,
+        -0.0009896422686316,
+        0.000491155182092459
+      ]
+    },
+    "instrument": "Kepler Photometer · Module 18 output 4",
+    "filters": "Kepler broadband (420–900 nm)",
+    "credit": "NASA Ames / Kepler Science Office / STScI MAST",
+    "detectorPreview": true,
+    "linearizedFrame": true,
+    "productVersion": "Data Release 33",
+    "exposures": [
+      {
+        "id": "ktwo2015051131033-c04_ffi-cal:18.4",
+        "start": "2015-02-20T12:41:08.235Z",
+        "end": "2015-02-20T13:10:33.695Z",
+        "duration": 1625.34,
+        "instrument": "Kepler Photometer · Module 18 output 4"
+      }
+    ],
+    "reference": {
+      "id": "ktwo2015051131033-c04_ffi-cal:18.4",
+      "start": "2015-02-20T12:41:08.235Z",
+      "end": "2015-02-20T13:10:33.695Z",
+      "position": [
+        76928300.5802066,
+        60588804.7678063,
+        25421380.4567225
+      ]
+    },
+    "distanceLy": 214
   }
 ]

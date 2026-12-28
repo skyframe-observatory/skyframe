@@ -8,6 +8,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import ConstellationOverlay from './ConstellationOverlay'
 import { constellationFrame } from './constellations'
 import type { Constellation } from './constellations'
+import ExoplanetOverlay from './ExoplanetOverlay'
+import { exoplanetFrame } from './exoplanets'
+import type { ExoplanetGroup, ExoplanetSystem } from './exoplanets'
 import { sceneColors } from './sceneColors'
 import type { RefObject } from 'react'
 import RomanOrbit, { romanOverview } from '../telescopes/RomanOrbit'
@@ -134,7 +137,7 @@ import { au, moonRadius, sunRadius } from './bodies/solarSystem'
 import type { SolarSystemState } from './bodies/solarSystem'
 
 export type ViewAction = 'left' | 'right' | 'up' | 'down' | 'zoom-in' | 'zoom-out' | 'reset' | 'lunar-history' | 'wide' | 'moon' | 'solar' | 'inspect-roman' | `inspect-${AdditionalTelescope}` | 'inspect-roadster' | 'roadster-orbit' | 'roadster-earth-launch' | 'inspect-voyager-1' | 'inspect-voyager-2' | 'voyager-1-path' | 'voyager-2-path' | 'inspect-parker' | 'inspect-solar-orbiter' | 'parker-path' | 'solar-orbiter-path' | 'inspect-europa-clipper' | 'inspect-juice' | 'europa-clipper-path' | 'juice-path' | 'small-body' | 'inspect-moon' | 'inspect-sun' | 'inspect-craft' | 'size-compare' | 'system' | 'galaxy' | 'galaxy-distance' | `planet-${PlanetId | MarsMoonId | JupiterMoonId | SaturnMoonId | UranusMoonId | NeptuneMoonId | PlutoMoonId}`
-export type CameraCommand = { action: ViewAction | 'constellation'; constellation?: Constellation; frameRings?: boolean; closest?: boolean; frameBody?: boolean; framePoles?: boolean; modelParts?: 'preview' | 'full'; marsSite?: MarsSite; huygensSite?: boolean; showTraverse?: boolean; marsTrack?: MarsTrackId; mercuryTrack?: MercuryTrackId; venusTrack?: VenusTrackId; giantPlanetTrack?: GiantPlanetTrackId; voyagerPhoto?: string; solarProbeEvent?: string; jupiterCruiseEvent?: string; smallBody?: { event?: string; view?: 'path' | 'craft' | 'target'; target?: string }; craftId?: CraftId; innerPlanetSite?: { body: InnerPlanetId | 'jupiter' | 'saturn'; coordinates: InnerPlanetSite['coordinates'] }; voyageAu?: number }
+export type CameraCommand = { action: ViewAction | 'constellation'; constellation?: Constellation; exoplanet?: ExoplanetSystem; frameRings?: boolean; closest?: boolean; frameBody?: boolean; framePoles?: boolean; modelParts?: 'preview' | 'full'; marsSite?: MarsSite; huygensSite?: boolean; showTraverse?: boolean; marsTrack?: MarsTrackId; mercuryTrack?: MercuryTrackId; venusTrack?: VenusTrackId; giantPlanetTrack?: GiantPlanetTrackId; voyagerPhoto?: string; solarProbeEvent?: string; jupiterCruiseEvent?: string; smallBody?: { event?: string; view?: 'path' | 'craft' | 'target'; target?: string }; craftId?: CraftId; innerPlanetSite?: { body: InnerPlanetId | 'jupiter' | 'saturn'; coordinates: InnerPlanetSite['coordinates'] }; voyageAu?: number }
 
 type Props = {
   observation: Observation | null
@@ -174,6 +177,10 @@ type Props = {
   showConstellations: boolean
   highlightedConstellation?: string
   onSelectConstellation?: (figure: number) => void
+  showExoplanets: boolean
+  exoplanetGroups: readonly ExoplanetGroup[]
+  highlightedExoplanet?: string
+  onSelectExoplanet?: (system: ExoplanetSystem) => void
   showL2Region: boolean
   poleFieldBody: string | null
   earthMoonActive: boolean
@@ -518,14 +525,16 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
     const saturnMoon = isSaturnMoonId(candidate) ? candidate : null
     const jupiterMoon = isJupiterMoonId(candidate) ? candidate : null
     position.copy(view.position).sub(controls.target)
-    if (action === 'constellation' && command.constellation) {
+    if (action === 'constellation' && (command.constellation || command.exoplanet)) {
       clearInertia()
       skySurvey.current = true
       trackedBody.current = null
       controls.enableZoom = false
       controls.minDistance = 1.2
       controls.maxDistance = maxEarthDistance
-      const { direction, fov } = constellationFrame(command.constellation, view.aspect)
+      const { direction, fov } = command.exoplanet
+        ? exoplanetFrame(command.exoplanet, view.aspect)
+        : constellationFrame(command.constellation!, view.aspect)
       view.position.copy(direction).multiplyScalar(5)
       controls.target.copy(direction).multiplyScalar(8.75)
       view.fov = fov
@@ -1360,7 +1369,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, observationOpacity, otherTelescopes, issOrbit, issPreview, renderPaused, modelParts, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showDwarfOrbits, dwarfMarkers, showConstellations, highlightedConstellation, onSelectConstellation, showL2Region, poleFieldBody, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, solarProbes, jupiterCruises, smallBody, beltData, showBelt, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, focusMarker, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame, galaxyVoyage, onVoyageDistance }: Props) {
+export default function SpaceView({ observation, observationPosition, observationOpacity, otherTelescopes, issOrbit, issPreview, renderPaused, modelParts, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showDwarfOrbits, dwarfMarkers, showConstellations, highlightedConstellation, onSelectConstellation, showExoplanets, exoplanetGroups, highlightedExoplanet, onSelectExoplanet, showL2Region, poleFieldBody, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, solarProbes, jupiterCruises, smallBody, beltData, showBelt, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, focusMarker, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame, galaxyVoyage, onVoyageDistance }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [voyageAu, setVoyageAu] = useState(50)
@@ -1499,6 +1508,9 @@ export default function SpaceView({ observation, observationPosition, observatio
       <Suspense fallback={null}><MilkyWay opacity={skyOpacity} /></Suspense>
       {showConstellations && !sizeCompare && !(galaxyVoyage && voyageAu > 80) && (
         <ConstellationOverlay bodies={bodies} selectedId={highlightedConstellation} onSelect={onSelectConstellation} />
+      )}
+      {showExoplanets && !sizeCompare && !(galaxyVoyage && voyageAu > 80) && (
+        <ExoplanetOverlay bodies={bodies} groups={exoplanetGroups} selectedId={highlightedExoplanet} onSelect={onSelectExoplanet} />
       )}
       {sizeCompare ? (
         <SizeCompareOverlay labelAnchors={sizeCompareLabels} reportSceneLoading={reportSceneLoading} />

@@ -108,6 +108,17 @@ export const modelGuides: Record<ModelPartsId, ModelGuide> = {
       { name: 'Twin telescopes', position: [0.22, 0.28, 0.12], detail: 'Gaia observed in two directions at once, about 106.5 degrees apart, so it could measure angles across the sky.' },
     ],
   },
+  kepler: {
+    camera: [-2.2, 1.3, 2.6],
+    source: 'https://science.nasa.gov/mission/kepler/in-depth/',
+    parts: [
+      { name: 'Sunshade', position: [-0.2, 0.88, 0], detail: 'The angled sunshade at the top of the telescope kept stray sunlight out of the aperture.' },
+      { name: 'Photometer', position: [0.12, 0.62, 0], detail: 'A Schmidt telescope with a 1.4-meter mirror focused starlight onto 42 CCD detectors that measured the brightness of many thousands of stars at once.' },
+      { name: 'Solar array', position: [-0.36, 0.05, 0], detail: 'Solar cells wrapped around one side of the telescope body supplied power while that side faced the Sun.' },
+      { name: 'Spacecraft bus', position: [0.42, -0.72, 0.1], detail: 'The hexagonal bus held computers, reaction wheels, and thrusters. After a second reaction wheel failed in 2013, the K2 mission used sunlight pressure to help keep Kepler steady.' },
+      { name: 'High-gain antenna', position: [-0.08, -0.84, -0.5], detail: 'The antenna sent stored science data back to Earth during monthly downlinks.' },
+    ],
+  },
   tess: {
     camera: [1.65, -2.5, 2.85],
     source: 'https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/',

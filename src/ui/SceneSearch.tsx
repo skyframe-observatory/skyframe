@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { bodyName } from '../missions/BodyMission'
 import { roadsterName } from '../scene/bodies/roadsterTrajectory'
 import { voyagerCraft, voyagerIds } from '../scene/bodies/voyagerTrajectory'
@@ -60,6 +60,8 @@ import closeups from '../missions/planet-closeups.json'
 import photos from '../missions/solar-photos.json'
 import moonGallery from '../missions/moon-selected-photos.json'
 import { constellations } from '../scene/constellations'
+import { exoplanetName, featuredExoplanets, planetCount } from '../scene/exoplanets'
+import type { ExoplanetSystem } from '../scene/exoplanets'
 
 export type SearchTarget =
   | { kind: 'body'; body: BodyId }
@@ -89,6 +91,7 @@ export type SearchTarget =
   | { kind: 'lunar-mission'; mission: LunarMission }
   | { kind: 'inner-planet-mission'; body: InnerPlanetId; missionId: string }
   | { kind: 'mission-milestone'; body: BodyId; missionId: string }
+  | { kind: 'exoplanet'; system: ExoplanetSystem }
 
 type Result<T = SearchTarget> = {
   id: string; title: string; context: string; keywords?: string; target: T; searchOnly?: boolean
@@ -96,6 +99,14 @@ type Result<T = SearchTarget> = {
 
 const bodies: BodyId[] = ['earth', 'moon', 'sun', ...planetIds, ...marsMoonIds, ...jupiterMoonIds, ...saturnMoonIds, ...uranusMoonIds, ...neptuneMoonIds, ...plutoMoonIds]
 const galleryBodies = ['earth', ...planetIds] as const
+function exoplanetResult<T>(system: ExoplanetSystem, target: T): Result<T> {
+  return {
+    id: 'exoplanet-' + system.id, title: exoplanetName(system), context: 'Exoplanet system · ' + planetCount(system),
+    keywords: ['exoplanets', system.id, ...system.planets.map(planet => planet.n)].join(' '),
+    target,
+  }
+}
+
 const results: Result[] = [
   { id: 'roadster', title: roadsterName, context: 'Falcon Heavy demonstration flight', keywords: 'Starman SpaceX Elon Musk 2018', target: { kind: 'roadster' } },
   ...voyagerIds.map(id => ({
@@ -232,7 +243,7 @@ const results: Result[] = [
   ]),
   ...telescopeIds.map(telescope => ({
     id: telescope, title: telescopes[telescope].fullName, context: telescope === 'iss' ? 'Space station mission' : 'Telescope mission',
-    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'roman' ? 'RST' : telescope === 'spitzer' ? 'SIRTF SST infrared' : telescope === 'gaia' ? 'ESA DPAC astrometry Milky Way' : telescopes[telescope].name,
+    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'roman' ? 'RST' : telescope === 'spitzer' ? 'SIRTF SST infrared' : telescope === 'gaia' ? 'ESA DPAC astrometry Milky Way' : telescope === 'kepler' ? 'K2 exoplanet transit NASA' : telescopes[telescope].name,
     target: { kind: 'telescope' as const, telescope },
   })),
   ...[...apolloMissions, ...artemisMissions, ...roboticLunarMissions].flatMap((mission): Result[] => {
@@ -270,6 +281,7 @@ const results: Result[] = [
       id: photo.id, title: photo.title, context: bodyName(body) + ' / ' + photo.mission, keywords: photo.caption + ' ' + photo.alt,
       target: { kind: 'closeup' as const, body, photoId: photo.id },
     }))),
+  ...featuredExoplanets.map(system => exoplanetResult<SearchTarget>(system, { kind: 'exoplanet', system })),
 ]
 
 function normalize(value: string) {
@@ -292,13 +304,22 @@ const constellationResults: Result<string>[] = constellations.flatMap(item => [
   })),
 ])
 
+export function ExoplanetSearch({ systems, onSelect }: { systems: readonly ExoplanetSystem[]; onSelect: (system: ExoplanetSystem) => void }) {
+  const items = useMemo(() => systems.map(system => ({
+    ...exoplanetResult(system, system),
+    searchOnly: !system.note,
+  })), [systems])
+  return <SearchDialog items={items} onSelect={onSelect} title="Search exoplanets"
+    inputLabel="Star or planet name" emptyMessage="No matching exoplanet systems." limit={100} />
+}
+
 export function ConstellationSearch({ onSelect }: { onSelect: (id: string) => void }) {
   return <SearchDialog items={constellationResults} onSelect={onSelect} title="Search constellations"
     inputLabel="Constellation or star name" emptyMessage="No matching constellations or stars." />
 }
 
-function SearchDialog<T>({ items, onSelect, title, inputLabel, emptyMessage, shortcut = false }: {
-  items: Result<T>[]; onSelect: (target: T) => void; title: string; inputLabel: string; emptyMessage: string; shortcut?: boolean
+function SearchDialog<T>({ items, onSelect, title, inputLabel, emptyMessage, shortcut = false, limit }: {
+  items: Result<T>[]; onSelect: (target: T) => void; title: string; inputLabel: string; emptyMessage: string; shortcut?: boolean; limit?: number
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -337,7 +358,7 @@ function SearchDialog<T>({ items, onSelect, title, inputLabel, emptyMessage, sho
       return title === titleQuery ? 0 : title.startsWith(titleQuery) ? 1 : title.includes(titleQuery) ? 2 : 3
     }
     return score(left) - score(right)
-  })
+  }).slice(0, limit)
 
   return <>
     <button type="button" className="quiet scene-search-toggle" data-tour={shortcut ? 'search' : undefined} aria-label={title}

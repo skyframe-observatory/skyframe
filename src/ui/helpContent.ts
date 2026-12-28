@@ -39,6 +39,7 @@ export const guide = [
     paragraphs: [
       "The top magnifying glass searches objects, missions, and images. Press / to open it with the keyboard. Open a result to jump to its page or replay. Select the current object name in the upper-right scene label to reopen its page without moving the camera, or use the square beside it to hide or restore the label.",
       "For constellations, use the dedicated search beside the constellation dropdown in Missions. It also matches the names of connected stars.",
+      "The top search also finds featured exoplanet systems. To find any confirmed system, use the search beside the exoplanet dropdown in Missions.",
     ],
   },
   {
@@ -69,6 +70,13 @@ export const guide = [
     paragraphs: [
       "Turn on Constellations in Orbits, or with the Constellations button in the Missions Constellations section, to see lines and names fade in as you look around the sky. On desktop, hover over a constellation to highlight it and click to select it. In Missions, choose a constellation and select View constellation to center its sky direction.",
       "The selected figure turns yellow. Its page includes right ascension and declination, connected stars, artwork, and the figure’s origin or a fact about it. The view points along the constellation’s direction from the Solar System. Its stars can be at different distances.",
+    ],
+  },
+  {
+    title: "Exoplanets on the sky",
+    paragraphs: [
+      "Turn on Exoplanets in Orbits, or in the Missions Exoplanets section, to mark every star with confirmed planets. Colors show which observatory found them: Kepler, K2, TESS, or other observatories. Rings mark featured systems.",
+      "On desktop, hover over a marker and click it to open that system. You can also choose a system in Missions and select View on the sky. The Kepler page lists Kepler and K2 discoveries with the same details.",
     ],
   },
   {
@@ -166,6 +174,7 @@ export const glossary: HelpEntry[] = [
   { term: 'JPL / Horizons', description: 'NASA’s Jet Propulsion Laboratory and its service for looking up or calculating solar-system positions over time. An ephemeris is a table of positions or other motion data over time.', source: { label: 'JPL Horizons', url: 'https://ssd.jpl.nasa.gov/horizons/' } },
   { term: 'HST / JWST / NIRCam', description: 'Hubble Space Telescope, James Webb Space Telescope, and Near-Infrared Camera, the Webb instrument behind some of the mission gallery images.' },
   { term: 'Spitzer / IRAC / MIPS', description: 'Spitzer Space Telescope, Infrared Array Camera, and Multiband Imaging Photometer. Spitzer observed in infrared from 2003 to 2020. IRSA now holds the public archive.', source: { label: 'NASA Spitzer mission', url: 'https://science.nasa.gov/mission/spitzer/' } },
+  { term: 'Kepler / K2 / KOI', description: 'NASA’s Kepler Space Telescope found exoplanets by watching for transits from 2009 to 2018. K2 was its second mission after a reaction wheel failure. A KOI, or Kepler Object of Interest, is a star that showed a possible transit.', source: { label: 'NASA Kepler mission', url: 'https://science.nasa.gov/mission/kepler/' } },
   { term: 'Gaia / DPAC', description: 'ESA’s Gaia mission mapped star positions, motions, brightness, and colours. DPAC is the Data Processing and Analysis Consortium that built the public catalogs and sky maps. Science observations ended on January 25, 2025.', source: { label: 'ESA Gaia mission', url: 'https://sci.esa.int/web/gaia/' } },
   { term: 'SDO / AIA', description: 'Solar Dynamics Observatory and Atmospheric Imaging Assembly, the NASA solar mission and instrument credited on some Sun images.' },
   { term: 'MRO / HiRISE', description: 'Mars Reconnaissance Orbiter and High Resolution Imaging Science Experiment, the spacecraft and camera behind the Mars orbital close-ups.' },

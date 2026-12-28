@@ -17,7 +17,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 ### Telescopes
 
-- [ ] Kepler and its planet discoveries.
 - [ ] SOHO and SDO as solar observatories with public images and timing data.
 - [ ] High-energy telescopes next to Chandra: Fermi, Swift, XMM-Newton, NuSTAR, and IXPE.
 - [ ] Microwave and far-infrared missions: Planck, Herschel, WMAP, and COBE.
@@ -26,7 +25,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 - [ ] Dwarf planet and object gaps (src/scene/bodies/smallBodyDwarfs.ts, smallBodyObjects.ts): Dysnomia, Hiʻiaka and Namaka are drawn from 2000 through 2029. Makemake’s moon is still not drawn, because its orbit is not known well enough to place it. Haumea’s ring is drawn wider than 70 km so it stays visible, and Haumea’s pole is not oriented. Eris, Haumea, Makemake and Sedna are plain ellipsoids at their measured size, and Haumea's three-axis size is a published fit, so replace them if a better shape is published. The Great Comets of 1811 and 1882, Ikeya-Seki and ISON have no measured nucleus, so each is a 2 km placeholder sphere. No public shape model exists for any of the new comets, Phaethon or Duende; Dimorphos has a model but its position is not tracked, so it is not drawn. Sedna is not an official dwarf planet, and the page says so.
 - [ ] Remaining gaps on the famous comet and asteroid pages (`src/scene/bodies/smallBodyObjects.ts`): comet tails are a sketch, not a model. The nucleus sizes of McNaught, Tsuchinshan-ATLAS, 3I/ATLAS, and the Shoemaker-Levy 9 fragments are estimates (the pages say so), so refine them if measurements appear. Shoemaker-Levy 9 tracks the 15 fragments with clear impacts, not all 21. The 3I/ATLAS briefing streams from NASA's site (`remote=True` in the media script) because the recording is huge; it will break if NASA moves the file. The Oort cloud is a generated model, and the belt, Trojans, Kuiper belt, and scattered disc are accurate for a few decades around the element date and drift after a century.
-- [ ] Exoplanet systems as a sky-map overlay, such as TRAPPIST-1, Proxima Centauri b, and the Kepler discoveries.
 
 ### Moon and planet details
 
@@ -39,7 +37,7 @@ Check each item against the existing catalogs before starting. Trajectories come
 ### App features
 
 - [ ] Sky events with dates: eclipses, conjunctions, meteor showers, and transits.
-- [ ] More sonification clips for telescopes.
+- [ ] More sonification clips for telescopes. Kepler now has transit clips for Kepler-7, Kepler-11, and Kepler-12 (`scripts/make-kepler-sonifications.py`). TESS and the other telescopes still need more.
 - [ ] Scale tools: a distance and light-travel-time ruler, and a "how long to get there" calculator.
 
 ## Optional ideas
@@ -52,5 +50,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 ## Reference archives
 
 - [MAST](https://archive.stsci.edu/datadownloads.html), [Roman commissioning datasets](https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets), and [Roman First Images](https://science.nasa.gov/mission/roman-space-telescope/first-images/)
+- [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) and [MAST Kepler archive](https://archive.stsci.edu/missions-and-data/kepler)
 - [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), [JPL satellite catalog](https://ssd.jpl.nasa.gov/sats/discovery.html), [NAIF SPICE archives](https://naif.jpl.nasa.gov/naif/data_pds_archived.html), and [NASA Planetary Data System](https://pds.nasa.gov/)
 - [NASA Earth Science missions](https://science.nasa.gov/earth-science/missions/), [NASA Landsat](https://science.nasa.gov/mission/landsat/), and [Voyager planetary voyage](https://science.nasa.gov/mission/voyager/planetary-voyage/)

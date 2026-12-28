@@ -1,0 +1,4110 @@
+{
+ "retrieved": "2026-12-28",
+ "systems": [
+  {
+   "id": "TRAPPIST-1",
+   "ra": 346.6264,
+   "dec": -5.0435,
+   "group": "other",
+   "ly": 40.54,
+   "star": "M8.0 V",
+   "starK": 2566,
+   "starR": 0.119,
+   "planets": [
+    {
+     "n": "TRAPPIST-1 b",
+     "y": 2016,
+     "f": "La Silla Observatory",
+     "m": "Transit",
+     "p": 1.511,
+     "r": 1.12,
+     "e": 1.37,
+     "a": 0.0115,
+     "t": 398
+    },
+    {
+     "n": "TRAPPIST-1 c",
+     "y": 2016,
+     "f": "La Silla Observatory",
+     "m": "Transit",
+     "p": 2.422,
+     "r": 1.1,
+     "e": 1.31,
+     "a": 0.0158,
+     "t": 340
+    },
+    {
+     "n": "TRAPPIST-1 d",
+     "y": 2016,
+     "f": "La Silla Observatory",
+     "m": "Transit",
+     "p": 4.049,
+     "r": 0.788,
+     "e": 0.388,
+     "a": 0.0223,
+     "t": 286
+    },
+    {
+     "n": "TRAPPIST-1 e",
+     "y": 2017,
+     "f": "Multiple Observatories",
+     "m": "Transit",
+     "p": 6.101,
+     "r": 0.92,
+     "e": 0.692,
+     "a": 0.0293,
+     "t": 250
+    },
+    {
+     "n": "TRAPPIST-1 f",
+     "y": 2017,
+     "f": "Multiple Observatories",
+     "m": "Transit",
+     "p": 9.208,
+     "r": 1.04,
+     "e": 1.04,
+     "a": 0.0385,
+     "t": 218
+    },
+    {
+     "n": "TRAPPIST-1 g",
+     "y": 2017,
+     "f": "Multiple Observatories",
+     "m": "Transit",
+     "p": 12.35,
+     "r": 1.13,
+     "e": 1.32,
+     "a": 0.0468,
+     "t": 197
+    },
+    {
+     "n": "TRAPPIST-1 h",
+     "y": 2017,
+     "f": "Multiple Observatories",
+     "m": "Transit",
+     "p": 18.77,
+     "r": 0.755,
+     "e": 0.326,
+     "a": 0.0619,
+     "t": 172
+    }
+   ],
+   "name": "TRAPPIST-1",
+   "note": "Seven Earth-sized planets circle this small, cool red dwarf. Several of them orbit in the star’s habitable zone."
+  },
+  {
+   "id": "Proxima Cen",
+   "ra": 217.3935,
+   "dec": -62.6762,
+   "group": "other",
+   "ly": 4.244,
+   "star": "M5.5 V",
+   "starK": 2900,
+   "starR": 0.141,
+   "planets": [
+    {
+     "n": "Proxima Cen d",
+     "y": 2025,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 5.123,
+     "e": 0.26,
+     "a": 0.0288,
+     "t": 282,
+     "min": 1
+    },
+    {
+     "n": "Proxima Cen b",
+     "y": 2016,
+     "f": "European Southern Observatory",
+     "m": "Radial Velocity",
+     "p": 11.18,
+     "e": 1.05,
+     "a": 0.0485,
+     "t": 218,
+     "min": 1
+    }
+   ],
+   "name": "Proxima Centauri",
+   "note": "The closest star to the Sun hosts Proxima Centauri b, a planet of roughly Earth’s mass in its habitable zone."
+  },
+  {
+   "id": "Kepler-186",
+   "ra": 298.6527,
+   "dec": 43.955,
+   "group": "kepler",
+   "ly": 579.2,
+   "star": "M1",
+   "starK": 3788,
+   "starR": 0.472,
+   "planets": [
+    {
+     "n": "Kepler-186 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.887,
+     "r": 1.07,
+     "a": 0.0343,
+     "t": 571
+    },
+    {
+     "n": "Kepler-186 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.267,
+     "r": 1.25,
+     "a": 0.0451,
+     "t": 464
+    },
+    {
+     "n": "Kepler-186 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 13.34,
+     "r": 1.4,
+     "a": 0.0781,
+     "t": 379
+    },
+    {
+     "n": "Kepler-186 e",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 22.41,
+     "r": 1.27,
+     "a": 0.11,
+     "t": 319
+    },
+    {
+     "n": "Kepler-186 f",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 129.9,
+     "r": 1.17,
+     "a": 0.432,
+     "t": 177
+    }
+   ],
+   "name": "Kepler-186",
+   "note": "Kepler-186 f was the first Earth-sized planet found in the habitable zone of another star."
+  },
+  {
+   "id": "Kepler-452",
+   "ra": 296.0038,
+   "dec": 44.2776,
+   "group": "kepler",
+   "ly": 1799,
+   "star": "G2",
+   "starK": 5757,
+   "starR": 1.11,
+   "planets": [
+    {
+     "n": "Kepler-452 b",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 384.8,
+     "r": 1.63,
+     "a": 1.05,
+     "t": 265
+    }
+   ],
+   "name": "Kepler-452",
+   "note": "Kepler-452 b orbits a Sun-like star in its habitable zone, with a year close to Earth’s."
+  },
+  {
+   "id": "Kepler-22",
+   "ra": 289.2172,
+   "dec": 47.8841,
+   "group": "kepler",
+   "ly": 634.8,
+   "star": "G5 V",
+   "starK": 5596,
+   "starR": 0.869,
+   "planets": [
+    {
+     "n": "Kepler-22 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 289.9,
+     "r": 2.1,
+     "e": 9.1,
+     "a": 0.812,
+     "t": 279
+    }
+   ],
+   "name": "Kepler-22",
+   "note": "Kepler-22 b was the first planet Kepler confirmed in the habitable zone of a Sun-like star."
+  },
+  {
+   "id": "Kepler-16",
+   "ra": 289.0758,
+   "dec": 51.7572,
+   "group": "kepler",
+   "ly": 244.9,
+   "starK": 4450,
+   "starR": 0.649,
+   "planets": [
+    {
+     "n": "Kepler-16 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 228.8,
+     "r": 8.45,
+     "e": 106.0,
+     "a": 0.705,
+     "t": 206
+    }
+   ],
+   "name": "Kepler-16",
+   "note": "Kepler-16 b was the first confirmed planet found orbiting two stars at once."
+  },
+  {
+   "id": "Kepler-11",
+   "ra": 297.1151,
+   "dec": 41.9091,
+   "group": "kepler",
+   "ly": 2108,
+   "starK": 5663,
+   "starR": 1.06,
+   "planets": [
+    {
+     "n": "Kepler-11 b",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 10.3,
+     "r": 1.8,
+     "e": 1.9,
+     "a": 0.091,
+     "t": 849
+    },
+    {
+     "n": "Kepler-11 c",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 13.02,
+     "r": 2.87,
+     "e": 2.9,
+     "a": 0.107,
+     "t": 786
+    },
+    {
+     "n": "Kepler-11 d",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 22.68,
+     "r": 3.12,
+     "e": 7.3,
+     "a": 0.155,
+     "t": 653
+    },
+    {
+     "n": "Kepler-11 e",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 32.0,
+     "r": 4.19,
+     "e": 8.0,
+     "a": 0.195,
+     "t": 582
+    },
+    {
+     "n": "Kepler-11 f",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 46.69,
+     "r": 2.49,
+     "e": 2.0,
+     "a": 0.25,
+     "t": 513
+    },
+    {
+     "n": "Kepler-11 g",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 118.4,
+     "r": 3.33,
+     "e": 25.0,
+     "a": 0.466,
+     "t": 376
+    }
+   ],
+   "name": "Kepler-11",
+   "note": "Six tightly packed planets cross in front of this Sun-like star."
+  },
+  {
+   "id": "Kepler-62",
+   "ra": 283.2126,
+   "dec": 45.3497,
+   "group": "kepler",
+   "ly": 981.3,
+   "star": "K2 V",
+   "starK": 4925,
+   "starR": 0.64,
+   "planets": [
+    {
+     "n": "Kepler-62 b",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 5.715,
+     "r": 1.31,
+     "e": 9.0,
+     "a": 0.0553,
+     "t": 750
+    },
+    {
+     "n": "Kepler-62 c",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 12.44,
+     "r": 0.54,
+     "e": 4.0,
+     "a": 0.0929,
+     "t": 578
+    },
+    {
+     "n": "Kepler-62 d",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 18.16,
+     "r": 1.95,
+     "e": 14.0,
+     "a": 0.12,
+     "t": 510
+    },
+    {
+     "n": "Kepler-62 e",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 122.4,
+     "r": 1.61,
+     "e": 36.0,
+     "a": 0.427,
+     "t": 270
+    },
+    {
+     "n": "Kepler-62 f",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 267.3,
+     "r": 1.41,
+     "e": 35.0,
+     "a": 0.718,
+     "t": 208
+    }
+   ],
+   "name": "Kepler-62",
+   "note": "Kepler-62 e and Kepler-62 f orbit in the habitable zone of this orange dwarf."
+  },
+  {
+   "id": "Kepler-10",
+   "ra": 285.6793,
+   "dec": 50.2415,
+   "group": "kepler",
+   "ly": 605.0,
+   "starK": 5708,
+   "starR": 1.06,
+   "planets": [
+    {
+     "n": "Kepler-10 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 0.8375,
+     "r": 1.47,
+     "e": 3.24,
+     "a": 0.0169,
+     "t": 2188
+    },
+    {
+     "n": "Kepler-10 c",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 45.29,
+     "r": 2.35,
+     "e": 11.3,
+     "a": 0.241,
+     "t": 579
+    },
+    {
+     "n": "Kepler-10 d",
+     "y": 2023,
+     "f": "Roque de los Muchachos Observatory",
+     "m": "Radial Velocity",
+     "p": 151.1,
+     "e": 12.0,
+     "a": 0.538,
+     "t": 387,
+     "min": 1
+    }
+   ],
+   "name": "Kepler-10",
+   "note": "Kepler-10 b was the first rocky planet confirmed by Kepler."
+  },
+  {
+   "id": "Kepler-20",
+   "ra": 287.698,
+   "dec": 42.3386,
+   "group": "kepler",
+   "ly": 921.6,
+   "starK": 5495,
+   "starR": 0.916,
+   "planets": [
+    {
+     "n": "Kepler-20 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.696,
+     "r": 1.77,
+     "e": 9.7,
+     "a": 0.0457,
+     "t": 1187
+    },
+    {
+     "n": "Kepler-20 e",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 6.098,
+     "r": 0.821,
+     "e": 0.76,
+     "a": 0.0637,
+     "t": 1004
+    },
+    {
+     "n": "Kepler-20 c",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 10.85,
+     "r": 2.89,
+     "e": 11.1,
+     "a": 0.0936,
+     "t": 828
+    },
+    {
+     "n": "Kepler-20 f",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 19.58,
+     "r": 0.952,
+     "e": 1.4,
+     "a": 0.139,
+     "t": 681
+    },
+    {
+     "n": "Kepler-20 g",
+     "y": 2016,
+     "f": "Multiple Observatories",
+     "m": "Radial Velocity",
+     "p": 34.94,
+     "e": 20.0,
+     "a": 0.205,
+     "t": 524,
+     "min": 1
+    },
+    {
+     "n": "Kepler-20 d",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 77.61,
+     "r": 2.61,
+     "e": 13.4,
+     "a": 0.347,
+     "t": 430
+    }
+   ],
+   "name": "Kepler-20",
+   "note": "Kepler-20 e and Kepler-20 f were the first Earth-sized planets confirmed around a Sun-like star."
+  },
+  {
+   "id": "Kepler-4",
+   "ra": 285.6154,
+   "dec": 50.1358,
+   "group": "kepler",
+   "ly": 1591,
+   "starK": 5857,
+   "starR": 1.49,
+   "planets": [
+    {
+     "n": "Kepler-4 b",
+     "y": 2009,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.213,
+     "r": 4.0,
+     "e": 24.5,
+     "a": 0.0456,
+     "t": 1650
+    }
+   ],
+   "name": "Kepler-4",
+   "note": "Kepler-4 b was one of the first planets announced from Kepler data."
+  },
+  {
+   "id": "Kepler-5",
+   "ra": 299.407,
+   "dec": 44.035,
+   "group": "kepler",
+   "ly": 2935,
+   "starK": 6297,
+   "starR": 1.79,
+   "planets": [
+    {
+     "n": "Kepler-5 b",
+     "y": 2009,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.548,
+     "r": 16.0,
+     "e": 292.0,
+     "a": 0.0538,
+     "t": 1750
+    }
+   ],
+   "name": "Kepler-5",
+   "note": "Kepler-5 b is a hot Jupiter from Kepler’s first group of discoveries."
+  },
+  {
+   "id": "Kepler-6",
+   "ra": 296.8372,
+   "dec": 48.24,
+   "group": "kepler",
+   "ly": 1915,
+   "starK": 5647,
+   "starR": 1.39,
+   "planets": [
+    {
+     "n": "Kepler-6 b",
+     "y": 2009,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.235,
+     "r": 14.6,
+     "e": 212.0,
+     "a": 0.0485,
+     "t": 1460
+    }
+   ],
+   "name": "Kepler-6",
+   "note": "Kepler-6 b is a hot Jupiter from Kepler’s first group of discoveries."
+  },
+  {
+   "id": "Kepler-7",
+   "ra": 288.5815,
+   "dec": 41.0897,
+   "group": "kepler",
+   "ly": 3009,
+   "starK": 5933,
+   "starR": 1.97,
+   "planets": [
+    {
+     "n": "Kepler-7 b",
+     "y": 2009,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 4.885,
+     "r": 18.2,
+     "e": 140.0,
+     "a": 0.0607,
+     "t": 1630
+    }
+   ],
+   "name": "Kepler-7",
+   "note": "Kepler-7 b is a puffed-up hot Jupiter. Kepler data was used to map clouds on its dayside."
+  },
+  {
+   "id": "Kepler-8",
+   "ra": 281.2881,
+   "dec": 42.4511,
+   "group": "kepler",
+   "ly": 3333,
+   "starK": 6213,
+   "starR": 1.49,
+   "planets": [
+    {
+     "n": "Kepler-8 b",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.522,
+     "r": 15.9,
+     "e": 188.0,
+     "a": 0.0474,
+     "t": 1680
+    }
+   ],
+   "name": "Kepler-8",
+   "note": "Kepler-8 b is a hot Jupiter from Kepler’s first group of discoveries."
+  },
+  {
+   "id": "Kepler-9",
+   "ra": 285.574,
+   "dec": 38.4008,
+   "group": "kepler",
+   "ly": 2049,
+   "starK": 5777,
+   "starR": 1.02,
+   "planets": [
+    {
+     "n": "Kepler-9 d",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 1.593,
+     "r": 1.64,
+     "e": 8.41,
+     "a": 0.0273,
+     "t": 2026,
+     "min": 1
+    },
+    {
+     "n": "Kepler-9 b",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 19.24,
+     "r": 8.29,
+     "e": 43.4,
+     "a": 0.143,
+     "t": 661
+    },
+    {
+     "n": "Kepler-9 c",
+     "y": 2010,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 38.99,
+     "r": 8.08,
+     "e": 29.9,
+     "a": 0.227,
+     "t": 523
+    }
+   ],
+   "name": "Kepler-9",
+   "note": "Kepler-9 was the first system found by Kepler with more than one transiting planet."
+  },
+  {
+   "id": "Kepler-12",
+   "ra": 286.2434,
+   "dec": 50.0404,
+   "group": "kepler",
+   "ly": 2875,
+   "starK": 5947,
+   "starR": 1.48,
+   "planets": [
+    {
+     "n": "Kepler-12 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 4.438,
+     "r": 19.7,
+     "e": 137.0,
+     "a": 0.0553,
+     "t": 1480
+    }
+   ],
+   "name": "Kepler-12",
+   "note": "Kepler-12 b is a large, low-density hot Jupiter."
+  },
+  {
+   "id": "Kepler-18",
+   "ra": 298.0794,
+   "dec": 44.7462,
+   "group": "kepler",
+   "ly": 1412,
+   "starK": 5345,
+   "starR": 1.11,
+   "planets": [
+    {
+     "n": "Kepler-18 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.505,
+     "r": 2.0,
+     "e": 6.9,
+     "a": 0.0447,
+     "t": 1165
+    },
+    {
+     "n": "Kepler-18 c",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.642,
+     "r": 5.49,
+     "e": 17.3,
+     "a": 0.0752,
+     "t": 899
+    },
+    {
+     "n": "Kepler-18 d",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 14.86,
+     "r": 6.98,
+     "e": 16.4,
+     "a": 0.117,
+     "t": 720
+    }
+   ],
+   "name": "Kepler-18",
+   "note": "Three planets orbit close to this Sun-like star."
+  },
+  {
+   "id": "Kepler-19",
+   "ra": 290.421,
+   "dec": 37.8517,
+   "group": "kepler",
+   "ly": 712.9,
+   "starK": 5541,
+   "starR": 0.859,
+   "planets": [
+    {
+     "n": "Kepler-19 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 9.287,
+     "r": 2.21,
+     "e": 6.1,
+     "a": 0.0846,
+     "t": 851
+    },
+    {
+     "n": "Kepler-19 c",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit Timing Variations",
+     "p": 28.73,
+     "e": 13.1,
+     "a": 0.177,
+     "t": 590
+    },
+    {
+     "n": "Kepler-19 d",
+     "y": 2017,
+     "f": "Roque de los Muchachos Observatory",
+     "m": "Radial Velocity",
+     "p": 62.95,
+     "e": 22.5
+    }
+   ],
+   "name": "Kepler-19",
+   "note": "Changes in the timing of Kepler-19 b’s transits revealed a second planet."
+  },
+  {
+   "id": "Kepler-30",
+   "ra": 285.2836,
+   "dec": 38.9473,
+   "group": "kepler",
+   "ly": 2982,
+   "starK": 5498,
+   "starR": 0.95,
+   "planets": [
+    {
+     "n": "Kepler-30 b",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 29.33,
+     "r": 3.9,
+     "e": 11.3,
+     "a": 0.18,
+     "t": 524
+    },
+    {
+     "n": "Kepler-30 c",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 60.32,
+     "r": 12.3,
+     "e": 640.0,
+     "a": 0.3,
+     "t": 411
+    },
+    {
+     "n": "Kepler-30 d",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 143.3,
+     "r": 8.8,
+     "e": 23.1,
+     "a": 0.5,
+     "t": 308
+    }
+   ],
+   "name": "Kepler-30",
+   "note": "Three planets orbit in line with the equator of their young star."
+  },
+  {
+   "id": "Kepler-33",
+   "ra": 289.0775,
+   "dec": 46.0052,
+   "group": "kepler",
+   "ly": 3944,
+   "starK": 5904,
+   "starR": 1.82,
+   "planets": [
+    {
+     "n": "Kepler-33 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 5.668,
+     "r": 1.74,
+     "a": 0.0677,
+     "t": 1336
+    },
+    {
+     "n": "Kepler-33 c",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 13.18,
+     "r": 3.2,
+     "e": 0.39,
+     "a": 0.119,
+     "t": 1009
+    },
+    {
+     "n": "Kepler-33 d",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 21.78,
+     "r": 5.35,
+     "e": 3.91,
+     "a": 0.166,
+     "t": 853
+    },
+    {
+     "n": "Kepler-33 e",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 31.78,
+     "r": 4.02,
+     "e": 5.57,
+     "a": 0.214,
+     "t": 752
+    },
+    {
+     "n": "Kepler-33 f",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 41.03,
+     "r": 4.46,
+     "e": 9.6,
+     "a": 0.254,
+     "t": 691
+    }
+   ],
+   "name": "Kepler-33",
+   "note": "Five planets orbit close to this star."
+  },
+  {
+   "id": "Kepler-34",
+   "ra": 296.4358,
+   "dec": 44.6415,
+   "group": "kepler",
+   "ly": 5873,
+   "starK": 5913,
+   "starR": 1.16,
+   "planets": [
+    {
+     "n": "Kepler-34 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 288.8,
+     "r": 8.56,
+     "e": 69.9,
+     "a": 1.09,
+     "t": 294
+    }
+   ],
+   "name": "Kepler-34",
+   "note": "Kepler-34 b is a gas giant that orbits a pair of stars."
+  },
+  {
+   "id": "Kepler-36",
+   "ra": 291.2502,
+   "dec": 49.2318,
+   "group": "kepler",
+   "ly": 1722,
+   "starK": 5979,
+   "starR": 1.63,
+   "planets": [
+    {
+     "n": "Kepler-36 b",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 13.87,
+     "r": 1.5,
+     "e": 3.83,
+     "a": 0.114,
+     "t": 978
+    },
+    {
+     "n": "Kepler-36 c",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 16.22,
+     "r": 3.68,
+     "e": 7.13,
+     "a": 0.127,
+     "t": 928
+    }
+   ],
+   "name": "Kepler-36",
+   "note": "A rocky planet and a gaseous planet orbit unusually close to each other."
+  },
+  {
+   "id": "Kepler-37",
+   "ra": 284.0593,
+   "dec": 44.5184,
+   "group": "kepler",
+   "ly": 208.5,
+   "starK": 5357,
+   "starR": 0.789,
+   "planets": [
+    {
+     "n": "Kepler-37 b",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 13.37,
+     "r": 0.31,
+     "e": 0.79,
+     "a": 0.102,
+     "t": 718
+    },
+    {
+     "n": "Kepler-37 c",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 21.3,
+     "r": 0.755,
+     "e": 1.3,
+     "a": 0.139,
+     "t": 615
+    },
+    {
+     "n": "Kepler-37 d",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 39.79,
+     "r": 2.03,
+     "e": 2.0,
+     "a": 0.211,
+     "t": 499
+    },
+    {
+     "n": "Kepler-37 e",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 51.2,
+     "r": 0.37,
+     "e": 8.1,
+     "a": 0.25,
+     "t": 401,
+     "min": 1
+    }
+   ],
+   "name": "Kepler-37",
+   "note": "Kepler-37 b is one of the smallest known exoplanets, smaller than Mercury."
+  },
+  {
+   "id": "Kepler-42",
+   "ra": 292.2196,
+   "dec": 44.6174,
+   "group": "kepler",
+   "ly": 130.7,
+   "star": "M",
+   "starK": 3068,
+   "starR": 0.17,
+   "planets": [
+    {
+     "n": "Kepler-42 c",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 0.4533,
+     "r": 0.73,
+     "e": 60.3,
+     "a": 0.006,
+     "t": 720
+    },
+    {
+     "n": "Kepler-42 b",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 1.214,
+     "r": 0.78,
+     "e": 0.706,
+     "a": 0.0116,
+     "t": 519
+    },
+    {
+     "n": "Kepler-42 d",
+     "y": 2011,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 1.865,
+     "r": 0.57,
+     "e": 0.358,
+     "a": 0.0154,
+     "t": 450
+    }
+   ],
+   "name": "Kepler-42",
+   "note": "Three planets smaller than Earth circle this red dwarf."
+  },
+  {
+   "id": "Kepler-47",
+   "ra": 295.2979,
+   "dec": 46.9204,
+   "group": "kepler",
+   "ly": 3343,
+   "starK": 5636,
+   "starR": 0.936,
+   "planets": [
+    {
+     "n": "Kepler-47 b",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 49.46,
+     "r": 3.05,
+     "e": 2.07,
+     "a": 0.288,
+     "t": 490
+    },
+    {
+     "n": "Kepler-47 d",
+     "y": 2019,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 187.4,
+     "r": 7.04,
+     "e": 19.0,
+     "a": 0.699,
+     "t": 314
+    },
+    {
+     "n": "Kepler-47 c",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 303.2,
+     "r": 4.65,
+     "e": 3.17,
+     "a": 0.964,
+     "t": 268
+    }
+   ],
+   "name": "Kepler-47",
+   "note": "Several planets orbit a pair of stars in this system."
+  },
+  {
+   "id": "Kepler-51",
+   "ra": 296.4798,
+   "dec": 49.9376,
+   "group": "kepler",
+   "ly": 2557,
+   "starK": 6018,
+   "starR": 0.94,
+   "planets": [
+    {
+     "n": "Kepler-51 b",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 45.15,
+     "r": 7.1,
+     "e": 2.1,
+     "a": 0.251,
+     "t": 543
+    },
+    {
+     "n": "Kepler-51 c",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 85.31,
+     "r": 9.0,
+     "e": 4.0,
+     "a": 0.384,
+     "t": 439
+    },
+    {
+     "n": "Kepler-51 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 130.2,
+     "r": 9.7,
+     "e": 7.6,
+     "a": 0.509,
+     "t": 381
+    },
+    {
+     "n": "Kepler-51 e",
+     "y": 2024,
+     "f": "Multiple Observatories",
+     "m": "Transit Timing Variations",
+     "p": 264.3,
+     "e": 5.4
+    }
+   ],
+   "name": "Kepler-51",
+   "note": "The planets here are extremely low in density and are often called super-puffs."
+  },
+  {
+   "id": "Kepler-56",
+   "ra": 293.7583,
+   "dec": 41.8718,
+   "group": "kepler",
+   "ly": 2978,
+   "starK": 4840,
+   "starR": 4.23,
+   "planets": [
+    {
+     "n": "Kepler-56 b",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 10.5,
+     "r": 6.51,
+     "e": 22.1,
+     "a": 0.103,
+     "t": 1378
+    },
+    {
+     "n": "Kepler-56 c",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 21.4,
+     "r": 9.8,
+     "e": 181.0,
+     "a": 0.165,
+     "t": 1087
+    },
+    {
+     "n": "Kepler-56 d",
+     "y": 2016,
+     "f": "Multiple Observatories",
+     "m": "Radial Velocity",
+     "p": 1002,
+     "e": 1784,
+     "a": 2.16,
+     "t": 325,
+     "min": 1
+    }
+   ],
+   "name": "Kepler-56",
+   "note": "Two planets orbit at a tilt around this red giant star."
+  },
+  {
+   "id": "Kepler-60",
+   "ra": 288.9613,
+   "dec": 42.265,
+   "group": "kepler",
+   "ly": 3343,
+   "starK": 5905,
+   "starR": 1.26,
+   "planets": [
+    {
+     "n": "Kepler-60 b",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.133,
+     "r": 1.71,
+     "e": 4.19,
+     "a": 0.0726,
+     "t": 1102
+    },
+    {
+     "n": "Kepler-60 c",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 8.919,
+     "r": 1.9,
+     "e": 3.85,
+     "a": 0.0842,
+     "t": 1023
+    },
+    {
+     "n": "Kepler-60 d",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 11.9,
+     "r": 1.99,
+     "e": 4.16,
+     "a": 0.102,
+     "t": 929
+    }
+   ],
+   "name": "Kepler-60",
+   "note": "Three planets are locked in a chain of orbital resonances."
+  },
+  {
+   "id": "Kepler-68",
+   "ra": 291.0323,
+   "dec": 49.0402,
+   "group": "kepler",
+   "ly": 470.2,
+   "starK": 5847,
+   "starR": 1.26,
+   "planets": [
+    {
+     "n": "Kepler-68 b",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 5.399,
+     "r": 2.36,
+     "e": 8.03,
+     "a": 0.0614,
+     "t": 1275
+    },
+    {
+     "n": "Kepler-68 c",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 9.605,
+     "r": 0.979,
+     "e": 1.3,
+     "a": 0.0901,
+     "t": 1052
+    },
+    {
+     "n": "Kepler-68 d",
+     "y": 2013,
+     "f": "W. M. Keck Observatory",
+     "m": "Radial Velocity",
+     "p": 632.6,
+     "e": 267.0,
+     "a": 1.47,
+     "t": 261
+    },
+    {
+     "n": "Kepler-68 e",
+     "y": 2023,
+     "f": "Roque de los Muchachos Observatory",
+     "m": "Radial Velocity",
+     "p": 3455,
+     "e": 86.4,
+     "a": 4.6,
+     "t": 147,
+     "min": 1
+    }
+   ],
+   "name": "Kepler-68",
+   "note": "Small inner planets and larger outer planets share this system."
+  },
+  {
+   "id": "Kepler-69",
+   "ra": 293.2609,
+   "dec": 44.8689,
+   "group": "kepler",
+   "ly": 2383,
+   "star": "G4 V",
+   "starK": 5638,
+   "starR": 0.93,
+   "planets": [
+    {
+     "n": "Kepler-69 b",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 13.72,
+     "r": 2.24,
+     "a": 0.094,
+     "t": 779
+    },
+    {
+     "n": "Kepler-69 c",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 242.5,
+     "r": 1.71,
+     "a": 0.64,
+     "t": 299
+    }
+   ],
+   "name": "Kepler-69",
+   "note": "Kepler-69 c is a super-Earth near the inner edge of its star’s habitable zone."
+  },
+  {
+   "id": "Kepler-78",
+   "ra": 293.742,
+   "dec": 44.4483,
+   "group": "kepler",
+   "ly": 405.7,
+   "star": "G",
+   "starK": 5058,
+   "starR": 0.748,
+   "planets": [
+    {
+     "n": "Kepler-78 b",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 0.355,
+     "r": 1.2,
+     "e": 1.68,
+     "a": 0.00901,
+     "t": 2223
+    }
+   ],
+   "name": "Kepler-78",
+   "note": "Kepler-78 b is an Earth-sized rocky planet that completes an orbit in about 8.5 hours."
+  },
+  {
+   "id": "Kepler-79",
+   "ra": 300.5171,
+   "dec": 44.3816,
+   "group": "kepler",
+   "ly": 3329,
+   "starK": 6389,
+   "starR": 1.32,
+   "planets": [
+    {
+     "n": "Kepler-79 b",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 13.48,
+     "r": 3.51,
+     "e": 7.6,
+     "a": 0.119,
+     "t": 929
+    },
+    {
+     "n": "Kepler-79 c",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 27.4,
+     "r": 3.76,
+     "e": 4.6,
+     "a": 0.191,
+     "t": 734
+    },
+    {
+     "n": "Kepler-79 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 52.09,
+     "r": 7.15,
+     "e": 5.3,
+     "a": 0.294,
+     "t": 592
+    },
+    {
+     "n": "Kepler-79 e",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 81.07,
+     "r": 3.53,
+     "e": 3.8,
+     "a": 0.394,
+     "t": 511
+    }
+   ],
+   "name": "Kepler-79",
+   "note": "Four planets orbit in a near-resonant chain."
+  },
+  {
+   "id": "Kepler-80",
+   "ra": 296.1126,
+   "dec": 39.9787,
+   "group": "kepler",
+   "ly": 1205,
+   "star": "K5",
+   "starK": 4540,
+   "starR": 0.678,
+   "planets": [
+    {
+     "n": "Kepler-80 f",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 0.9868,
+     "r": 1.21,
+     "e": 4460,
+     "a": 0.0175,
+     "t": 1054
+    },
+    {
+     "n": "Kepler-80 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.072,
+     "r": 1.53,
+     "e": 6.75,
+     "a": 0.0372,
+     "t": 722
+    },
+    {
+     "n": "Kepler-80 e",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 4.645,
+     "r": 1.6,
+     "e": 4.13,
+     "a": 0.0491,
+     "t": 629
+    },
+    {
+     "n": "Kepler-80 b",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.052,
+     "r": 2.67,
+     "e": 6.93,
+     "a": 0.0648,
+     "t": 547
+    },
+    {
+     "n": "Kepler-80 c",
+     "y": 2012,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 9.524,
+     "r": 2.74,
+     "e": 6.74,
+     "a": 0.0792,
+     "t": 495
+    },
+    {
+     "n": "Kepler-80 g",
+     "y": 2017,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 14.65,
+     "r": 1.13,
+     "e": 0.065,
+     "t": 418
+    }
+   ],
+   "name": "Kepler-80",
+   "note": "A chain of planets orbits in resonance. Machine learning helped find Kepler-80 g."
+  },
+  {
+   "id": "Kepler-87",
+   "ra": 297.9168,
+   "dec": 46.9651,
+   "group": "kepler",
+   "ly": 4021,
+   "starK": 5600,
+   "starR": 1.82,
+   "planets": [
+    {
+     "n": "Kepler-87 b",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 114.7,
+     "r": 13.5,
+     "e": 324.0,
+     "a": 0.481,
+     "t": 478
+    },
+    {
+     "n": "Kepler-87 c",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 191.2,
+     "r": 6.14,
+     "e": 6.4,
+     "a": 0.676,
+     "t": 403
+    }
+   ],
+   "name": "Kepler-87",
+   "note": "Kepler-87 c is a very low-density planet."
+  },
+  {
+   "id": "KOI-351",
+   "ra": 284.4335,
+   "dec": 49.3051,
+   "group": "kepler",
+   "ly": 2767,
+   "starK": 6080,
+   "starR": 1.2,
+   "planets": [
+    {
+     "n": "KOI-351 b",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.008,
+     "r": 1.31,
+     "a": 0.074,
+     "t": 1062
+    },
+    {
+     "n": "KOI-351 c",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 8.719,
+     "r": 1.19,
+     "a": 0.089,
+     "t": 987
+    },
+    {
+     "n": "Kepler-90 i",
+     "y": 2017,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 14.45,
+     "r": 1.32,
+     "a": 0.12,
+     "t": 709
+    },
+    {
+     "n": "KOI-351 d",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 59.74,
+     "r": 2.87,
+     "a": 0.32,
+     "t": 520
+    },
+    {
+     "n": "KOI-351 e",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 91.94,
+     "r": 2.66,
+     "a": 0.42,
+     "t": 450
+    },
+    {
+     "n": "KOI-351 f",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 124.9,
+     "r": 2.88,
+     "a": 0.48,
+     "t": 407
+    },
+    {
+     "n": "KOI-351 g",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 210.7,
+     "r": 7.72,
+     "e": 15.0,
+     "a": 0.717,
+     "t": 342
+    },
+    {
+     "n": "KOI-351 h",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 331.6,
+     "r": 11.3,
+     "e": 203.0,
+     "a": 0.971,
+     "t": 294
+    }
+   ],
+   "name": "Kepler-90",
+   "note": "Eight planets orbit this star, the same number as in our Solar System. The archive lists the star as KOI-351."
+  },
+  {
+   "id": "Kepler-93",
+   "ra": 291.4181,
+   "dec": 38.6723,
+   "group": "kepler",
+   "ly": 312.8,
+   "starK": 5669,
+   "starR": 0.919,
+   "planets": [
+    {
+     "n": "Kepler-93 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 4.727,
+     "r": 1.48,
+     "e": 4.66,
+     "a": 0.0534,
+     "t": 1133
+    },
+    {
+     "n": "Kepler-93 c",
+     "y": 2014,
+     "f": "W. M. Keck Observatory",
+     "m": "Radial Velocity",
+     "p": 1460,
+     "e": 954.0
+    }
+   ],
+   "name": "Kepler-93",
+   "note": "Kepler-93 b has one of the most precisely measured sizes of any exoplanet."
+  },
+  {
+   "id": "Kepler-102",
+   "ra": 281.4825,
+   "dec": 47.2078,
+   "group": "kepler",
+   "ly": 351.6,
+   "starK": 4909,
+   "starR": 0.724,
+   "planets": [
+    {
+     "n": "Kepler-102 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 5.287,
+     "r": 0.46,
+     "e": 1.1,
+     "a": 0.0552,
+     "t": 857
+    },
+    {
+     "n": "Kepler-102 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.071,
+     "r": 0.567,
+     "e": 1.7,
+     "a": 0.067,
+     "t": 777
+    },
+    {
+     "n": "Kepler-102 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 10.31,
+     "r": 1.15,
+     "e": 3.0,
+     "a": 0.0862,
+     "t": 686
+    },
+    {
+     "n": "Kepler-102 e",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 16.15,
+     "r": 2.17,
+     "e": 4.7,
+     "a": 0.116,
+     "t": 590
+    },
+    {
+     "n": "Kepler-102 f",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 27.45,
+     "r": 0.861,
+     "e": 4.3,
+     "a": 0.166,
+     "t": 495
+    }
+   ],
+   "name": "Kepler-102",
+   "note": "Five small planets orbit close to this orange dwarf."
+  },
+  {
+   "id": "Kepler-107",
+   "ra": 297.0282,
+   "dec": 48.2086,
+   "group": "kepler",
+   "ly": 1716,
+   "starK": 5854,
+   "starR": 1.45,
+   "planets": [
+    {
+     "n": "Kepler-107 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.18,
+     "r": 1.54,
+     "e": 3.8,
+     "a": 0.0454,
+     "t": 1592
+    },
+    {
+     "n": "Kepler-107 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 4.901,
+     "r": 1.6,
+     "e": 10.0,
+     "a": 0.0606,
+     "t": 1378
+    },
+    {
+     "n": "Kepler-107 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.958,
+     "r": 0.86,
+     "e": 7.7,
+     "a": 0.0838,
+     "t": 1173
+    },
+    {
+     "n": "Kepler-107 e",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 14.75,
+     "r": 2.9,
+     "e": 14.1,
+     "a": 0.126,
+     "t": 955
+    }
+   ],
+   "name": "Kepler-107",
+   "note": "Kepler-107 c is much denser than its neighbor, possibly after a giant impact."
+  },
+  {
+   "id": "Kepler-138",
+   "ra": 290.3814,
+   "dec": 43.2931,
+   "group": "kepler",
+   "ly": 218.1,
+   "star": "M1 V",
+   "starK": 3841,
+   "starR": 0.535,
+   "planets": [
+    {
+     "n": "Kepler-138 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 10.31,
+     "r": 0.64,
+     "e": 0.07,
+     "a": 0.0753,
+     "t": 452
+    },
+    {
+     "n": "Kepler-138 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 13.78,
+     "r": 1.51,
+     "e": 2.3,
+     "a": 0.0913,
+     "t": 410
+    },
+    {
+     "n": "Kepler-138 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 23.09,
+     "r": 1.51,
+     "e": 2.1,
+     "a": 0.129,
+     "t": 345
+    },
+    {
+     "n": "Kepler-138 e",
+     "y": 2022,
+     "f": "Multiple Observatories",
+     "m": "Transit Timing Variations",
+     "p": 38.23,
+     "e": 0.43,
+     "a": 0.18,
+     "t": 292
+    }
+   ],
+   "name": "Kepler-138",
+   "note": "Kepler-138 c and Kepler-138 d may be rich in water."
+  },
+  {
+   "id": "Kepler-167",
+   "ra": 292.6585,
+   "dec": 38.3456,
+   "group": "kepler",
+   "ly": 1115,
+   "star": "K4",
+   "starK": 4884,
+   "starR": 0.749,
+   "planets": [
+    {
+     "n": "Kepler-167 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 4.393,
+     "r": 1.72,
+     "a": 0.0483,
+     "t": 918
+    },
+    {
+     "n": "Kepler-167 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.406,
+     "r": 1.67,
+     "a": 0.0684,
+     "t": 771
+    },
+    {
+     "n": "Kepler-167 d",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 21.8,
+     "r": 1.24,
+     "a": 0.14,
+     "t": 538
+    },
+    {
+     "n": "Kepler-167 e",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 1071,
+     "r": 10.2,
+     "e": 321.0,
+     "a": 1.88,
+     "t": 134
+    }
+   ],
+   "name": "Kepler-167",
+   "note": "Kepler-167 e is a Jupiter-sized planet on a long orbit beyond three smaller planets."
+  },
+  {
+   "id": "Kepler-223",
+   "ra": 298.3184,
+   "dec": 47.2795,
+   "group": "kepler",
+   "ly": 6066,
+   "starK": 5803,
+   "starR": 1.72,
+   "planets": [
+    {
+     "n": "Kepler-223 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.384,
+     "r": 2.99,
+     "e": 7.4,
+     "a": 0.0752,
+     "t": 1042
+    },
+    {
+     "n": "Kepler-223 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 9.846,
+     "r": 3.44,
+     "e": 5.1,
+     "a": 0.0912,
+     "t": 947
+    },
+    {
+     "n": "Kepler-223 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 14.79,
+     "r": 5.24,
+     "e": 8.0,
+     "a": 0.12,
+     "t": 827
+    },
+    {
+     "n": "Kepler-223 e",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 19.73,
+     "r": 4.6,
+     "e": 4.8,
+     "a": 0.145,
+     "t": 751
+    }
+   ],
+   "name": "Kepler-223",
+   "note": "Four planets are locked in a chain of orbital resonances."
+  },
+  {
+   "id": "Kepler-289",
+   "ra": 297.4653,
+   "dec": 42.8829,
+   "group": "kepler",
+   "ly": 2298,
+   "starK": 5990,
+   "starR": 1.0,
+   "planets": [
+    {
+     "n": "Kepler-289 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 34.54,
+     "r": 2.49,
+     "e": 3.7,
+     "a": 0.212,
+     "t": 607
+    },
+    {
+     "n": "Kepler-289 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 66.03,
+     "r": 3.03,
+     "e": 5.33,
+     "a": 0.33,
+     "t": 503
+    },
+    {
+     "n": "Kepler-289 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 125.9,
+     "r": 11.2,
+     "e": 157.0,
+     "a": 0.502,
+     "t": 394
+    },
+    {
+     "n": "Kepler-289 e",
+     "y": 2025,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 330.1,
+     "r": 2.94,
+     "e": 17.4,
+     "a": 0.934,
+     "t": 286
+    }
+   ],
+   "name": "Kepler-289",
+   "note": "Citizen scientists helped find planets in this system."
+  },
+  {
+   "id": "Kepler-296",
+   "ra": 286.54,
+   "dec": 49.4373,
+   "group": "kepler",
+   "ly": 544.7,
+   "star": "M2 V",
+   "starK": 3740,
+   "starR": 0.48,
+   "planets": [
+    {
+     "n": "Kepler-296 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 5.842,
+     "r": 2.0,
+     "a": 0.0521,
+     "t": 606
+    },
+    {
+     "n": "Kepler-296 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 10.86,
+     "r": 1.61,
+     "a": 0.079,
+     "t": 495
+    },
+    {
+     "n": "Kepler-296 d",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 19.85,
+     "r": 2.09,
+     "a": 0.118,
+     "t": 403
+    },
+    {
+     "n": "Kepler-296 e",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 34.14,
+     "r": 1.53,
+     "a": 0.169,
+     "t": 337
+    },
+    {
+     "n": "Kepler-296 f",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 63.34,
+     "r": 1.8,
+     "a": 0.255,
+     "t": 274
+    }
+   ],
+   "name": "Kepler-296",
+   "note": "Five planets orbit one star of a binary pair."
+  },
+  {
+   "id": "Kepler-385",
+   "ra": 294.3385,
+   "dec": 50.3365,
+   "group": "kepler",
+   "ly": 4673,
+   "starK": 6326,
+   "starR": 1.13,
+   "planets": [
+    {
+     "n": "Kepler-385 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 10.04,
+     "r": 2.73,
+     "e": 12.8,
+     "a": 0.097,
+     "t": 951
+    },
+    {
+     "n": "Kepler-385 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 15.16,
+     "r": 3.04,
+     "e": 13.2,
+     "a": 0.127,
+     "t": 829
+    },
+    {
+     "n": "Kepler-385 d",
+     "y": 2020,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 56.42,
+     "r": 2.62,
+     "a": 0.287,
+     "t": 535
+    }
+   ],
+   "name": "Kepler-385",
+   "note": "A large family of planets orbits this Sun-like star."
+  },
+  {
+   "id": "Kepler-411",
+   "ra": 287.6057,
+   "dec": 49.5234,
+   "group": "kepler",
+   "ly": 501.2,
+   "star": "K2 V",
+   "starK": 4974,
+   "starR": 0.82,
+   "planets": [
+    {
+     "n": "Kepler-411 b",
+     "y": 2013,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.005,
+     "r": 2.4,
+     "e": 25.6,
+     "a": 0.0375,
+     "t": 1138
+    },
+    {
+     "n": "Kepler-411 c",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.834,
+     "r": 4.42,
+     "e": 26.4,
+     "a": 0.0739,
+     "t": 838
+    },
+    {
+     "n": "Kepler-411 e",
+     "y": 2018,
+     "f": "Kepler",
+     "m": "Transit Timing Variations",
+     "p": 31.51,
+     "e": 10.8,
+     "a": 0.186,
+     "t": 503
+    },
+    {
+     "n": "Kepler-411 d",
+     "y": 2018,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 58.02,
+     "r": 3.32,
+     "e": 15.2,
+     "a": 0.279,
+     "t": 410
+    }
+   ],
+   "name": "Kepler-411",
+   "note": "Four planets orbit this active orange dwarf."
+  },
+  {
+   "id": "Kepler-419",
+   "ra": 295.4179,
+   "dec": 51.1848,
+   "group": "kepler",
+   "ly": 3299,
+   "star": "F",
+   "starK": 6430,
+   "starR": 1.74,
+   "planets": [
+    {
+     "n": "Kepler-419 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 69.75,
+     "r": 10.8,
+     "e": 794.0,
+     "a": 0.37,
+     "t": 613
+    },
+    {
+     "n": "Kepler-419 c",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit Timing Variations",
+     "p": 675.5,
+     "e": 2320,
+     "a": 1.68,
+     "t": 316
+    }
+   ],
+   "name": "Kepler-419",
+   "note": "Kepler-419 b follows a highly stretched orbit."
+  },
+  {
+   "id": "Kepler-421",
+   "ra": 283.2568,
+   "dec": 45.0877,
+   "group": "kepler",
+   "ly": 1137,
+   "star": "G9/K0",
+   "starK": 5308,
+   "starR": 0.757,
+   "planets": [
+    {
+     "n": "Kepler-421 b",
+     "y": 2014,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 704.2,
+     "r": 4.16,
+     "a": 1.22,
+     "t": 185
+    }
+   ],
+   "name": "Kepler-421",
+   "note": "Kepler-421 b is a cold planet near the snow line of its star."
+  },
+  {
+   "id": "Kepler-432",
+   "ra": 293.2822,
+   "dec": 48.2859,
+   "group": "kepler",
+   "ly": 2766,
+   "starK": 4995,
+   "starR": 4.06,
+   "planets": [
+    {
+     "n": "Kepler-432 b",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 52.5,
+     "r": 12.8,
+     "e": 1719,
+     "a": 0.301,
+     "t": 812
+    },
+    {
+     "n": "Kepler-432 c",
+     "y": 2015,
+     "f": "Fred Lawrence Whipple Observatory",
+     "m": "Radial Velocity",
+     "p": 406.2,
+     "e": 772.0,
+     "min": 1
+    }
+   ],
+   "name": "Kepler-432",
+   "note": "Giant planets orbit this red giant star."
+  },
+  {
+   "id": "Kepler-438",
+   "ra": 281.6457,
+   "dec": 41.9511,
+   "group": "kepler",
+   "ly": 639.1,
+   "starK": 3748,
+   "starR": 0.52,
+   "planets": [
+    {
+     "n": "Kepler-438 b",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 35.23,
+     "r": 1.12,
+     "a": 0.166,
+     "t": 288
+    }
+   ],
+   "name": "Kepler-438",
+   "note": "Kepler-438 b is a near-Earth-sized planet in the habitable zone of a red dwarf."
+  },
+  {
+   "id": "Kepler-442",
+   "ra": 285.3666,
+   "dec": 39.2801,
+   "group": "kepler",
+   "ly": 1194,
+   "starK": 4402,
+   "starR": 0.598,
+   "planets": [
+    {
+     "n": "Kepler-442 b",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 112.3,
+     "r": 1.34,
+     "a": 0.409,
+     "t": 241
+    }
+   ],
+   "name": "Kepler-442",
+   "note": "Kepler-442 b is a super-Earth in the habitable zone of an orange dwarf."
+  },
+  {
+   "id": "Kepler-444",
+   "ra": 289.7528,
+   "dec": 41.6319,
+   "group": "kepler",
+   "ly": 118.8,
+   "star": "K",
+   "starK": 5046,
+   "starR": 0.752,
+   "planets": [
+    {
+     "n": "Kepler-444 b",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 3.6,
+     "r": 0.403,
+     "a": 0.0418,
+     "t": 938
+    },
+    {
+     "n": "Kepler-444 c",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 4.546,
+     "r": 0.497,
+     "a": 0.0488,
+     "t": 868
+    },
+    {
+     "n": "Kepler-444 d",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 6.189,
+     "r": 0.53,
+     "e": 0.2,
+     "a": 0.06,
+     "t": 783
+    },
+    {
+     "n": "Kepler-444 e",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 7.743,
+     "r": 0.546,
+     "e": 0.1,
+     "a": 0.0696,
+     "t": 727
+    },
+    {
+     "n": "Kepler-444 f",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 9.74,
+     "r": 0.741,
+     "a": 0.0811,
+     "t": 673
+    }
+   ],
+   "name": "Kepler-444",
+   "note": "Five planets smaller than Earth orbit one of the oldest known planet-hosting stars."
+  },
+  {
+   "id": "Kepler-445",
+   "ra": 298.7363,
+   "dec": 46.4991,
+   "group": "kepler",
+   "ly": 414.9,
+   "star": "M4",
+   "starK": 3157,
+   "starR": 0.21,
+   "planets": [
+    {
+     "n": "Kepler-445 b",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 2.984,
+     "r": 1.58,
+     "a": 0.0217,
+     "t": 401
+    },
+    {
+     "n": "Kepler-445 c",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 4.871,
+     "r": 2.51,
+     "a": 0.0301,
+     "t": 341
+    },
+    {
+     "n": "Kepler-445 d",
+     "y": 2015,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 8.153,
+     "r": 1.25,
+     "a": 0.0439,
+     "t": 305
+    }
+   ],
+   "name": "Kepler-445",
+   "note": "Three planets orbit close to this small red dwarf."
+  },
+  {
+   "id": "Kepler-1229",
+   "ra": 297.4868,
+   "dec": 46.9967,
+   "group": "kepler",
+   "ly": 865.9,
+   "starK": 3784,
+   "starR": 0.51,
+   "planets": [
+    {
+     "n": "Kepler-1229 b",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 86.83,
+     "r": 1.4,
+     "a": 0.301,
+     "t": 212
+    }
+   ],
+   "name": "Kepler-1229",
+   "note": "Kepler-1229 b is a super-Earth in the habitable zone of a red dwarf."
+  },
+  {
+   "id": "Kepler-1520",
+   "ra": 290.9662,
+   "dec": 51.5048,
+   "group": "kepler",
+   "ly": 1983,
+   "starK": 4677,
+   "starR": 0.71,
+   "planets": [
+    {
+     "n": "Kepler-1520 b",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 0.6536,
+     "r": 5.77,
+     "a": 0.0129,
+     "t": 1437
+    }
+   ],
+   "name": "Kepler-1520",
+   "note": "Kepler-1520 b appears to be breaking apart and trailing dust."
+  },
+  {
+   "id": "Kepler-1544",
+   "ra": 297.2852,
+   "dec": 49.2125,
+   "group": "kepler",
+   "ly": 1093,
+   "starK": 4886,
+   "starR": 0.74,
+   "planets": [
+    {
+     "n": "Kepler-1544 b",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 168.8,
+     "r": 1.78,
+     "a": 0.545,
+     "t": 269
+    }
+   ],
+   "name": "Kepler-1544",
+   "note": "Kepler-1544 b is a super-Earth in its star’s habitable zone."
+  },
+  {
+   "id": "Kepler-1625",
+   "ra": 295.4293,
+   "dec": 39.8865,
+   "group": "kepler",
+   "ly": 7535,
+   "starK": 5677,
+   "starR": 0.94,
+   "planets": [
+    {
+     "n": "Kepler-1625 b",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 287.4,
+     "r": 6.06,
+     "a": 0.878,
+     "t": 350
+    }
+   ],
+   "name": "Kepler-1625",
+   "note": "Kepler-1625 b drew attention as a possible host of an exomoon, which remains unconfirmed."
+  },
+  {
+   "id": "Kepler-1638",
+   "ra": 295.4823,
+   "dec": 48.5245,
+   "group": "kepler",
+   "ly": 4976,
+   "starK": 5710,
+   "starR": 0.95,
+   "planets": [
+    {
+     "n": "Kepler-1638 b",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 259.3,
+     "r": 1.87,
+     "a": 0.745,
+     "t": 304
+    }
+   ],
+   "name": "Kepler-1638",
+   "note": "Kepler-1638 b orbits in the habitable zone of a Sun-like star."
+  },
+  {
+   "id": "Kepler-1647",
+   "ra": 298.1501,
+   "dec": 40.6562,
+   "group": "kepler",
+   "ly": 3954,
+   "starK": 6210,
+   "starR": 1.79,
+   "planets": [
+    {
+     "n": "Kepler-1647 b",
+     "y": 2016,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 1108,
+     "r": 11.9,
+     "e": 483.0,
+     "a": 2.72,
+     "t": 243
+    }
+   ],
+   "name": "Kepler-1647",
+   "note": "Kepler-1647 b is a Jupiter-sized planet orbiting two stars."
+  },
+  {
+   "id": "Kepler-1649",
+   "ra": 292.503,
+   "dec": 41.83,
+   "group": "kepler",
+   "ly": 300.7,
+   "starK": 3240,
+   "starR": 0.232,
+   "planets": [
+    {
+     "n": "Kepler-1649 b",
+     "y": 2017,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 8.689,
+     "r": 1.02,
+     "a": 0.0514,
+     "t": 307
+    },
+    {
+     "n": "Kepler-1649 c",
+     "y": 2020,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 19.54,
+     "r": 1.06,
+     "a": 0.0649,
+     "t": 234
+    }
+   ],
+   "name": "Kepler-1649",
+   "note": "Kepler-1649 c is an Earth-sized planet in the habitable zone of a red dwarf."
+  },
+  {
+   "id": "Kepler-1652",
+   "ra": 294.366,
+   "dec": 49.915,
+   "group": "kepler",
+   "ly": 821.9,
+   "starK": 3638,
+   "starR": 0.382,
+   "planets": [
+    {
+     "n": "Kepler-1652 b",
+     "y": 2017,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 38.1,
+     "r": 1.6,
+     "a": 0.165,
+     "t": 268
+    }
+   ],
+   "name": "Kepler-1652",
+   "note": "Kepler-1652 b is a super-Earth in the habitable zone of a red dwarf."
+  },
+  {
+   "id": "Kepler-1661",
+   "ra": 285.1671,
+   "dec": 41.9669,
+   "group": "kepler",
+   "ly": 1339,
+   "star": "K",
+   "starK": 5100,
+   "starR": 0.762,
+   "planets": [
+    {
+     "n": "Kepler-1661 b",
+     "y": 2020,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 175.1,
+     "r": 3.87,
+     "e": 17.0,
+     "a": 0.633,
+     "t": 243
+    }
+   ],
+   "name": "Kepler-1661",
+   "note": "Kepler-1661 b orbits a pair of stars."
+  },
+  {
+   "id": "Kepler-1708",
+   "ra": 296.8241,
+   "dec": 43.6248,
+   "group": "kepler",
+   "ly": 5436,
+   "starK": 6157,
+   "starR": 1.12,
+   "planets": [
+    {
+     "n": "Kepler-1708 b",
+     "y": 2021,
+     "f": "Kepler",
+     "m": "Transit",
+     "p": 737.1,
+     "r": 9.96,
+     "e": 1462,
+     "a": 1.64,
+     "t": 245
+    }
+   ],
+   "name": "Kepler-1708",
+   "note": "Kepler-1708 b is a cold gas giant studied for a possible exomoon."
+  },
+  {
+   "id": "K2-3",
+   "ra": 172.3354,
+   "dec": -1.4551,
+   "group": "k2",
+   "ly": 143.7,
+   "star": "M V",
+   "starK": 3844,
+   "starR": 0.546,
+   "planets": [
+    {
+     "n": "K2-3 b",
+     "y": 2015,
+     "f": "K2",
+     "m": "Transit",
+     "p": 10.05,
+     "r": 2.08,
+     "e": 5.11,
+     "a": 0.0747,
+     "t": 501
+    },
+    {
+     "n": "K2-3 c",
+     "y": 2015,
+     "f": "K2",
+     "m": "Transit",
+     "p": 24.65,
+     "r": 1.58,
+     "e": 2.68,
+     "a": 0.136,
+     "t": 372
+    },
+    {
+     "n": "K2-3 d",
+     "y": 2015,
+     "f": "K2",
+     "m": "Transit",
+     "p": 44.56,
+     "r": 1.46,
+     "e": 2.2,
+     "a": 0.201,
+     "t": 305
+    }
+   ],
+   "name": "K2-3",
+   "note": "Three super-Earths orbit this nearby red dwarf, one of the first K2 discoveries."
+  },
+  {
+   "id": "K2-18",
+   "ra": 172.5601,
+   "dec": 7.5878,
+   "group": "k2",
+   "ly": 124.0,
+   "star": "M2.5 V",
+   "starK": 3457,
+   "starR": 0.411,
+   "planets": [
+    {
+     "n": "K2-18 c",
+     "y": 2017,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 8.962,
+     "e": 7.51,
+     "a": 0.06,
+     "t": 363,
+     "min": 1
+    },
+    {
+     "n": "K2-18 b",
+     "y": 2015,
+     "f": "K2",
+     "m": "Transit",
+     "p": 32.94,
+     "r": 2.37,
+     "e": 8.92,
+     "a": 0.143,
+     "t": 284
+    }
+   ],
+   "name": "K2-18",
+   "note": "K2-18 b is a sub-Neptune in the habitable zone of a red dwarf and a target for atmosphere studies."
+  },
+  {
+   "id": "K2-22",
+   "ra": 169.4827,
+   "dec": 2.619,
+   "group": "k2",
+   "ly": 795.3,
+   "star": "M0 V",
+   "starK": 3879,
+   "starR": 0.58,
+   "planets": [
+    {
+     "n": "K2-22 b",
+     "y": 2015,
+     "f": "K2",
+     "m": "Transit",
+     "p": 0.3811,
+     "r": 2.3,
+     "e": 445.0,
+     "a": 0.009,
+     "t": 2100
+    }
+   ],
+   "name": "K2-22",
+   "note": "K2-22 b appears to be disintegrating as it circles its star."
+  },
+  {
+   "id": "K2-24",
+   "ra": 242.5735,
+   "dec": -24.9906,
+   "group": "k2",
+   "ly": 556.3,
+   "star": "G9 V",
+   "starK": 5726,
+   "starR": 1.19,
+   "planets": [
+    {
+     "n": "K2-24 b",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 20.89,
+     "r": 5.64,
+     "e": 20.6,
+     "a": 0.167,
+     "t": 732
+    },
+    {
+     "n": "K2-24 c",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 42.35,
+     "r": 7.93,
+     "e": 16.4,
+     "a": 0.262,
+     "t": 591
+    }
+   ],
+   "name": "K2-24",
+   "note": "Two low-density planets orbit in a near resonance."
+  },
+  {
+   "id": "K2-25",
+   "ra": 63.2739,
+   "dec": 15.2477,
+   "group": "k2",
+   "ly": 146.6,
+   "star": "M4.5 V",
+   "starK": 3207,
+   "starR": 0.293,
+   "planets": [
+    {
+     "n": "K2-25 b",
+     "y": 2015,
+     "f": "K2",
+     "m": "Transit",
+     "p": 3.485,
+     "r": 3.44,
+     "e": 24.5,
+     "a": 0.0287,
+     "t": 494
+    }
+   ],
+   "name": "K2-25",
+   "note": "K2-25 b orbits a young star in the Hyades cluster."
+  },
+  {
+   "id": "K2-32",
+   "ra": 252.426,
+   "dec": -19.5431,
+   "group": "k2",
+   "ly": 514.3,
+   "star": "G9 V",
+   "starK": 5271,
+   "starR": 0.86,
+   "planets": [
+    {
+     "n": "K2-32 e",
+     "y": 2019,
+     "f": "K2",
+     "m": "Transit",
+     "p": 4.349,
+     "r": 1.21,
+     "e": 2.1,
+     "a": 0.049,
+     "t": 1066
+    },
+    {
+     "n": "K2-32 b",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 8.992,
+     "r": 5.3,
+     "e": 15.0,
+     "a": 0.0795,
+     "t": 837
+    },
+    {
+     "n": "K2-32 c",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 20.66,
+     "r": 3.13,
+     "e": 8.1,
+     "a": 0.138,
+     "t": 634
+    },
+    {
+     "n": "K2-32 d",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 31.72,
+     "r": 3.48,
+     "e": 6.7,
+     "a": 0.184,
+     "t": 550
+    }
+   ],
+   "name": "K2-32",
+   "note": "Four planets orbit close to this orange dwarf."
+  },
+  {
+   "id": "K2-33",
+   "ra": 242.5614,
+   "dec": -19.3194,
+   "group": "k2",
+   "ly": 454.2,
+   "star": "M3.3",
+   "starK": 3540,
+   "starR": 1.05,
+   "planets": [
+    {
+     "n": "K2-33 b",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 5.425,
+     "r": 5.04,
+     "e": 1176,
+     "a": 0.0409,
+     "t": 850
+    }
+   ],
+   "name": "K2-33",
+   "note": "K2-33 b is one of the youngest known exoplanets."
+  },
+  {
+   "id": "K2-72",
+   "ra": 334.6228,
+   "dec": -9.612,
+   "group": "k2",
+   "ly": 216.7,
+   "starK": 3360,
+   "starR": 0.331,
+   "planets": [
+    {
+     "n": "K2-72 b",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 5.577,
+     "r": 1.08,
+     "a": 0.04,
+     "t": 466
+    },
+    {
+     "n": "K2-72 d",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 7.76,
+     "r": 1.01,
+     "a": 0.05,
+     "t": 417
+    },
+    {
+     "n": "K2-72 c",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 15.19,
+     "r": 1.16,
+     "a": 0.078,
+     "t": 334
+    },
+    {
+     "n": "K2-72 e",
+     "y": 2016,
+     "f": "K2",
+     "m": "Transit",
+     "p": 24.16,
+     "r": 1.29,
+     "a": 0.106,
+     "t": 286
+    }
+   ],
+   "name": "K2-72",
+   "note": "Four small planets orbit this red dwarf."
+  },
+  {
+   "id": "K2-136",
+   "ra": 67.4129,
+   "dec": 22.8826,
+   "group": "k2",
+   "ly": 193.2,
+   "star": "K5.5",
+   "starK": 4500,
+   "starR": 0.677,
+   "planets": [
+    {
+     "n": "K2-136 b",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 7.975,
+     "r": 1.01,
+     "e": 4.3,
+     "a": 0.0707,
+     "t": 610
+    },
+    {
+     "n": "K2-136 c",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 17.31,
+     "r": 3.0,
+     "e": 18.1,
+     "a": 0.118,
+     "t": 470
+    },
+    {
+     "n": "K2-136 d",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 25.57,
+     "r": 1.56,
+     "e": 3.0,
+     "a": 0.154,
+     "t": 420
+    }
+   ],
+   "name": "K2-136",
+   "note": "Three planets orbit a star in the Hyades cluster."
+  },
+  {
+   "id": "K2-137",
+   "ra": 186.8704,
+   "dec": -6.1952,
+   "group": "k2",
+   "ly": 322.5,
+   "star": "M3 V",
+   "starK": 3697,
+   "starR": 0.29,
+   "planets": [
+    {
+     "n": "K2-137 b",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 0.1797,
+     "r": 0.64,
+     "e": 159.0,
+     "a": 0.0058,
+     "t": 1471
+    }
+   ],
+   "name": "K2-137",
+   "note": "K2-137 b completes an orbit in about 4.3 hours."
+  },
+  {
+   "id": "K2-138",
+   "ra": 348.949,
+   "dec": -10.8497,
+   "group": "k2",
+   "ly": 660.7,
+   "star": "G8 V",
+   "starK": 5356,
+   "starR": 0.863,
+   "planets": [
+    {
+     "n": "K2-138 b",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 2.353,
+     "r": 1.51,
+     "e": 3.1,
+     "a": 0.0338,
+     "t": 1157
+    },
+    {
+     "n": "K2-138 c",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 3.56,
+     "r": 2.3,
+     "e": 6.31,
+     "a": 0.0446,
+     "t": 1012
+    },
+    {
+     "n": "K2-138 d",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 5.405,
+     "r": 2.39,
+     "e": 7.92,
+     "a": 0.0589,
+     "t": 888
+    },
+    {
+     "n": "K2-138 e",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 8.261,
+     "r": 3.39,
+     "e": 13.0,
+     "a": 0.0782,
+     "t": 757
+    },
+    {
+     "n": "K2-138 f",
+     "y": 2017,
+     "f": "K2",
+     "m": "Transit",
+     "p": 12.76,
+     "r": 2.9,
+     "e": 1.63,
+     "a": 0.104,
+     "t": 653
+    },
+    {
+     "n": "K2-138 g",
+     "y": 2021,
+     "f": "K2",
+     "m": "Transit",
+     "p": 41.97,
+     "r": 3.01,
+     "e": 4.32,
+     "a": 0.231,
+     "t": 445
+    }
+   ],
+   "name": "K2-138",
+   "note": "Citizen scientists found this chain of planets in K2 data."
+  },
+  {
+   "id": "K2-141",
+   "ra": 350.917,
+   "dec": -1.1892,
+   "group": "k2",
+   "ly": 201.8,
+   "star": "K7 V",
+   "starK": 4570,
+   "starR": 0.681,
+   "planets": [
+    {
+     "n": "K2-141 b",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 0.2803,
+     "r": 1.51,
+     "e": 4.97,
+     "a": 0.00747,
+     "t": 2103
+    },
+    {
+     "n": "K2-141 c",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 7.748,
+     "r": 7.0,
+     "e": 8.0,
+     "a": 0.0683,
+     "t": 695
+    }
+   ],
+   "name": "K2-141",
+   "note": "K2-141 b is a lava world that orbits in under 7 hours."
+  },
+  {
+   "id": "K2-155",
+   "ra": 65.4696,
+   "dec": 21.3533,
+   "group": "k2",
+   "ly": 237.4,
+   "star": "K7",
+   "starK": 4258,
+   "starR": 0.58,
+   "planets": [
+    {
+     "n": "K2-155 b",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 6.342,
+     "r": 1.8,
+     "a": 0.0562,
+     "t": 708
+    },
+    {
+     "n": "K2-155 c",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 13.85,
+     "r": 2.6,
+     "a": 0.0946,
+     "t": 583
+    },
+    {
+     "n": "K2-155 d",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 40.72,
+     "r": 1.9,
+     "a": 0.194,
+     "t": 381
+    }
+   ],
+   "name": "K2-155",
+   "note": "Three super-Earths orbit this red dwarf."
+  },
+  {
+   "id": "K2-229",
+   "ra": 186.8729,
+   "dec": -6.7218,
+   "group": "k2",
+   "ly": 334.5,
+   "star": "G9",
+   "starK": 5315,
+   "starR": 0.79,
+   "planets": [
+    {
+     "n": "K2-229 b",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 0.5842,
+     "r": 1.0,
+     "e": 2.55,
+     "a": 0.0131,
+     "t": 1818
+    },
+    {
+     "n": "K2-229 c",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 8.327,
+     "r": 2.03,
+     "e": 7.0,
+     "a": 0.0769,
+     "t": 750
+    }
+   ],
+   "name": "K2-229",
+   "note": "K2-229 b is an iron-rich planet similar to Mercury."
+  },
+  {
+   "id": "K2-266",
+   "ra": 157.9357,
+   "dec": 0.9373,
+   "group": "k2",
+   "ly": 253.0,
+   "starK": 4285,
+   "starR": 0.703,
+   "planets": [
+    {
+     "n": "K2-266 b",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 0.6585,
+     "r": 3.3,
+     "e": 11.3,
+     "a": 0.0131,
+     "t": 1515,
+     "min": 1
+    },
+    {
+     "n": "K2-266 c",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 7.814,
+     "r": 0.705,
+     "e": 0.29,
+     "a": 0.0679,
+     "t": 664,
+     "min": 1
+    },
+    {
+     "n": "K2-266 d",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 14.7,
+     "r": 2.93,
+     "e": 8.9,
+     "a": 0.103,
+     "t": 538
+    },
+    {
+     "n": "K2-266 e",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 19.48,
+     "r": 2.73,
+     "e": 14.3,
+     "a": 0.125,
+     "t": 490
+    }
+   ],
+   "name": "K2-266",
+   "note": "The innermost planet orbits at a steep tilt to the others."
+  },
+  {
+   "id": "K2-288 B",
+   "ra": 55.4443,
+   "dec": 18.2685,
+   "group": "k2",
+   "ly": 214.0,
+   "star": "M3 V",
+   "starK": 3341,
+   "starR": 0.32,
+   "planets": [
+    {
+     "n": "K2-288 B b",
+     "y": 2018,
+     "f": "K2",
+     "m": "Transit",
+     "p": 31.39,
+     "r": 1.9,
+     "a": 0.164,
+     "t": 226
+    }
+   ],
+   "name": "K2-288 B",
+   "note": "Citizen scientists found K2-288 B b around the smaller star of a binary pair."
+  },
+  {
+   "id": "51 Peg",
+   "ra": 344.3675,
+   "dec": 20.7691,
+   "group": "other",
+   "ly": 50.43,
+   "star": "G5V",
+   "starK": 5761,
+   "starR": 1.19,
+   "planets": [
+    {
+     "n": "51 Peg b",
+     "y": 1995,
+     "f": "Haute-Provence Observatory",
+     "m": "Radial Velocity",
+     "p": 4.231,
+     "e": 194.0,
+     "a": 0.052,
+     "t": 1329
+    }
+   ],
+   "name": "51 Pegasi",
+   "note": "51 Pegasi b was the first exoplanet found around a Sun-like star."
+  },
+  {
+   "id": "HD 209458",
+   "ra": 330.795,
+   "dec": 18.8842,
+   "group": "other",
+   "ly": 157.5,
+   "star": "G0 V",
+   "starK": 6091,
+   "starR": 1.19,
+   "planets": [
+    {
+     "n": "HD 209458 b",
+     "y": 1999,
+     "f": "W. M. Keck Observatory",
+     "m": "Radial Velocity",
+     "p": 3.525,
+     "r": 15.6,
+     "e": 232.0,
+     "a": 0.0471,
+     "t": 1459
+    }
+   ],
+   "name": "HD 209458",
+   "note": "HD 209458 b was the first exoplanet seen transiting its star."
+  },
+  {
+   "id": "HD 189733",
+   "ra": 300.1821,
+   "dec": 22.7098,
+   "group": "other",
+   "ly": 64.46,
+   "star": "K2 V",
+   "starK": 5052,
+   "starR": 0.75,
+   "planets": [
+    {
+     "n": "HD 189733 b",
+     "y": 2005,
+     "f": "Haute-Provence Observatory",
+     "m": "Radial Velocity",
+     "p": 2.219,
+     "r": 12.7,
+     "e": 359.0,
+     "a": 0.0313,
+     "t": 1209
+    }
+   ],
+   "name": "HD 189733",
+   "note": "HD 189733 b is a hot Jupiter whose atmosphere has been studied in detail."
+  },
+  {
+   "id": "55 Cnc",
+   "ra": 133.1468,
+   "dec": 28.3298,
+   "group": "other",
+   "ly": 41.05,
+   "star": "G8 V",
+   "starK": 5172,
+   "starR": 0.943,
+   "planets": [
+    {
+     "n": "55 Cnc e",
+     "y": 2004,
+     "f": "McDonald Observatory",
+     "m": "Radial Velocity",
+     "p": 0.7365,
+     "r": 1.88,
+     "e": 7.99,
+     "a": 0.0154,
+     "t": 1958
+    },
+    {
+     "n": "55 Cnc b",
+     "y": 1996,
+     "f": "Lick Observatory",
+     "m": "Radial Velocity",
+     "p": 14.65,
+     "e": 264.0,
+     "a": 0.118,
+     "t": 700
+    },
+    {
+     "n": "55 Cnc c",
+     "y": 2004,
+     "f": "McDonald Observatory",
+     "m": "Radial Velocity",
+     "p": 44.39,
+     "e": 54.5,
+     "a": 0.247,
+     "t": 499
+    },
+    {
+     "n": "55 Cnc f",
+     "y": 2007,
+     "f": "Multiple Observatories",
+     "m": "Radial Velocity",
+     "p": 260.6,
+     "e": 44.8,
+     "a": 0.802,
+     "t": 277
+    },
+    {
+     "n": "55 Cnc d",
+     "y": 2002,
+     "f": "Lick Observatory",
+     "m": "Radial Velocity",
+     "p": 4799,
+     "e": 1232,
+     "a": 5.6,
+     "t": 105
+    }
+   ],
+   "name": "55 Cancri",
+   "note": "Five planets orbit this star, including the lava world 55 Cancri e."
+  },
+  {
+   "id": "WASP-39",
+   "ra": 217.3266,
+   "dec": -3.4445,
+   "group": "other",
+   "ly": 697.9,
+   "starK": 5485,
+   "starR": 0.939,
+   "planets": [
+    {
+     "n": "WASP-39 b",
+     "y": 2011,
+     "f": "SuperWASP",
+     "m": "Transit",
+     "p": 4.055,
+     "r": 14.3,
+     "e": 89.3,
+     "a": 0.0483,
+     "t": 1166
+    }
+   ],
+   "name": "WASP-39",
+   "note": "Webb detected carbon dioxide in the atmosphere of WASP-39 b."
+  },
+  {
+   "id": "WASP-12",
+   "ra": 97.6366,
+   "dec": 29.6723,
+   "group": "other",
+   "ly": 1393,
+   "starK": 6265,
+   "starR": 1.69,
+   "planets": [
+    {
+     "n": "WASP-12 b",
+     "y": 2008,
+     "f": "SuperWASP",
+     "m": "Transit",
+     "p": 1.091,
+     "r": 22.0,
+     "e": 467.0,
+     "a": 0.0234,
+     "t": 2601
+    }
+   ],
+   "name": "WASP-12",
+   "note": "WASP-12 b is a hot Jupiter whose orbit is slowly shrinking."
+  },
+  {
+   "id": "KELT-9",
+   "ra": 307.8599,
+   "dec": 39.9389,
+   "group": "other",
+   "ly": 666.8,
+   "star": "A",
+   "starK": 9270,
+   "starR": 2.42,
+   "planets": [
+    {
+     "n": "KELT-9 b",
+     "y": 2017,
+     "f": "KELT-North",
+     "m": "Transit",
+     "p": 1.481,
+     "r": 21.7,
+     "e": 915.0,
+     "a": 0.0337,
+     "t": 3921
+    }
+   ],
+   "name": "KELT-9",
+   "note": "KELT-9 b is one of the hottest known exoplanets."
+  },
+  {
+   "id": "GJ 1214",
+   "ra": 258.8314,
+   "dec": 4.9607,
+   "group": "other",
+   "ly": 47.76,
+   "star": "M4 V",
+   "starK": 3101,
+   "starR": 0.216,
+   "planets": [
+    {
+     "n": "GJ 1214 b",
+     "y": 2009,
+     "f": "MEarth Project",
+     "m": "Transit",
+     "p": 1.58,
+     "r": 2.73,
+     "e": 8.41,
+     "a": 0.015,
+     "t": 567
+    }
+   ],
+   "name": "GJ 1214",
+   "note": "GJ 1214 b is a sub-Neptune wrapped in a thick, hazy atmosphere."
+  },
+  {
+   "id": "LHS 1140",
+   "ra": 11.2486,
+   "dec": -15.2741,
+   "group": "other",
+   "ly": 48.88,
+   "star": "M4.5 V",
+   "starK": 3096,
+   "starR": 0.216,
+   "planets": [
+    {
+     "n": "LHS 1140 c",
+     "y": 2018,
+     "f": "Multiple Observatories",
+     "m": "Transit",
+     "p": 3.778,
+     "r": 1.27,
+     "e": 1.91,
+     "a": 0.027,
+     "t": 422
+    },
+    {
+     "n": "LHS 1140 b",
+     "y": 2017,
+     "f": "MEarth Project",
+     "m": "Transit",
+     "p": 24.74,
+     "r": 1.73,
+     "e": 5.6,
+     "a": 0.0946,
+     "t": 226
+    }
+   ],
+   "name": "LHS 1140",
+   "note": "LHS 1140 b is a nearby super-Earth in its star’s habitable zone."
+  },
+  {
+   "id": "TOI-700",
+   "ra": 97.0957,
+   "dec": -65.5786,
+   "group": "tess",
+   "ly": 101.5,
+   "star": "M2.5 V",
+   "starK": 3459,
+   "starR": 0.41,
+   "planets": [
+    {
+     "n": "TOI-700 b",
+     "y": 2020,
+     "f": "Transiting Exoplanet Survey Satellite (TESS)",
+     "m": "Transit",
+     "p": 9.977,
+     "r": 0.963,
+     "a": 0.0678,
+     "t": 417
+    },
+    {
+     "n": "TOI-700 c",
+     "y": 2020,
+     "f": "Transiting Exoplanet Survey Satellite (TESS)",
+     "m": "Transit",
+     "p": 16.05,
+     "r": 2.54,
+     "a": 0.0931,
+     "t": 356
+    },
+    {
+     "n": "TOI-700 e",
+     "y": 2023,
+     "f": "Transiting Exoplanet Survey Satellite (TESS)",
+     "m": "Transit",
+     "p": 27.81,
+     "r": 0.919,
+     "a": 0.134,
+     "t": 273
+    },
+    {
+     "n": "TOI-700 d",
+     "y": 2020,
+     "f": "Transiting Exoplanet Survey Satellite (TESS)",
+     "m": "Transit",
+     "p": 37.42,
+     "r": 1.15,
+     "a": 0.164,
+     "t": 269
+    }
+   ],
+   "name": "TOI-700",
+   "note": "TOI-700 d was the first Earth-sized habitable-zone planet found by TESS."
+  },
+  {
+   "id": "L 98-59",
+   "ra": 124.5329,
+   "dec": -68.3145,
+   "group": "tess",
+   "ly": 34.64,
+   "star": "M3 V",
+   "starK": 3415,
+   "starR": 0.316,
+   "planets": [
+    {
+     "n": "L 98-59 b",
+     "y": 2019,
+     "f": "Transiting Exoplanet Survey Satellite (TESS)",
+     "m": "Transit",
+     "p": 2.253,
+     "r": 0.837,
+     "e": 0.46,
+     "a": 0.0223,
+     "t": 620
+    },
+    {
+     "n": "L 98-59 c",
+     "y": 2019,
+     "f": "Transiting Exoplanet Survey Satellite (TESS)",
+     "m": "Transit",
+     "p": 3.691,
+     "r": 1.33,
+     "e": 2.0,
+     "a": 0.0309,
+     "t": 526
+    },
+    {
+     "n": "L 98-59 d",
+     "y": 2019,
+     "f": "Transiting Exoplanet Survey Satellite (TESS)",
+     "m": "Transit",
+     "p": 7.451,
+     "r": 1.63,
+     "e": 1.64,
+     "a": 0.0494,
+     "t": 416
+    },
+    {
+     "n": "L 98-59 e",
+     "y": 2021,
+     "f": "Multiple Observatories",
+     "m": "Radial Velocity",
+     "p": 12.83,
+     "e": 2.82,
+     "a": 0.0712,
+     "t": 347,
+     "min": 1
+    },
+    {
+     "n": "L 98-59 f",
+     "y": 2025,
+     "f": "Multiple Facilities",
+     "m": "Radial Velocity",
+     "p": 23.06,
+     "e": 2.8,
+     "a": 0.105,
+     "t": 285,
+     "min": 1
+    }
+   ],
+   "name": "L 98-59",
+   "note": "A nearby red dwarf with several small planets."
+  },
+  {
+   "id": "Ross 128",
+   "ra": 176.9376,
+   "dec": 0.7993,
+   "group": "other",
+   "ly": 11.01,
+   "star": "M4",
+   "starK": 3192,
+   "starR": 0.197,
+   "planets": [
+    {
+     "n": "Ross 128 b",
+     "y": 2017,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 9.866,
+     "e": 1.4,
+     "a": 0.0496,
+     "t": 301,
+     "min": 1
+    }
+   ],
+   "name": "Ross 128",
+   "note": "Ross 128 b is a nearby temperate planet around a quiet red dwarf."
+  },
+  {
+   "id": "Teegarden's Star",
+   "ra": 43.2691,
+   "dec": 16.8649,
+   "group": "other",
+   "ly": 12.49,
+   "star": "M7.0 V",
+   "starK": 3034,
+   "starR": 0.12,
+   "planets": [
+    {
+     "n": "Teegarden's Star b",
+     "y": 2019,
+     "f": "Calar Alto Observatory",
+     "m": "Radial Velocity",
+     "p": 4.906,
+     "e": 1.16,
+     "a": 0.0259,
+     "t": 277,
+     "min": 1
+    },
+    {
+     "n": "Teegarden's Star c",
+     "y": 2019,
+     "f": "Calar Alto Observatory",
+     "m": "Radial Velocity",
+     "p": 11.42,
+     "e": 1.05,
+     "a": 0.0455,
+     "t": 209,
+     "min": 1
+    },
+    {
+     "n": "Teegarden's Star d",
+     "y": 2024,
+     "f": "Multiple Observatories",
+     "m": "Radial Velocity",
+     "p": 26.13,
+     "e": 0.82,
+     "a": 0.0791,
+     "t": 159,
+     "min": 1
+    }
+   ],
+   "name": "Teegarden’s Star",
+   "note": "Earth-mass planets orbit this nearby red dwarf."
+  },
+  {
+   "id": "GJ 667 C",
+   "ra": 259.7511,
+   "dec": -34.9978,
+   "group": "other",
+   "ly": 23.63,
+   "star": "M1.5 V",
+   "starK": 3350,
+   "planets": [
+    {
+     "n": "GJ 667 C b",
+     "y": 2012,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 7.203,
+     "e": 5.68,
+     "a": 0.0504,
+     "min": 1
+    },
+    {
+     "n": "GJ 667 C c",
+     "y": 2013,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 28.14,
+     "e": 3.8,
+     "a": 0.125,
+     "min": 1
+    },
+    {
+     "n": "GJ 667 C f",
+     "y": 2013,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 39.03,
+     "e": 2.7,
+     "a": 0.156,
+     "min": 1
+    },
+    {
+     "n": "GJ 667 C e",
+     "y": 2013,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 62.24,
+     "e": 2.7,
+     "a": 0.213,
+     "min": 1
+    },
+    {
+     "n": "GJ 667 C g",
+     "y": 2013,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 256.2,
+     "e": 4.6,
+     "a": 0.549,
+     "min": 1
+    }
+   ],
+   "name": "GJ 667 C",
+   "note": "Several planets orbit the smallest star of a triple system."
+  },
+  {
+   "id": "HR 8799",
+   "ra": 346.8701,
+   "dec": 21.134,
+   "group": "other",
+   "ly": 134.5,
+   "star": "A5",
+   "starK": 7400,
+   "starR": 1.49,
+   "planets": [
+    {
+     "n": "HR 8799 e",
+     "y": 2010,
+     "f": "W. M. Keck Observatory",
+     "m": "Imaging",
+     "p": 20816,
+     "r": 13.1,
+     "e": 3178,
+     "a": 16.4,
+     "t": 1150
+    },
+    {
+     "n": "HR 8799 d",
+     "y": 2008,
+     "f": "W. M. Keck Observatory",
+     "m": "Imaging",
+     "p": 37000,
+     "r": 13.0,
+     "e": 3000,
+     "a": 24.0,
+     "t": 1300
+    },
+    {
+     "n": "HR 8799 c",
+     "y": 2008,
+     "f": "Gemini Observatory",
+     "m": "Imaging",
+     "p": 69000,
+     "r": 13.0,
+     "e": 3000,
+     "a": 38.0,
+     "t": 1200
+    },
+    {
+     "n": "HR 8799 b",
+     "y": 2008,
+     "f": "Gemini Observatory",
+     "m": "Imaging",
+     "p": 170000,
+     "r": 13.0,
+     "e": 2000,
+     "a": 68.0,
+     "t": 1200
+    }
+   ],
+   "name": "HR 8799",
+   "note": "Four giant planets around this star have been photographed directly."
+  },
+  {
+   "id": "bet Pic",
+   "ra": 86.8212,
+   "dec": -51.0661,
+   "group": "other",
+   "ly": 64.4,
+   "star": "A6 V",
+   "starK": 8039,
+   "starR": 1.54,
+   "planets": [
+    {
+     "n": "bet Pic c",
+     "y": 2019,
+     "f": "La Silla Observatory",
+     "m": "Radial Velocity",
+     "p": 1202,
+     "e": 2765,
+     "a": 2.7,
+     "t": 1250
+    },
+    {
+     "n": "bet Pic b",
+     "y": 2008,
+     "f": "Paranal Observatory",
+     "m": "Imaging",
+     "p": 8682,
+     "r": 18.5,
+     "e": 2765,
+     "a": 10.1,
+     "t": 1612
+    },
+    {
+     "n": "bet Pic d",
+     "y": 2026,
+     "f": "Paranal Observatory",
+     "m": "Imaging",
+     "p": 33200,
+     "r": 14.1,
+     "e": 763.0,
+     "a": 26.0,
+     "t": 600
+    }
+   ],
+   "name": "Beta Pictoris",
+   "note": "Giant planets orbit inside a disk of dust around this young star."
+  },
+  {
+   "id": "eps Eri",
+   "ra": 53.2284,
+   "dec": -9.4582,
+   "group": "other",
+   "ly": 10.45,
+   "star": "K2 V",
+   "starK": 5020,
+   "starR": 0.759,
+   "planets": [
+    {
+     "n": "eps Eri b",
+     "y": 2000,
+     "f": "Multiple Observatories",
+     "m": "Radial Velocity",
+     "p": 2680,
+     "e": 318.0,
+     "a": 3.53,
+     "t": 112
+    }
+   ],
+   "name": "Epsilon Eridani",
+   "note": "A nearby young star with a Jupiter-like planet."
+  },
+  {
+   "id": "PSR B1257+12",
+   "ra": 195.0149,
+   "dec": 12.6824,
+   "group": "other",
+   "ly": 1957,
+   "planets": [
+    {
+     "n": "PSR B1257+12 b",
+     "y": 1994,
+     "f": "Arecibo Observatory",
+     "m": "Pulsar Timing",
+     "p": 25.26,
+     "e": 0.02,
+     "a": 0.19
+    },
+    {
+     "n": "PSR B1257+12 c",
+     "y": 1992,
+     "f": "Arecibo Observatory",
+     "m": "Pulsar Timing",
+     "p": 66.54,
+     "e": 4.3,
+     "a": 0.36
+    },
+    {
+     "n": "PSR B1257+12 d",
+     "y": 1992,
+     "f": "Arecibo Observatory",
+     "m": "Pulsar Timing",
+     "p": 98.21,
+     "e": 3.9,
+     "a": 0.46
+    }
+   ],
+   "name": "PSR B1257+12",
+   "note": "The first confirmed exoplanets were found around this pulsar."
+  },
+  {
+   "id": "ups And",
+   "ra": 24.1984,
+   "dec": 41.4038,
+   "group": "other",
+   "ly": 43.72,
+   "star": "F8 V",
+   "starK": 6157,
+   "starR": 1.56,
+   "planets": [
+    {
+     "n": "ups And b",
+     "y": 1996,
+     "f": "Lick Observatory",
+     "m": "Radial Velocity",
+     "p": 4.617,
+     "e": 219.0,
+     "a": 0.0592,
+     "t": 1524,
+     "min": 1
+    },
+    {
+     "n": "ups And c",
+     "y": 1999,
+     "f": "Multiple Observatories",
+     "m": "Radial Velocity",
+     "p": 241.3,
+     "e": 4443,
+     "a": 0.828,
+     "t": 408
+    },
+    {
+     "n": "ups And d",
+     "y": 1999,
+     "f": "Multiple Observatories",
+     "m": "Radial Velocity",
+     "p": 1276,
+     "e": 3258,
+     "a": 2.51,
+     "t": 234
+    }
+   ],
+   "name": "Upsilon Andromedae",
+   "note": "The first multi-planet system found around a Sun-like star."
+  }
+ ]
+}

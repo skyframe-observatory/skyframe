@@ -537,7 +537,7 @@ a {
 .viewport canvas:active {
   cursor: grabbing;
 }
-.viewport canvas.constellation-hover {
+.viewport canvas:is(.constellation-hover, .exoplanet-hover) {
   cursor: pointer;
 }
 .scene-asset-loading {
@@ -1312,6 +1312,23 @@ dd {
   .constellation-picker > select {
     font-size: 1rem;
   }
+}
+.exoplanet-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.83rem;
+}
+.exoplanet-list > li {
+  display: grid;
+  gap: 0.1rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid var(--border);
+}
+.exoplanet-list small {
+  opacity: 0.72;
 }
 .constellation-stars {
   display: grid;

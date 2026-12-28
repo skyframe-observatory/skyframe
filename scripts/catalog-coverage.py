@@ -22,8 +22,8 @@ ROMAN_COMPONENTS = ROOT / 'src' / 'telescopes' / 'roman-components.json'
 ASSETS = ROOT / 'public' / 'telescopes'
 DOC = ROOT / 'plan-files' / 'ARCHIVE-WORKFLOW.md'
 START, END = '<!-- coverage:start -->', '<!-- coverage:end -->'
-ORDER = ['roman', 'hubble', 'webb', 'chandra', 'euclid', 'tess', 'spitzer']
-NAMES = {'roman': 'Roman', 'hubble': 'Hubble', 'webb': 'Webb', 'chandra': 'Chandra', 'euclid': 'Euclid', 'tess': 'TESS', 'spitzer': 'Spitzer'}
+ORDER = ['roman', 'hubble', 'webb', 'chandra', 'euclid', 'tess', 'spitzer', 'kepler']
+NAMES = {'roman': 'Roman', 'hubble': 'Hubble', 'webb': 'Webb', 'chandra': 'Chandra', 'euclid': 'Euclid', 'tess': 'TESS', 'spitzer': 'Spitzer', 'kepler': 'Kepler'}
 
 
 def changed_on(path):

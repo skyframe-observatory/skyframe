@@ -48,6 +48,8 @@ import type { LunarHistory } from '../missions/lunar/LunarHistory'
 
 import { constellationCoordinates } from '../scene/constellations'
 import type { Constellation } from '../scene/constellations'
+import { exoplanetCoordinates, exoplanetName, formatExoplanetDistance, planetCount } from '../scene/exoplanets'
+import type { ExoplanetSystem } from '../scene/exoplanets'
 import type { SmallBodyMission } from '../scene/bodies/smallBodyMissions'
 
 type Equatorial = { ra: number; dec: number }
@@ -69,6 +71,7 @@ export type CurrentView =
   | { kind: 'system' }
   | { kind: 'galaxy' }
   | { kind: 'constellation'; constellation: Constellation }
+  | { kind: 'exoplanet'; system: ExoplanetSystem }
   | { kind: 'size-compare' }
   | { kind: 'roadster'; position: Vector3 | null; distance: number | null; label: string }
   | { kind: 'voyager'; id: 'voyager-1' | 'voyager-2'; position: Vector3 | null; speed: number | null; label: string }
@@ -162,6 +165,15 @@ function makeReadout(view: CurrentView, system: SolarSystemState, fromSun: boole
       return { title: view.constellation.name, metrics: [
         { label: 'Right ascension', value: ra },
         { label: 'Declination', value: dec, detail: 'J2000' },
+      ] }
+    }
+    case 'exoplanet': {
+      const { ra, dec } = exoplanetCoordinates(view.system)
+      return { title: exoplanetName(view.system), metrics: [
+        { label: 'Sky position', value: 'RA ' + ra + ' / Dec ' + dec },
+        view.system.ly !== undefined
+          ? { label: 'Distance from Earth', value: formatExoplanetDistance(view.system.ly), detail: planetCount(view.system) }
+          : { label: 'System', value: planetCount(view.system) },
       ] }
     }
     case 'giant-planet-flight': {

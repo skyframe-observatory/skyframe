@@ -10,12 +10,14 @@ export type ConstellationPath = { figure: number; vertices: Vector3[] }
 const earthCenter = new Vector3()
 const hitRadius = 8
 const clickDrift = 5
+const priorityPicks = new WeakMap<HTMLCanvasElement, (event: PointerEvent) => number>()
 
 export function useConstellationPointer(
   paths: ConstellationPath[],
   bodies: SolarSystemState,
   onHover: (figure: number) => void,
   onSelect?: (figure: number) => void,
+  hoverClass = 'constellation-hover',
 ) {
   const { camera, gl } = useThree()
   const select = useEffectEvent((figure: number) => onSelect?.(figure))
@@ -79,7 +81,7 @@ export function useConstellationPointer(
 
     const showHover = (figure: number) => {
       onHover(figure)
-      canvas.classList.toggle('constellation-hover', figure >= 0)
+      canvas.classList.toggle(hoverClass, figure >= 0)
     }
     const clear = () => showHover(-1)
     const move = (event: PointerEvent) => {
@@ -101,18 +103,23 @@ export function useConstellationPointer(
       const down = pointerDown
       pointerDown = null
       if (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > clickDrift) return
+      // Exoplanet markers sit on top of constellation lines, so they take the click.
+      const priority = priorityPicks.get(canvas)
+      if (hoverClass === 'constellation-hover' && priority && priority(event) >= 0) return
       if (pick(event) === down.figure) select(down.figure)
     }
     const cancel = () => {
       pointerDown = null
       clear()
     }
+    if (hoverClass === 'exoplanet-hover') priorityPicks.set(canvas, pick)
     canvas.addEventListener('pointermove', move)
     canvas.addEventListener('pointerdown', down)
     canvas.addEventListener('pointerup', up)
     canvas.addEventListener('pointerleave', cancel)
     canvas.addEventListener('pointercancel', cancel)
     return () => {
+      if (priorityPicks.get(canvas) === pick) priorityPicks.delete(canvas)
       canvas.removeEventListener('pointermove', move)
       canvas.removeEventListener('pointerdown', down)
       canvas.removeEventListener('pointerup', up)
@@ -120,5 +127,5 @@ export function useConstellationPointer(
       canvas.removeEventListener('pointercancel', cancel)
       clear()
     }
-  }, [camera, enabled, gl, onHover, paths])
+  }, [camera, enabled, gl, hoverClass, onHover, paths])
 }

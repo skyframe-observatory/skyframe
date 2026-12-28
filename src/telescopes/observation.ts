@@ -3,7 +3,7 @@ import data from './roman-data.json'
 import extraObservations from './telescope-observations.json'
 import type { ImageWcs } from '../scene/skyGeometry'
 
-export const telescopeIds = ['roman', 'hubble', 'webb', 'chandra', 'euclid', 'tess', 'spitzer', 'gaia', 'iss'] as const
+export const telescopeIds = ['roman', 'hubble', 'webb', 'chandra', 'euclid', 'tess', 'spitzer', 'gaia', 'kepler', 'iss'] as const
 export type TelescopeId = typeof telescopeIds[number]
 export const telescopes = {
   roman: { name: 'Roman', fullName: 'Nancy Grace Roman Space Telescope', lengthKm: 0.0127,
@@ -22,6 +22,8 @@ export const telescopes = {
     modelSource: 'https://science.nasa.gov/3d-resources/spitzer-space-telescope/' },
   gaia: { name: 'Gaia', fullName: 'Gaia', lengthKm: 0.0102,
     modelSource: 'https://scifleet.esa.int/downloads/gaia/' },
+  kepler: { name: 'Kepler', fullName: 'Kepler Space Telescope', lengthKm: 0.0047,
+    modelSource: 'https://science.nasa.gov/3d-resources/kepler-a/' },
   iss: { name: 'ISS', fullName: 'International Space Station', lengthKm: 0.109,
     modelSource: 'https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/' },
 } as const

@@ -9,6 +9,7 @@ export const sceneColors = {
   tess: '#ff807d',
   spitzer: '#ff9a4a',
   gaia: '#f0d27a',
+  kepler: '#7ee0c3',
   iss: '#a5b3c0',
   webb: '#ffc27c',
 } as const

@@ -188,7 +188,7 @@ def inventory():
             return
         end = (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(milliseconds=rows[-1][0])).date()
         live = (name.endswith("-ephemeris") or name in (
-            "ISS", "Roman", "hubble", "webb", "chandra", "euclid", "tess", "spitzer", "gaia", "lucy/craft",
+            "ISS", "Roman", "hubble", "webb", "chandra", "euclid", "tess", "spitzer", "gaia", "kepler", "lucy/craft",
             "psyche/craft", "hera/craft", "hayabusa2/craft", "osiris-rex/craft"))
         remaining = (end - datetime.now(timezone.utc).date()).days
         warning = " (coverage expires or expired within 14 days; review)" if live and remaining <= 14 else ""

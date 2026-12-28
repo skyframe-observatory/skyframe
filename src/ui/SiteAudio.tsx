@@ -93,6 +93,14 @@ const missionSignals = {
     staticLevel: 0.16,
     wave: "sine",
   },
+  kepler: {
+    from: 520,
+    to: 780,
+    carrier: 1_620,
+    duration: 0.2,
+    staticLevel: 0.18,
+    wave: "sine",
+  },
   iss: {
     from: 610,
     to: 360,

@@ -20,6 +20,9 @@ import type { CameraCommand, ViewAction } from "./scene/SpaceView";
 import GalaxyScaleWheel from "./scene/GalaxyScaleWheel";
 import { constellations, constellationCoordinates, constellationSource } from "./scene/constellations";
 import type { Constellation } from "./scene/constellations";
+import { exoplanetCatalog, exoplanetGroupIds, exoplanetGroups, exoplanetName, featuredExoplanets } from "./scene/exoplanets";
+import type { ExoplanetGroup, ExoplanetSystem } from "./scene/exoplanets";
+import { ExoplanetCredit, ExoplanetDetails, KeplerDiscoveries } from "./telescopes/ExoplanetPanel";
 import { constellationNamesSource, constellationOrigins, constellationOriginsSource } from "./scene/constellationOrigins";
 import {
   archiveSource,
@@ -163,7 +166,7 @@ import ShareReplay from "./ui/ShareReplay";
 import UpcomingPanel from "./ui/UpcomingPanel";
 import useBooleanPreference from "./hooks/useBooleanPreference";
 import type { SearchTarget } from "./ui/SceneSearch";
-import { ConstellationSearch } from "./ui/SceneSearch";
+import { ConstellationSearch, ExoplanetSearch } from "./ui/SceneSearch";
 import PlaybackIcon from "./ui/PlaybackIcon";
 import { overviewScale, OverviewScaleLabel } from "./scene/OverviewScale";
 import { sizeCompareBodies, sizeCompareDiameterKm } from "./scene/sizeCompareCatalog";
@@ -593,6 +596,12 @@ function App() {
   const galaxyView = preset === "galaxy";
   const constellationChoice = constellations.find(item => item.id === constellationSelection);
   const constellationPointing = constellationChoice ? constellationCoordinates(constellationChoice) : null;
+  const [showExoplanets, setShowExoplanets] = useState(false);
+  const [shownExoplanetGroups, setShownExoplanetGroups] = useState<readonly ExoplanetGroup[]>(exoplanetGroupIds);
+  const [exoplanetChoice, setExoplanetChoice] = useState<ExoplanetSystem | null>(null);
+  const [selectedExoplanet, setSelectedExoplanet] = useState<ExoplanetSystem | null>(null);
+  const [exoplanetMenuOpen, setExoplanetMenuOpen] = useState(false);
+  const exoplanetSystems = useDataset(exoplanetCatalog, showExoplanets || exoplanetMenuOpen) ?? featuredExoplanets;
   const romanMarker = useRef<HTMLDivElement>(null);
   const l2Marker = useRef<HTMLDivElement>(null);
   const roadsterMarker = useRef<HTMLDivElement>(null);
@@ -658,6 +667,7 @@ function App() {
   const overviewAnchor = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const constellationMenu = useRef<HTMLDetailsElement>(null);
+  const exoplanetMenu = useRef<HTMLDetailsElement>(null);
   const missionsToggle = useRef<HTMLButtonElement>(null);
   const upcomingToggle = useRef<HTMLButtonElement>(null);
   const drawerToggles = useRef<HTMLDivElement>(null);
@@ -979,7 +989,7 @@ function App() {
   const telescopePositions = { roman: romanPosition, ...otherTelescopes };
   const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
-  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: galleryInitial, hubble: galleryInitial, webb: galleryInitial, chandra: galleryInitial, euclid: galleryInitial, tess: galleryInitial, spitzer: galleryInitial, gaia: galleryInitial, iss: galleryInitial });
+  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: galleryInitial, hubble: galleryInitial, webb: galleryInitial, chandra: galleryInitial, euclid: galleryInitial, tess: galleryInitial, spitzer: galleryInitial, gaia: galleryInitial, kepler: galleryInitial, iss: galleryInitial });
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
@@ -1050,7 +1060,7 @@ function App() {
   const visibleRings = ringPlanet === ringSystem ? ringPlanet : null;
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
   const bodyView =
-    (preset === "constellation" ? selectedConstellation?.name : undefined) ??
+    (preset === "constellation" ? (selectedExoplanet ? exoplanetName(selectedExoplanet) : selectedConstellation?.name) : undefined) ??
     (voyagerId ? voyagerCraft[voyagerId].name : undefined) ??
     (solarProbeId ? solarProbeCraft[solarProbeId].name : undefined) ??
     (jupiterCruiseId ? jupiterCruiseCraft[jupiterCruiseId].name : undefined) ??
@@ -1136,6 +1146,7 @@ function App() {
     }
     if (roadsterView) return { kind: "roadster", position: roadsterPosition, distance: roadsterDistance, label: roadsterName } as const;
     if (preset === "size-compare") return { kind: "size-compare" } as const;
+    if (preset === "constellation" && selectedExoplanet) return { kind: "exoplanet", system: selectedExoplanet } as const;
     if (preset === "constellation" && selectedConstellation) return { kind: "constellation", constellation: selectedConstellation } as const;
     if (preset === "system") return { kind: "system" } as const;
     if (preset === "galaxy") return { kind: "galaxy" } as const;
@@ -1362,6 +1373,7 @@ function App() {
     choosePreset("earth");
     setPreset("constellation");
     setSelectedConstellation(constellation);
+    setSelectedExoplanet(null);
     setShowConstellations(true);
     setCommand({ action: "constellation", constellation });
     setMissionsOpen(false);
@@ -1371,6 +1383,7 @@ function App() {
   const selectConstellationFromSky = (figure: number) => {
     const constellation = constellations[figure];
     setSelectedConstellation(constellation);
+    setSelectedExoplanet(null);
     setConstellationSelection(constellation.id);
     setBodyMission(null);
     setDestinationPage(null);
@@ -1380,6 +1393,41 @@ function App() {
       if (constellationMenu.current) constellationMenu.current.open = true;
       missionsDrawer.current?.querySelector(".mission-content")?.scrollTo({ top: 0 });
     });
+  };
+
+  const viewExoplanet = (system: ExoplanetSystem) => {
+    choosePreset("earth");
+    setPreset("constellation");
+    setSelectedConstellation(null);
+    setSelectedExoplanet(system);
+    setExoplanetChoice(system);
+    setShownExoplanetGroups(groups => groups.includes(system.group) ? groups : [...groups, system.group]);
+    setShowExoplanets(true);
+    setCommand({ action: "constellation", exoplanet: system });
+    setMissionsOpen(false);
+    viewport.current?.focus({ preventScroll: true });
+  };
+
+  const openExoplanet = (system: ExoplanetSystem, fromSearch = false) => {
+    if (fromSearch && (replay || stage !== "earth")) changeStage("earth");
+    setSelectedConstellation(null);
+    setSelectedExoplanet(system);
+    setExoplanetChoice(system);
+    setBodyMission(null);
+    setDestinationPage(null);
+    setStage("earth");
+    showMissions();
+    requestAnimationFrame(() => {
+      if (exoplanetMenu.current) exoplanetMenu.current.open = true;
+      exoplanetMenu.current?.scrollIntoView({ block: "start" });
+    });
+  };
+
+  const toggleExoplanetGroup = (group: ExoplanetGroup) => {
+    setShownExoplanetGroups(groups => groups.includes(group)
+      ? (showExoplanets ? groups.filter(item => item !== group) : groups)
+      : [...groups, group]);
+    setShowExoplanets(true);
   };
 
   const jumpToBody = (body: BodyId) => {
@@ -2062,6 +2110,7 @@ function App() {
         setIssCrewPhoto(target.photo);
         break;
       case "observation": startReplay(target.observation); break;
+      case "exoplanet": openExoplanet(target.system, true); break;
       case "earth-photo": startEarthPhoto(target.photo); break;
       case "earth-observation-photo": startEarthObservationPhoto(target.photo); break;
       case "moon-photo": startMoonPhoto(target.photo); break;
@@ -2636,6 +2685,11 @@ function App() {
               highlightedConstellation={selectedConstellation?.id}
               onSelectConstellation={replay || missionDate || voyagerId || solarProbeId || jupiterCruiseId || smallBodyActive || roadsterView || inspectedCraft
                 ? undefined : selectConstellationFromSky}
+              showExoplanets={showExoplanets}
+              exoplanetGroups={shownExoplanetGroups}
+              highlightedExoplanet={selectedExoplanet?.id}
+              onSelectExoplanet={replay || missionDate || voyagerId || solarProbeId || jupiterCruiseId || smallBodyActive || roadsterView || inspectedCraft
+                ? undefined : openExoplanet}
               showL2Region={l2RegionActive}
               poleFieldBody={showPoleField && bodyMission && bodyMission !== "sun" ? bodyMission : null}
               earthMoonActive={earthMoonActive}
@@ -3074,6 +3128,11 @@ function App() {
                           onChange={event => setShowConstellations(event.currentTarget.checked)} />
                         Constellations
                       </label>
+                      <label>
+                        <input type="checkbox" checked={showExoplanets} disabled={!viewAvailable}
+                          onChange={event => setShowExoplanets(event.currentTarget.checked)} />
+                        Exoplanets
+                      </label>
                     </div>
                     <div className="orbit-group">
                       <span className="orbit-group-title">Telescopes</span>
@@ -3094,7 +3153,7 @@ function App() {
                             const style =
                               id === "chandra" || id === "tess"
                                 ? "solid"
-                                : id === "webb" || id === "euclid" || id === "roman" || id === "spitzer" || id === "gaia"
+                                : id === "webb" || id === "euclid" || id === "roman" || id === "spitzer" || id === "gaia" || id === "kepler"
                                   ? "dash"
                                   : "fine-dash";
                             const styleLabel =
@@ -3980,6 +4039,40 @@ function App() {
                       <a href={import.meta.env.BASE_URL + "constellations/LICENSE.txt"}>BSD 3-Clause license</a></p>
                   </div>
                 </details>
+                <details ref={exoplanetMenu} className="mission-menu" open={selectedExoplanet ? true : undefined}
+                  onToggle={event => setExoplanetMenuOpen(event.currentTarget.open)}>
+                  <summary>Exoplanets</summary>
+                  <div className="mission-toggles">
+                    <MissionToggle pressed={showExoplanets} disabled={!viewAvailable}
+                      onToggle={() => setShowExoplanets(shown => !shown)}>Exoplanets</MissionToggle>
+                    {exoplanetGroupIds.map(group => (
+                      <MissionToggle key={group} pressed={showExoplanets && shownExoplanetGroups.includes(group)} disabled={!viewAvailable}
+                        color={exoplanetGroups[group].color} onToggle={() => toggleExoplanetGroup(group)}>{exoplanetGroups[group].label}</MissionToggle>
+                    ))}
+                  </div>
+                  <div className="visit-picker">
+                    <label htmlFor="exoplanet-select">Exoplanet system</label>
+                    <div className="constellation-picker">
+                      <select id="exoplanet-select" value={exoplanetChoice?.id ?? ""}
+                        onChange={event => {
+                          const id = event.currentTarget.value;
+                          setExoplanetChoice(exoplanetSystems.find(system => system.id === id) ?? null);
+                        }}>
+                        <option value="" disabled>Choose a system</option>
+                        {exoplanetChoice && !exoplanetChoice.name && <option value={exoplanetChoice.id}>{exoplanetChoice.id}</option>}
+                        {featuredExoplanets.map(system => <option key={system.id} value={system.id}>{exoplanetName(system)}</option>)}
+                      </select>
+                      <ExoplanetSearch systems={exoplanetSystems} onSelect={setExoplanetChoice} />
+                    </div>
+                    <button type="button" className="quiet" disabled={!exoplanetChoice || !viewAvailable}
+                      onClick={() => { if (exoplanetChoice) viewExoplanet(exoplanetChoice); }}>
+                      View on the sky
+                    </button>
+                    {exoplanetChoice && <ExoplanetDetails system={exoplanetChoice} onReplay={startReplay} />}
+                    <p>Each marker is a star with confirmed planets. Rings mark featured systems. Use search to find any confirmed system.</p>
+                    <ExoplanetCredit />
+                  </div>
+                </details>
                 <details className="mission-menu">
                   <summary>Telescopes</summary>
                   <div className="mission-toggles">
@@ -4303,12 +4396,14 @@ function App() {
                 {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
                 {selectedTelescope === "spitzer" && <p className="muted">The path shows Spitzer's positions relative to Earth over the cached trajectory window.</p>}
                 {selectedTelescope === "gaia" && <p className="muted">The path shows Gaia's positions relative to Earth over the cached trajectory window. Science observations ended in January 2025, and Gaia left the Sun–Earth L2 region in March 2025.</p>}
+                {selectedTelescope === "kepler" && <p className="muted">The path shows Kepler's positions relative to Earth over the cached trajectory window. Kepler was retired in 2018 and still orbits the Sun.</p>}
                 {l2RegionActive && (
                   <p className="muted">
                     The gold dashed axis tracks the live Sun–Earth line. Rings mark the shared L2 halo band (~1.15–1.75 million km from Earth) used by Webb, Roman, and Euclid.
                   </p>
                 )}
                 {(selectedTelescope === "roman" || selectedTelescope === "hubble" || selectedTelescope === "webb") && <TelescopeFlightHistory key={selectedTelescope} telescope={selectedTelescope} />}
+                {selectedTelescope === "kepler" && <KeplerDiscoveries viewAvailable={viewAvailable} onView={viewExoplanet} onReplay={startReplay} />}
                 <p className="muted">{stationGallery ? "Astronaut photographs" : "Selected observations"}</p>
                 {selectedTelescope === "roman" && <BetaCarinaeMovie />}
                 <div className="featured-list">
@@ -4654,11 +4749,13 @@ function App() {
                     : observation.telescope === "euclid" ? "https://irsa.ipac.caltech.edu/Missions/euclid.html"
                     : observation.telescope === "tess" ? "https://archive.stsci.edu/tess/"
                     : observation.telescope === "spitzer" ? "https://irsa.ipac.caltech.edu/Missions/spitzer.html"
+                    : observation.telescope === "kepler" ? "https://archive.stsci.edu/missions-and-data/kepler"
                     : "https://archive.stsci.edu/"
                   }>{
                     observation.telescope === "chandra" ? "Chandra archive ↗"
                     : observation.telescope === "euclid" ? "IRSA Euclid archive ↗"
                     : observation.telescope === "spitzer" ? "IRSA Spitzer archive ↗"
+                    : observation.telescope === "kepler" ? "MAST Kepler archive ↗"
                     : "STScI archive ↗"
                   }</a>
                   {!skyOnly && <a href={trajectorySource}>JPL Horizons ↗</a>}

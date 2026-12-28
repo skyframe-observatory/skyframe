@@ -193,8 +193,22 @@ const cliffs = sonification('Cosmic Cliffs', 'cosmic-cliffs',
   'https://chandra.harvard.edu/photo/2026/sonify12/animations.html',
   'NASA/CXC/SAO/K. Arcand and SYSTEM Sounds (M. Russo, A. Santaguida)')
 
+const keplerCredit = 'NASA Ames / Kepler Science Office / STScI MAST · Sonification by SkyFrame Observatory'
+const keplerTransits: Record<string, MissionClip> = {
+  'kepler-7': recording('kepler-7-transits', 'Kepler-7 b transits', 'Light curve converted to audio',
+    'One tone follows 89 days of Kepler-7’s brightness from late 2009. The pitch drops each time Kepler-7 b crosses the star.',
+    'https://archive.stsci.edu/pub/kepler/lightcurves/0057/005780885/', keplerCredit),
+  'kepler-11': recording('kepler-11-transits', 'Kepler-11 transits', 'Light curve converted to audio',
+    'One tone follows 89 days of Kepler-11’s brightness from late 2009. Dips in pitch mark planets crossing the star.',
+    'https://archive.stsci.edu/pub/kepler/lightcurves/0065/006541920/', keplerCredit),
+  'kepler-12': recording('kepler-12-transits', 'Kepler-12 b transits', 'Light curve converted to audio',
+    'One tone follows 89 days of Kepler-12’s brightness from late 2009. The pitch drops each time Kepler-12 b crosses the star.',
+    'https://archive.stsci.edu/pub/kepler/lightcurves/0118/011804465/', keplerCredit),
+}
+
 export function imageClips(title: string): MissionClip[] | undefined {
   const name = title.toLowerCase()
+  if (Object.hasOwn(keplerTransits, name)) return [keplerTransits[name]]
   if (name === 'cosmic cliffs') return [cliffs]
   if (name.includes('pillars of creation')) return [pillars]
   if (/v838\b/.test(name)) return [v838]
