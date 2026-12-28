@@ -76,11 +76,10 @@ function capitalize(value: string) {
 }
 
 function duration(minutes: number) {
-  if (minutes < 60) {
-    const seconds = Math.round(minutes * 60)
-    return Math.floor(seconds / 60) + ' min ' + seconds % 60 + ' s'
-  }
-  return Math.floor(minutes / 60) + ' h ' + Math.round(minutes % 60) + ' min'
+  const seconds = Math.round(minutes * 60)
+  if (seconds < 3600) return Math.floor(seconds / 60) + ' min ' + seconds % 60 + ' s'
+  const whole = Math.round(seconds / 60)
+  return Math.floor(whole / 60) + ' h ' + whole % 60 + ' min'
 }
 
 function place(lat: number, lon: number) {

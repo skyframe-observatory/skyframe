@@ -22,6 +22,10 @@ export type ScaleToolsProps = ScaleView & {
 
 type Choice = { id: string; name: string; group: string; detail?: string }
 
+function normalize(value: string) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
 function useDatasets(first?: LazyDataset<unknown>, second?: LazyDataset<unknown>, third?: LazyDataset<unknown>) {
   const [, setLoaded] = useState(0)
   useEffect(() => {
@@ -45,18 +49,20 @@ function Picker({ label, value, choices, onPick, onSearch }: {
   const groups = useMemo(() => [...new Set(choices.map(choice => choice.group))], [choices])
   const results = useMemo(() => {
     if (!open) return []
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-    const found: Choice[] = []
+    const words = normalize(query).split(' ').filter(Boolean)
+    const titleQuery = normalize(query)
+    const found: { choice: Choice; score: number }[] = []
     for (const choice of choices) {
       if (group && choice.group !== group) continue
+      const title = normalize(choice.name)
       if (words.length) {
-        const text = (choice.name + ' ' + choice.group + ' ' + (choice.detail ?? '')).toLowerCase()
+        const text = normalize(choice.name + ' ' + choice.group + ' ' + (choice.detail ?? ''))
         if (!words.every(word => text.includes(word))) continue
       }
-      found.push(choice)
-      if (found.length >= 60) break
+      const score = !titleQuery ? 3 : title === titleQuery ? 0 : title.startsWith(titleQuery) ? 1 : title.includes(titleQuery) ? 2 : 3
+      found.push({ choice, score })
     }
-    return found
+    return found.sort((left, right) => left.score - right.score).slice(0, 60).map(item => item.choice)
   }, [open, query, group, choices])
 
   const toggle = (next: boolean) => {
@@ -83,7 +89,7 @@ function Picker({ label, value, choices, onPick, onSearch }: {
       <ul>
         {results.map(choice => <li key={choice.id}>
           <button type="button" className="quiet" onClick={() => { onPick(choice.id); toggle(false) }}>
-            {choice.name}<small>{choice.detail ?? choice.group}</small>
+            {choice.name}<small>{choice.detail ? choice.detail + ' · ' + choice.group : choice.group}</small>
           </button>
         </li>)}
         {!results.length && <li className="muted">No matches</li>}
@@ -341,8 +347,12 @@ export default function ScaleToolsPanel({ system, epoch, telescopes, ...view }: 
           detail: !custom && distance && b.sizeKm ? amount(distance / b.sizeKm) + ' ' + target!.name + ' widths fit between them' : undefined,
         }] : []),
       ]} />
-      {target && b.sizeKm && target.group === 'Surface features' ? <button type="button" className="quiet"
-        onClick={() => useDistance(b.sizeKm!, target.name + ' size')}>Put {target.name}’s size on the ruler</button> : null}
+      {[origin, target].map((object, index) => {
+        const size = index === 0 ? a.sizeKm : b.sizeKm
+        if (!object || !size || object.group !== 'Surface features' || (index === 1 && object === origin)) return null
+        return <button key={object.id} type="button" className="quiet"
+          onClick={() => useDistance(size, object.name + ' size')}>Put {object.name}’s size on the ruler</button>
+      })}
     </section> : null}
 
     <section aria-labelledby="scale-image-title">

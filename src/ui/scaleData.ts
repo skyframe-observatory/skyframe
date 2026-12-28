@@ -577,15 +577,23 @@ export function amount(value: number) {
 }
 
 function compact(value: number) {
-  const scales: [number, string][] = [[1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']]
-  for (const [scale, word] of scales) if (value >= scale) return amount(value / scale) + ' ' + word
+  const scales: [number, string][] = [[1e6, 'million'], [1e9, 'billion'], [1e12, 'trillion'], [1e15, 'quadrillion']]
+  for (let index = 0; index < scales.length; index++) {
+    const [scale, word] = scales[index]
+    const next = scales[index + 1]
+    if (value < scale || (next && value >= next[0])) continue
+    // A rounded 1,000 million reads better as 1 billion.
+    if (next && Math.round(value / scale) >= 1000) return amount(value / next[0]) + ' ' + next[1]
+    return amount(value / scale) + ' ' + word
+  }
+  if (Math.round(value) >= 1_000_000) return amount(value / 1e6) + ' million'
   return amount(value)
 }
 
 export function formatDistance(distanceKm: number) {
   if (distanceKm >= 0.1 * KM_PER_LY) return compact(distanceKm / KM_PER_LY) + ' light-years'
   if (distanceKm >= 0.1 * KM_PER_AU) return amount(distanceKm / KM_PER_AU) + ' AU'
-  if (distanceKm < 1) return amount(distanceKm * 1000) + ' m'
+  if (distanceKm < 1 && Math.round(distanceKm * 1000) < 1000) return amount(distanceKm * 1000) + ' m'
   return compact(distanceKm) + ' km'
 }
 
@@ -597,19 +605,23 @@ export function distanceDetails(distanceKm: number) {
 }
 
 export function formatDuration(seconds: number) {
-  if (seconds < 0.001) return amount(seconds * 1e6) + ' microseconds'
-  if (seconds < 1) return amount(seconds * 1000) + ' milliseconds'
-  if (seconds < 60) return amount(seconds) + ' seconds'
-  if (seconds < 3600) {
+  if (seconds < 0.001 && Math.round(seconds * 1e6) < 1000) return amount(seconds * 1e6) + ' microseconds'
+  if (seconds < 1 && Math.round(seconds * 1000) < 1000) return amount(seconds * 1000) + ' milliseconds'
+  if (seconds < 60 && Math.round(seconds) < 60) return amount(seconds) + ' seconds'
+  if (seconds < 3600 && Math.round(seconds) < 3600) {
     const whole = Math.round(seconds)
     return Math.floor(whole / 60) + ' min ' + whole % 60 + ' s'
   }
-  if (seconds < 86_400) {
+  if (seconds < 86_400 && Math.round(seconds / 60) < 1440) {
     const minutes = Math.round(seconds / 60)
     return Math.floor(minutes / 60) + ' h ' + minutes % 60 + ' min'
   }
-  if (seconds < SECONDS_PER_YEAR) return amount(seconds / 86_400) + ' days'
-  return compact(seconds / SECONDS_PER_YEAR) + ' years'
+  if (seconds < SECONDS_PER_YEAR && seconds / 86_400 < 364.5) {
+    const days = amount(seconds / 86_400)
+    return days + (days === '1' ? ' day' : ' days')
+  }
+  const years = compact(seconds / SECONDS_PER_YEAR)
+  return years + (years === '1' ? ' year' : ' years')
 }
 
 export const lightTime = (distanceKm: number) => formatDuration(distanceKm / LIGHT_KM_S)

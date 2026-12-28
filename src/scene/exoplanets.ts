@@ -67,7 +67,13 @@ export function planetFacts(planet: Exoplanet) {
   const facts: string[] = []
   if (planet.r !== undefined) facts.push(amount(planet.r) + '× Earth’s radius')
   if (planet.e !== undefined) facts.push((planet.min ? 'at least ' : '') + amount(planet.e) + '× Earth’s mass')
-  if (planet.p !== undefined) facts.push('orbits every ' + amount(planet.p) + (planet.p === 1 ? ' day' : ' days'))
+  if (planet.p !== undefined) {
+    // Long periods are easier to read in years.
+    if (planet.p >= 730) {
+      const years = planet.p / 365.25
+      facts.push('orbits every ' + amount(years) + (years === 1 ? ' year' : ' years'))
+    } else facts.push('orbits every ' + amount(planet.p) + (planet.p === 1 ? ' day' : ' days'))
+  }
   if (planet.a !== undefined) facts.push(amount(planet.a) + ' AU from its star')
   if (planet.t !== undefined) facts.push('about ' + whole.format(planet.t) + ' K')
   return facts.join(' · ')

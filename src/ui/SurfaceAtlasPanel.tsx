@@ -122,7 +122,7 @@ export default function SurfaceAtlasPanel({ catalog, choice, viewed, fixedBody, 
   </select>
 
   return <div ref={top} className="visit-picker sky-events-panel">
-    {choice && <>
+    {choice && choice.body === body && <>
       <button type="button" className="quiet" disabled={!viewAvailable} onClick={() => onView(choice)}>Fly to this place</button>
       <SurfaceDetails key={choice.id} feature={choice} onScale={onScale} />
     </>}
