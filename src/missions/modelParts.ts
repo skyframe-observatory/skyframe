@@ -97,6 +97,17 @@ export const modelGuides: Record<ModelPartsId, ModelGuide> = {
       { name: 'Spacecraft bus', position: [0, -0.82, 0.02], detail: 'The bus carried computers, pointing control, communications, and the antenna that sent data back to Earth.' },
     ],
   },
+  gaia: {
+    camera: [2.4, 1.4, 2.6],
+    source: 'https://sci.esa.int/web/gaia/40128-overview',
+    parts: [
+      { name: 'Sunshield', position: [0, -0.42, 0.08], detail: 'The 10.2-meter sunshield kept sunlight off the payload and carried solar cells on the Sun-facing side.' },
+      { name: 'Payload module', position: [0, 0.18, 0.04], detail: 'Two telescopes fed one shared focal plane. Gaia measured star positions, motions, brightness, and spectra from this module.' },
+      { name: 'Service module', position: [0, -0.18, 0.02], detail: 'The service module held computers, pointing control, communications, and the systems that operated the spacecraft.' },
+      { name: 'Phased-array antenna', position: [0, -0.52, -0.06], detail: 'The phased-array antenna sent science data to Earth without a conventional dish that would have to stay pointed.' },
+      { name: 'Twin telescopes', position: [0.22, 0.28, 0.12], detail: 'Gaia observed in two directions at once, about 106.5 degrees apart, so it could measure angles across the sky.' },
+    ],
+  },
   tess: {
     camera: [1.65, -2.5, 2.85],
     source: 'https://science.nasa.gov/exoplanets/tess-spacecraft/cameras/',

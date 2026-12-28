@@ -232,7 +232,7 @@ const results: Result[] = [
   ]),
   ...telescopeIds.map(telescope => ({
     id: telescope, title: telescopes[telescope].fullName, context: telescope === 'iss' ? 'Space station mission' : 'Telescope mission',
-    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'roman' ? 'RST' : telescope === 'spitzer' ? 'SIRTF SST infrared' : telescopes[telescope].name,
+    keywords: telescope === 'webb' ? 'JWST' : telescope === 'hubble' ? 'HST' : telescope === 'roman' ? 'RST' : telescope === 'spitzer' ? 'SIRTF SST infrared' : telescope === 'gaia' ? 'ESA DPAC astrometry Milky Way' : telescopes[telescope].name,
     target: { kind: 'telescope' as const, telescope },
   })),
   ...[...apolloMissions, ...artemisMissions, ...roboticLunarMissions].flatMap((mission): Result[] => {

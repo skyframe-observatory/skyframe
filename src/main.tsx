@@ -267,6 +267,7 @@ const telescopeModelCredits: Partial<Record<TelescopeId, string>> = {
   roman: "3D model / NASA Goddard Conceptual Image Lab",
   chandra: "3D model / NASA, Chandra X-ray Center and Smithsonian",
   euclid: "3D model / European Space Agency SciFleet",
+  gaia: "3D model / European Space Agency SciFleet",
   tess: "3D model / NASA Goddard parts assembled for this viewer",
 };
 
@@ -978,7 +979,7 @@ function App() {
   const telescopePositions = { roman: romanPosition, ...otherTelescopes };
   const extraTelescope = additionalTelescopes.find(id => preset === `inspect-${id}`) ?? null;
   const featuredTelescope = telescopes[selectedTelescope];
-  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: galleryInitial, hubble: galleryInitial, webb: galleryInitial, chandra: galleryInitial, euclid: galleryInitial, tess: galleryInitial, spitzer: galleryInitial, iss: galleryInitial });
+  const [telescopePhotoLimits, setTelescopePhotoLimits] = useState({ roman: galleryInitial, hubble: galleryInitial, webb: galleryInitial, chandra: galleryInitial, euclid: galleryInitial, tess: galleryInitial, spitzer: galleryInitial, gaia: galleryInitial, iss: galleryInitial });
   const telescopePhotos = observations.filter(item => item.telescope === selectedTelescope);
   const telescopePhotoLimit = telescopePhotoLimits[selectedTelescope];
   const stationGallery = selectedTelescope === "iss";
@@ -3093,7 +3094,7 @@ function App() {
                             const style =
                               id === "chandra" || id === "tess"
                                 ? "solid"
-                                : id === "webb" || id === "euclid" || id === "roman" || id === "spitzer"
+                                : id === "webb" || id === "euclid" || id === "roman" || id === "spitzer" || id === "gaia"
                                   ? "dash"
                                   : "fine-dash";
                             const styleLabel =
@@ -4301,6 +4302,7 @@ function App() {
                 {hasTelescopeGallery(selectedTelescope) && <TelescopeGalleryFacts telescope={selectedTelescope} />}
                 {selectedTelescope === "webb" && <p className="muted">The path shows Webb's predicted positions relative to Earth over the cached trajectory window.</p>}
                 {selectedTelescope === "spitzer" && <p className="muted">The path shows Spitzer's positions relative to Earth over the cached trajectory window.</p>}
+                {selectedTelescope === "gaia" && <p className="muted">The path shows Gaia's positions relative to Earth over the cached trajectory window. Science observations ended in January 2025, and Gaia left the Sun–Earth L2 region in March 2025.</p>}
                 {l2RegionActive && (
                   <p className="muted">
                     The gold dashed axis tracks the live Sun–Earth line. Rings mark the shared L2 halo band (~1.15–1.75 million km from Earth) used by Webb, Roman, and Euclid.

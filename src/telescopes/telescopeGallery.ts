@@ -65,6 +65,10 @@ export const telescopeOverview = {
     orbit: 'Earth-trailing heliocentric orbit',
     description: 'Spitzer observed infrared light from planets, stars, nebulae, and galaxies. The mission ended on January 30, 2020, and the archive is complete.',
     source: 'https://science.nasa.gov/mission/spitzer/' },
+  gaia: { focus: 'Astrometry, photometry, and spectroscopy', date: 'December 19, 2013 UTC', launch: 'Soyuz · Kourou',
+    orbit: 'Heliocentric disposal orbit after leaving Sun–Earth L2 in March 2025',
+    description: 'Gaia mapped the positions, motions, brightness, and colours of stars across the Milky Way. Science observations ended on January 25, 2025.',
+    source: 'https://sci.esa.int/web/gaia/' },
 }
 export type GalleryTelescope = keyof typeof telescopeOverview
 export function hasTelescopeGallery(id: TelescopeId): id is GalleryTelescope {

@@ -33,7 +33,7 @@ class TrajectoryRefreshTests(unittest.TestCase):
         previous = [sample_row(1_700_000_000_000 + i * 120_000, 7000.0) for i in range(30)]
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "telescope-ephemerides.json"
-            payload = {name: list(previous) for name in ("hubble", "webb", "chandra", "euclid", "tess", "spitzer")}
+            payload = {name: list(previous) for name in ("hubble", "webb", "chandra", "euclid", "tess", "spitzer", "gaia")}
             path.write_text(json.dumps(payload), encoding="utf-8")
             with mock.patch.object(self.refresh, "DATA", Path(folder)), mock.patch.object(
                 self.refresh, "fetch_horizons", side_effect=ValueError("source unavailable")
@@ -54,7 +54,7 @@ class TrajectoryRefreshTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "telescope-ephemerides.json"
-            payload = {name: list(previous) for name in ("hubble", "webb", "chandra", "euclid", "tess", "spitzer")}
+            payload = {name: list(previous) for name in ("hubble", "webb", "chandra", "euclid", "tess", "spitzer", "gaia")}
             path.write_text(json.dumps(payload), encoding="utf-8")
 
             def fake_fetch(target, step, start, stop):

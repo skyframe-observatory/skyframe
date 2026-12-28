@@ -124,6 +124,16 @@ The embedded WCS has been wrong once: for `heic0707a` the file claimed a field t
 - **Product versions.** The data release is in the file name, stored as `productVersion`.
 - **Tooling.** `scripts/add-archive-gallery.py`.
 
+### Gaia
+
+- **Source.** ESA Science & Technology Gaia multimedia gallery at [sci.esa.int/web/gaia/multimedia-gallery](https://sci.esa.int/web/gaia/multimedia-gallery), plus ESA media pages for Data Release 4.
+- **IDs.** Gallery `id` is `gaia-` plus the ESA page slug, including the numeric ID when the page has one.
+- **Public access.** Use published ESA science stills only. Hardware, launch, artist impressions, and videos stay out of the gallery.
+- **Preview rights and credit.** Copy the page credit verbatim. Most maps use `ESA/Gaia/DPAC` and CC BY-SA 3.0 IGO.
+- **WCS.** Gaia science images are all-sky maps and other release graphics without a single pointing, so they stay gallery stills. Do not invent a WCS.
+- **UTC start and end.** Gallery stills keep the publication date. They are not frame replays.
+- **Tooling.** `scripts/add-gaia-gallery.py`. The ESA SciFleet model is fetched with `python scripts/fetch-gaia-model.py`.
+
 ## Duplicates, restricted records, missing previews
 
 - **Duplicates.** The importers skip a release whose ID, source URL, or reference observation ID already exists, or whose normalized title matches an existing entry within 0.02 degrees. By hand: keep one entry per object release. If a later reduction replaces an earlier one, update the existing entry in place and keep its `id`, so shared links still work. Two entries may not share `reference.id`.

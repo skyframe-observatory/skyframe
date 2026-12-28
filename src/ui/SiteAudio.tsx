@@ -85,6 +85,14 @@ const missionSignals = {
     staticLevel: 0.18,
     wave: "sine",
   },
+  gaia: {
+    from: 640,
+    to: 980,
+    carrier: 1_860,
+    duration: 0.18,
+    staticLevel: 0.16,
+    wave: "sine",
+  },
   iss: {
     from: 610,
     to: 360,

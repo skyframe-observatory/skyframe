@@ -8,6 +8,7 @@ export const sceneColors = {
   euclid: '#b7e864',
   tess: '#ff807d',
   spitzer: '#ff9a4a',
+  gaia: '#f0d27a',
   iss: '#a5b3c0',
   webb: '#ffc27c',
 } as const
