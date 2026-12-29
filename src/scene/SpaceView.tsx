@@ -90,6 +90,7 @@ import type { MarsMoonId, MarsSite } from './bodies/marsSystem'
 import PoleFieldOverlay from './PoleFieldOverlay'
 import PlanetBodies from './bodies/PlanetBodies'
 import type { PlanetMarkers } from './bodies/PlanetBodies'
+import RingDetails from './bodies/RingDetails'
 import { isRingPlanet, ringOuterRadiusKm } from './bodies/planetRings'
 import type { RingPlanet } from './bodies/planetRings'
 import { isPlanetId, planetExtent, planetRadius } from './bodies/planets'
@@ -230,6 +231,10 @@ type Props = {
   marsActive: boolean
   jupiterActive: boolean
   ringPlanet: RingPlanet | null
+  saturnRings: boolean
+  showSaturnShepherds: boolean
+  showUranusRingMoons: boolean
+  showNeptuneArcs: boolean
   showAllJupiterMoons: boolean
   marsFlight: MarsReplay | null
   mercuryFlight: MercuryReplay | null
@@ -1028,7 +1033,7 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
         const direction = system.current.sun.clone().sub(target).normalize().applyAxisAngle(new Vector3(0, 1, 0), 0.5)
         direction.y += 0.15
         controls.target.copy(target)
-        if (command.frameRings && isRingPlanet(planet)) {
+        if (command.frameRings && (isRingPlanet(planet) || planet === 'saturn')) {
           const pole = new Vector3(0, 1, 0).applyQuaternion(system.current.planets[planet].rotation)
           const side = direction.dot(pole) < 0 ? -1 : 1
           direction.projectOnPlane(pole)
@@ -1036,7 +1041,8 @@ function CameraRig({ origin, aim, bodies, roman, other, roadsterPosition, voyage
           direction.normalize().addScaledVector(pole, side * 0.55).normalize()
           const verticalHalf = MathUtils.degToRad(view.fov / 2)
           const halfAngle = Math.min(verticalHalf, Math.atan(Math.tan(verticalHalf) * view.aspect))
-          const distance = ringOuterRadiusKm(planet) / EARTH_RADIUS_KM * 1.12 / Math.sin(halfAngle)
+          const outer = planet === 'saturn' ? planetExtent('saturn') : ringOuterRadiusKm(planet) / EARTH_RADIUS_KM
+          const distance = outer * 1.12 / Math.sin(halfAngle)
           view.position.copy(target).addScaledVector(direction, distance)
         } else if (planet === 'pluto' && !closest) {
           const pole = new Vector3(0, 1, 0).applyQuaternion(system.current.planets.pluto.rotation)
@@ -1477,7 +1483,7 @@ function IssCaptureLocation({ observer, target }: CaptureLocation) {
   </>
 }
 
-export default function SpaceView({ observation, observationPosition, observationOpacity, otherTelescopes, issOrbit, issPreview, renderPaused, modelParts, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showDwarfOrbits, dwarfMarkers, showConstellations, highlightedConstellation, onSelectConstellation, showExoplanets, exoplanetGroups, highlightedExoplanet, onSelectExoplanet, showSkyEvents, skyEventGroups, skyEvent, onSelectSkyEvent, surfaceLabels, showL2Region, poleFieldBody, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, solarProbes, jupiterCruises, smallBody, beltData, showBelt, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, focusMarker, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame, galaxyVoyage, onVoyageDistance }: Props) {
+export default function SpaceView({ observation, observationPosition, observationOpacity, otherTelescopes, issOrbit, issPreview, renderPaused, modelParts, telescopeMarkers, trackedTelescope, earthPhotoPosition, issCapture, showIssCaptureLocation, lunarPhoto, earthObservationPhoto, mercuryPhoto, venusPhoto, marsPhoto, jupiterPhoto, saturnPhoto, uranusPhoto, neptunePhoto, plutoPhoto, galileoEntryAnchors, cassiniEntryAnchors, selectedVisit, currentRoman, trackRoman, showTelescopeOrbits, showIssOrbit, showPlanetOrbits, showDwarfOrbits, dwarfMarkers, showConstellations, highlightedConstellation, onSelectConstellation, showExoplanets, exoplanetGroups, highlightedExoplanet, onSelectExoplanet, showSkyEvents, skyEventGroups, skyEvent, onSelectSkyEvent, surfaceLabels, showL2Region, poleFieldBody, earthMoonActive, hideMoonOrbits, roadsterPosition, roadsterMarker, showRoadsterOrbit, inspectRoadster, voyagerPositions, voyagerMarkers, showVoyagerPath, inspectVoyager, solarProbes, jupiterCruises, smallBody, beltData, showBelt, inspectedCraft, sizeCompare, sizeCompareLabels, voyagerPhotoAnchors, selectedVoyagerPhoto, earthLaunch, romanMarker, l2Marker, bodyMarkers, planetMarkers, date, bodies, lunarHistory, moonMission, marsOverlay, marsActive, jupiterActive, ringPlanet, saturnRings, showSaturnShepherds, showUranusRingMoons, showNeptuneArcs, showAllJupiterMoons, marsFlight, mercuryFlight, venusFlight, giantPlanetFlight, reportSceneLoading, flashlight, focusMarker, marsMoonMarkers, huygensSiteAnchors, saturnMoonMarkers, saturnActive, saturnMoon, showAllSaturnMoons, uranusMoonMarkers, uranusActive, uranusMoon, showAllUranusMoons, neptuneMoonMarkers, neptuneActive, neptuneMoon, showAllNeptuneMoons, plutoMoonMarkers, plutoActive, jupiterMoonMarkers, overviewScale, overviewAnchor, siteAnchors, marsSiteAnchors, innerPlanetSiteAnchors, slewing, command, onArrive, onFrame, galaxyVoyage, onVoyageDistance }: Props) {
   const flashlightUniform = useMemo(() => ({ value: 0 }), [])
   useLayoutEffect(() => { flashlightUniform.value = Number(flashlight) }, [flashlight, flashlightUniform])
   const [voyageAu, setVoyageAu] = useState(50)
@@ -1634,12 +1640,14 @@ export default function SpaceView({ observation, observationPosition, observatio
       <PlutoObjects system={bodies} markers={cameraOrigin ? null : plutoMoonMarkers} activeSystem={plutoActive}
         hideMoonOrbits={hideMoonOrbits} reportSceneLoading={reportSceneLoading} />
       <NeptuneObjects system={bodies} markers={cameraOrigin ? null : neptuneMoonMarkers} neptuneActive={neptuneActive}
-        showAllMoons={showAllNeptuneMoons} hideMoonOrbits={hideMoonOrbits} date={date} selected={neptuneMoon} reportSceneLoading={reportSceneLoading} />
+        showAllMoons={showAllNeptuneMoons} showRingMoons={showNeptuneArcs} hideMoonOrbits={hideMoonOrbits} date={date} selected={neptuneMoon} reportSceneLoading={reportSceneLoading} />
       <UranusObjects system={bodies} markers={cameraOrigin ? null : uranusMoonMarkers} uranusActive={uranusActive}
-        showAllMoons={showAllUranusMoons} hideMoonOrbits={hideMoonOrbits} date={date} selected={uranusMoon} reportSceneLoading={reportSceneLoading} />
+        showAllMoons={showAllUranusMoons} showRingMoons={showUranusRingMoons} hideMoonOrbits={hideMoonOrbits} date={date} selected={uranusMoon} reportSceneLoading={reportSceneLoading} />
       <SaturnObjects system={bodies} markers={cameraOrigin ? null : saturnMoonMarkers} saturnActive={saturnActive}
-        showAllMoons={showAllSaturnMoons} hideMoonOrbits={hideMoonOrbits} date={date} selected={saturnMoon}
+        showAllMoons={showAllSaturnMoons} showShepherds={showSaturnShepherds} hideMoonOrbits={hideMoonOrbits} date={date} selected={saturnMoon}
         landingAnchors={huygensSiteAnchors} reportSceneLoading={reportSceneLoading} />
+      <RingDetails system={bodies} date={date} hideMoonOrbits={hideMoonOrbits} showSaturnShepherds={showSaturnShepherds}
+        showUranusRingMoons={showUranusRingMoons} showNeptuneArcs={showNeptuneArcs} />
       {jupiterActive && !cameraOrigin && <LandingSiteProjection anchors={galileoEntryAnchors}
         center={bodies.planets.jupiter.position} radius={planetRadius('jupiter')} sites={galileoEntryOffset} />}
       {saturnActive && !cameraOrigin && <LandingSiteProjection anchors={cassiniEntryAnchors}
@@ -1648,7 +1656,7 @@ export default function SpaceView({ observation, observationPosition, observatio
         hideMoonOrbits={hideMoonOrbits} date={date} jupiterActive={jupiterActive} reportSceneLoading={reportSceneLoading} />
       <PlanetBodies system={bodies} markers={planetMarkers} showMarkers={!cameraOrigin} marsActive={marsActive} compact={compact}
         forceDetailedPlanet={marsPhoto ? 'mars' : venusPhoto ? 'venus' : mercuryPhoto ? 'mercury' : saturnPhoto?.body === 'saturn' ? 'saturn' : uranusPhoto?.body === 'uranus' ? 'uranus' : neptunePhoto?.body === 'neptune' ? 'neptune' : plutoPhoto?.body === 'pluto' ? 'pluto' : null}
-        ringPlanet={ringPlanet} reportSceneLoading={reportSceneLoading} />
+        ringPlanet={ringPlanet} saturnRings={saturnRings} reportSceneLoading={reportSceneLoading} />
       {!lunarHistory && !cameraOrigin && (
         <>
           <LunarSiteProjection system={bodies} anchors={siteAnchors} />

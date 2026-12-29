@@ -6,22 +6,25 @@ import SceneMarker from '../SceneMarker'
 import type { ReportSceneLoading } from '../SceneAssetPending'
 import { orbitLine } from '../orbitLine'
 import { otherUranusMoons, uranusMoonIds, uranusMoonOffset, uranusMoonProfiles, uranusMoonRadius, uranusMoonRecord, uranusMoonRotation, uranusMoonSceneOffset, uranusOtherMoonColor } from './uranusSystem'
+import { uranusRingMoonIdSet } from './ringMoons'
 import type { UranusMoonId } from './uranusSystem'
 import type { SolarSystemState } from './solarSystem'
 
 export type UranusMoonMarkers = Record<UranusMoonId, RefObject<HTMLDivElement | null>>
 
-export default function UranusObjects({ system, markers, uranusActive, showAllMoons, hideMoonOrbits, date, selected, reportSceneLoading }: {
+export default function UranusObjects({ system, markers, uranusActive, showAllMoons, showRingMoons, hideMoonOrbits, date, selected, reportSceneLoading }: {
   system: SolarSystemState
   markers: UranusMoonMarkers | null
   uranusActive: boolean
   showAllMoons: boolean
+  showRingMoons: boolean
   hideMoonOrbits: boolean
   date: Date
   selected: UranusMoonId | null
   reportSceneLoading: ReportSceneLoading
 }) {
   const center = system.planets.uranus.position
+  const swarm = useMemo(() => showRingMoons ? otherUranusMoons.filter(moon => !uranusRingMoonIdSet.has(moon.id)) : otherUranusMoons, [showRingMoons])
   return (
     <>
       {uranusMoonIds.map(id => {
@@ -39,7 +42,7 @@ export default function UranusObjects({ system, markers, uranusActive, showAllMo
       })}
       {(uranusActive || showAllMoons) && !hideMoonOrbits && <group position={center}><UranusMoonPaths /></group>}
       {showAllMoons && <group position={center}>
-        <OtherMoons date={date} moons={otherUranusMoons} offset={uranusMoonSceneOffset} colorFor={uranusOtherMoonColor}
+        <OtherMoons date={date} moons={swarm} offset={uranusMoonSceneOffset} colorFor={uranusOtherMoonColor}
           fadeRange={uranusSwarmFade} showPaths={!hideMoonOrbits} />
       </group>}
     </>

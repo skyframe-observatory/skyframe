@@ -11,7 +11,7 @@ import MissionMilestoneCatalog from "./MissionMilestoneCatalog";
 import type { InnerPlanetId, InnerPlanetSite } from "./innerPlanetMissions";
 import { marsMissions, marsPhoto } from "./mars/marsMissions";
 import type { MarsTrackId } from "./mars/marsTracks";
-import { isRingPlanet, ringSources } from "../scene/bodies/planetRings";
+import { isRingPlanet, neptuneArcSource, ringSources, saturnRingSource, uranusMoonFactSource } from "../scene/bodies/planetRings";
 import type { RingPlanet } from "../scene/bodies/planetRings";
 import PlutoMissionCatalog from "./pluto/PlutoMissionCatalog";
 import PlutoMoonCatalog from "./pluto/PlutoMoonCatalog";
@@ -321,6 +321,14 @@ export default function BodyMission({
   onSolarProbe,
   ringPlanet,
   onToggleRings,
+  showSaturnRings,
+  onToggleSaturnRings,
+  showSaturnShepherds,
+  onToggleSaturnShepherds,
+  showUranusRingMoons,
+  onToggleUranusRingMoons,
+  showNeptuneArcs,
+  onToggleNeptuneArcs,
   showAllNeptuneMoons,
   onToggleAllNeptuneMoons,
   showAllUranusMoons,
@@ -372,6 +380,14 @@ export default function BodyMission({
   onSolarProbe: (id: "parker" | "solar-orbiter") => void;
   ringPlanet: RingPlanet | null;
   onToggleRings: (planet: RingPlanet) => void;
+  showSaturnRings: boolean;
+  onToggleSaturnRings: () => void;
+  showSaturnShepherds: boolean;
+  onToggleSaturnShepherds: () => void;
+  showUranusRingMoons: boolean;
+  onToggleUranusRingMoons: () => void;
+  showNeptuneArcs: boolean;
+  onToggleNeptuneArcs: () => void;
   showAllNeptuneMoons: boolean;
   onToggleAllNeptuneMoons: () => void;
   showAllUranusMoons: boolean;
@@ -407,11 +423,34 @@ export default function BodyMission({
   };
   const parent = body === "moon" ? "earth" : isMarsMoonId(body) ? "mars" : isJupiterMoonId(body) ? "jupiter" : isSaturnMoonId(body) ? "saturn" : isUranusMoonId(body) ? "uranus" : isNeptuneMoonId(body) ? "neptune" : isPlutoMoonId(body) ? "pluto" : null;
   const ringSystem = isRingPlanet(body) ? body : parent && isRingPlanet(parent) ? parent : null;
+  const saturnSystem = body === "saturn" || parent === "saturn";
   const ringToggle = ringSystem && (
     <>
       <button type="button" className="quiet all-moons-toggle" aria-pressed={ringPlanet === ringSystem}
         onClick={() => onToggleRings(ringSystem)}>Rings</button>
-      <p className="muted">Show {bodyName(ringSystem)}’s rings in the scene. They stay on while you explore this system. Narrow bands and brightness are exaggerated for visibility. <a href={ringSources[ringSystem]}>NASA ring data</a></p>
+      <p className="muted">Show {bodyName(ringSystem)}’s rings in the scene. They start on while you explore this system. Narrow bands and brightness are exaggerated for visibility.
+        {ringSystem === "uranus" ? " The view includes the faint dusty rings, including zeta, nu, and mu." : ""}
+        {" "}<a href={ringSources[ringSystem]}>NASA ring data</a></p>
+      {ringSystem === "uranus" && <>
+        <button type="button" className="quiet all-moons-toggle" aria-pressed={showUranusRingMoons}
+          onClick={onToggleUranusRingMoons}>Ring moons</button>
+        <p className="muted">Show Cordelia and Ophelia, the moons that shepherd the epsilon ring, and Mab, which orbits in the mu ring. Their paths use JPL mean elements. Radii come from the NASA satellite fact sheet. The moons are small, so zoom in to see their disks. Hover a marker for the name. <a href={uranusMoonFactSource}>NASA moon sizes</a></p>
+      </>}
+      {ringSystem === "neptune" && <>
+        <button type="button" className="quiet all-moons-toggle" aria-pressed={showNeptuneArcs}
+          onClick={onToggleNeptuneArcs}>Ring arcs</button>
+        <p className="muted">Show the Adams-ring arcs and Galatea, the moon whose gravity holds them in place. Arc radius and spacing come from NASA ring data. The arcs orbit at the Adams-ring rate from Neptune’s JPL mass. Liberté and Courage are drawn fainter because later observations found them faded. Narrow arcs are widened for visibility. <a href={neptuneArcSource}>NASA ring arcs</a></p>
+      </>}
+    </>
+  );
+  const saturnRingToggle = saturnSystem && (
+    <>
+      <button type="button" className="quiet all-moons-toggle" aria-pressed={showSaturnRings}
+        onClick={onToggleSaturnRings}>Rings</button>
+      <p className="muted">Show Saturn’s rings in the scene. They start on, including the usual planet view. <a href={saturnRingSource}>NASA ring data</a></p>
+      <button type="button" className="quiet all-moons-toggle" aria-pressed={showSaturnShepherds}
+        onClick={onToggleSaturnShepherds}>Shepherd moons</button>
+      <p className="muted">Show Pan, Daphnis, Atlas, Prometheus, and Pandora. Pan keeps the Encke Gap open, Daphnis keeps the Keeler Gap open, Atlas rides the outer edge of the A ring, and Prometheus and Pandora shepherd the F ring. Paths use JPL mean elements. Radii come from JPL, except Daphnis at NASA’s 3.8 km. The moons are small, so zoom in to see their disks. Hover a marker for the name. <a href="https://ssd.jpl.nasa.gov/sats/phys_par/sep.html">JPL physical parameters</a></p>
     </>
   );
   const moonNavigation = parent && (
@@ -500,6 +539,7 @@ export default function BodyMission({
         <PoleFieldToggle body={body} pressed={showPoleField} onToggle={onTogglePoleField} />
         {surfaceAtlas}
         {ringToggle}
+        {saturnRingToggle}
         {neptune ? <NeptuneAllMoons pressed={showAllNeptuneMoons} onToggle={onToggleAllNeptuneMoons} />
           : uranus ? <UranusAllMoons pressed={showAllUranusMoons} onToggle={onToggleAllUranusMoons} />
           : <SaturnAllMoons pressed={showAllSaturnMoons} onToggle={onToggleAllSaturnMoons} />}
@@ -719,6 +759,7 @@ export default function BodyMission({
           </p>
         </details>
         {ringToggle}
+        {saturnRingToggle}
         {body === "mars" && (
           <>
             <h2 className="mission-subheading">Moons</h2>

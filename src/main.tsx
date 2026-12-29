@@ -495,7 +495,11 @@ function App() {
   const [focusedHuygensSite, setFocusedHuygensSite] = useState(false);
   const [bodyMission, setBodyMission] = useState<BodyId | null>(null);
   const [destinationPage, setDestinationPage] = useState<string | null>(null);
-  const [ringPlanet, setRingPlanet] = useState<RingPlanet | null>(null);
+  const [hiddenRingSystem, setHiddenRingSystem] = useState<RingPlanet | null>(null);
+  const [showSaturnRings, setShowSaturnRings] = useState(true);
+  const [showSaturnShepherds, setShowSaturnShepherds] = useState(false);
+  const [showUranusRingMoons, setShowUranusRingMoons] = useState(false);
+  const [showNeptuneArcs, setShowNeptuneArcs] = useState(false);
   const [showAllSaturnMoons, setShowAllSaturnMoons] = useState(false);
   const [showAllUranusMoons, setShowAllUranusMoons] = useState(false);
   const [showAllNeptuneMoons, setShowAllNeptuneMoons] = useState(false);
@@ -1066,15 +1070,31 @@ function App() {
   );
   const saturnMoon = isSaturnMoonId(viewedId) ? viewedId : null;
   const saturnActive = saturnReplay || (!replay && !lunarHistory && (viewedId === "saturn" || saturnMoon !== null));
-  useEffect(() => { if (!saturnActive) setShowAllSaturnMoons(false); }, [saturnActive]);
+  useEffect(() => {
+    if (!saturnActive) {
+      setShowAllSaturnMoons(false);
+      setShowSaturnShepherds(false);
+      setShowSaturnRings(true);
+    }
+  }, [saturnActive]);
   const uranusMoon = isUranusMoonId(viewedId) ? viewedId : null;
   const uranusActive = uranusReplay || (!replay && !lunarHistory && (viewedId === "uranus" || uranusMoon !== null));
-  useEffect(() => { if (!uranusActive) setShowAllUranusMoons(false); }, [uranusActive]);
+  useEffect(() => {
+    if (!uranusActive) {
+      setShowAllUranusMoons(false);
+      setShowUranusRingMoons(false);
+    }
+  }, [uranusActive]);
   const neptuneMoon = isNeptuneMoonId(viewedId) ? viewedId : null;
   const plutoMoon = isPlutoMoonId(viewedId) ? viewedId : null;
   const neptuneActive = neptuneReplay || (!replay && !lunarHistory && (viewedId === "neptune" || neptuneMoon !== null));
   const plutoActive = plutoReplay || (!replay && !lunarHistory && (viewedId === "pluto" || plutoMoon !== null));
-  useEffect(() => { if (!neptuneActive) setShowAllNeptuneMoons(false); }, [neptuneActive]);
+  useEffect(() => {
+    if (!neptuneActive) {
+      setShowAllNeptuneMoons(false);
+      setShowNeptuneArcs(false);
+    }
+  }, [neptuneActive]);
   const jupiterActive = jupiterReplay || (!replay && !lunarHistory && (viewedId === "jupiter" || isJupiterMoonId(viewedId)));
   useEffect(() => {
     if (!jupiterActive) setShowAllJupiterMoons(false);
@@ -1095,8 +1115,8 @@ function App() {
   }, [l2RegionActive, showL2Region]);
   const ringSystem = jupiterActive ? "jupiter" : uranusActive ? "uranus"
     : neptuneActive ? "neptune" : null;
-  useEffect(() => { setRingPlanet(shown => shown === ringSystem ? shown : null); }, [ringSystem]);
-  const visibleRings = ringPlanet === ringSystem ? ringPlanet : null;
+  useEffect(() => { setHiddenRingSystem(null); }, [ringSystem]);
+  const visibleRings = ringSystem && hiddenRingSystem !== ringSystem ? ringSystem : null;
   const viewedPlanet = isPlanetId(viewedId) ? planets[viewedId] : null;
   const surfaceBody = preset === "inspect-moon" || preset === "moon" ? "moon" as const : isSurfaceBody(viewedId) ? viewedId : null;
   const viewedSurface = selectedSurface && selectedSurface.body === surfaceBody ? selectedSurface : null;
@@ -1406,8 +1426,7 @@ function App() {
     }
     setPreset(next);
     setCommand({ action: next === "earth" ? "reset" : next, closest, modelParts,
-      frameBody: frame?.body, framePoles: frame?.poles,
-      frameRings: ringPlanet !== null && next === bodyPreset(ringPlanet) });
+      frameBody: frame?.body, framePoles: frame?.poles });
   };
 
   const selectShuttle = () => {
@@ -1621,9 +1640,48 @@ function App() {
   const toggleRings = (planet: RingPlanet) => {
     const enabled = visibleRings !== planet;
     if (enabled && ringSystem !== planet) selectMission(planet);
-    setRingPlanet(enabled ? planet : null);
+    setHiddenRingSystem(enabled ? null : planet);
+    if (!enabled && planet === "neptune") setShowNeptuneArcs(false);
     if (enabled && (viewedId === planet || ringSystem !== planet) && !giantPlanetFlight) {
       setCommand({ action: `planet-${planet}`, frameRings: true });
+    }
+  };
+
+  const toggleSaturnRings = () => {
+    const enabled = !showSaturnRings;
+    setShowSaturnRings(enabled);
+    if (enabled && viewedId === "saturn" && !giantPlanetFlight) {
+      setCommand({ action: "planet-saturn", frameRings: true });
+    }
+  };
+
+  const toggleSaturnShepherds = () => {
+    const enabled = !showSaturnShepherds;
+    if (enabled && !saturnActive) selectMission("saturn");
+    setShowSaturnShepherds(enabled);
+    if (enabled) setShowSaturnRings(true);
+    if (enabled && (viewedId === "saturn" || !saturnActive) && !giantPlanetFlight) {
+      setCommand({ action: "planet-saturn", frameRings: true });
+    }
+  };
+
+  const toggleUranusRingMoons = () => {
+    const enabled = !showUranusRingMoons;
+    if (enabled && ringSystem !== "uranus") selectMission("uranus");
+    setShowUranusRingMoons(enabled);
+    if (enabled) setHiddenRingSystem(null);
+    if (enabled && (viewedId === "uranus" || ringSystem !== "uranus") && !giantPlanetFlight) {
+      setCommand({ action: "planet-uranus", frameRings: true });
+    }
+  };
+
+  const toggleNeptuneArcs = () => {
+    const enabled = !showNeptuneArcs;
+    if (enabled && ringSystem !== "neptune") selectMission("neptune");
+    setShowNeptuneArcs(enabled);
+    if (enabled) setHiddenRingSystem(null);
+    if (enabled && (viewedId === "neptune" || ringSystem !== "neptune") && !giantPlanetFlight) {
+      setCommand({ action: "planet-neptune", frameRings: true });
     }
   };
 
@@ -1794,7 +1852,8 @@ function App() {
     setUranusPhoto(photo);
     setPreset(bodyPreset(photo.body));
     if (photo.body === "uranus" && (photo.id.includes("ring") || photo.id.includes("webb") || photo.id.includes("hubble"))) {
-      setRingPlanet("uranus");
+      setHiddenRingSystem(null);
+      setShowUranusRingMoons(true);
     }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     changeStage(immediate || reduced || !viewAvailable ? "uranus-photo" : "uranus-photo-flight");
@@ -1804,7 +1863,8 @@ function App() {
     setNeptunePhoto(photo);
     setPreset(bodyPreset(photo.body));
     if (photo.body === "neptune" && (photo.id.includes("ring") || photo.id.includes("webb"))) {
-      setRingPlanet("neptune");
+      setHiddenRingSystem(null);
+      setShowNeptuneArcs(true);
     }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     changeStage(immediate || reduced || !viewAvailable ? "neptune-photo" : "neptune-photo-flight");
@@ -2880,16 +2940,19 @@ function App() {
               saturnActive={saturnActive}
               saturnMoon={saturnActive ? saturnMoon : null}
               showAllSaturnMoons={showAllSaturnMoons && saturnActive}
+              showSaturnShepherds={showSaturnShepherds && saturnActive}
               uranusMoonMarkers={uranusMoonMarkers}
               uranusActive={uranusActive}
               uranusMoon={uranusActive ? uranusMoon : null}
               showAllUranusMoons={showAllUranusMoons && uranusActive}
+              showUranusRingMoons={showUranusRingMoons && uranusActive}
               neptuneMoonMarkers={neptuneMoonMarkers}
               neptuneActive={neptuneActive}
               plutoMoonMarkers={plutoMoonMarkers}
               plutoActive={plutoActive}
               neptuneMoon={neptuneActive ? neptuneMoon : null}
               showAllNeptuneMoons={showAllNeptuneMoons && neptuneActive}
+              showNeptuneArcs={showNeptuneArcs && neptuneActive && visibleRings === "neptune"}
               jupiterMoonMarkers={jupiterMoonMarkers}
               date={sceneDate}
               bodies={bodies}
@@ -2898,6 +2961,7 @@ function App() {
               marsActive={marsActive}
               jupiterActive={jupiterActive}
               ringPlanet={visibleRings}
+              saturnRings={showSaturnRings}
               showAllJupiterMoons={showAllJupiterMoons && jupiterActive}
               marsFlight={marsFlight}
               mercuryFlight={mercuryFlight}
@@ -4145,6 +4209,14 @@ function App() {
                 onToggleAllNeptuneMoons={() => setShowAllNeptuneMoons(shown => !shown)}
                 ringPlanet={visibleRings}
                 onToggleRings={toggleRings}
+                showSaturnRings={showSaturnRings}
+                onToggleSaturnRings={toggleSaturnRings}
+                showSaturnShepherds={showSaturnShepherds}
+                onToggleSaturnShepherds={toggleSaturnShepherds}
+                showUranusRingMoons={showUranusRingMoons}
+                onToggleUranusRingMoons={toggleUranusRingMoons}
+                showNeptuneArcs={showNeptuneArcs}
+                onToggleNeptuneArcs={toggleNeptuneArcs}
                 showAllJupiterMoons={showAllJupiterMoons}
                 onToggleAllJupiterMoons={() => setShowAllJupiterMoons(shown => !shown)}
                 hideMoonOrbits={hideMoonOrbits}

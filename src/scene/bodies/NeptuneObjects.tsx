@@ -7,22 +7,25 @@ import type { ReportSceneLoading } from '../SceneAssetPending'
 import { orbitLine } from '../orbitLine'
 import { EARTH_RADIUS_KM } from '../skyGeometry'
 import { otherNeptuneMoons, neptuneMoonIds, neptuneMoonOffset, neptuneMoonProfiles, neptuneMoonRadius, neptuneMoonRecord, neptuneMoonRotation, neptuneMoonShapeRadii, neptuneMoonSceneOffset, neptuneOtherMoonColor } from './neptuneSystem'
+import { neptuneRingMoonIdSet } from './ringMoons'
 import type { NeptuneMoonId } from './neptuneSystem'
 import type { SolarSystemState } from './solarSystem'
 
 export type NeptuneMoonMarkers = Record<NeptuneMoonId, RefObject<HTMLDivElement | null>>
 
-export default function NeptuneObjects({ system, markers, neptuneActive, showAllMoons, hideMoonOrbits, date, selected, reportSceneLoading }: {
+export default function NeptuneObjects({ system, markers, neptuneActive, showAllMoons, showRingMoons, hideMoonOrbits, date, selected, reportSceneLoading }: {
   system: SolarSystemState
   markers: NeptuneMoonMarkers | null
   neptuneActive: boolean
   showAllMoons: boolean
+  showRingMoons: boolean
   hideMoonOrbits: boolean
   date: Date
   selected: NeptuneMoonId | null
   reportSceneLoading: ReportSceneLoading
 }) {
   const center = system.planets.neptune.position
+  const swarm = useMemo(() => showRingMoons ? otherNeptuneMoons.filter(moon => !neptuneRingMoonIdSet.has(moon.id)) : otherNeptuneMoons, [showRingMoons])
   return (
     <>
       {neptuneMoonIds.map(id => {
@@ -41,7 +44,7 @@ export default function NeptuneObjects({ system, markers, neptuneActive, showAll
       })}
       {(neptuneActive || showAllMoons) && !hideMoonOrbits && <group position={center}><NeptuneMoonPaths /></group>}
       {showAllMoons && <group position={center}>
-        <OtherMoons date={date} moons={otherNeptuneMoons} offset={neptuneMoonSceneOffset} colorFor={neptuneOtherMoonColor}
+        <OtherMoons date={date} moons={swarm} offset={neptuneMoonSceneOffset} colorFor={neptuneOtherMoonColor}
           fadeRange={neptuneSwarmFade} showPaths={!hideMoonOrbits} />
       </group>}
     </>

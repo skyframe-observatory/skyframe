@@ -103,8 +103,8 @@ export function EquatorialRings({ planet }: { planet: RingPlanet }) {
   </group>
 }
 
-function PlanetGlobe({ id, system, marsActive, forceDetailed, ringPlanet, reportSceneLoading, compact }: {
-  id: PlanetId; system: SolarSystemState; marsActive: boolean; forceDetailed: boolean; ringPlanet: RingPlanet | null; reportSceneLoading: ReportSceneLoading; compact: boolean
+function PlanetGlobe({ id, system, marsActive, forceDetailed, ringPlanet, saturnRings, reportSceneLoading, compact }: {
+  id: PlanetId; system: SolarSystemState; marsActive: boolean; forceDetailed: boolean; ringPlanet: RingPlanet | null; saturnRings: boolean; reportSceneLoading: ReportSceneLoading; compact: boolean
 }) {
   const { position, rotation } = system.planets[id]
   const radius = planetRadius(id)
@@ -135,7 +135,7 @@ function PlanetGlobe({ id, system, marsActive, forceDetailed, ringPlanet, report
           </Suspense>
         )}
       </mesh>
-      {id === 'saturn' && <Suspense fallback={pending}>
+      {id === 'saturn' && saturnRings && <Suspense fallback={pending}>
         <Suspense fallback={<><SaturnRings />{pending}</>}><SaturnRings detailed={detailed} /></Suspense>
       </Suspense>}
       {id === ringPlanet && <EquatorialRings planet={id} />}
@@ -145,9 +145,9 @@ function PlanetGlobe({ id, system, marsActive, forceDetailed, ringPlanet, report
 
 export type PlanetMarkers = Record<PlanetId, RefObject<HTMLDivElement | null>>
 
-export default function PlanetBodies({ system, markers, showMarkers, marsActive, forceDetailedPlanet, ringPlanet, reportSceneLoading, compact }: {
+export default function PlanetBodies({ system, markers, showMarkers, marsActive, forceDetailedPlanet, ringPlanet, saturnRings, reportSceneLoading, compact }: {
   system: SolarSystemState; markers: PlanetMarkers; showMarkers: boolean
-  marsActive: boolean; forceDetailedPlanet?: PlanetId | null; ringPlanet: RingPlanet | null; reportSceneLoading: ReportSceneLoading; compact: boolean
+  marsActive: boolean; forceDetailedPlanet?: PlanetId | null; ringPlanet: RingPlanet | null; saturnRings: boolean; reportSceneLoading: ReportSceneLoading; compact: boolean
 }) {
   return (
     <>
@@ -157,7 +157,7 @@ export default function PlanetBodies({ system, markers, showMarkers, marsActive,
         return (
           <group key={id}>
             <PlanetGlobe id={id} system={system} marsActive={marsActive} forceDetailed={forceDetailedPlanet === id}
-              ringPlanet={ringPlanet} reportSceneLoading={reportSceneLoading} compact={compact} />
+              ringPlanet={ringPlanet} saturnRings={saturnRings} reportSceneLoading={reportSceneLoading} compact={compact} />
             {showMarkers && <SceneMarker id={id} anchor={markers[id]} position={position} minDistance={12}
               fadeWorldSize={planetExtent(id) * 2} avoid={[system.sun, ...planetIds.slice(0, index).map(earlier => system.planets[earlier].position)]} />}
           </group>

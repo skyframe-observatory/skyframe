@@ -9,16 +9,18 @@ import { orbitLine } from '../orbitLine'
 import SceneMarker from '../SceneMarker'
 import type { ReportSceneLoading } from '../SceneAssetPending'
 import { huygensSiteOffset, otherSaturnMoons, saturnMoonRotation, saturnMoonIds, saturnMoonOffset, saturnMoonProfiles, saturnMoonRadius, saturnMoonRecord, saturnMoonSceneOffset, saturnOtherMoonColor } from './saturnSystem'
+import { saturnShepherdIdSet } from './ringMoons'
 import type { SaturnMoonId } from './saturnSystem'
 import type { SolarSystemState } from './solarSystem'
 
 export type SaturnMoonMarkers = Record<SaturnMoonId, RefObject<HTMLDivElement | null>>
 
-export default function SaturnObjects({ system, markers, saturnActive, showAllMoons, hideMoonOrbits, date, selected, landingAnchors, reportSceneLoading }: {
+export default function SaturnObjects({ system, markers, saturnActive, showAllMoons, showShepherds, hideMoonOrbits, date, selected, landingAnchors, reportSceneLoading }: {
   system: SolarSystemState
   markers: SaturnMoonMarkers | null
   saturnActive: boolean
   showAllMoons: boolean
+  showShepherds: boolean
   hideMoonOrbits: boolean
   date: Date
   selected: SaturnMoonId | null
@@ -26,6 +28,7 @@ export default function SaturnObjects({ system, markers, saturnActive, showAllMo
   reportSceneLoading: ReportSceneLoading
 }) {
   const center = system.planets.saturn.position
+  const swarm = useMemo(() => showShepherds ? otherSaturnMoons.filter(moon => !saturnShepherdIdSet.has(moon.id)) : otherSaturnMoons, [showShepherds])
   return (
     <>
       {saturnMoonIds.map(id => {
@@ -49,7 +52,7 @@ export default function SaturnObjects({ system, markers, saturnActive, showAllMo
       })}
       {(saturnActive || showAllMoons) && !hideMoonOrbits && <group position={center}><SaturnMoonPaths /></group>}
       {showAllMoons && <group position={center}>
-        <OtherMoons date={date} moons={otherSaturnMoons} offset={saturnMoonSceneOffset} colorFor={saturnOtherMoonColor}
+        <OtherMoons date={date} moons={swarm} offset={saturnMoonSceneOffset} colorFor={saturnOtherMoonColor}
           showPaths={!hideMoonOrbits} />
       </group>}
     </>

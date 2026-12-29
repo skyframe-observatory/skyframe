@@ -71,7 +71,7 @@ export default function SaturnMoonCatalog({ onSelect, showAllMoons, onToggleAllM
         </div>
       </details>}
       {saturnCheckpoint && <p className="muted">Audit checkpoint · {saturnCheckpoint.moon}</p>}
-      <p className="sources"><a href={saturnDiscoverySource}>JPL confirmed moons</a><a href={saturnElementsSource}>JPL mean orbital elements</a><a href={saturnPhysicalSource}>JPL physical parameters</a></p>
+      <p className="sources"><a href={saturnDiscoverySource}>JPL confirmed moons</a><a href={saturnElementsSource}>JPL mean orbital elements</a><a href={saturnPhysicalSource}>JPL physical parameters</a><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html">NASA ring data</a></p>
     </>
   )
 }

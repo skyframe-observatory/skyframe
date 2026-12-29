@@ -61,7 +61,7 @@ export const guide = [
     title: "Orbits, moons, rings, and L2",
     paragraphs: [
       "Open Orbits to show or hide paths by category and check the line-style legend. The same toggles are at the top of the matching Missions sections. Main moon orbits appear around their parent planet. All moons reveals smaller satellites where offered. Pluto’s five moons are shown together. The moon menu groups moons by planet and lists them from nearest to farthest within each group.",
-      "Jupiter, Uranus, and Neptune have a Rings toggle. Saturn’s rings are part of its usual view. On Webb, Roman, and Euclid, Show Sun–Earth L2 adds the Earth–Sun axis and the region where those telescopes orbit.",
+      "Jupiter, Saturn, Uranus, and Neptune have a Rings toggle. The rings start on. Saturn also has a Shepherd moons toggle for Pan, Daphnis, Atlas, Prometheus, and Pandora. Uranus has a Ring moons toggle for Cordelia, Ophelia, and Mab. Neptune has a Ring arcs toggle for the Adams-ring arcs and Galatea. On Webb, Roman, and Euclid, Show Sun–Earth L2 adds the Earth–Sun axis and the region where those telescopes orbit.",
       "On a planet or moon page, Show poles and magnetic field draws the spin axis and a simple magnetic-field sketch. The camera pulls back so the whole body, poles, and field stay in view. The longer end of the pale line is the north pole. The curved arrow around that pole shows which way the body is spinning.",
     ],
   },
