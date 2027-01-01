@@ -91,7 +91,7 @@ export type SearchTarget =
   | { kind: 'earth-observation-photo'; photo: EarthObservationPhoto }
   | { kind: 'earth-photo'; photo: EarthPhoto }
   | { kind: 'sun-photo'; photoId: string }
-  | { kind: 'closeup'; body: PlanetId | 'earth' | 'moon'; photoId: string }
+  | { kind: 'closeup'; body: PlanetId | 'earth' | 'moon' | 'io' | 'ganymede' | 'europa'; photoId: string }
   | { kind: 'mars-mission'; mission: MarsMission; photo?: MarsPicture }
   | { kind: 'lunar-mission'; mission: LunarMission }
   | { kind: 'inner-planet-mission'; body: InnerPlanetId; missionId: string }
@@ -288,6 +288,10 @@ const results: Result[] = [
       id: photo.id, title: photo.title, context: bodyName(body) + ' / ' + photo.mission, keywords: photo.caption + ' ' + photo.alt,
       target: { kind: 'closeup' as const, body, photoId: photo.id },
     }))),
+  ...(['io', 'ganymede', 'europa'] as const).flatMap(body => closeups[body].map(photo => ({
+    id: photo.id, title: photo.title, context: bodyName(body) + ' / ' + photo.mission, keywords: photo.caption + ' ' + photo.alt,
+    target: { kind: 'closeup' as const, body, photoId: photo.id },
+  }))),
   ...featuredExoplanets.map(system => exoplanetResult<SearchTarget>(system, { kind: 'exoplanet', system })),
 ]
 

@@ -1,0 +1,475 @@
+[
+  {
+    "id": "jupiter-hubble-auroras-2016",
+    "source": "https://science.nasa.gov/asset/hubble/auroras-on-jupiter/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "jupiter-north-south-auroras",
+    "source": "https://science.nasa.gov/asset/hubble/jupiters-northern-and-southern-auroras/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "jupiter-moon-footprints",
+    "source": "https://science.nasa.gov/photojournal/pj-satellite-footprints-seen-in-jupiter-aurora/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "jupiter-aurora-1996",
+    "source": "https://science.nasa.gov/missions/hubble/hubble-follows-rapid-changes-in-jupiters-aurora/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "jupiter-aurora-1992",
+    "source": "https://science.nasa.gov/missions/hubble/nasa-hubble-space-telescope-photographs-jupiter-aurora/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "jupiter-grs-over-time",
+    "source": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "saturn-hubble-stis-aurora",
+    "source": "https://science.nasa.gov/photojournal/hubble-provides-clear-images-of-saturns-aurora-2/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "saturn-cassini-south-oval",
+    "source": "https://science.nasa.gov/photojournal/saturns-auroras-2/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "saturn-colorful-aurora",
+    "source": "https://science.nasa.gov/photojournal/saturns-colorful-aurora/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "saturn-glowing-southern-lights",
+    "source": "https://science.nasa.gov/photojournal/glowing-southern-lights/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "saturn-polar-aurora",
+    "source": "https://science.nasa.gov/photojournal/saturns-polar-aurora/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "saturn-farewell-aurora",
+    "source": "https://science.nasa.gov/photojournal/polar-lights-at-saturn-bid-cassini-farewell/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "uranus-aurora-2011",
+    "source": "https://science.nasa.gov/asset/hubble/hubble-spots-aurorae-on-the-planet-uranus/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "uranus-aurora-2017",
+    "source": "https://science.nasa.gov/missions/hubble/hubble-spots-auroras-on-uranus/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "uranus-aurora-2022",
+    "source": "https://esahubble.org/images/heic2503b/",
+    "image": "https://cdn.esahubble.org/archives/images/large/heic2503b.jpg",
+    "final": "https://cdn.esahubble.org/archives/images/large/heic2503b.jpg",
+    "size": [
+      1260,
+      1220
+    ],
+    "bytes": 94644
+  },
+  {
+    "id": "uranus-aurora-2022-trio",
+    "source": "https://esahubble.org/images/heic2503a/",
+    "image": "https://cdn.esahubble.org/archives/images/large/heic2503a.jpg",
+    "final": "https://cdn.esahubble.org/archives/images/large/heic2503a.jpg",
+    "size": [
+      3817,
+      1240
+    ],
+    "bytes": 295697
+  },
+  {
+    "id": "ganymede-aurora-stis",
+    "source": "https://science.nasa.gov/asset/hubble/ganymede-aurorae-stis/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "ganymede-aurora-1998",
+    "source": "https://science.nasa.gov/asset/hubble/hubbles-ultraviolet-observations-of-ganymede-in-1998/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "io-aurorae",
+    "source": "https://science.nasa.gov/photojournal/ios-aurorae/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "io-eclipse-aurora",
+    "source": "https://science.nasa.gov/photojournal/io-in-eclipse/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "io-glowing-dark",
+    "source": "https://science.nasa.gov/photojournal/io-glowing-in-the-dark/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "europa-aurora-plumes",
+    "source": "https://science.nasa.gov/photojournal/water-vapor-over-europa/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia25/pia25729/PIA25729.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 384000
+  },
+  {
+    "id": "earth-aurora-australis",
+    "source": "https://science.nasa.gov/earth/earth-observatory/aurora-australis-observed-from-the-international-space-station-44348/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/44000/44348/ISS023-E-58455_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/44000/44348/ISS023-E-58455_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "bytes": 280394
+  },
+  {
+    "id": "earth-aurora-airglow",
+    "source": "https://science.nasa.gov/earth/earth-observatory/aurora-meet-airglow-147122/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/147000/147122/iss062e098264_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/147000/147122/iss062e098264_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "bytes": 332072
+  },
+  {
+    "id": "earth-purple-haze-aurora",
+    "source": "https://science.nasa.gov/earth/earth-observatory/purple-haze-aurora/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/purple-haze-aurora/ISS075-E-88592_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/purple-haze-aurora/ISS075-E-88592_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "bytes": 158618
+  },
+  {
+    "id": "earth-dazzling-aurora",
+    "source": "https://science.nasa.gov/earth/earth-observatory/a-dazzling-aurora-borealis-151043/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/151000/151043/naaurora_vir_2023058_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/151000/151043/naaurora_vir_2023058_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1666
+    ],
+    "bytes": 386974
+  },
+  {
+    "id": "earth-cruising-aurora",
+    "source": "https://science.nasa.gov/earth/earth-observatory/cruising-past-the-aurora-borealis-147984/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/147000/147984/iss053e023965_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/147000/147984/iss053e023965_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1330
+    ],
+    "bytes": 204092
+  },
+  {
+    "id": "earth-midwest-aurora",
+    "source": "https://science.nasa.gov/earth/earth-observatory/midwestern-usa-at-night-with-aurora-borealis-76201/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/76000/76201/ISS029-E-012564_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/76000/76201/ISS029-E-012564_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "bytes": 351462
+  },
+  {
+    "id": "earth-green-aurora-iss",
+    "source": "https://science.nasa.gov/earth/earth-observatory/green-aurora-seen-from-the-space-station-1920/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/stars/supernovae/Hubble_SN2023ONO_v2_final.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1766
+    ],
+    "bytes": 89745
+  },
+  {
+    "id": "earth-aurora-dancing",
+    "source": "https://science.nasa.gov/earth/earth-observatory/auroras-dancing-in-the-night/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/earth-science-division/earth-science-to-action/cindyschmidt_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/earth-science-division/earth-science-to-action/cindyschmidt_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1791
+    ],
+    "bytes": 290199
+  },
+  {
+    "id": "earth-goosenecks",
+    "source": "https://science.nasa.gov/earth/earth-observatory/taking-a-gander-at-utahs-goosenecks/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/taking-a-gander-at-utah\u2019s-goosenecks/ISS075-E-188830_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/taking-a-gander-at-utah%E2%80%99s-goosenecks/ISS075-E-188830_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "bytes": 711158
+  },
+  {
+    "id": "earth-hurricane-simon",
+    "source": "https://science.nasa.gov/earth/earth-observatory/hurricane-simon-lurks-off-the-mexican-coast/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/hurricane-simon-lurks-off-the-mexican-coast/hurricanesimon_vir_20261011_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/hurricane-simon-lurks-off-the-mexican-coast/hurricanesimon_vir_20261011_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1666
+    ],
+    "bytes": 649274
+  },
+  {
+    "id": "earth-pedro-bank",
+    "source": "https://science.nasa.gov/earth/earth-observatory/a-plume-of-bright-blue-in-melissas-wake/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/a-plume-of-bright-blue-in-melissa\u2019s-wake/pedrobanksediment_tmo_20251030_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/a-plume-of-bright-blue-in-melissa%E2%80%99s-wake/pedrobanksediment_tmo_20251030_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1645
+    ],
+    "bytes": 400913
+  },
+  {
+    "id": "earth-home-reef",
+    "source": "https://science.nasa.gov/earth/earth-observatory/home-reef-adds-on/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/home-reef-adds-on/homereef_oli_20251203_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/home-reef-adds-on/homereef_oli_20251203_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1780
+    ],
+    "bytes": 276290
+  },
+  {
+    "id": "earth-midwest-night",
+    "source": "https://science.nasa.gov/earth/earth-observatory/before-the-dawn-in-americas-heartland/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/before-the-dawn-in-america\u2019s-heartland/ISS075-E-226709_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/before-the-dawn-in-america%E2%80%99s-heartland/ISS075-E-226709_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1455
+    ],
+    "bytes": 507217
+  },
+  {
+    "id": "earth-lightning-borneo",
+    "source": "https://science.nasa.gov/earth/earth-observatory/tossing-fireworks-from-cloud-to-cloud/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tossing-fireworks-from-cloud-to-cloud/ISS075-E-250951_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tossing-fireworks-from-cloud-to-cloud/ISS075-E-250951_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "bytes": 327542
+  },
+  {
+    "id": "earth-grand-canyon-snow",
+    "source": "https://science.nasa.gov/earth/earth-observatory/a-grand-snow-rimmed-canyon/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/a-grand,-snow-rimmed-canyon/ISS074-E-208848_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/a-grand%2C-snow-rimmed-canyon/ISS074-E-208848_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "bytes": 764229
+  },
+  {
+    "id": "earth-pine-creek",
+    "source": "https://science.nasa.gov/earth/earth-observatory/pennsylvanias-grand-canyon/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pennsylvania\u2019s-grand-canyon/jerseyshorepa_oli_20261025_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pennsylvania%E2%80%99s-grand-canyon/jerseyshorepa_oli_20261025_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      1709,
+      2000
+    ],
+    "bytes": 882223
+  },
+  {
+    "id": "earth-ahuachapan",
+    "source": "https://science.nasa.gov/earth/earth-observatory/ahuachapan-and-its-restive-neighbors/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/ahuachap\u00e1n-and-its-restive-neighbors/ahuachapan_oli_20241125_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/ahuachap%C3%A1n-and-its-restive-neighbors/ahuachapan_oli_20241125_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      1883,
+      2000
+    ],
+    "bytes": 764342
+  },
+  {
+    "id": "earth-anak-krakatau",
+    "source": "https://science.nasa.gov/earth/earth-observatory/anak-krakatau-rumbles-again/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/anak-krakatau-rumbles-again/krakatau_vir_20260905_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/anak-krakatau-rumbles-again/krakatau_vir_20260905_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1725
+    ],
+    "bytes": 682730
+  },
+  {
+    "id": "earth-iwo-jima",
+    "source": "https://science.nasa.gov/earth/earth-observatory/eruption-extends-iwo-jimas-beach/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-enlarges-iwo-jima\u2019s-beach/iwojima_oli2_20261111_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-enlarges-iwo-jima%E2%80%99s-beach/iwojima_oli2_20261111_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1634
+    ],
+    "bytes": 625023
+  },
+  {
+    "id": "earth-arnab",
+    "source": "https://science.nasa.gov/earth/earth-observatory/arnab-strikes-india/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/arnab-strikes-india/typhoonarnab_vir_20261026_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/arnab-strikes-india/typhoonarnab_vir_20261026_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      1386
+    ],
+    "bytes": 367971
+  },
+  {
+    "id": "earth-pacific-storms",
+    "source": "https://science.nasa.gov/earth/earth-observatory/powerful-storms-continue-to-prowl-the-pacific/",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/powerful-storms-continue-to-prowl-the-pacific/polonolo_epic_20260927_lrg.jpg",
+    "final": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/powerful-storms-continue-to-prowl-the-pacific/polonolo_epic_20260927_lrg.jpg?w=2000&h=2000&fit=clip",
+    "size": [
+      2000,
+      2000
+    ],
+    "bytes": 327772
+  }
+]

@@ -369,6 +369,429 @@
   ],
   "earth": [
     {
+      "id": "earth-night-russia",
+      "title": "Aurora, Moon, and Moscow at night",
+      "mission": "International Space Station",
+      "alt": "A thin green aurora and the Moon above Earth’s limb, with Moscow and other city lights below.",
+      "caption": "An Expedition 39 astronaut photographed this night view on April 2, 2014. A thin green aurora crosses the horizon, the Moon sits just above it, and Moscow’s radial highways stand out among the city lights.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/night-colors-over-russia-83894/",
+      "capture": {
+        "date": "2014-04-02",
+        "instrument": "Nikon D3S",
+        "region": "Western Russia",
+        "detail": "ISS039-E-9160"
+      }
+    },
+    {
+      "id": "earth-northwest-aurora",
+      "title": "Aurora and moonrise over the Pacific Northwest",
+      "mission": "International Space Station",
+      "alt": "Nighttime city lights of Seattle, Vancouver, Calgary, and Edmonton, with a rising Moon and a green aurora on the horizon.",
+      "caption": "An Expedition 72 astronaut photographed western North America on March 19, 2025. Portland, Seattle, Vancouver, Edmonton, and Calgary glow below a rising Moon, and a green aurora shines farther north.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/a-northwest-night-awash-in-light-154757/",
+      "capture": {
+        "date": "2025-03-19",
+        "instrument": "Nikon Z9",
+        "region": "Pacific Northwest",
+        "detail": "ISS072-E-806482"
+      }
+    },
+    {
+      "id": "earth-colorful-aurora",
+      "title": "October 2024 aurora over the Midwest and Canada",
+      "mission": "NOAA-20",
+      "alt": "A grayscale nighttime satellite view of the eastern United States and Canada, with bright auroral ribbons over the Upper Midwest and Quebec.",
+      "caption": "VIIRS on NOAA-20 imaged this aurora on October 11, 2024, during a severe geomagnetic storm. The northern lights appear as bright ribbons over Minnesota, Wisconsin, Michigan, and several Canadian provinces.",
+      "credit": "NASA Earth Observatory / Michala Garrison",
+      "source": "https://science.nasa.gov/earth/earth-observatory/a-colorful-aurora-paints-the-night-sky-153463/",
+      "capture": {
+        "date": "2024-10-11",
+        "instrument": "VIIRS day-night band",
+        "region": "Upper Midwest and eastern Canada"
+      }
+    },
+    {
+      "id": "earth-southern-horizon",
+      "title": "Aurora australis over the Indian Ocean",
+      "mission": "International Space Station",
+      "alt": "Green aurora along Earth’s horizon above cloud-covered ocean, with station solar arrays in the foreground and stars above.",
+      "caption": "Astronaut Jack Fischer photographed the aurora australis on June 19, 2017, while the station passed over the Great Australian Bight and the cloud-covered Indian Ocean.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/lights-on-and-over-the-southern-horizon-90507/",
+      "capture": {
+        "date": "2017-06-19",
+        "instrument": "Nikon D4",
+        "region": "Indian Ocean south of Australia",
+        "detail": "ISS052-E-4998"
+      }
+    },
+    {
+      "id": "earth-australian-bight",
+      "title": "Southern lights near the Great Australian Bight",
+      "mission": "International Space Station",
+      "alt": "Green auroral curtains over clouds, with part of the space station in the foreground and a faint red glow near the horizon.",
+      "caption": "An Expedition 52 astronaut photographed the aurora australis on August 19, 2017, as the station moved over the southern Indian Ocean toward the Great Australian Bight and Melbourne.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/southern-lights-near-the-great-australian-bight-91062/",
+      "capture": {
+        "date": "2017-08-19",
+        "instrument": "Nikon D4",
+        "region": "Southern Indian Ocean",
+        "detail": "ISS052-E-63378"
+      }
+    },
+    {
+      "id": "earth-reunion-lava",
+      "title": "Réunion lava flowing toward the sea",
+      "mission": "Landsat 9",
+      "alt": "A thermal map of Réunion Island with a bright orange lava flow running east from Piton de la Fournaise toward the coast.",
+      "caption": "Landsat 9’s thermal infrared sensor imaged Piton de la Fournaise on March 28, 2026. The hot lava channel runs east toward the Indian Ocean after the February eruption.",
+      "credit": "NASA Earth Observatory / Michala Garrison / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/reunion-island-lava-reaches-the-sea/",
+      "capture": {
+        "date": "2026-03-28",
+        "instrument": "TIRS",
+        "region": "Piton de la Fournaise, Réunion"
+      }
+    },
+    {
+      "id": "earth-mayon",
+      "title": "Mayon eruption on Luzon",
+      "mission": "Landsat 8",
+      "alt": "Mayon’s conical peak with a red lava overlay, surrounded by green slopes, clouds, and the nearby coast.",
+      "caption": "Landsat 8 imaged Mayon on February 26, 2026, while lava and pyroclastic flows moved down the volcano. Infrared observations highlight the lava’s heat on the natural-color scene.",
+      "credit": "NASA Earth Observatory / Michala Garrison / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/eruption-at-mayon/",
+      "capture": {
+        "date": "2026-02-26",
+        "instrument": "OLI",
+        "region": "Mayon, Luzon, Philippines"
+      }
+    },
+    {
+      "id": "earth-kilauea",
+      "title": "Kīlauea lava glowing in the summit crater",
+      "mission": "Landsat 9",
+      "alt": "A bright orange pool of lava inside Kīlauea’s summit crater, surrounded by dark lava fields and green forest.",
+      "caption": "Landsat 9 imaged Kīlauea on March 10, 2026, after episode 43 of the eruption. Shortwave infrared data show heat from the still-glowing lava in Halema‘uma‘u Crater.",
+      "credit": "NASA Earth Observatory / Michala Garrison / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/restless-kilauea-launches-lava-and-ash/",
+      "capture": {
+        "date": "2026-03-10",
+        "instrument": "OLI",
+        "region": "Kīlauea, Hawai‘i"
+      }
+    },
+    {
+      "id": "earth-tyndall",
+      "title": "Icebergs below Tyndall Glacier",
+      "mission": "International Space Station",
+      "alt": "Tyndall Glacier ending in a gray lake dotted with icebergs, with snowy ridges and clouds around it.",
+      "caption": "An Expedition 74 astronaut photographed Tyndall Glacier in southern Chile on May 10, 2026. Ice that had calved from the glacier’s terminus floats on Lago Geikie.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/tyndalls-trail-of-bergs/",
+      "capture": {
+        "date": "2026-05-10",
+        "instrument": "Nikon Z9",
+        "region": "Tyndall Glacier, Chile",
+        "detail": "ISS074-E-582898"
+      }
+    },
+    {
+      "id": "earth-chiricahua",
+      "title": "Chiricahua National Park from Landsat",
+      "mission": "Landsat 9",
+      "alt": "A Landsat view of rugged southeastern Arizona terrain, with Chiricahua National Park outlined in yellow.",
+      "caption": "Landsat 9 imaged Chiricahua on July 2, 2026. The former national monument, redesignated as a national park in October 2026, sits in an eroded volcanic landscape of canyons and rock spires.",
+      "credit": "NASA Earth Observatory / Lauren Dauphin / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/the-land-of-the-standing-up-rocks/",
+      "capture": {
+        "date": "2026-07-02",
+        "instrument": "OLI-2",
+        "region": "Chiricahua National Park, Arizona"
+      }
+    },
+    {
+      "id": "earth-purple-haze-aurora",
+      "title": "Purple and green aurora over Kyrgyzstan",
+      "mission": "International Space Station",
+      "alt": "Green and purple aurora along Earth’s limb above city lights, photographed from the space station.",
+      "caption": "An Expedition 75 astronaut photographed this aurora on September 7, 2026, while the station was above Kyrgyzstan at about 255 miles altitude.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/purple-haze-aurora/",
+      "capture": {
+        "date": "2026-09-07",
+        "instrument": "Nikon Z9",
+        "region": "Above Kyrgyzstan",
+        "detail": "ISS075-E-88592"
+      }
+    },
+    {
+      "id": "earth-aurora-australis",
+      "title": "Aurora australis over the Southern Indian Ocean",
+      "mission": "International Space Station",
+      "alt": "A green auroral ribbon above clouds, with Earth’s limb and stars beyond.",
+      "caption": "The Expedition 23 crew photographed this aurora australis on May 29, 2010, during a geomagnetic storm. The station was over the Southern Indian Ocean at about 350 kilometers altitude.",
+      "credit": "NASA / ISS Crew Earth Observations / Image Science and Analysis Laboratory, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/aurora-australis-observed-from-the-international-space-station-44348/",
+      "capture": {
+        "date": "2010-05-29",
+        "instrument": "Nikon D3",
+        "region": "Southern Indian Ocean",
+        "detail": "ISS023-E-58455"
+      }
+    },
+    {
+      "id": "earth-aurora-airglow",
+      "title": "Aurora meeting airglow",
+      "mission": "International Space Station",
+      "alt": "Green and red aurora intersecting a band of airglow above city lights and Earth’s limb.",
+      "caption": "An Expedition 62 astronaut photographed aurora borealis crossing airglow on March 16, 2020, as the station passed south of the Alaskan Peninsula.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/aurora-meet-airglow-147122/",
+      "capture": {
+        "date": "2020-03-16",
+        "instrument": "Nikon D5",
+        "region": "South of the Alaskan Peninsula",
+        "detail": "ISS062-E-98264"
+      }
+    },
+    {
+      "id": "earth-dazzling-aurora",
+      "title": "Aurora over Quebec and Ontario",
+      "mission": "Suomi NPP",
+      "alt": "A bright auroral ribbon over Quebec and Ontario, with city lights and labeled coastlines.",
+      "caption": "VIIRS on Suomi NPP imaged this aurora on February 27, 2023, during rising activity in solar cycle 25. The day-night band records auroras, city lights, and airglow.",
+      "credit": "NASA Earth Observatory",
+      "source": "https://science.nasa.gov/earth/earth-observatory/a-dazzling-aurora-borealis-151043/",
+      "capture": {
+        "date": "2023-02-27",
+        "instrument": "VIIRS day-night band",
+        "region": "Quebec and Ontario, Canada"
+      }
+    },
+    {
+      "id": "earth-cruising-aurora",
+      "title": "Aurora borealis from the station window",
+      "mission": "International Space Station",
+      "alt": "Green and purple aurora seen through a station window, with a solar array at the left.",
+      "caption": "Astronaut Randy Bresnik photographed the aurora borealis from the International Space Station as it passed over Canada.",
+      "credit": "NASA / ISS Crew Earth Observations",
+      "source": "https://science.nasa.gov/earth/earth-observatory/cruising-past-the-aurora-borealis-147984/"
+    },
+    {
+      "id": "earth-midwest-aurora",
+      "title": "Midwest city lights and aurora",
+      "mission": "International Space Station",
+      "alt": "Nighttime city lights across the Midwest, with a green aurora along the horizon and part of the station in view.",
+      "caption": "The Expedition 29 crew photographed the Midwest at night on September 29, 2011. Chicago sits beside dark Lake Michigan, and green aurora shines farther north over Canada.",
+      "credit": "NASA / ISS Crew Earth Observations / Image Science and Analysis Laboratory, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/midwestern-usa-at-night-with-aurora-borealis-76201/",
+      "capture": {
+        "date": "2011-09-29",
+        "instrument": "Nikon D3S",
+        "region": "Midwestern United States",
+        "detail": "ISS029-E-12564"
+      }
+    },
+    {
+      "id": "earth-green-aurora-iss",
+      "title": "Green aurora from the early space station",
+      "mission": "International Space Station",
+      "alt": "A broad green auroral band above clouds and Earth’s limb.",
+      "caption": "An early International Space Station crew photographed this green aurora in October 2001, during a peak in solar activity.",
+      "credit": "NASA / ISS Crew Earth Observations",
+      "source": "https://science.nasa.gov/earth/earth-observatory/green-aurora-seen-from-the-space-station-1920/"
+    },
+    {
+      "id": "earth-goosenecks",
+      "title": "Utah’s Goosenecks from the station",
+      "mission": "International Space Station",
+      "alt": "The San Juan River winding through deep desert canyons in tight entrenched meanders.",
+      "caption": "An Expedition 75 astronaut photographed Utah’s Goosenecks on October 6, 2026. The San Juan River cuts a canyon about 1,000 feet deep through the desert.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/taking-a-gander-at-utahs-goosenecks/",
+      "capture": {
+        "date": "2026-10-06",
+        "instrument": "Nikon Z9",
+        "region": "Goosenecks State Park, Utah",
+        "detail": "ISS075-E-188830"
+      }
+    },
+    {
+      "id": "earth-hurricane-simon",
+      "title": "Hurricane Simon off Mexico",
+      "mission": "Suomi NPP",
+      "alt": "Hurricane Simon’s eye and spiral cloud bands just off Mexico’s Pacific coast.",
+      "caption": "VIIRS on Suomi NPP imaged Hurricane Simon on October 11, 2026, as the category 4 storm passed close to Mexico’s Pacific coast between Manzanillo and Puerto Vallarta.",
+      "credit": "NASA Earth Observatory / Michala Garrison",
+      "source": "https://science.nasa.gov/earth/earth-observatory/hurricane-simon-lurks-off-the-mexican-coast/",
+      "capture": {
+        "date": "2026-10-11",
+        "instrument": "VIIRS",
+        "region": "Eastern Pacific off Mexico"
+      }
+    },
+    {
+      "id": "earth-pedro-bank",
+      "title": "Pedro Bank after Hurricane Melissa",
+      "mission": "Terra",
+      "alt": "Bright turquoise sediment spreading south of Jamaica across the dark Caribbean Sea.",
+      "caption": "MODIS on Terra imaged Pedro Bank on October 30, 2025, after Hurricane Melissa stirred carbonate sediment into a bright plume south of Jamaica.",
+      "credit": "NASA Earth Observatory",
+      "source": "https://science.nasa.gov/earth/earth-observatory/a-plume-of-bright-blue-in-melissas-wake/",
+      "capture": {
+        "date": "2025-10-30",
+        "instrument": "MODIS",
+        "region": "Pedro Bank, south of Jamaica"
+      }
+    },
+    {
+      "id": "earth-home-reef",
+      "title": "Home Reef volcano in Tonga",
+      "mission": "Landsat 9",
+      "alt": "A small volcanic island in dark ocean water, with a pale plume trailing from the vent.",
+      "caption": "Landsat 9 imaged Home Reef on January 28, 2026, during an eruptive phase that began in December 2025. The volcano has been building new land in the Tonga archipelago since 2022.",
+      "credit": "NASA Earth Observatory / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/home-reef-adds-on/",
+      "capture": {
+        "date": "2026-01-28",
+        "instrument": "OLI",
+        "region": "Home Reef, Tonga"
+      }
+    },
+    {
+      "id": "earth-midwest-night",
+      "title": "Midwest city lights before dawn",
+      "mission": "International Space Station",
+      "alt": "Nighttime city lights across the eastern United States, with a station module and airglow along the horizon.",
+      "caption": "An astronaut photographed the U.S. Midwest before dawn on October 18, 2026. Chicago, Detroit, Indianapolis, Cincinnati, and Louisville stand out among the city lights.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/before-the-dawn-in-americas-heartland/",
+      "capture": {
+        "date": "2026-10-18",
+        "instrument": "Nikon Z9",
+        "region": "Midwestern United States",
+        "detail": "ISS075-E-226709"
+      }
+    },
+    {
+      "id": "earth-lightning-borneo",
+      "title": "Lightning over the South China Sea",
+      "mission": "International Space Station",
+      "alt": "Nighttime thunderstorms with lightning flashes, city lights, and fishing-boat lights near Borneo.",
+      "caption": "An Expedition 75 astronaut photographed lightning, Singapore’s city lights, and fishing fleets over the South China Sea near Borneo on October 28, 2026.",
+      "credit": "NASA / ISS Crew Earth Observations / Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "source": "https://science.nasa.gov/earth/earth-observatory/tossing-fireworks-from-cloud-to-cloud/",
+      "capture": {
+        "date": "2026-10-28",
+        "instrument": "Nikon Z9",
+        "region": "South China Sea near Borneo",
+        "detail": "ISS075-E-250951"
+      }
+    },
+    {
+      "id": "earth-grand-canyon-snow",
+      "title": "Snow on the Grand Canyon rims",
+      "mission": "International Space Station",
+      "alt": "The Grand Canyon’s layered walls with snow on the high rims and deep shadows in the gorge.",
+      "caption": "An astronaut photographed the Grand Canyon on January 26, 2026, after snow fell on the Colorado Plateau. Snow on the rims helps show which surfaces sit at higher elevation.",
+      "credit": "NASA / ISS Crew Earth Observations",
+      "source": "https://science.nasa.gov/earth/earth-observatory/a-grand-snow-rimmed-canyon/",
+      "capture": {
+        "date": "2026-01-26",
+        "instrument": "Crew camera",
+        "region": "Grand Canyon, Arizona",
+        "detail": "ISS074-E-208848"
+      }
+    },
+    {
+      "id": "earth-pine-creek",
+      "title": "Pine Creek Gorge in autumn",
+      "mission": "Landsat 8",
+      "alt": "Pine Creek Gorge cutting through forested Pennsylvania hills, with autumn color and labeled towns.",
+      "caption": "Landsat 8 imaged Pine Creek Gorge on October 25, 2026, when fall foliage covered the Allegheny Plateau. The gorge, nicknamed Pennsylvania’s Grand Canyon, reaches depths of about 1,500 feet.",
+      "credit": "NASA Earth Observatory / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/pennsylvanias-grand-canyon/",
+      "capture": {
+        "date": "2026-10-25",
+        "instrument": "OLI",
+        "region": "Pine Creek Gorge, Pennsylvania"
+      }
+    },
+    {
+      "id": "earth-ahuachapan",
+      "title": "Volcanoes of western El Salvador",
+      "mission": "Landsat 8",
+      "alt": "A volcanic landscape with crater lakes, forested peaks, and the Pacific coast of El Salvador.",
+      "caption": "Landsat 8 imaged the volcanic country around Ahuachapán on November 25, 2024. Santa Ana, El Salvador’s tallest volcano, rises on the right side of the scene.",
+      "credit": "NASA Earth Observatory / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/ahuachapan-and-its-restive-neighbors/",
+      "capture": {
+        "date": "2024-11-25",
+        "instrument": "OLI",
+        "region": "Ahuachapán, El Salvador"
+      }
+    },
+    {
+      "id": "earth-anak-krakatau",
+      "title": "Anak Krakatau eruption plume",
+      "mission": "Landsat 8",
+      "alt": "A white volcanic plume streaming from Anak Krakatau over brown ash and surrounding water.",
+      "caption": "Landsat 8 imaged Anak Krakatau on September 5, 2026, during an eruption that sent gas and ash high over the Sunda Strait.",
+      "credit": "NASA Earth Observatory / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/anak-krakatau-rumbles-again/",
+      "capture": {
+        "date": "2026-09-05",
+        "instrument": "OLI",
+        "region": "Anak Krakatau, Indonesia"
+      }
+    },
+    {
+      "id": "earth-iwo-jima",
+      "title": "Iwo Jima after a nearshore eruption",
+      "mission": "Landsat 9",
+      "alt": "Iwo Jima in dark ocean water, with clouds around the island and turquoise shallows along the coast.",
+      "caption": "Landsat 9 imaged Iwo Jima on November 11, 2026, after a submarine eruption added new beach along the island’s southeast shore.",
+      "credit": "NASA Earth Observatory / USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/eruption-extends-iwo-jimas-beach/",
+      "capture": {
+        "date": "2026-11-11",
+        "instrument": "OLI-2",
+        "region": "Iwo Jima, Japan"
+      }
+    },
+    {
+      "id": "earth-arnab",
+      "title": "Cyclone Arnab approaching India",
+      "mission": "NOAA-20",
+      "alt": "A nighttime view of Cyclone Arnab’s eye and spiral clouds over the Bay of Bengal, with city lights on the Indian coast.",
+      "caption": "VIIRS on NOAA-20 imaged Cyclone Arnab at night on October 26, 2026, as the storm approached Andhra Pradesh.",
+      "credit": "NASA Earth Observatory",
+      "source": "https://science.nasa.gov/earth/earth-observatory/arnab-strikes-india/",
+      "capture": {
+        "date": "2026-10-26",
+        "instrument": "VIIRS",
+        "region": "Bay of Bengal"
+      }
+    },
+    {
+      "id": "earth-pacific-storms",
+      "title": "Hurricane Polo off Baja California",
+      "mission": "Suomi NPP",
+      "alt": "Hurricane Polo’s eye and spiral bands over the Pacific beside the Baja California peninsula.",
+      "caption": "VIIRS imaged Hurricane Polo on September 28, 2026, as the storm approached Baja California during an active eastern Pacific season.",
+      "credit": "NASA Earth Observatory",
+      "source": "https://science.nasa.gov/earth/earth-observatory/powerful-storms-continue-to-prowl-the-pacific/",
+      "capture": {
+        "date": "2026-09-28",
+        "instrument": "VIIRS",
+        "region": "Eastern Pacific off Baja California"
+      }
+    },
+    {
       "id": "earth-shivelyuch",
       "title": "Clouds around Shivelyuch",
       "mission": "Landsat 9",
@@ -879,6 +1302,80 @@
   ],
   "jupiter": [
     {
+      "id": "jupiter-hubble-auroras-2016",
+      "title": "Hubble’s 2016 Jupiter auroras",
+      "mission": "Hubble",
+      "alt": "Jupiter’s full disk with a bright blue auroral oval over the north pole.",
+      "caption": "Hubble’s Space Telescope Imaging Spectrograph recorded far-ultraviolet auroras on May 19 and June 2, 2016, as Juno approached Jupiter. The visible-light disk comes from Hubble’s Outer Planet Atmospheres Legacy program on April 21, 2014.",
+      "credit": "NASA, ESA, and J. Nichols (University of Leicester); Acknowledgment: A. Simon (NASA/GSFC) and the OPAL team",
+      "source": "https://science.nasa.gov/asset/hubble/auroras-on-jupiter/",
+      "capture": {
+        "date": "2016-06-02",
+        "instrument": "STIS and WFC3/UVIS",
+        "region": "North polar aurora"
+      }
+    },
+    {
+      "id": "jupiter-north-south-auroras",
+      "title": "Northern and southern auroras",
+      "mission": "Hubble",
+      "alt": "A monochrome Jupiter disk with inset close-ups of the northern and southern auroral ovals.",
+      "caption": "Hubble’s Space Telescope Imaging Spectrograph imaged both of Jupiter’s auroral ovals on September 20, 1997. The insets show auroral curtains and the bright footprints left where Io’s electrical current enters the atmosphere.",
+      "credit": "John Clarke (University of Michigan), and NASA",
+      "source": "https://science.nasa.gov/asset/hubble/jupiters-northern-and-southern-auroras/",
+      "capture": {
+        "date": "1997-09-20",
+        "instrument": "STIS and WFPC2",
+        "region": "North and south polar auroras"
+      }
+    },
+    {
+      "id": "jupiter-moon-footprints",
+      "title": "Moon footprints in Jupiter’s aurora",
+      "mission": "Hubble",
+      "alt": "An electric-blue auroral oval with bright spots from Io, Ganymede, and Europa.",
+      "caption": "This ultraviolet close-up from November 26, 1998, shows Jupiter’s main auroral oval and the magnetic footprints of Io, Ganymede, and Europa.",
+      "credit": "NASA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: NASA/ESA, John Clarke (University of Michigan)",
+      "source": "https://science.nasa.gov/photojournal/pj-satellite-footprints-seen-in-jupiter-aurora/",
+      "capture": {
+        "date": "1998-11-26",
+        "instrument": "STIS",
+        "region": "North polar aurora"
+      }
+    },
+    {
+      "id": "jupiter-aurora-1996",
+      "title": "Jupiter’s aurora changing as the planet rotates",
+      "mission": "Hubble",
+      "alt": "Visible and ultraviolet Jupiter views showing auroral ovals that change brightness and shape.",
+      "caption": "Hubble ultraviolet images show Jupiter’s auroras changing brightness and shape as the planet rotates. The upper panel marks Io’s orbit and the current that links the moon to Jupiter’s poles.",
+      "credit": "J. Clarke (University of Michigan) and NASA",
+      "source": "https://science.nasa.gov/missions/hubble/hubble-follows-rapid-changes-in-jupiters-aurora/"
+    },
+    {
+      "id": "jupiter-aurora-1992",
+      "title": "First ultraviolet image of Jupiter’s aurora",
+      "mission": "Hubble",
+      "alt": "A 1992 Hubble view of Jupiter with an inset of the northern ultraviolet aurora.",
+      "caption": "Hubble’s Faint Object Camera recorded this ultraviolet aurora on February 8, 1992. The full-disk image marks the northern aurora’s location on the planet.",
+      "credit": "NASA / ESA",
+      "source": "https://science.nasa.gov/missions/hubble/nasa-hubble-space-telescope-photographs-jupiter-aurora/",
+      "capture": {
+        "date": "1992-02-08",
+        "instrument": "Faint Object Camera",
+        "region": "North polar aurora"
+      }
+    },
+    {
+      "id": "jupiter-grs-over-time",
+      "title": "The Great Red Spot from 1995 to 2014",
+      "mission": "Hubble",
+      "alt": "Jupiter beside three close-ups of the Great Red Spot in 1995, 2009, and 2014.",
+      "caption": "Hubble images from 1995, 2009, and 2014 show the Great Red Spot shrinking. In 2014 NASA measured the long axis at about 10,250 miles, down from 13,020 miles in 1995 and 11,130 miles in 2009.",
+      "credit": "NASA / ESA",
+      "source": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/"
+    },
+    {
       "id": "jupiter-opal-2024",
       "title": "Hubble Jupiter rotation in 2024",
       "mission": "Hubble",
@@ -1132,6 +1629,89 @@
   ],
   "saturn": [
     {
+      "id": "saturn-dynamic-auroras",
+      "title": "Saturn’s south-pole aurora over three days",
+      "mission": "Hubble",
+      "alt": "Three Hubble views of Saturn from January 24, 26, and 28, 2004, each with a blue auroral glow near the south pole.",
+      "caption": "Hubble observed Saturn’s southern aurora on January 24, 26, and 28, 2004. The ultraviolet glow appears blue here; the display brightened on January 28 as a solar-wind disturbance arrived.",
+      "credit": "NASA, ESA, J. Clarke (Boston University), and Z. Levay (STScI)",
+      "source": "https://science.nasa.gov/asset/hubble/saturns-dynamic-auroras/",
+      "capture": {
+        "date": "2004-01-28",
+        "instrument": "STIS and ACS/HRC",
+        "region": "South polar aurora"
+      }
+    },
+    {
+      "id": "saturn-hubble-stis-aurora",
+      "title": "Saturn’s ultraviolet auroral curtains",
+      "mission": "Hubble",
+      "alt": "Saturn with rings and red-orange auroral glows at the north and south poles.",
+      "caption": "Hubble’s Space Telescope Imaging Spectrograph took this ultraviolet view of Saturn’s auroras in October 1997. Red marks atomic hydrogen emission, and white traces mark molecular hydrogen.",
+      "credit": "NASA / JPL / STScI",
+      "source": "https://science.nasa.gov/photojournal/hubble-provides-clear-images-of-saturns-aurora-2/"
+    },
+    {
+      "id": "saturn-cassini-south-oval",
+      "title": "Cassini’s first full south-pole auroral oval",
+      "mission": "Cassini",
+      "alt": "Two false-color views of Saturn’s south pole, with a blue auroral oval around an orange disk.",
+      "caption": "Cassini’s ultraviolet imaging spectrograph captured Saturn’s entire south-pole auroral oval on June 21, 2005. The two frames, about an hour apart, show the aurora changing brightness.",
+      "credit": "NASA / JPL / University of Colorado",
+      "source": "https://science.nasa.gov/photojournal/saturns-auroras-2/",
+      "capture": {
+        "date": "2005-06-21",
+        "instrument": "Ultraviolet Imaging Spectrograph",
+        "region": "South pole"
+      }
+    },
+    {
+      "id": "saturn-colorful-aurora",
+      "title": "Saturn’s red and purple auroral curtains",
+      "mission": "Cassini",
+      "alt": "Red and purple auroral curtains glowing above Saturn’s night side, with star trails in the background.",
+      "caption": "Cassini photographed these bright auroras on November 29, 2010. Saturn’s hydrogen aurora appears red at the bottom and purple at the top, the reverse of Earth’s usual green-and-red curtains. This curtain is about 870 miles (1,400 kilometers) tall.",
+      "credit": "NASA / JPL-Caltech / SSI",
+      "source": "https://science.nasa.gov/photojournal/saturns-colorful-aurora/",
+      "capture": {
+        "date": "2010-11-29",
+        "instrument": "Imaging Science Subsystem",
+        "region": "High-latitude aurora"
+      }
+    },
+    {
+      "id": "saturn-glowing-southern-lights",
+      "title": "Infrared southern lights",
+      "mission": "Cassini",
+      "alt": "A false-color infrared view of Saturn’s south pole with green auroral glow above the clouds.",
+      "caption": "Cassini’s visual and infrared mapping spectrometer built this composite from 65 observations on November 1, 2008. Green marks auroral emission stretching about 1,000 kilometers above the south-polar cloud tops.",
+      "credit": "NASA / JPL / ASI / University of Arizona / University of Leicester",
+      "source": "https://science.nasa.gov/photojournal/glowing-southern-lights/",
+      "capture": {
+        "date": "2008-11-01",
+        "instrument": "Visual and Infrared Mapping Spectrometer",
+        "region": "South pole"
+      }
+    },
+    {
+      "id": "saturn-polar-aurora",
+      "title": "Saturn’s north polar aurora",
+      "mission": "Cassini",
+      "alt": "A false-color infrared mosaic of Saturn’s north pole, with a blue auroral ring around a red polar storm.",
+      "caption": "Cassini’s infrared mapping spectrometer shows Saturn’s northern polar aurora as a blue ring around the polar storm and surrounding clouds.",
+      "credit": "NASA / JPL / University of Arizona",
+      "source": "https://science.nasa.gov/photojournal/saturns-polar-aurora/"
+    },
+    {
+      "id": "saturn-farewell-aurora",
+      "title": "Cassini’s farewell look at Saturn’s aurora",
+      "mission": "Cassini",
+      "alt": "A blue ultraviolet map of Saturn’s north polar aurora with bright patches around the oval.",
+      "caption": "Cassini’s ultraviolet imaging spectrograph recorded this north-polar aurora near the end of the mission, as the spacecraft prepared for its final plunge into Saturn.",
+      "credit": "NASA / JPL-Caltech / University of Colorado / University of Liege-LPAP",
+      "source": "https://science.nasa.gov/photojournal/polar-lights-at-saturn-bid-cassini-farewell/"
+    },
+    {
       "id": "saturn-opal-filters",
       "title": "Saturn in six Hubble filters",
       "mission": "Hubble",
@@ -1363,6 +1943,57 @@
     }
   ],
   "uranus": [
+    {
+      "id": "uranus-aurora-2011",
+      "title": "First clear Earth-based views of Uranus’s aurorae",
+      "mission": "Hubble",
+      "alt": "Two views of Uranus from November 2011, each with faint rings and a bright auroral spot.",
+      "caption": "Hubble observed Uranus on November 16 and 29, 2011, during heightened solar activity. The bright spots are aurorae, which appear far from the rotational poles because Uranus’s magnetic field is tilted.",
+      "credit": "NASA, ESA, and L. Lamy (Observatory of Paris, CNRS, CNES)",
+      "source": "https://science.nasa.gov/asset/hubble/hubble-spots-aurorae-on-the-planet-uranus/",
+      "capture": {
+        "date": "2011-11-16",
+        "instrument": "Space Telescope Imaging Spectrograph",
+        "region": "Auroral spots"
+      }
+    },
+    {
+      "id": "uranus-aurora-2017",
+      "title": "Intense aurorae after solar-wind shocks",
+      "mission": "Hubble",
+      "alt": "Two composite views of Uranus with rings and bright auroral patches on the disk.",
+      "caption": "Hubble’s 2012 and 2014 ultraviolet observations caught Uranus’s aurorae after two solar-wind shocks. The team recorded the most intense Uranian aurorae then seen and showed that the auroral regions rotate with the planet.",
+      "credit": "ESA/Hubble & NASA, L. Lamy / Observatoire de Paris",
+      "source": "https://science.nasa.gov/missions/hubble/hubble-spots-auroras-on-uranus/"
+    },
+    {
+      "id": "uranus-aurora-2022",
+      "title": "Uranus aurorae on October 10, 2022",
+      "mission": "Hubble",
+      "alt": "Uranus with a pale disk, a faint ring, and blue-purple auroral patches on the left and right limbs.",
+      "caption": "Hubble’s Space Telescope Imaging Spectrograph observed Uranus on October 10, 2022, in visible and ultraviolet light. The blue-purple patches mark auroral activity used to refine the planet’s rotation period.",
+      "credit": "ESA/Hubble, NASA, L. Lamy, L. Sromovsky",
+      "source": "https://esahubble.org/images/heic2503b/",
+      "capture": {
+        "date": "2022-10-10",
+        "instrument": "STIS",
+        "region": "Auroral patches"
+      }
+    },
+    {
+      "id": "uranus-aurora-2022-trio",
+      "title": "Uranus aurorae across October 2022",
+      "mission": "Hubble",
+      "alt": "Three Hubble views of Uranus from October 8, 10, and 24, 2022, each with changing auroral patches.",
+      "caption": "These Hubble frames from October 8, 10, and 24, 2022, show Uranus’s aurorae shifting from day to day. The observations helped measure an interior rotation period of 17 hours, 14 minutes, and 52 seconds.",
+      "credit": "ESA/Hubble, NASA, L. Lamy, L. Sromovsky",
+      "source": "https://esahubble.org/images/heic2503a/",
+      "capture": {
+        "date": "2022-10-10",
+        "instrument": "STIS",
+        "region": "Auroral patches"
+      }
+    },
     {
       "id": "uranus-pole-rotation",
       "title": "Toward Uranus's pole of rotation",
@@ -2063,6 +2694,81 @@
       "caption": "The research team used Webb to identify carbon dioxide and hydrogen peroxide on Charon’s icy surface.",
       "credit": "SwRI / Protopapa et al. / NASA / ESA / CSA / STScI / Johns Hopkins APL",
       "source": "https://www.swri.org/newsroom/press-releases/swri-led-team-discovers-carbon-dioxide-hydrogen-peroxide-pluto-s-moon-charon"
+    }
+  ],
+  "io": [
+    {
+      "id": "io-aurorae",
+      "title": "Io’s aurorae in eclipse",
+      "mission": "Galileo",
+      "alt": "Io glowing red, green, and violet in eclipse, beside a sunlit map of the same hemisphere.",
+      "caption": "Galileo photographed Io in Jupiter’s shadow on May 31, 1998. Red, green, and violet glows come from atmospheric gases struck by charged particles; blue glows mark dense volcanic plumes.",
+      "credit": "NASA / JPL / University of Arizona",
+      "source": "https://science.nasa.gov/photojournal/ios-aurorae/",
+      "capture": {
+        "date": "1998-05-31",
+        "instrument": "Solid State Imaging camera",
+        "region": "Io in eclipse"
+      }
+    },
+    {
+      "id": "io-eclipse-aurora",
+      "title": "Io glowing in Jupiter’s shadow",
+      "mission": "New Horizons",
+      "alt": "Io in darkness, outlined by auroral glow, with bright volcanic hot spots on the disk.",
+      "caption": "New Horizons combined eight LORRI frames from February 27, 2007, to show Io in Jupiter’s shadow. Hot lava, volcanic plumes, and auroral glow outline the moon.",
+      "credit": "NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute",
+      "source": "https://science.nasa.gov/photojournal/io-in-eclipse/",
+      "capture": {
+        "date": "2007-02-27",
+        "instrument": "LORRI",
+        "region": "Io in eclipse"
+      }
+    },
+    {
+      "id": "io-glowing-dark",
+      "title": "Hot spots and aurora on Io’s night side",
+      "mission": "Galileo",
+      "alt": "Io’s night side with red volcanic hot spots and a green auroral glow, beside a Voyager map of the same face.",
+      "caption": "Galileo photographed Io in Jupiter’s shadow on June 29, 1996. Red spots are volcanic hot spots; greenish glow near the limb is auroral or airglow emission.",
+      "credit": "NASA / JPL / Ames Research Center",
+      "source": "https://science.nasa.gov/photojournal/io-glowing-in-the-dark/",
+      "capture": {
+        "date": "1996-06-29",
+        "instrument": "Solid State Imaging camera",
+        "region": "Io night side"
+      }
+    }
+  ],
+  "ganymede": [
+    {
+      "id": "ganymede-aurora-stis",
+      "title": "Ganymede’s auroral belts",
+      "mission": "Hubble",
+      "alt": "Ganymede with two bright blue auroral belts across the northern and southern hemispheres.",
+      "caption": "Hubble’s Space Telescope Imaging Spectrograph observed Ganymede’s ultraviolet auroral belts and overlaid them on a Galileo visible-light globe. The belts follow the moon’s magnetic field.",
+      "credit": "NASA, ESA, and J. Saur (University of Cologne, Germany); Ganymede globe: NASA, JPL, and the Galileo Project",
+      "source": "https://science.nasa.gov/asset/hubble/ganymede-aurorae-stis/"
+    },
+    {
+      "id": "ganymede-aurora-1998",
+      "title": "First ultraviolet images of Ganymede’s aurora",
+      "mission": "Hubble",
+      "alt": "Two ultraviolet maps of Ganymede showing bright auroral bands near the poles.",
+      "caption": "Hubble’s Space Telescope Imaging Spectrograph took these first ultraviolet images of Ganymede in 1998. The auroral bands were early evidence that the moon has a permanent magnetic field.",
+      "credit": "NASA, ESA, Lorenz Roth (KTH)",
+      "source": "https://science.nasa.gov/asset/hubble/hubbles-ultraviolet-observations-of-ganymede-in-1998/"
+    }
+  ],
+  "europa": [
+    {
+      "id": "europa-aurora-plumes",
+      "title": "Auroral emission over Europa’s south pole",
+      "mission": "Hubble",
+      "alt": "Europa’s icy disk with a pixelated blue map of auroral emission over the south pole.",
+      "caption": "Hubble spectroscopically detected auroral oxygen and hydrogen emission over Europa’s south pole in December 2012. NASA presents the detection as the first strong evidence of water vapor above the moon.",
+      "credit": "NASA / ESA / L. Roth / SWRI / University of Cologne",
+      "source": "https://science.nasa.gov/photojournal/water-vapor-over-europa/"
     }
   ]
 }

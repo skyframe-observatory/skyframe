@@ -48,6 +48,7 @@ import type { MarsOverlay } from "../scene/bodies/MarsObjects";
 import { isPlanetId, planetFactsSource, planets } from "../scene/bodies/planets";
 import type { PlanetId } from "../scene/bodies/planets";
 import PlanetCloseups, { CloseupViewer, closeupDirectory } from "./PlanetCloseups";
+import AtmosphereNotes from "./AtmosphereNotes";
 import MissionMedia from "./MissionMedia";
 import { bodyClips } from "./missionAudioCatalog";
 import MissionImage from "./MissionImage";
@@ -643,6 +644,9 @@ export default function BodyMission({
             <a href={galileanMoonImages[body].source}>Official image source</a>
           </>} />
         <OceanWorldPanel body={body} />
+        {(body === "io" || body === "ganymede" || body === "europa") && (
+          <PlanetCloseups body={body} initialPhotoId={initialPhotoId} />
+        )}
         <JupiterMissionCatalog moon={body} onFlight={onGiantPlanetFlight} onPhoto={onJupiterPhoto} onEntry={onGalileoProbeEntry} onInspectCraft={onInspectCraft} />
       </>
     );
@@ -815,6 +819,7 @@ export default function BodyMission({
           </>
         )}
         <MissionMilestoneCatalog body={body} initialSelection={initialPhotoId} />
+        {(body === "jupiter" || body === "saturn" || body === "neptune") && <AtmosphereNotes body={body} />}
         <PlanetCloseups body={body} initialPhotoId={initialPhotoId} onMarsPhoto={body === 'mars' ? onMarsPhoto : undefined} />
         <p className="sources">
           {body === "pluto" || body === "uranus" ? (

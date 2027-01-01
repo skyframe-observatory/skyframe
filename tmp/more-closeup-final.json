@@ -1,0 +1,334 @@
+{
+  "earth-night-russia": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/night-colors-over-russia-83894/",
+    "title": "Night Colors over Russia - NASA Science",
+    "description": "The aurora borealis, the Moon, and Moscow light up a spring evening.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=720&h=480&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "credits": [],
+    "astronaut": [
+      [
+        "ISS039-E-9160",
+        "April 2, 2014"
+      ]
+    ],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=720&h=480&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160.jpg?w=600&h=480&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/83000/83894/ISS039-E-009160_lrg.jpg?w=300&h=300&fit=clip"
+    ]
+  },
+  "earth-northwest-aurora": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/a-northwest-night-awash-in-light-154757/",
+    "title": "A Northwest Night Awash in Light - NASA Science",
+    "description": "The glow of city lights, the aurora, and a rising Moon illuminate the night along the northwest coast of North America.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=720&h=480&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "credits": [],
+    "astronaut": [
+      [
+        "ISS072-E-806482",
+        "March 19, 2025"
+      ]
+    ],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=720&h=480&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482.jpg?w=600&h=480&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482_lrg.jpg?w=300&h=300&fit=clip"
+    ]
+  },
+  "earth-colorful-aurora": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/a-colorful-aurora-paints-the-night-sky-153463/",
+    "title": "A Colorful Aurora Paints the Night Sky - NASA Science",
+    "description": "A powerful geomagnetic storm caused a display of light that was visible unusually far from Earth\u2019s poles.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/aurora_vir2_20241011.jpg?w=720&h=900&fit=clip",
+    "size": [
+      1600,
+      2000
+    ],
+    "credits": [],
+    "astronaut": [],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=768&h=3900&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=1024&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=1536&h=1536&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=2048&h=2048&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/153000/153463/naaurora_vir2_20241011_lrg.jpg?w=600&h=600&fit=clip"
+    ]
+  },
+  "earth-southern-horizon": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/lights-on-and-over-the-southern-horizon-90507/",
+    "title": "Lights On and Over the Southern Horizon - NASA Science",
+    "description": "An astronaut caught a glimpse of the aurora australis while looking out across the Indian Ocean.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90507/ISS052-E-4998.jpg?w=720&h=480&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "credits": [],
+    "astronaut": [
+      [
+        "ISS052-E-4998",
+        "June 19, 2017"
+      ]
+    ],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90507/ISS052-E-4998.jpg?w=720&h=480&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90510/iss052e002625.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90510/iss052e002625.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90510/iss052e002625.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90510/iss052e002625.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90510/iss052e002625.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90510/iss052e002625.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90510/iss052e002625.jpg?w=600&h=480&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90510/iss052e002625.jpg?w=720&h=480&fit=clip",
+      "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/90000/90507/ISS052-E-4998.jpg",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90507/ISS052-E-4998.jpg?w=150&h=150&fit=clip"
+    ]
+  },
+  "earth-australian-bight": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/southern-lights-near-the-great-australian-bight-91062/",
+    "title": "Southern Lights near the Great Australian Bight - NASA Science",
+    "description": "Auroras show out atmosphere\u2019s connection to the heliosphere\u2014the solar system-wide atmosphere of the Sun.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=720&h=480&fit=clip",
+    "size": [
+      2000,
+      1333
+    ],
+    "credits": [],
+    "astronaut": [
+      [
+        "ISS052-E-63378",
+        "August 19, 2017"
+      ]
+    ],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=720&h=480&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378.jpg?w=600&h=480&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/91000/91062/iss052e063378_lrg.jpg?w=300&h=300&fit=clip"
+    ]
+  },
+  "earth-reunion-lava": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/reunion-island-lava-reaches-the-sea/",
+    "title": "R\u00e9union Island Lava Reaches the Sea - NASA Science",
+    "description": "The February 2026 eruption at Piton de la Fournaise has lasted longer and produced a larger volume of lava than recent eruptions from this frequently active volcano.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+    "size": [
+      2000,
+      1125
+    ],
+    "credits": [],
+    "astronaut": [],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=768&h=1396&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=1024&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=1536&h=1396&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=2048&h=1396&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/r\u00e9union-island-lava-reaches-the-sea/reunioneruption_oli2_20260328_lrg.jpg?w=600&h=600&fit=clip"
+    ]
+  },
+  "earth-mayon": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/eruption-at-mayon/",
+    "title": "Eruption at Mayon - NASA Science",
+    "description": "Activity at the volcano in the Philippines sent lava and pyroclastic flows down the volcano\u2019s flanks and prompted evacuations in nearby communities.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+    "size": [
+      2000,
+      1125
+    ],
+    "credits": [],
+    "astronaut": [],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=768&h=1967&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=1024&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=1536&h=1536&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=2048&h=1967&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/eruption-at-mayon/mayonvolcano_oli_20260226_lrg.jpg?w=600&h=600&fit=clip"
+    ]
+  },
+  "earth-kilauea": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/restless-kilauea-launches-lava-and-ash/",
+    "title": "Restless K\u012blauea Launches Lava and Ash - NASA Science",
+    "description": "Episode 43 of the Hawaiian volcano\u2019s current eruption was marked by high lava fountains and widespread ash dispersal.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+    "size": [
+      2000,
+      1125
+    ],
+    "credits": [],
+    "astronaut": [],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=768&h=1439&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=1024&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=1536&h=1439&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=2048&h=1439&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/restless-k\u012blauea-launches-lava-and-ash/kilauea_oli2_20260311_lrg.jpg?w=600&h=600&fit=clip"
+    ]
+  },
+  "earth-pasterze": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/pasterze-hangs-on-as-austrias-largest-glacier/",
+    "title": "Pasterze Hangs on as Austria\u2019s Largest Glacier - NASA Science",
+    "description": "One narrowing icefall remains the linchpin for the Alpine glacier\u2014and it may not be long for this world.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+    "size": [
+      2000,
+      1125
+    ],
+    "credits": [],
+    "astronaut": [],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=768&h=3061&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=1024&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=1536&h=1536&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=2048&h=2048&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/pasterze-hangs-on-as-austria\u2019s-largest-glacier/pasterzeglacier_tm5_19850822_lrg.jpg?w=600&h=600&fit=clip"
+    ]
+  },
+  "earth-tyndall": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/tyndalls-trail-of-bergs/",
+    "title": "Tyndall\u2019s Trail of Bergs - NASA Science",
+    "description": "Ice splintered off the southern Patagonia glacier and drifted across a growing glacial lake.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+    "size": [
+      2000,
+      1125
+    ],
+    "credits": [],
+    "astronaut": [],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=2048&h=1439&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=768&h=1439&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=1024&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=1536&h=1439&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/tyndall\u2019s-trail-of-bergs/ISS074-E-582898.jpg?w=400&h=400&fit=clip"
+    ]
+  },
+  "earth-chiricahua": {
+    "page": "https://science.nasa.gov/earth/earth-observatory/the-land-of-the-standing-up-rocks/",
+    "title": "The Land of the Standing-Up Rocks - NASA Science",
+    "description": "A national monument since the 1920s, Chiricahua is America&#039;s newest national park.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+    "size": [
+      2000,
+      1125
+    ],
+    "credits": [],
+    "astronaut": [],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=768&h=2267&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=1024&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=1536&h=1536&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=2048&h=2048&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=100&h=100&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=200&h=200&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=400&h=400&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/the-land-of-the-standing-up-rocks/chiricahua_oli2_20260702_lrg.jpg?w=600&h=600&fit=clip"
+    ]
+  },
+  "saturn-dynamic-auroras": {
+    "page": "https://science.nasa.gov/asset/hubble/saturns-dynamic-auroras/",
+    "title": "Saturn&#039;s Dynamic Auroras - NASA Science",
+    "description": "These images reveal the dynamic nature of Saturn&#039;s auroras. Viewing the planet&#039;s southern polar region for several days, NASA&#039;s Hubble Space Telescope snapped a series of photographs of the aurora dancing in the sky. The snapshots show that Saturn&#039;s auroras differ in character...",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=819&h=1024&fit=clip",
+    "size": [
+      1600,
+      2000
+    ],
+    "credits": [],
+    "astronaut": [],
+    "lrg": [
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=819&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=2400&h=3000&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M84XT7P39CEM95KFQCGVY1CT.jpg?w=1024",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=2000&h=2000&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=150&h=150&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=300&h=300&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=768&h=3000&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=1024&h=1024&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=1536&h=1536&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=2048&h=2048&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=50&h=50&fit=clip",
+      "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2005/02/STScI-01EVT8A37QHDY6YE8T12SE5ASX.jpg?w=100&h=100&fit=clip"
+    ]
+  }
+}

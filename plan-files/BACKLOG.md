@@ -30,7 +30,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 
 - [ ] Interior cutaway diagrams for Europa, Enceladus, Titan, and Ganymede.
 - [ ] Orbit details: tidal locking, the Io, Europa, and Ganymede resonance, and eclipse and transit timing.
-- [ ] Atmosphere and weather: the size of Jupiter's Great Red Spot over time, Saturn's north polar hexagon, and Neptune's Great Dark Spot.
 
 ### App features
 
@@ -39,7 +38,6 @@ Check each item against the existing catalogs before starting. Trajectories come
 ## Optional ideas
 
 - [ ] Consider a toggleable Science Fiction section in Missions for clearly labeled fictional locations or phenomena, such as the wormhole near Saturn in Interstellar.
-- [ ] Add auroras, for example as photos on every planet that has them.
 - [ ] Add a Viewer number to how many users are on the website, just a counter in like the Help button that shows how many live users are viewing the website at the moment would be sick, anyone who has it loaded can be done simply.
 - [ ] Mars polish carried over from the finished Mars work: sol-timed rover animation with per-vertex sols (the scrubber is approximate), per-flight Ingenuity animation (the path is a waypoint sequence, not a dense track), extra stills for Hope, Mars Express, and Mariner 4 and 9, and a hosted Psyche time-lapse video (only a news page exists now).
 
