@@ -821,6 +821,17 @@
     "source": "https://www.esa.int/media/still-image-of-dimorphos-casting-shade-on-didymos",
     "width": 1020,
     "height": 1020
+   },
+   {
+    "id": "didymos-underlit",
+    "file": "small-bodies/hera/didymos-underlit.jpg",
+    "title": "Didymos and Dimorphos lit from below",
+    "caption": "Hera’s Asteroid Framing Camera photographed Didymos and Dimorphos on December 16, 2026, from 24.9 km away, with sunlight coming from the bottom of the frame.",
+    "credit": "ESA",
+    "license": "ESA Standard Licence",
+    "source": "https://www.esa.int/media/didymos-and-dimorphos-asteroids-sunlit-from-below",
+    "width": 1020,
+    "height": 1020
    }
   ],
   "videos": []

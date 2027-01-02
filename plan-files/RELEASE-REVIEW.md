@@ -4,6 +4,7 @@ Candidate links for human review. Check rights, credits, capture dates, object i
 
 - Saturn: review missing or renamed satellite S/2009 S1 ([JPL satellite discoveries](https://ssd.jpl.nasa.gov/sats/discovery.html))
 - Compare Saturn moon inventory (bundled 292, JPL/IAU 293): [JPL satellite discoveries](https://ssd.jpl.nasa.gov/sats/discovery.html)
+- ESA/Hubble releases (archive listing): [potm2611a](https://esahubble.org/images/potm2611a)
 - NASA Photojournal / sun (2026-12-21): [NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel](https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel)
 - NASA Photojournal / sun (2026-12-08): [Technicians Prepare Electra-Lite Radio for NASA’s Perseverance](https://science.nasa.gov/photojournal/technicians-prepare-electra-lite-radio-for-nasas-perseverance)
 - NASA (2026-12-23): [Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars](https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars)
@@ -99,3 +100,26 @@ These Hubble and Webb releases are artwork, charts, or collages, so they stay ou
 - https://esawebb.org/images/weic2623b
 - https://esawebb.org/images/ann2602a
 - https://esawebb.org/images/weic2624c
+- https://esawebb.org/images/weic2623a
+- https://esahubble.org/images/sci26007a
+- https://esahubble.org/images/heic2614c
+- https://esahubble.org/images/heic2614d
+- https://esahubble.org/images/heic2614e
+- https://esahubble.org/images/heic2614f
+- https://chandra.harvard.edu/photo/2026/tycho
+- https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-glimpsed-in-alignment
+- https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight
+- https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one
+- https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two
+- https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa
+- https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out
+- https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches
+- https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards
+- https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained
+- https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment
+- https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year
+- https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride
+- https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form
+- https://images.nasa.gov/details/JPL-20261229-WHATSUf-0001-Whats_Up_January_2027
+- https://images.nasa.gov/details/ACD26-0161-044
+- https://images.nasa.gov/details/ACD26-0161-039

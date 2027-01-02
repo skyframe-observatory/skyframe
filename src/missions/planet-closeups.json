@@ -947,6 +947,21 @@
       "caption": "An astronaut captured golden light on high mountain ridges as the valleys remained in shadow.",
       "credit": "NASA/JSC",
       "source": "https://science.nasa.gov/earth/earth-observatory/alpenglow-bathes-himalayan-peaks-in-gold/"
+    },
+    {
+      "id": "earth-snowy-chicago",
+      "title": "Snowy Chicago and Lake Michigan",
+      "mission": "International Space Station",
+      "alt": "Snow covers Chicago and the land around the southern end of Lake Michigan, with dark open water along the shore.",
+      "caption": "CSA astronaut Joshua Kutryk photographed snow-covered Chicago and the southern shoreline of Lake Michigan from the International Space Station on December 16, 2026. The Little Kankakee River cuts through the snow on the right.",
+      "credit": "CSA/Joshua Kutryk",
+      "source": "https://www.nasa.gov/image-article/snowy-chicago/",
+      "capture": {
+        "date": "2026-12-16",
+        "instrument": "Crew camera",
+        "region": "Chicago, Illinois",
+        "detail": "ISS075-E-327335"
+      }
     }
   ],
   "mars": [

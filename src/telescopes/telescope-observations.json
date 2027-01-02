@@ -65214,5 +65214,154 @@
       ]
     },
     "distanceLy": 214
+  },
+  {
+    "id": "potm2610a",
+    "telescope": "hubble",
+    "name": "Messier 30",
+    "program": "13297",
+    "description": "Today’s ESA/Hubble Picture of the Month gives us a lesson in galactic history. This sparkling collection of stars is named Messier 30 (M30) after Charles…",
+    "source": "https://esahubble.org/images/potm2610a/",
+    "window": "August 2014 UTC",
+    "instrument": "WFC3/UVIS + ACS/WFC",
+    "filters": "UV U B V I",
+    "credit": "ESA/Hubble & NASA, M. Libralato, G. Piotto, A. Sarajedini",
+    "wcs": {
+      "dimension": [
+        3887.0,
+        3427.0
+      ],
+      "pixel": [
+        1943.5,
+        1713.5
+      ],
+      "sky": [
+        325.0923837501924,
+        -23.180009039152136
+      ],
+      "cd": [
+        6.63200065345437e-06,
+        8.794573243700368e-06,
+        8.794573243700368e-06,
+        -6.63200065345437e-06
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "icau0dhhq",
+        "start": "2014-08-19T03:56:58.517Z",
+        "filter": "F438W",
+        "instrument": "WFC3/UVIS",
+        "end": "2014-08-19T03:58:03.523Z",
+        "duration": 65.0
+      },
+      {
+        "id": "icau0d010",
+        "start": "2014-08-19T04:45:55.543Z",
+        "filter": "F336W",
+        "instrument": "WFC3/UVIS",
+        "end": "2014-08-19T05:16:51.523Z",
+        "duration": 606.0
+      },
+      {
+        "id": "icau0d020",
+        "start": "2014-08-19T04:53:35.510Z",
+        "filter": "F275W",
+        "instrument": "WFC3/UVIS",
+        "end": "2014-08-19T05:31:33.540Z",
+        "duration": 1450.0
+      },
+      {
+        "id": "hst_13297_0d_acs_wfc_f814w_jcau0d",
+        "start": "2014-08-19T05:19:49.451Z",
+        "filter": "F814W",
+        "instrument": "ACS/WFC",
+        "end": "2014-08-19T05:29:33.507Z",
+        "duration": 583.0
+      }
+    ],
+    "published": "2026-11-05",
+    "reference": {
+      "id": "hst_13297_0d_acs_wfc_f814w_jcau0d",
+      "start": "2014-08-19T05:19:49.451Z",
+      "end": "2014-08-19T05:29:33.507Z",
+      "position": [
+        6855.4248793,
+        -364.531742,
+        918.1534398
+      ]
+    },
+    "distanceLy": 27500
+  },
+  {
+    "id": "hubble-potm2612a",
+    "telescope": "hubble",
+    "name": "Northern Coalsack",
+    "program": "15208",
+    "description": "Hubble’s view of the Northern Coalsack shows two dense gas clumps, called frEGGs, outlined by glowing hydrogen.",
+    "source": "https://esahubble.org/images/potm2612a/",
+    "window": "May 2018 UTC",
+    "instrument": "ACS/WFC",
+    "filters": "V V I I N II",
+    "credit": "ESA/Hubble & NASA, R. Sahai",
+    "wcs": {
+      "dimension": [
+        3943.0,
+        3801.0
+      ],
+      "pixel": [
+        1971.5,
+        1900.5
+      ],
+      "sky": [
+        308.6694902433923,
+        40.877022755398364
+      ],
+      "cd": [
+        -1.3625467258310492e-05,
+        -2.668271477098925e-06,
+        -2.668271477098925e-06,
+        1.3625467258310492e-05
+      ]
+    },
+    "productVersion": "MAST calibration level 3",
+    "exposures": [
+      {
+        "id": "jdnn01010",
+        "start": "2018-05-06T02:07:45.847Z",
+        "filter": "F658N",
+        "instrument": "ACS/WFC",
+        "end": "2018-05-06T03:48:46.823Z",
+        "duration": 900.0
+      },
+      {
+        "id": "jdnn01020",
+        "start": "2018-05-06T02:17:58.840Z",
+        "filter": "F606W",
+        "instrument": "ACS/WFC",
+        "end": "2018-05-06T03:57:17.847Z",
+        "duration": 696.0
+      },
+      {
+        "id": "jdnn01030",
+        "start": "2018-05-06T02:26:59.833Z",
+        "filter": "F814W",
+        "instrument": "ACS/WFC",
+        "end": "2018-05-06T04:06:18.840Z",
+        "duration": 696.0
+      }
+    ],
+    "published": "2026-12-15",
+    "reference": {
+      "id": "jdnn01030",
+      "start": "2018-05-06T02:26:59.833Z",
+      "end": "2018-05-06T04:06:18.840Z",
+      "position": [
+        6340.5864443,
+        2677.5694461,
+        -670.6879207
+      ]
+    }
   }
 ]

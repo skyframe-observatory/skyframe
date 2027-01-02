@@ -86,9 +86,13 @@ class Page(HTMLParser):
         self.links = []
         self.meta = {}
         self.text = []
+        self._skip = 0
         self.feed(source)
 
     def handle_starttag(self, tag, attributes):
+        if tag in {"script", "style"}:
+            self._skip += 1
+            return
         attrs = dict(attributes)
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
@@ -97,7 +101,13 @@ class Page(HTMLParser):
             if key:
                 self.meta[key] = attrs["content"]
 
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"} and self._skip:
+            self._skip -= 1
+
     def handle_data(self, data):
+        if self._skip:
+            return
         if data.strip():
             self.text.append(data.strip())
 
@@ -185,7 +195,7 @@ def inside_footprint(ra, dec, wcs):
 
 
 def table_value(text, label):
-    match = re.search(rf"{re.escape(label)}:\s*(.+?)(?:\s+(?:Name|Type|Distance|Constellation|Category|Position|Field of view|Orientation|Id|Release date|Coordinates)|$)", text, re.I)
+    match = re.search(rf"(?<![A-Za-z]){re.escape(label)}:\s*(.+?)(?:\s+(?:Name|Type|Distance|Constellation|Category|Position|Field of view|Orientation|Id|Release date|Coordinates)|$)", text, re.I)
     return match.group(1).strip() if match else None
 
 
